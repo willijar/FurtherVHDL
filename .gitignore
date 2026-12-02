@@ -19,3 +19,5 @@ tight_setup_hold_pins.txt
 .claude/settings.local.json
 sim_result.txt
 .task/
+# reference traces fetched with task get-reference
+reference/

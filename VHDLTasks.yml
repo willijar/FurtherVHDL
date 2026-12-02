@@ -166,7 +166,8 @@ tasks:
       top: '{{.uut}}_testbench'
       capfile: '{{.uut}}.cap'
       depends: '{{index .DEPENDS .capfile}}'
-      input: '{{first (splitArgs .depends)}}'
+      # INPUT=<file> on the command line runs the stage on another trace, e.g. a reference trace
+      input: '{{.INPUT | default (first (splitArgs .depends))}}'
       sources: '{{rest (splitArgs .depends) | join " "}}'
       previous: '{{if and (hasKey .DEPENDS .input) (not (has .input (splitList " " (.REFERENCE | default ""))))}}trace:{{trimSuffix ".cap" .input}}{{else}}noop{{end}}'
       tcl: |-
@@ -180,8 +181,10 @@ tasks:
         msg: "No DEPENDS entry '{{.capfile}}' in Taskfile.yml."
     deps: ['{{.previous}}']
     status:
+      - '{{if .INPUT}}false{{else}}true{{end}}'   # always rerun on an INPUT override
       - 'test -f {{.capfile}}'
-      - '{{range (splitArgs .depends)}}test {{$.capfile}} -nt {{.}} && {{end}}true'
+      - 'test {{.capfile}} -nt {{.input}}'
+      - '{{range (splitArgs .sources)}}test {{$.capfile}} -nt {{.}} && {{end}}true'
     cmds:
       - for: {var: sources}
         task: analyze:{{.ITEM}}

@@ -63,7 +63,6 @@ begin
       clk    => clk,
       rst    => rst,
       wr     => dcf_wr,
-      lvl    => dcf_lvl,
       mm     => dcf_mgo,
       ba     => dcf_bo,
       er     => dcf_eo,

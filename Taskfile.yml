@@ -20,8 +20,8 @@ vars:
   DEPENDS: # MAP of dependencies for simulations and bit files
     map:
       # Trace stages: key <uut>.cap, value = input trace first, then VHDL sources in dependency order.
-      # By default each stage reads the output trace of the previous one. To test a stage on its own with
-      # the reference data provided, change its input trace here (and change it back afterwards).
+      # By default each stage reads the output trace of the previous one. To test a stage on its own,
+      # fetch known-good traces with task get-reference and run, for example, task rc_sample.cap INPUT=reference/rc_sync.cap
       # reference input: rc_data.cap is regenerated from the raw oscilloscope trace only if out of date
       rc_data.cap: trace_reader.dat util.vhd trace_reader.vhd rc_data_testbench.vhd
       ip_filter.cap: rc_data.cap util.vhd ip_filter.vhd ip_filter_testbench.vhd
@@ -42,6 +42,8 @@ vars:
       rc_top_level.bit: util.vhd clk_prescaler.vhd display.vhd ip_filter.vhd rc_sync.vhd rc_sample.vhd msf_symbols.vhd msf_decode.vhd reset_logic.vhd rc_top_level.vhd
   # supplied traces: kept by clean-all, and regenerated only when asked for by name (e.g. task --force rc_data.cap)
   REFERENCE: rc_data.cap
+  # public course repository, whose reference-traces branch holds a known-good output trace for each stage
+  PUBLIC_REPO: https://github.com/willijar/FurtherVHDL.git
   PLOT: '{{if eq OS "windows"}}python{{else}}python3{{end}} plottrace'
 
 tasks:
@@ -111,6 +113,13 @@ tasks:
   uptime_counter_testbench:
     cmds:
       - task: VHDL:build:uptime_counter_testbench:true
+
+  get-reference:
+    desc: Fetch a known-good output trace for every stage into reference/ (not committed)
+    cmds:
+      - git fetch --depth 1 {{.PUBLIC_REPO}} reference-traces
+      - git restore --source=FETCH_HEAD --worktree -- reference
+      - echo "Reference traces are in reference/. Run a stage on one with, for example, task rc_sample.cap INPUT=reference/rc_sync.cap"
 
   rc_sample_unit_testbench:
     desc: Run your own rc_sample testbench and open the waveform viewer

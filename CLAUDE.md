@@ -29,7 +29,7 @@ The old `Makefile` (GHDL or XSIM) still works on Linux but is secondary to the T
 
 - Entity name == filename basename. Testbenches are `<uut>_testbench.vhd`; top-level designs need a matching `<top>.xdc` constraints file (derive pin mappings from `Basys3_Master.xdc`).
 - Every target must be listed in the `DEPENDS` map in `Taskfile.yml`. A trace stage has key `<uut>.cap` and its value is the input trace first, then the sources in dependency order (`util.vhd` first). An ordinary testbench has key `<uut>_testbench`; a bitstream has key `<top>.bit`. A new testbench also needs a `<uut>_testbench` wrapper task in `Taskfile.yml` (copy an existing one; a `*_testbench` wildcard can't be used because it would also catch the `VHDL:elaborate:` calls).
-- To test one stage on the reference data instead of the previous stage's output, change its input trace in `DEPENDS` (and change it back afterwards).
+- To test one stage on known-good input instead of the previous stage's output: `task get-reference` fetches the public repository's `reference-traces` branch into the git-ignored `reference/` folder (never commit these traces), then `task <uut>.cap INPUT=reference/<previous>.cap` runs the stage on one. An `INPUT` override always reruns the stage. The traces are outputs only, not solutions, but let the student find their own bugs first.
 - All VHDL is compiled as VHDL-2008 into the `work` library (`xsim.dir/`).
 - Generated artifacts (`*.bit`, `*.wdb`, `*.wcfg`, `*.ghw`, generated `.cap` traces, `log/`, `tmp/`, `xsim.dir/`, `.task/`, `sim_result.txt`) should not be committed.
 

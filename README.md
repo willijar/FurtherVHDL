@@ -118,6 +118,8 @@ Common commands, run from the repository folder:
 | `task ip_filter.cap` | Run a stage on its input trace and write its output trace |
 | `task ip_filter.view` | Plot a stage's output trace |
 | `task ip_filter_testbench` | Run a stage and open the waveform viewer |
+| `task get-reference` | Fetch a known-good output trace for each stage into `reference/` |
+| `task rc_sync.cap INPUT=reference/ip_filter.cap` | Run a stage on a reference trace instead of your previous stage's output |
 | `task VHDL:analyze:ip_filter.vhd` | Check the syntax of one file |
 | `task rc_top_level.bit` | Synthesise the complete receiver (reports are written to `log/`) |
 | `task VHDL:clean-all` | Remove generated files |
