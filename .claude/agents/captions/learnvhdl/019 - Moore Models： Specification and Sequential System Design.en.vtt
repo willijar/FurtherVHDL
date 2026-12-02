@@ -1,0 +1,1423 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:02.399 --> 00:00:04.630
+This video is part of my course on the
+
+00:00:04.640 --> 00:00:06.230
+introduction to digital design using
+
+00:00:06.240 --> 00:00:09.030
+VHDL. And I'm going to cover how we
+
+00:00:09.040 --> 00:00:11.350
+describe the behavior of a sequential
+
+00:00:11.360 --> 00:00:14.150
+circuit. And in particular, this these
+
+00:00:14.160 --> 00:00:17.109
+can be represented as a sequence of
+
+00:00:17.119 --> 00:00:19.910
+events or transitions which change the
+
+00:00:19.920 --> 00:00:21.830
+system from one state to another. So
+
+00:00:21.840 --> 00:00:23.429
+remember in my previous video I covered
+
+00:00:23.439 --> 00:00:25.189
+the idea that these are circuits with
+
+00:00:25.199 --> 00:00:28.710
+memory um and that they change on a
+
+00:00:28.720 --> 00:00:29.830
+clock edge if we're dealing with
+
+00:00:29.840 --> 00:00:31.750
+synchronous circuits and so the next
+
+00:00:31.760 --> 00:00:34.389
+state is determined by on on the clock
+
+00:00:34.399 --> 00:00:36.790
+edge will change
+
+00:00:36.800 --> 00:00:38.630
+whatever the current state is and
+
+00:00:38.640 --> 00:00:40.549
+whatever the current inputs at. So next
+
+00:00:40.559 --> 00:00:41.990
+state is a function of the current
+
+00:00:42.000 --> 00:00:44.229
+inputs and the current state. That's
+
+00:00:44.239 --> 00:00:46.470
+basically what we mean by a synchronous
+
+00:00:46.480 --> 00:00:49.029
+sequential circuit. Uh three techniques
+
+00:00:49.039 --> 00:00:50.869
+we're going to be examined here. uh I'm
+
+00:00:50.879 --> 00:00:53.270
+going to in total in this video I'm just
+
+00:00:53.280 --> 00:00:55.430
+going to look at the Moore model but in
+
+00:00:55.440 --> 00:00:57.350
+subsequent videos I'll look at the Mealy
+
+00:00:57.360 --> 00:00:59.510
+model and then more generally finite
+
+00:00:59.520 --> 00:01:01.029
+state machines which kind of combine
+
+00:01:01.039 --> 00:01:02.950
+both of these using the algorithmic
+
+00:01:02.960 --> 00:01:05.030
+state machine design approach. These
+
+00:01:05.040 --> 00:01:06.630
+differ in the way in which they generate
+
+00:01:06.640 --> 00:01:09.109
+outputs and also the responsiveness to
+
+00:01:09.119 --> 00:01:12.310
+changes in inputs.
+
+00:01:12.320 --> 00:01:14.390
+So when we're designing these, we use a
+
+00:01:14.400 --> 00:01:16.870
+graphical notation. And so for a Moore
+
+00:01:16.880 --> 00:01:18.630
+model, the output is a function of the
+
+00:01:18.640 --> 00:01:20.950
+current state only and is held stable
+
+00:01:20.960 --> 00:01:23.109
+for the duration of the state. So if
+
+00:01:23.119 --> 00:01:24.310
+we're running at a clock, then the
+
+00:01:24.320 --> 00:01:26.550
+outputs can only change just after the
+
+00:01:26.560 --> 00:01:28.710
+clock edge. So we
+
+00:01:28.720 --> 00:01:31.270
+represent states as nodes on a directed
+
+00:01:31.280 --> 00:01:33.350
+graph um which we draw as circles as
+
+00:01:33.360 --> 00:01:36.069
+shown here. And for each state, we give
+
+00:01:36.079 --> 00:01:39.350
+it an ID or a label. And since we're
+
+00:01:39.360 --> 00:01:40.550
+going to be looking at implementing
+
+00:01:40.560 --> 00:01:43.350
+these in VHDL, I suggest that this the
+
+00:01:43.360 --> 00:01:46.469
+you should use names that are valid VHDL
+
+00:01:46.479 --> 00:01:48.389
+names for the state ids. Then you can
+
+00:01:48.399 --> 00:01:50.069
+copy them straight across. Makes life
+
+00:01:50.079 --> 00:01:51.350
+easy.
+
+00:01:51.360 --> 00:01:52.950
+That's above the line. Below the line
+
+00:01:52.960 --> 00:01:54.950
+then we write whatever outputs have to
+
+00:01:54.960 --> 00:01:58.709
+be set uh for that particular state.
+
+00:01:58.719 --> 00:02:00.709
+So that is what a state how we represent
+
+00:02:00.719 --> 00:02:03.190
+a state. Transitions are represented as
+
+00:02:03.200 --> 00:02:05.749
+arcs between states as a as a as an
+
+00:02:05.759 --> 00:02:07.429
+arrow a line with an arrow is shown
+
+00:02:07.439 --> 00:02:09.190
+here. And of course they're a function
+
+00:02:09.200 --> 00:02:11.910
+of an input expression. So this arc is
+
+00:02:11.920 --> 00:02:14.550
+showing that that on the clock edge we
+
+00:02:14.560 --> 00:02:16.229
+move from the left hand state to the
+
+00:02:16.239 --> 00:02:18.550
+right hand state depending on whatever
+
+00:02:18.560 --> 00:02:21.110
+the input expression is assigned to it.
+
+00:02:21.120 --> 00:02:22.710
+So that's the state transition. So
+
+00:02:22.720 --> 00:02:25.589
+that's how we design and draw Moore
+
+00:02:25.599 --> 00:02:28.550
+model diagrams. Here is a very simple
+
+00:02:28.560 --> 00:02:30.630
+example of a Moore model. It has two
+
+00:02:30.640 --> 00:02:33.430
+states which I've labeled C and D the
+
+00:02:33.440 --> 00:02:36.470
+left and right. It has a one input
+
+00:02:36.480 --> 00:02:39.750
+vector. Um let's call it P. In this case
+
+00:02:39.760 --> 00:02:42.229
+it's got it's it's one bit input uh
+
+00:02:42.239 --> 00:02:44.150
+vector. So it's either got a zero or a
+
+00:02:44.160 --> 00:02:46.790
+one. So you'll see that for every state
+
+00:02:46.800 --> 00:02:49.589
+I have drawn an arc for a zero from that
+
+00:02:49.599 --> 00:02:51.430
+state and an arc for a one. So if we
+
+00:02:51.440 --> 00:02:53.670
+look on this right hand one you can see
+
+00:02:53.680 --> 00:02:56.150
+that the one goes back to it and the
+
+00:02:56.160 --> 00:02:58.630
+zero moves back to state C. So we have a
+
+00:02:58.640 --> 00:03:01.190
+one a one bit input vector um which we
+
+00:03:01.200 --> 00:03:03.190
+would have a label for and we also have
+
+00:03:03.200 --> 00:03:06.470
+a one bit output vector let's call it w
+
+00:03:06.480 --> 00:03:07.990
+uh and that's what's drawn below the
+
+00:03:08.000 --> 00:03:09.830
+line each of the states. So that's a
+
+00:03:09.840 --> 00:03:11.670
+function of the state. So that's an
+
+00:03:11.680 --> 00:03:13.990
+example
+
+00:03:14.000 --> 00:03:15.430
+and if we look at this particular
+
+00:03:15.440 --> 00:03:17.750
+diagram what you'll see is that if p is
+
+00:03:17.760 --> 00:03:21.030
+one the input is one uh that we actually
+
+00:03:21.040 --> 00:03:23.350
+stay in the current state. So when the
+
+00:03:23.360 --> 00:03:25.509
+input is one if we look at this state d
+
+00:03:25.519 --> 00:03:26.949
+you can see that the arc goes back to
+
+00:03:26.959 --> 00:03:29.830
+state d. So we stay in that state and if
+
+00:03:29.840 --> 00:03:32.710
+P is zero we then go from state D to
+
+00:03:32.720 --> 00:03:35.910
+state C or we go from state C to state
+
+00:03:35.920 --> 00:03:37.670
+D. So we changes to the alternative
+
+00:03:37.680 --> 00:03:41.190
+state. So that's the basic principles.
+
+00:03:41.200 --> 00:03:43.509
+Um if state C and of course in state C
+
+00:03:43.519 --> 00:03:45.350
+we can see that the output is set to one
+
+00:03:45.360 --> 00:03:47.509
+and in state D the output is set to
+
+00:03:47.519 --> 00:03:49.910
+zero. Okay. So that's the basic
+
+00:03:49.920 --> 00:03:51.670
+principles of how we design Moore
+
+00:03:51.680 --> 00:03:55.670
+models. How do we implement those?
+
+00:03:55.680 --> 00:03:57.670
+Um so this is our diagram. We've used
+
+00:03:57.680 --> 00:04:00.470
+this diagram before of course uh we have
+
+00:04:00.480 --> 00:04:02.789
+three boxes here and when we come to
+
+00:04:02.799 --> 00:04:05.350
+implement this in VHDL they will
+
+00:04:05.360 --> 00:04:08.070
+correspond to three processes. So the
+
+00:04:08.080 --> 00:04:10.229
+output if we look at the output here it
+
+00:04:10.239 --> 00:04:12.949
+is a is pure combinational logic because
+
+00:04:12.959 --> 00:04:14.630
+it is just a function of the current
+
+00:04:14.640 --> 00:04:17.110
+state. So it's a function of that and
+
+00:04:17.120 --> 00:04:19.430
+and it and can only change if the
+
+00:04:19.440 --> 00:04:20.949
+current state changes on a state
+
+00:04:20.959 --> 00:04:22.790
+transition. So that would be on a clock
+
+00:04:22.800 --> 00:04:25.189
+tick if you want and these are what we
+
+00:04:25.199 --> 00:04:27.510
+call state outputs right because
+
+00:04:27.520 --> 00:04:30.150
+they're state outputs.
+
+00:04:30.160 --> 00:04:32.230
+Um
+
+00:04:32.240 --> 00:04:35.350
+these uh circuits are good for general
+
+00:04:35.360 --> 00:04:36.950
+purpose synchronous circuits where the
+
+00:04:36.960 --> 00:04:39.110
+aim is to constrain the time at which
+
+00:04:39.120 --> 00:04:41.510
+changes take place and that very much
+
+00:04:41.520 --> 00:04:43.830
+simplifies design. Um if we're using
+
+00:04:43.840 --> 00:04:46.469
+register transfer uh approach then the
+
+00:04:46.479 --> 00:04:48.469
+outputs are are always going to change
+
+00:04:48.479 --> 00:04:50.870
+just after a clock edge. they will be
+
+00:04:50.880 --> 00:04:53.270
+stable and so on the next clock edge
+
+00:04:53.280 --> 00:04:55.670
+they will they will they will uh the
+
+00:04:55.680 --> 00:04:58.629
+next section of the design uh they'll be
+
+00:04:58.639 --> 00:04:59.830
+they'll be stable for the next section
+
+00:04:59.840 --> 00:05:02.790
+of the design on the next clock edge. So
+
+00:05:02.800 --> 00:05:04.550
+if we're going to design synchronous uh
+
+00:05:04.560 --> 00:05:06.230
+circuits and general purpose synchronous
+
+00:05:06.240 --> 00:05:08.950
+circuits these are a very good approach.
+
+00:05:08.960 --> 00:05:12.150
+They can also be used uh for deriving
+
+00:05:12.160 --> 00:05:13.909
+counterbased designs of various types
+
+00:05:13.919 --> 00:05:15.189
+such as programmable or
+
+00:05:15.199 --> 00:05:18.150
+microprogrammable systems. Okay. So if
+
+00:05:18.160 --> 00:05:19.990
+you
+
+00:05:20.000 --> 00:05:22.230
+Now the the challenge with these or the
+
+00:05:22.240 --> 00:05:23.909
+or the limitation is of course that
+
+00:05:23.919 --> 00:05:26.550
+they're they're not as reactive as
+
+00:05:26.560 --> 00:05:28.469
+perhaps other approaches. So they're
+
+00:05:28.479 --> 00:05:30.469
+limited in terms of synchronous reactive
+
+00:05:30.479 --> 00:05:32.390
+circuits which if you want a circuit
+
+00:05:32.400 --> 00:05:34.310
+that responds immediately that the
+
+00:05:34.320 --> 00:05:36.469
+output can respond immediately to input
+
+00:05:36.479 --> 00:05:38.070
+that's this this model is not going to
+
+00:05:38.080 --> 00:05:41.029
+work. Okay. So that that's they're not
+
+00:05:41.039 --> 00:05:43.270
+so useful for that.
+
+00:05:43.280 --> 00:05:44.710
+So I'm going to take an illustrative
+
+00:05:44.720 --> 00:05:47.189
+example. Uh derive a Moore model of a
+
+00:05:47.199 --> 00:05:48.629
+D-type flip-flop. That's derived the
+
+00:05:48.639 --> 00:05:51.270
+Moore model of a D-type flip-flop. Um,
+
+00:05:51.280 --> 00:05:55.029
+and uh, this has a single binary input
+
+00:05:55.039 --> 00:05:57.029
+of course which we call D and a single
+
+00:05:57.039 --> 00:05:59.189
+binary output which we call Q. I'm not
+
+00:05:59.199 --> 00:06:02.070
+going to worry about Q bar. So what we
+
+00:06:02.080 --> 00:06:03.430
+have to start when we're going to design
+
+00:06:03.440 --> 00:06:05.350
+these, we start with some initial state.
+
+00:06:05.360 --> 00:06:07.670
+This might be the starting state or the
+
+00:06:07.680 --> 00:06:10.070
+reset state of the system. I've labeled
+
+00:06:10.080 --> 00:06:13.189
+it a here. Um, and I'm going to assume
+
+00:06:13.199 --> 00:06:16.070
+that it is the output is zero. Okay, a
+
+00:06:16.080 --> 00:06:18.390
+reasonable assumption. Um if you're in
+
+00:06:18.400 --> 00:06:20.230
+your VHDL design, you will normally want
+
+00:06:20.240 --> 00:06:23.749
+to initialize uh the current state um to
+
+00:06:23.759 --> 00:06:26.309
+some value or you will have a reset and
+
+00:06:26.319 --> 00:06:27.909
+then of course you'll define whatever
+
+00:06:27.919 --> 00:06:31.909
+the output is for that state. Um
+
+00:06:31.919 --> 00:06:33.350
+now what we have to do, we've got one
+
+00:06:33.360 --> 00:06:35.670
+input. So the model has to define what
+
+00:06:35.680 --> 00:06:38.950
+happens for both a zero input and a one
+
+00:06:38.960 --> 00:06:40.790
+input. So we've got either a zero input
+
+00:06:40.800 --> 00:06:43.350
+on the or a one from this state A. And
+
+00:06:43.360 --> 00:06:45.110
+we have to decide what's going to happen
+
+00:06:45.120 --> 00:06:48.070
+on the next clock cycle.
+
+00:06:48.080 --> 00:06:51.110
+Well, if if the input's a one, the
+
+00:06:51.120 --> 00:06:53.590
+output has to change to a one. So, we
+
+00:06:53.600 --> 00:06:55.590
+need a new state. So, I've added a new
+
+00:06:55.600 --> 00:06:58.150
+state B, and I've drawn an arc. If the
+
+00:06:58.160 --> 00:07:00.950
+input is one, we go to state B, and that
+
+00:07:00.960 --> 00:07:03.749
+outputs a one. If the input was zero, of
+
+00:07:03.759 --> 00:07:05.909
+course, the output stays at zero, and we
+
+00:07:05.919 --> 00:07:08.230
+can stay on the same state, right? So,
+
+00:07:08.240 --> 00:07:09.670
+on the left here, you can see the arc
+
+00:07:09.680 --> 00:07:13.749
+for a zero input stays on state A.
+
+00:07:13.759 --> 00:07:15.670
+And of course, we then have to then move
+
+00:07:15.680 --> 00:07:17.189
+along and see what's going to happen in
+
+00:07:17.199 --> 00:07:20.230
+state B. Well, in state B, if we input a
+
+00:07:20.240 --> 00:07:22.550
+one, it we want the output to be one on
+
+00:07:22.560 --> 00:07:24.710
+the next clock edge. So, you can see the
+
+00:07:24.720 --> 00:07:27.350
+arc goes back to state B. It's stable.
+
+00:07:27.360 --> 00:07:29.189
+And if the input was zero, well, we can
+
+00:07:29.199 --> 00:07:33.029
+go back to state A and we output a zero.
+
+00:07:33.039 --> 00:07:34.870
+And so, that's the final model. And of
+
+00:07:34.880 --> 00:07:36.469
+course, what once you've designed your
+
+00:07:36.479 --> 00:07:38.550
+model and drawn the diagram, you then
+
+00:07:38.560 --> 00:07:41.350
+need to check it. And um I often check
+
+00:07:41.360 --> 00:07:42.870
+this by moving my finger along the
+
+00:07:42.880 --> 00:07:45.749
+diagram as I go through um how I want it
+
+00:07:45.759 --> 00:07:48.710
+to respond.
+
+00:07:48.720 --> 00:07:51.110
+So uh another illustrative example would
+
+00:07:51.120 --> 00:07:53.749
+be let's say a binary up uh a binary up
+
+00:07:53.759 --> 00:07:55.830
+counter a counter with an output
+
+00:07:55.840 --> 00:07:59.430
+sequence 0 0 1 1 0 1 1 and then back to
+
+00:07:59.440 --> 00:08:03.350
+0 0. We can draw that um in as a ring if
+
+00:08:03.360 --> 00:08:07.350
+you want. And uh I've
+
+00:08:07.360 --> 00:08:12.070
+given the states names 0 1 2 3 4. You
+
+00:08:12.080 --> 00:08:14.550
+can see I've drawn an arc with which
+
+00:08:14.560 --> 00:08:16.550
+without any condition on it. So an
+
+00:08:16.560 --> 00:08:18.629
+unlabeled arc means it's an
+
+00:08:18.639 --> 00:08:20.869
+unconditional transition on every clock
+
+00:08:20.879 --> 00:08:22.950
+edge we in this particular diagram we're
+
+00:08:22.960 --> 00:08:24.629
+going to move from one state to the next
+
+00:08:24.639 --> 00:08:27.270
+to the next and so on. So here we move
+
+00:08:27.280 --> 00:08:29.589
+from state zero which outputs 0 0 on the
+
+00:08:29.599 --> 00:08:32.070
+next we to state one which outputs one
+
+00:08:32.080 --> 00:08:34.709
+to state two to state three and then
+
+00:08:34.719 --> 00:08:37.110
+back to state zero very simple um
+
+00:08:37.120 --> 00:08:38.630
+counter. So that's how we represent a
+
+00:08:38.640 --> 00:08:41.670
+counter using the Moore model.
+
+00:08:41.680 --> 00:08:43.750
+I'm now going to look at a more complex
+
+00:08:43.760 --> 00:08:45.750
+example in in a bit more detail and this
+
+00:08:45.760 --> 00:08:47.509
+is a sequence detector. So a very common
+
+00:08:47.519 --> 00:08:49.829
+thing we want to do is to detect a
+
+00:08:49.839 --> 00:08:53.190
+certain sequence of input bits.
+
+00:08:53.200 --> 00:08:57.750
+And so we have a synchronous input P um
+
+00:08:57.760 --> 00:09:00.070
+uh uh and we want to detect a sequence
+
+00:09:00.080 --> 00:09:03.190
+in this particular example 0 1 0 1 1.
+
+00:09:03.200 --> 00:09:06.150
+And we want an output y is one on
+
+00:09:06.160 --> 00:09:08.470
+completion of the sequence otherwise the
+
+00:09:08.480 --> 00:09:11.506
+output is zero. Right? So
+
+00:09:11.516 --> 00:09:12.870
+as before I'm going to
+
+00:09:12.880 --> 00:09:15.590
+start by drawing some initial state. Um
+
+00:09:15.600 --> 00:09:18.310
+I've drawn an arrow to the left of it uh
+
+00:09:18.320 --> 00:09:20.310
+to show that this is a reset state. So
+
+00:09:20.320 --> 00:09:22.230
+it's just an arrow coming in showing a
+
+00:09:22.240 --> 00:09:24.150
+reset state. And since we haven't
+
+00:09:24.160 --> 00:09:26.310
+detected the sequence yet, the output
+
+00:09:26.320 --> 00:09:28.470
+for state A, our initial state has to be
+
+00:09:28.480 --> 00:09:30.230
+zero. So with a single input, of course,
+
+00:09:30.240 --> 00:09:32.710
+we have two transitions from every state
+
+00:09:32.720 --> 00:09:34.070
+corresponding to whether we receive a
+
+00:09:34.080 --> 00:09:36.310
+zero or a one.
+
+00:09:36.320 --> 00:09:38.150
+So we're trying to so let's have a look
+
+00:09:38.160 --> 00:09:40.949
+here. Um if we have a match on our first
+
+00:09:40.959 --> 00:09:43.430
+of our sequence of a zero, we need a new
+
+00:09:43.440 --> 00:09:45.750
+state. So you can think of that every
+
+00:09:45.760 --> 00:09:48.710
+state corresponds to how far we've
+
+00:09:48.720 --> 00:09:50.870
+matched the pattern we're looking at. So
+
+00:09:50.880 --> 00:09:53.269
+if we've got a zero, we need a new state
+
+00:09:53.279 --> 00:09:55.670
+B, which says I've matched the first B
+
+00:09:55.680 --> 00:09:57.430
+of the sequence. Sorry, the first zero
+
+00:09:57.440 --> 00:09:59.590
+of the sequence. Obviously, if we had a
+
+00:09:59.600 --> 00:10:01.590
+one, well, we haven't matched any of the
+
+00:10:01.600 --> 00:10:03.670
+sequence yet. So we can stay in state A.
+
+00:10:03.680 --> 00:10:06.470
+State A is saying is corresponding to I
+
+00:10:06.480 --> 00:10:08.630
+haven't matched any of the sequence yet.
+
+00:10:08.640 --> 00:10:10.790
+From there, we got a zero. We've matched
+
+00:10:10.800 --> 00:10:12.790
+one bit. We need to remember that we
+
+00:10:12.800 --> 00:10:16.310
+move to state B. Um, so
+
+00:10:16.320 --> 00:10:18.310
+how do we how do we continue doing that?
+
+00:10:18.320 --> 00:10:20.230
+Well, we do that as we go along. So
+
+00:10:20.240 --> 00:10:21.750
+state So what do we need to do from
+
+00:10:21.760 --> 00:10:24.870
+state B? From state B, if we detect a
+
+00:10:24.880 --> 00:10:27.509
+zero or sorry, if we detect a one,
+
+00:10:27.519 --> 00:10:29.269
+right, we need a new state. So you can
+
+00:10:29.279 --> 00:10:33.350
+see state B, we detect a one, we need a
+
+00:10:33.360 --> 00:10:37.030
+new state to say we've now detected 01.
+
+00:10:37.040 --> 00:10:39.829
+Okay, what if we had a zero? So if you
+
+00:10:39.839 --> 00:10:41.430
+look at state B, well if we receive a
+
+00:10:41.440 --> 00:10:44.949
+zero, and remember zero could be the
+
+00:10:44.959 --> 00:10:47.030
+start of a sequence. So we can stay in
+
+00:10:47.040 --> 00:10:48.790
+the same state, right? We don't go back
+
+00:10:48.800 --> 00:10:51.030
+to A because a zero is actually the
+
+00:10:51.040 --> 00:10:53.350
+beginning of that sequence. So we stay
+
+00:10:53.360 --> 00:10:55.590
+in state B, right? And we if we kept
+
+00:10:55.600 --> 00:10:57.590
+receiving zeros, we'll stay on that. As
+
+00:10:57.600 --> 00:10:59.670
+soon as we get a one, we've now received
+
+00:10:59.680 --> 00:11:02.949
+a 01. We go to state C.
+
+00:11:02.959 --> 00:11:05.509
+So let's look at state C. So state C u
+
+00:11:05.519 --> 00:11:07.190
+we're still by the way we're outputting
+
+00:11:07.200 --> 00:11:09.190
+all zero for all of these because we
+
+00:11:09.200 --> 00:11:11.509
+haven't yet detected the whole state C
+
+00:11:11.519 --> 00:11:13.269
+is basically corresponding to I've
+
+00:11:13.279 --> 00:11:16.710
+received a zero I've received a one if I
+
+00:11:16.720 --> 00:11:19.590
+now uh so so what happens now well if I
+
+00:11:19.600 --> 00:11:23.110
+receive another zero I'm I need another
+
+00:11:23.120 --> 00:11:24.710
+state because I've now received the
+
+00:11:24.720 --> 00:11:26.710
+third bit in the sequence I've got state
+
+00:11:26.720 --> 00:11:30.069
+D if I receive a one well we have to we
+
+00:11:30.079 --> 00:11:31.990
+go back to the beginning so so we've got
+
+00:11:32.000 --> 00:11:34.389
+a one it's not the Right? There's no
+
+00:11:34.399 --> 00:11:36.870
+subsequence. So, we go back to state A.
+
+00:11:36.880 --> 00:11:38.870
+And we continue to find new state as we
+
+00:11:38.880 --> 00:11:41.430
+progress along the sequence. State D,
+
+00:11:41.440 --> 00:11:44.150
+uh, we receive a one. Uh, we go to state
+
+00:11:44.160 --> 00:11:45.750
+E and we still haven't received a whole
+
+00:11:45.760 --> 00:11:48.470
+lot. So, so we output a zero. Um, if we
+
+00:11:48.480 --> 00:11:50.230
+have a non-match, we go back to, so
+
+00:11:50.240 --> 00:11:51.990
+basically, if we look at this, if we
+
+00:11:52.000 --> 00:11:54.949
+have a non-match, we go back to a
+
+00:11:54.959 --> 00:11:56.870
+previous state corresponding to the
+
+00:11:56.880 --> 00:12:00.389
+appropriate prefix. So as I said state B
+
+00:12:00.399 --> 00:12:03.430
+because the zero is uh the first bit we
+
+00:12:03.440 --> 00:12:05.110
+go back to state B. If we look at state
+
+00:12:05.120 --> 00:12:07.829
+D state D what have we received? We've
+
+00:12:07.839 --> 00:12:11.430
+received 0 1 0. If we now receive
+
+00:12:11.440 --> 00:12:14.550
+another zero we also go back to state B
+
+00:12:14.560 --> 00:12:17.829
+because that corresponds to uh possibly
+
+00:12:17.839 --> 00:12:20.790
+the beginning of the sequence.
+
+00:12:20.800 --> 00:12:23.190
+Finally, once we've received the whole
+
+00:12:23.200 --> 00:12:26.710
+sequence, which is 0 1 0 1, we have this
+
+00:12:26.720 --> 00:12:29.670
+final state F and we can output a one
+
+00:12:29.680 --> 00:12:31.350
+because we've received the the final
+
+00:12:31.360 --> 00:12:33.030
+sequence.
+
+00:12:33.040 --> 00:12:34.949
+Um, and then at the end of this, we done
+
+00:12:34.959 --> 00:12:36.949
+the next uh cycle, I've unlabeled it
+
+00:12:36.959 --> 00:12:39.430
+here, we go back to A. Now, actually,
+
+00:12:39.440 --> 00:12:41.190
+there's there's more than that depends
+
+00:12:41.200 --> 00:12:43.910
+exactly how you you want this circuit to
+
+00:12:43.920 --> 00:12:46.870
+work. If you want it to for example
+
+00:12:46.880 --> 00:12:49.110
+detect the sequence multiple times one
+
+00:12:49.120 --> 00:12:51.509
+after another then from state F if we
+
+00:12:51.519 --> 00:12:55.110
+receive a zero we would go back to to uh
+
+00:12:55.120 --> 00:12:56.949
+in fact no actually for state zero and
+
+00:12:56.959 --> 00:12:58.710
+state one we would go back to a but in
+
+00:12:58.720 --> 00:13:00.150
+general you might have to think a little
+
+00:13:00.160 --> 00:13:02.790
+bit about which state you go back to and
+
+00:13:02.800 --> 00:13:07.910
+it might depend on um uh you know u the
+
+00:13:07.920 --> 00:13:10.470
+actual uh prefix uh part of the
+
+00:13:10.480 --> 00:13:11.750
+sequence. So at the end we've matched
+
+00:13:11.760 --> 00:13:12.949
+the whole sequence. We have a state to
+
+00:13:12.959 --> 00:13:14.550
+provide its output and we can go back to
+
+00:13:14.560 --> 00:13:16.790
+detect another match.
+
+00:13:16.800 --> 00:13:18.550
+So what other ways? We have other ways
+
+00:13:18.560 --> 00:13:20.230
+we control this. So a more complex
+
+00:13:20.240 --> 00:13:21.829
+design has more than one input and more
+
+00:13:21.839 --> 00:13:24.389
+than one output. So I'm going to talk
+
+00:13:24.399 --> 00:13:26.150
+about a design that has two synchronous
+
+00:13:26.160 --> 00:13:29.590
+inputs u sorry asynchronous inputs U1
+
+00:13:29.600 --> 00:13:31.350
+and U0.
+
+00:13:31.360 --> 00:13:33.509
+Um the system is to detect the sequence
+
+00:13:33.519 --> 00:13:38.870
+0 0 1 1 0. So we now have two bits
+
+00:13:38.880 --> 00:13:40.870
+coming in at a time and we want to
+
+00:13:40.880 --> 00:13:43.030
+display the output y equals 1 on
+
+00:13:43.040 --> 00:13:44.790
+completion of this sequence otherwise
+
+00:13:44.800 --> 00:13:47.829
+the output is zero.
+
+00:13:47.839 --> 00:13:49.509
+So here's how the how I've drawn the
+
+00:13:49.519 --> 00:13:52.710
+diagram right and you can see I've got a
+
+00:13:52.720 --> 00:13:55.829
+total of four states. State A is at the
+
+00:13:55.839 --> 00:13:59.750
+start. So in state A if I receive a 0 0
+
+00:13:59.760 --> 00:14:01.670
+I need a that's the first part of the
+
+00:14:01.680 --> 00:14:03.670
+sequence. I go to state B. very similar
+
+00:14:03.680 --> 00:14:06.230
+to before 0 0 beginning of our sequence
+
+00:14:06.240 --> 00:14:08.949
+of two bits any other pattern. So if you
+
+00:14:08.959 --> 00:14:10.470
+look at the very left of this diagram
+
+00:14:10.480 --> 00:14:12.389
+and any other receive pattern we go back
+
+00:14:12.399 --> 00:14:14.470
+to state A. We haven't received this the
+
+00:14:14.480 --> 00:14:17.110
+first two bits of the sequence.
+
+00:14:17.120 --> 00:14:19.829
+So if state B is I've received a 0 0. Um
+
+00:14:19.839 --> 00:14:21.509
+we then are looking to see if I receive
+
+00:14:21.519 --> 00:14:24.150
+another 0 0 I need to go to state C
+
+00:14:24.160 --> 00:14:27.189
+saying I've received the next uh part of
+
+00:14:27.199 --> 00:14:29.990
+the sequence. Otherwise I go back to
+
+00:14:30.000 --> 00:14:32.710
+state A again because I haven't um
+
+00:14:32.720 --> 00:14:36.470
+right. So state B uh we receive sorry
+
+00:14:36.480 --> 00:14:38.470
+for state C what if we receive another
+
+00:14:38.480 --> 00:14:42.389
+00? Well we've now received three 000
+
+00:14:42.399 --> 00:14:44.470
+patterns in a row but that could be the
+
+00:14:44.480 --> 00:14:46.150
+start of the sequence. So we can stay in
+
+00:14:46.160 --> 00:14:49.590
+state C. Right. Right. Um because we've
+
+00:14:49.600 --> 00:14:52.230
+received at least two double zeros in a
+
+00:14:52.240 --> 00:14:54.870
+row. If we receive a 1 one, we need to
+
+00:14:54.880 --> 00:14:59.110
+go to a new state D. And if we receive
+
+00:14:59.120 --> 00:15:00.710
+uh any other pattern, we have to go
+
+00:15:00.720 --> 00:15:02.310
+right back to the beginning because
+
+00:15:02.320 --> 00:15:05.110
+because we haven't received um you know,
+
+00:15:05.120 --> 00:15:06.470
+we're going to look for the double zero
+
+00:15:06.480 --> 00:15:08.150
+for the beginning of the sequence. So
+
+00:15:08.160 --> 00:15:12.550
+state D is I've received 000011.
+
+00:15:12.560 --> 00:15:14.550
+Clearly, if I now receive a 1 zero, I
+
+00:15:14.560 --> 00:15:17.509
+need a new state E, which will output a
+
+00:15:17.519 --> 00:15:19.189
+one saying I've detected the whole
+
+00:15:19.199 --> 00:15:21.509
+sequence.
+
+00:15:21.519 --> 00:15:23.910
+If it's got uh let's have a look at
+
+00:15:23.920 --> 00:15:28.069
+this. If it's got a 0 0 uh from here, uh
+
+00:15:28.079 --> 00:15:30.389
+we go back. Remember that 0 0 is the
+
+00:15:30.399 --> 00:15:32.069
+beginning of a of a sequence. We go back
+
+00:15:32.079 --> 00:15:34.949
+to state B saying I've received that. If
+
+00:15:34.959 --> 00:15:37.990
+we receive a one uh if we any other
+
+00:15:38.000 --> 00:15:41.269
+pattern of course we haven't we go right
+
+00:15:41.279 --> 00:15:43.590
+back to state A. So let's look at this
+
+00:15:43.600 --> 00:15:45.189
+final state slightly different to the
+
+00:15:45.199 --> 00:15:48.550
+previous one. Uh so state E we output a
+
+00:15:48.560 --> 00:15:51.430
+one and we if we look at the where this
+
+00:15:51.440 --> 00:15:54.710
+goes if we receive a 0 0 that could be
+
+00:15:54.720 --> 00:15:56.629
+the beginning of a new sequence. Um so
+
+00:15:56.639 --> 00:15:59.269
+we go to state B otherwise we go back to
+
+00:15:59.279 --> 00:16:01.749
+state A. So you'll see on on this case
+
+00:16:01.759 --> 00:16:03.670
+once we've detected the sequence
+
+00:16:03.680 --> 00:16:06.470
+assuming we want to detect uh we want to
+
+00:16:06.480 --> 00:16:09.590
+be able to detect uh these following
+
+00:16:09.600 --> 00:16:11.350
+immediately after each other we have to
+
+00:16:11.360 --> 00:16:14.550
+decide based on the input which state we
+
+00:16:14.560 --> 00:16:17.509
+go back to whether it's a which means
+
+00:16:17.519 --> 00:16:19.509
+it's not the beginning of a new set of
+
+00:16:19.519 --> 00:16:22.230
+these sets of bits this sequence or if
+
+00:16:22.240 --> 00:16:25.030
+we receive a zero we go back to state uh
+
+00:16:25.040 --> 00:16:27.749
+b. So this is uh drawing the diagram.
+
+00:16:27.759 --> 00:16:29.509
+Some things to notice here. I've just
+
+00:16:29.519 --> 00:16:31.189
+because I've only got one output, I've
+
+00:16:31.199 --> 00:16:33.670
+simply written a 01 as the output on the
+
+00:16:33.680 --> 00:16:37.509
+diagram. And I've labeled each of the um
+
+00:16:37.519 --> 00:16:40.870
+arcs uh basically as a pair of bits. So
+
+00:16:40.880 --> 00:16:42.949
+technically I should label this and say
+
+00:16:42.959 --> 00:16:44.710
+what what these correspond to. It's
+
+00:16:44.720 --> 00:16:48.069
+basically U1 U0 pair. And you can see
+
+00:16:48.079 --> 00:16:50.550
+I've written logic expressions. Um so
+
+00:16:50.560 --> 00:16:52.949
+I've written uh for example in this top
+
+00:16:52.959 --> 00:16:57.189
+one I've written 01 or one one right. Um
+
+00:16:57.199 --> 00:16:59.269
+so just another way we could label arcs.
+
+00:16:59.279 --> 00:17:04.309
+Um alternatively um it's the same as
+
+00:17:04.319 --> 00:17:07.696
+before and we've got an output y is one
+
+00:17:07.706 --> 00:17:09.429
+and just I just want to
+
+00:17:09.439 --> 00:17:10.710
+say that there are several different
+
+00:17:10.720 --> 00:17:12.789
+ways we can draw things in this. So if
+
+00:17:12.799 --> 00:17:15.829
+we draw a uh the output so if you look
+
+00:17:15.839 --> 00:17:17.110
+at the state you'll see I haven't
+
+00:17:17.120 --> 00:17:19.750
+written any output for states A B C or
+
+00:17:19.760 --> 00:17:24.870
+D. So the so in general in a in a um uh
+
+00:17:24.880 --> 00:17:26.949
+state diagram if you don't label any
+
+00:17:26.959 --> 00:17:29.830
+outputs that means they're not asserted.
+
+00:17:29.840 --> 00:17:32.950
+So assuming that one corresponds uh that
+
+00:17:32.960 --> 00:17:34.630
+we're talking that one corresponds to
+
+00:17:34.640 --> 00:17:36.630
+true or sorry true or a one corresponds
+
+00:17:36.640 --> 00:17:39.029
+to being asserted. uh if we don't label
+
+00:17:39.039 --> 00:17:41.350
+them, they're not asserted.
+
+00:17:41.360 --> 00:17:43.830
+On the final state E, we just we've
+
+00:17:43.840 --> 00:17:45.990
+written the output Y and that says that
+
+00:17:46.000 --> 00:17:47.830
+state's asserted. So you could just list
+
+00:17:47.840 --> 00:17:50.549
+the states that are asserted uh for each
+
+00:17:50.559 --> 00:17:52.230
+state and if they're not listed, they're
+
+00:17:52.240 --> 00:17:54.150
+not asserted. So that's just just to
+
+00:17:54.160 --> 00:17:55.669
+give you some idea of how you might draw
+
+00:17:55.679 --> 00:17:57.190
+these. And the other thing you can
+
+00:17:57.200 --> 00:17:59.190
+notice is I've actually written
+
+00:17:59.200 --> 00:18:01.350
+algebraic expressions as a function of
+
+00:18:01.360 --> 00:18:04.230
+U1 and U0 along each of the arcs. And
+
+00:18:04.240 --> 00:18:06.630
+that might also be use a useful way to
+
+00:18:06.640 --> 00:18:08.549
+do it. So it's the same as before. It's
+
+00:18:08.559 --> 00:18:09.990
+just alternative way in which we can
+
+00:18:10.000 --> 00:18:11.909
+label the signals on the diagram. It's
+
+00:18:11.919 --> 00:18:14.150
+exactly equivalent. So here we've got
+
+00:18:14.160 --> 00:18:17.590
+not U1 and U0. U if we look at the very
+
+00:18:17.600 --> 00:18:22.549
+left arc A, we've got uh U1 or U0 for
+
+00:18:22.559 --> 00:18:24.549
+example. So I've just written them the
+
+00:18:24.559 --> 00:18:28.950
+the um expressions algebraically.
+
+00:18:28.960 --> 00:18:30.789
+So that's it for covering the design of
+
+00:18:30.799 --> 00:18:33.750
+Moore models. Um there are some uh
+
+00:18:33.760 --> 00:18:35.510
+problems in an attached file to this
+
+00:18:35.520 --> 00:18:37.510
+video which I suggest now you have a go
+
+00:18:37.520 --> 00:18:39.110
+at to design your to have a go at
+
+00:18:39.120 --> 00:18:40.390
+designing some Moore models for
+
+00:18:40.400 --> 00:18:42.870
+yourself.
+
+00:18:42.880 --> 00:18:45.110
+These videos are supported by
+
+00:18:45.120 --> 00:18:47.270
+Ardenoak Consulting Limited, a UK based
+
+00:18:47.280 --> 00:18:48.470
+management training and business
+
+00:18:48.480 --> 00:18:51.029
+coaching firm. It provides specialist
+
+00:18:51.039 --> 00:18:52.390
+communication and management skills
+
+00:18:52.400 --> 00:18:53.830
+training for the manufacturing and
+
+00:18:53.840 --> 00:18:57.280
+engineering sectors.
+

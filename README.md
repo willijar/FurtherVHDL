@@ -1,0 +1,163 @@
+<!-- LTeX: language=en-GB -->
+
+# Digital Systems Design using VHDL: a free follow-on course with videos, exercises and an AI tutor
+
+A free, hands-on course in **structured digital systems design with VHDL**, following on from the
+*Learn VHDL and FPGA Design* course. You design, simulate and test a complete
+**radio clock receiver** that decodes the time from the MSF time signal, stage by stage, using AMD Vivado and the
+Digilent Basys 3 (AMD Artix-7) board.
+
+The course has three parts that work together:
+
+* **Video lectures** on YouTube
+* **A practical workbook**, [Digital-Systems-Design-Exercises.pdf](Digital-Systems-Design-Exercises.pdf), which
+  takes you through each stage of the receiver
+* **This repository**, which holds the exercise templates, testbenches, captured radio data, constraints files and
+  build scripts, plus an optional Socratic AI tutor that helps you learn without writing your code for you
+
+It is written by Dr John A.R. Williams, who has taught electronic engineering in higher education for more than 30
+years.
+
+## Who this course is for
+
+The course is for students and independent learners who have completed LearnVHDL, or who can already:
+
+* write, simulate and synthesise simple VHDL designs;
+* design Moore and Mealy state machines, and implement them with the three-process template;
+* write a testbench and use the simulator to check a design.
+
+## What you will learn
+
+By the end of the course you should be able to:
+
+* follow a structured design method, from specification to a hierarchy of tested blocks;
+* design reliable synchronous systems that handle asynchronous inputs, metastability, noise and jitter;
+* write self-checking, file-driven and randomised testbenches;
+* design, optimise, partition and link state machines, and check them for deadlock and illegal states;
+* use FPGA resources well, and read Vivado's utilisation and timing reports;
+* explain how digital hardware is tested after manufacture.
+
+## The practical
+
+The receiver is a chain of stages. You build and test each one in turn against real captured radio data, and each
+stage reads the output trace of the stage before it:
+
+| Stage | What it does |
+| --- | --- |
+| `ip_filter` | Synchronises the raw radio input and filters out noise |
+| `rc_sync` | Locks on to the start of each second and generates sampling triggers |
+| `rc_sample` | Measures how much of each 100 ms slot the signal is high |
+| `msf_symbols` | Decides which symbol was sent in each second |
+| `msf_decode` | Assembles the symbols into the time and date (supplied) |
+
+Everything can be completed in simulation. Running the finished receiver on a Basys 3 board is optional. The DCF77
+stages (`dcf_symbols`, `dcf_decode`) are an optional extension for the German time signal.
+
+## The video lectures
+
+The lectures are designed to be watched alongside the workbook. Topics include:
+
+**Structured design**
+
+* Course Introduction
+* Ready for Further VHDL? A Checklist from LearnVHDL
+* Structured Design Methods
+* Packages, Procedures and Records
+* VHDL-2008 for Design
+* Advanced Testbenches
+
+**Real-world signals**
+
+* Metastability
+* Clock-Domain Crossing
+* Synchronisation and Jitter
+
+**FPGA technology**
+
+* FPGA Resources for System Design
+
+**State machines at scale**
+
+* FSM Optimisation
+* FSM Partitioning
+* Linked FSMs
+* State Reachability Exercises
+* Illegal States, Deadlock and Safe FSMs
+* Asynchronous FSMs
+
+**Testing hardware**
+
+* Testing Digital Circuits
+* Design for Testability
+* Built-In Self-Test and Boundary Scan
+
+## What you need
+
+* [AMD Vivado Design Suite](https://www.amd.com/en/products/software/adaptive-socs-and-fpgas/vivado.html)
+* [Microsoft Visual Studio Code](https://code.visualstudio.com/download)
+* [Task](https://taskfile.dev), which runs the build scripts
+* Python 3 with matplotlib, for plotting the receiver's traces
+* A recent Windows or Linux system supported by Vivado
+* Optionally, a [Basys 3 Artix-7 FPGA board](https://digilent.com/reference/programmable-logic/basys-3/start) and
+  an MSF receiver module
+
+## Getting started
+
+1. Click **Use this template** on GitHub to make your own copy of this repository, then clone it, for example with
+   "Clone Git Repository" in Visual Studio Code.
+2. Open the top folder of the repository in Visual Studio Code.
+3. Set up your tools by following the "Setting up your own computer" appendix of the workbook.
+4. Work through the exercises in the workbook in order.
+
+Common commands, run from the repository folder:
+
+| Command | What it does |
+| --- | --- |
+| `task --list` | List every command |
+| `task uptime_counter_testbench` | Run the supplied example design, to check your tools work |
+| `task ip_filter.cap` | Run a stage on its input trace and write its output trace |
+| `task ip_filter.view` | Plot a stage's output trace |
+| `task ip_filter_testbench` | Run a stage and open the waveform viewer |
+| `task VHDL:analyze:ip_filter.vhd` | Check the syntax of one file |
+| `task rc_top_level.bit` | Synthesise the complete receiver (reports are written to `log/`) |
+| `task VHDL:clean-all` | Remove generated files |
+
+Each testbench adds noise to the captured signal using a random seed made from your user name, so your results are
+repeatable but not identical to anyone else's.
+
+The Taskfile hides most of the detail of the Vivado tool chain and works the same way on Windows and Linux. A
+traditional `Makefile` is also provided for Linux users.
+
+## The AI tutor (optional)
+
+This repository includes a Socratic VHDL tutor that runs in [Claude Code](https://code.claude.com/docs/en/vs-code)
+inside Visual Studio Code. It is set up to help you learn rather than do the work for you. It knows the exercises,
+the coding rules and the build commands. It can look at your files and run the simulator, then asks you questions and
+gives hints in stages, but it will not write your solution.
+
+The tutor needs a paid Claude plan or a Claude Console account with API credit. None of the exercises depend on it.
+The workbook explains how to set it up and use it. Like any AI, it can be wrong, so check what it tells you against
+the workbook, the simulator and your own reasoning.
+
+## Saving your work
+
+Commit and push your work to GitHub regularly, at least at the end of every work session and each time you finish an
+exercise. In Visual Studio Code:
+
+* Go to the "Source Control" panel.
+* Select the changed files you want to push (I suggest selecting all) and choose "Commit and Sync".
+
+Put your name at the top of each file you write, and note any help you had, from people or from AI tools.
+
+## Licence
+
+Copyright &copy; 2026 Dr John A.R. Williams.
+
+The code in this repository is free software: you can redistribute it and/or modify it under the terms of the GNU
+General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your
+option) any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE) for the full
+text of the GNU General Public License.
+
+The workbook is licensed under the
+[Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).

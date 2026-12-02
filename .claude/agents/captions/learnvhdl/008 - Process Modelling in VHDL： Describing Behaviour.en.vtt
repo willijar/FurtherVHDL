@@ -1,0 +1,2155 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:03.080 --> 00:00:04.590
+So in this video, we're going to look at
+
+00:00:04.600 --> 00:00:06.790
+the behavioral modeling of
+
+00:00:06.800 --> 00:00:08.430
+that we can carry out in VHDL. So
+
+00:00:08.440 --> 00:00:09.950
+behavioral modeling describes how a
+
+00:00:09.960 --> 00:00:12.110
+circuit should behave.
+
+00:00:12.120 --> 00:00:14.350
+Uh and the synthesis tool then decides
+
+00:00:14.360 --> 00:00:15.670
+how it's going to do the actual
+
+00:00:15.680 --> 00:00:17.150
+implementation.
+
+00:00:17.160 --> 00:00:19.190
+And most of the work that you need to do
+
+00:00:19.200 --> 00:00:20.750
+in the exercises associated with this
+
+00:00:20.760 --> 00:00:22.430
+course, and certainly most of the
+
+00:00:22.440 --> 00:00:24.190
+learning and most of the challenges that
+
+00:00:24.200 --> 00:00:26.350
+students have are related to doing this
+
+00:00:26.360 --> 00:00:29.550
+behavioral modeling.
+
+00:00:29.560 --> 00:00:31.590
+So so far, we've come across the entity
+
+00:00:31.600 --> 00:00:33.710
+architecture pair, which is an interface
+
+00:00:33.720 --> 00:00:35.910
+description, and then a and then a
+
+00:00:35.920 --> 00:00:37.470
+behavioral a description of how the
+
+00:00:37.480 --> 00:00:39.990
+circuit operates. VHDL model supports
+
+00:00:40.000 --> 00:00:41.990
+the fact that digital circuits operate
+
+00:00:42.000 --> 00:00:43.630
+in parallel, all right? So very
+
+00:00:43.640 --> 00:00:45.670
+different from writing a software.
+
+00:00:45.680 --> 00:00:47.350
+And the major signal assignment types in
+
+00:00:47.360 --> 00:00:49.230
+VHDL are we can have concurrent signal
+
+00:00:49.240 --> 00:00:50.910
+assignment, which we've shown already
+
+00:00:50.920 --> 00:00:53.070
+for data flow. We've conditional signal
+
+00:00:53.080 --> 00:00:54.710
+assignment, again we've shown that with
+
+00:00:54.720 --> 00:00:56.550
+data flow, and selected signal
+
+00:00:56.560 --> 00:00:57.710
+assignment. So these are the three
+
+00:00:57.720 --> 00:00:59.510
+things that we've done in uh
+
+00:00:59.520 --> 00:01:01.750
+in the data flow approach. Here, we're
+
+00:01:01.760 --> 00:01:03.590
+going to look at this final type, and
+
+00:01:03.600 --> 00:01:05.710
+indeed probably one of the most commonly
+
+00:01:05.720 --> 00:01:07.830
+used types, and certainly as I said, the
+
+00:01:07.840 --> 00:01:09.430
+one that students I think struggle the
+
+00:01:09.440 --> 00:01:11.990
+hardest to learn, process statements and
+
+00:01:12.000 --> 00:01:13.430
+the process.
+
+00:01:13.440 --> 00:01:15.190
+And the And the point here is these are
+
+00:01:15.200 --> 00:01:16.670
+these are concurrent statements that you
+
+00:01:16.680 --> 00:01:17.790
+write
+
+00:01:17.800 --> 00:01:20.510
+um in in the architecture into integrate
+
+00:01:20.520 --> 00:01:21.910
+and they all act in parallel. I should
+
+00:01:21.920 --> 00:01:23.630
+say when you do all of these things
+
+00:01:23.640 --> 00:01:25.030
+inside the architecture, they're all
+
+00:01:25.040 --> 00:01:27.030
+happening in parallel
+
+00:01:27.040 --> 00:01:31.070
+uh to other other concurrent statements.
+
+00:01:31.080 --> 00:01:32.670
+So the process statement, which you put
+
+00:01:32.680 --> 00:01:34.510
+inside the architecture, we give it a
+
+00:01:34.520 --> 00:01:37.110
+label. It's not required, but very much
+
+00:01:37.120 --> 00:01:38.710
+you should be doing that. It makes life
+
+00:01:38.720 --> 00:01:40.190
+a lot easier when you come to deep to
+
+00:01:40.200 --> 00:01:41.790
+have to look, you know, run the test
+
+00:01:41.800 --> 00:01:43.670
+bench and see where errors are.
+
+00:01:43.680 --> 00:01:46.190
+Process, we then give it a sensitivity
+
+00:01:46.200 --> 00:01:47.830
+list. So the label is optional, but
+
+00:01:47.840 --> 00:01:50.350
+should be made to have to make Right.
+
+00:01:50.360 --> 00:01:52.350
+We then have the
+
+00:01:52.360 --> 00:01:54.310
+a sensitivity list.
+
+00:01:54.320 --> 00:01:56.190
+And that is the list of signals that
+
+00:01:56.200 --> 00:01:57.670
+that will trigger this process, that
+
+00:01:57.680 --> 00:01:59.710
+this process is sensitive to.
+
+00:01:59.720 --> 00:02:00.511
+Uh
+
+00:02:00.560 --> 00:02:02.550
+so, that's essential
+
+00:02:02.560 --> 00:02:04.390
+um if if all right, in most cases, if
+
+00:02:04.400 --> 00:02:06.430
+you don't give a process list, it's
+
+00:02:06.440 --> 00:02:08.510
+effectively always um
+
+00:02:08.520 --> 00:02:09.910
+it's always I'm going to say running,
+
+00:02:09.920 --> 00:02:11.190
+it's not the right term, but it's always
+
+00:02:11.200 --> 00:02:13.310
+active is probably the correct term. So,
+
+00:02:13.320 --> 00:02:14.670
+we normally will have a sensitivity
+
+00:02:14.680 --> 00:02:16.470
+list, the signals that this process
+
+00:02:16.480 --> 00:02:18.390
+depends upon.
+
+00:02:18.400 --> 00:02:20.150
+Common error sometimes to forget one of
+
+00:02:20.160 --> 00:02:21.471
+those
+
+00:02:21.959 --> 00:02:25.390
+is we then have a list of declarations,
+
+00:02:25.400 --> 00:02:27.750
+so we can declare local variables,
+
+00:02:27.760 --> 00:02:28.870
+although we're not going to be using
+
+00:02:28.880 --> 00:02:32.110
+much of those in this course.
+
+00:02:32.120 --> 00:02:33.670
+I should say the process statement is
+
+00:02:33.680 --> 00:02:35.630
+itself concurrent
+
+00:02:35.640 --> 00:02:37.230
+with all the other process statements.
+
+00:02:37.240 --> 00:02:39.110
+So, it is concurrent, it's happening in
+
+00:02:39.120 --> 00:02:40.630
+parallel with all the other process
+
+00:02:40.640 --> 00:02:42.470
+statements and all the other assignment
+
+00:02:42.480 --> 00:02:43.910
+statements, signal assignment statements
+
+00:02:43.920 --> 00:02:46.190
+that are going on.
+
+00:02:46.200 --> 00:02:48.070
+Um process
+
+00:02:48.080 --> 00:02:50.110
+processes can include conventional
+
+00:02:50.120 --> 00:02:52.230
+program flow, conditional We'll So,
+
+00:02:52.240 --> 00:02:53.870
+we'll come across some of that syntax,
+
+00:02:53.880 --> 00:02:56.430
+conditional uh selection and iteration
+
+00:02:56.440 --> 00:02:58.270
+can be included in this,
+
+00:02:58.280 --> 00:03:00.030
+but you have to be aware things aren't
+
+00:03:00.040 --> 00:03:01.949
+happening one after the other, they're
+
+00:03:01.959 --> 00:03:03.509
+happening in parallel.
+
+00:03:03.519 --> 00:03:04.949
+You can declare local variables or
+
+00:03:04.959 --> 00:03:06.350
+constants,
+
+00:03:06.360 --> 00:03:08.710
+um which can be very helpful,
+
+00:03:08.720 --> 00:03:10.270
+um but aren't aren't essential at this
+
+00:03:10.280 --> 00:03:12.110
+level. Uh certainly variables aren't,
+
+00:03:12.120 --> 00:03:14.470
+constants I make good use of a lot.
+
+00:03:14.480 --> 00:03:15.550
+Um
+
+00:03:15.560 --> 00:03:17.910
+you can assign sequentially to variables
+
+00:03:17.920 --> 00:03:21.390
+um using the uh colon equal or signals
+
+00:03:21.400 --> 00:03:21.990
+uh
+
+00:03:22.000 --> 00:03:23.190
+right.
+
+00:03:23.200 --> 00:03:24.990
+However,
+
+00:03:25.000 --> 00:03:26.150
+there's a difference, and the reason I
+
+00:03:26.160 --> 00:03:28.229
+suggest to students is if to start only
+
+00:03:28.239 --> 00:03:31.830
+using signals, when you assign signals
+
+00:03:31.840 --> 00:03:33.870
+in inside a process,
+
+00:03:33.880 --> 00:03:35.270
+when you when you assign a value to a
+
+00:03:35.280 --> 00:03:36.670
+signal,
+
+00:03:36.680 --> 00:03:37.990
+you can have multiple assignments to the
+
+00:03:38.000 --> 00:03:39.750
+same signal, they don't happen one after
+
+00:03:39.760 --> 00:03:41.350
+the other.
+
+00:03:41.360 --> 00:03:43.750
+Essentially, it is the value
+
+00:03:43.760 --> 00:03:45.270
+as you when you get to the bottom of the
+
+00:03:45.280 --> 00:03:47.350
+flow or bottom of the process that that
+
+00:03:47.360 --> 00:03:48.790
+signal has is what it sets it to. So,
+
+00:03:48.800 --> 00:03:51.550
+the signal doesn't actually change
+
+00:03:51.560 --> 00:03:54.110
+um in the order, right? What happens is
+
+00:03:54.120 --> 00:03:56.470
+the value at the end, right? The last
+
+00:03:56.480 --> 00:03:58.550
+assignment is the one that the signal
+
+00:03:58.560 --> 00:04:00.430
+takes. So, from the point of view of
+
+00:04:00.440 --> 00:04:01.950
+reading this,
+
+00:04:01.960 --> 00:04:04.550
+um, you basically it is the it it is the
+
+00:04:04.560 --> 00:04:07.550
+last one is what it's set to, um, and it
+
+00:04:07.560 --> 00:04:09.510
+and it it's only actually changes when
+
+00:04:09.520 --> 00:04:10.750
+you you come to the bottom of the
+
+00:04:10.760 --> 00:04:13.830
+process, right? So, signals really only
+
+00:04:13.840 --> 00:04:15.910
+don't change during the process, no
+
+00:04:15.920 --> 00:04:17.509
+matter what you assign them to, they
+
+00:04:17.519 --> 00:04:19.150
+change once you get to the bottom of
+
+00:04:19.160 --> 00:04:20.990
+reading the process.
+
+00:04:21.000 --> 00:04:24.150
+So, that's, um, right? Um, and so what
+
+00:04:24.160 --> 00:04:25.830
+that means is that the order in which
+
+00:04:25.840 --> 00:04:27.470
+you do things is like a priority. The
+
+00:04:27.480 --> 00:04:29.350
+ones at the bottom, assignments at the
+
+00:04:29.360 --> 00:04:31.190
+bottom, take priority over the ones at
+
+00:04:31.200 --> 00:04:32.950
+the top.
+
+00:04:32.960 --> 00:04:34.909
+Um, so that's what the second line has
+
+00:04:34.919 --> 00:04:37.270
+said. Variable assignments take place
+
+00:04:37.280 --> 00:04:39.230
+immediately, much more like conventional
+
+00:04:39.240 --> 00:04:41.430
+programming languages.
+
+00:04:41.440 --> 00:04:43.510
+Um,
+
+00:04:43.520 --> 00:04:45.950
+that that's as I said, but we need
+
+00:04:45.960 --> 00:04:47.670
+signals and I'm going to suggest for the
+
+00:04:47.680 --> 00:04:50.950
+moment we only use signals.
+
+00:04:50.960 --> 00:04:52.150
+So, I just want to show two
+
+00:04:52.160 --> 00:04:55.150
+representations of the same design.
+
+00:04:55.160 --> 00:04:56.950
+The data flow architecture here, we've
+
+00:04:56.960 --> 00:04:59.110
+got an XOR gate example. It's got two
+
+00:04:59.120 --> 00:05:02.630
+inputs A and B, an output F. Data flow,
+
+00:05:02.640 --> 00:05:04.550
+we just write that F is assigned the
+
+00:05:04.560 --> 00:05:06.510
+value A XOR B,
+
+00:05:06.520 --> 00:05:09.310
+right? Data flow.
+
+00:05:09.320 --> 00:05:11.870
+On the right, I've used a process,
+
+00:05:11.880 --> 00:05:13.710
+right? Now, the process has to be
+
+00:05:13.720 --> 00:05:16.350
+sensitive to A and B, the two inputs,
+
+00:05:16.360 --> 00:05:17.310
+right?
+
+00:05:17.320 --> 00:05:19.270
+So, so that that means that effectively
+
+00:05:19.280 --> 00:05:21.390
+executes it, if you want, or is, um,
+
+00:05:21.400 --> 00:05:24.190
+evaluates when they change.
+
+00:05:24.200 --> 00:05:25.790
+So, we then define a process with a
+
+00:05:25.800 --> 00:05:28.870
+name, sensitivity list is begin, and we
+
+00:05:28.880 --> 00:05:30.750
+have the same statement, and then end
+
+00:05:30.760 --> 00:05:32.190
+process, and we give the name at the
+
+00:05:32.200 --> 00:05:33.630
+end, and then the end, of course, of our
+
+00:05:33.640 --> 00:05:35.070
+architecture.
+
+00:05:35.080 --> 00:05:37.030
+So, the process here,
+
+00:05:37.040 --> 00:05:39.310
+uh, is exactly the same, right? Behaves
+
+00:05:39.320 --> 00:05:43.310
+exactly the same as the uh, data flow.
+
+00:05:43.320 --> 00:05:44.470
+Um, they'll have exactly the same
+
+00:05:44.480 --> 00:05:45.510
+output.
+
+00:05:45.520 --> 00:05:48.790
+Um, and in this case, this process, the
+
+00:05:48.800 --> 00:05:53.150
+uh output is always assigned a value.
+
+00:05:53.160 --> 00:05:55.310
+Uh, and this is all of our only Sorry,
+
+00:05:55.320 --> 00:05:56.590
+all of the signals that are assigned to
+
+00:05:56.600 --> 00:05:57.750
+you. If they're always assigned a value,
+
+00:05:57.760 --> 00:05:59.470
+this is combinational logic. So, a
+
+00:05:59.480 --> 00:06:01.230
+process can represent combinational
+
+00:06:01.240 --> 00:06:04.030
+logic, as can data flow, of course.
+
+00:06:04.040 --> 00:06:07.070
+Processes, however, can do a lot more.
+
+00:06:07.080 --> 00:06:08.790
+So, in a process, we can have some if
+
+00:06:08.800 --> 00:06:10.030
+statements. So, I'm going to go through
+
+00:06:10.040 --> 00:06:11.550
+some of the control statements. If
+
+00:06:11.560 --> 00:06:13.030
+statements behave like in many other
+
+00:06:13.040 --> 00:06:15.230
+language, similar conditional assignment
+
+00:06:15.240 --> 00:06:17.030
+statement, but used This is used only in
+
+00:06:17.040 --> 00:06:19.550
+processes. You can't use this outside a
+
+00:06:19.560 --> 00:06:21.190
+process.
+
+00:06:21.200 --> 00:06:24.110
+Um, I I recommend So, we have if
+
+00:06:24.120 --> 00:06:26.630
+condition, then some statements, and so
+
+00:06:26.640 --> 00:06:28.470
+on, else if, and so on. Strongly
+
+00:06:28.480 --> 00:06:30.030
+recommend putting brackets around the
+
+00:06:30.040 --> 00:06:32.430
+condition. It makes the VHDL much easier
+
+00:06:32.440 --> 00:06:35.350
+to read.
+
+00:06:35.360 --> 00:06:37.750
+Uh, there is an optional else clause at
+
+00:06:37.760 --> 00:06:39.550
+the end, which is a catch-all if none of
+
+00:06:39.560 --> 00:06:41.710
+these conditions are met.
+
+00:06:41.720 --> 00:06:44.750
+Um, the prob- So, uh which in many cases
+
+00:06:44.760 --> 00:06:47.670
+I recommend. Um, the issue I've got is
+
+00:06:47.680 --> 00:06:49.909
+is ideally you want to actually have
+
+00:06:49.919 --> 00:06:52.190
+some some something evaluated, no matter
+
+00:06:52.200 --> 00:06:54.430
+what the what the condition is,
+
+00:06:54.440 --> 00:06:55.470
+typically.
+
+00:06:55.480 --> 00:06:57.470
+So, the optional s- it's it's catch-all.
+
+00:06:57.480 --> 00:06:59.750
+If not included, it might mean
+
+00:06:59.760 --> 00:07:02.670
+none of the if statements are evaluated,
+
+00:07:02.680 --> 00:07:04.190
+so none of these statements actually are
+
+00:07:04.200 --> 00:07:05.510
+executed if you didn't have an else
+
+00:07:05.520 --> 00:07:07.110
+statement.
+
+00:07:07.120 --> 00:07:10.710
+Um, and that may not be what you meant.
+
+00:07:10.720 --> 00:07:12.710
+So, I'm going to give an example, um,
+
+00:07:12.720 --> 00:07:14.230
+just above me here. Uh, it's a
+
+00:07:14.240 --> 00:07:16.790
+multiplexer. We have a select input.
+
+00:07:16.800 --> 00:07:18.550
+It's chooses between four possible
+
+00:07:18.560 --> 00:07:20.430
+inputs and switches them to the output.
+
+00:07:20.440 --> 00:07:22.350
+So, it's just a multiplexer.
+
+00:07:22.360 --> 00:07:24.830
+I've got the entity definition. It's uh
+
+00:07:24.840 --> 00:07:27.550
+four inputs, which are D0 or I've called
+
+00:07:27.560 --> 00:07:31.230
+them in0 to in3. We've got a select. Uh,
+
+00:07:31.240 --> 00:07:32.909
+sorry, each of these is eight bits. It's
+
+00:07:32.919 --> 00:07:34.470
+an eight-bit vector.
+
+00:07:34.480 --> 00:07:35.830
+Could be any size, but in this case,
+
+00:07:35.840 --> 00:07:37.790
+eight-bit vectors. We've got a select
+
+00:07:37.800 --> 00:07:39.670
+statement, which uh because we've got
+
+00:07:39.680 --> 00:07:41.670
+four options, we need two bits. So, the
+
+00:07:41.680 --> 00:07:43.990
+select is a two-bit vector.
+
+00:07:44.000 --> 00:07:45.350
+And then we have an output, which of
+
+00:07:45.360 --> 00:07:47.190
+course has to be the same type as what
+
+00:07:47.200 --> 00:07:49.390
+the input is. It's an 8-bit. We define
+
+00:07:49.400 --> 00:07:53.310
+the entity. We have an architecture.
+
+00:07:53.320 --> 00:07:55.070
+And we're going to define a process.
+
+00:07:55.080 --> 00:07:57.190
+This process is sensitive to the four
+
+00:07:57.200 --> 00:07:59.270
+inputs. That is the output changes if
+
+00:07:59.280 --> 00:08:02.190
+any of these four inputs changes. Begin.
+
+00:08:02.200 --> 00:08:03.910
+And we can use an if statement. So, we
+
+00:08:03.920 --> 00:08:06.950
+we test is the selection 0 0? If so, we
+
+00:08:06.960 --> 00:08:10.710
+set the output to input 0. If it's 0 1,
+
+00:08:10.720 --> 00:08:11.830
+we set it to
+
+00:08:11.840 --> 00:08:13.990
+input 1, and so on.
+
+00:08:14.000 --> 00:08:17.070
+Um I've got here else set Z to 0, um a
+
+00:08:17.080 --> 00:08:18.470
+default.
+
+00:08:18.480 --> 00:08:19.950
+Right. So, the issue I've got if I
+
+00:08:19.960 --> 00:08:22.550
+didn't put that else statement in,
+
+00:08:22.560 --> 00:08:23.670
+um
+
+00:08:23.680 --> 00:08:25.030
+well, in this case I've covered all the
+
+00:08:25.040 --> 00:08:26.470
+four cases. It's not a problem. If I
+
+00:08:26.480 --> 00:08:27.950
+forgot one of these and didn't have an
+
+00:08:27.960 --> 00:08:29.670
+else statement,
+
+00:08:29.680 --> 00:08:31.110
+we wouldn't have it we wouldn't assign a
+
+00:08:31.120 --> 00:08:32.990
+value to Z at all in this statement,
+
+00:08:33.000 --> 00:08:35.990
+right? So, if we had a had an
+
+00:08:36.000 --> 00:08:38.230
+if for example, um I forgot one of these
+
+00:08:38.240 --> 00:08:40.430
+and we didn't assign a value for all
+
+00:08:40.440 --> 00:08:42.430
+cases,
+
+00:08:42.440 --> 00:08:44.829
+what what that means is that the the
+
+00:08:44.839 --> 00:08:47.430
+design has to store the value of output,
+
+00:08:47.440 --> 00:08:48.910
+right? We cannot assign a value, it has
+
+00:08:48.920 --> 00:08:50.790
+to hold that value, and that's called an
+
+00:08:50.800 --> 00:08:52.590
+inferred latch.
+
+00:08:52.600 --> 00:08:55.470
+Uh and almost always there an inferred
+
+00:08:55.480 --> 00:08:57.950
+latch is not is is an accident, right?
+
+00:08:57.960 --> 00:09:00.430
+Almost always it's not what you meant.
+
+00:09:00.440 --> 00:09:02.670
+So, that's why I suggest uh
+
+00:09:02.680 --> 00:09:04.950
+you know, always always doing a
+
+00:09:04.960 --> 00:09:06.390
+cover all the case, in this case using
+
+00:09:06.400 --> 00:09:08.030
+the else statement. As I say, it
+
+00:09:08.040 --> 00:09:09.230
+wouldn't really matter here cuz we
+
+00:09:09.240 --> 00:09:10.510
+actually have covered all the four
+
+00:09:10.520 --> 00:09:14.310
+cases.
+
+00:09:14.320 --> 00:09:16.310
+We have a case statement as well.
+
+00:09:16.320 --> 00:09:19.350
+Um a case statement uh so, we take an
+
+00:09:19.360 --> 00:09:21.430
+expression that we want to evaluate of
+
+00:09:21.440 --> 00:09:23.230
+some sort. Uh it's similar to the
+
+00:09:23.240 --> 00:09:25.030
+selected assignment, but it's used only
+
+00:09:25.040 --> 00:09:27.230
+in processes, right? So, we basically
+
+00:09:27.240 --> 00:09:29.990
+then have when choice, and we have a we
+
+00:09:30.000 --> 00:09:32.310
+have a So, we take an expression, and
+
+00:09:32.320 --> 00:09:34.030
+then depending on the value of that
+
+00:09:34.040 --> 00:09:36.790
+expression, we select or we sorry, we
+
+00:09:36.800 --> 00:09:38.350
+case after to use the right right
+
+00:09:38.360 --> 00:09:40.950
+terminology. We then choose
+
+00:09:40.960 --> 00:09:42.830
+a set of statements.
+
+00:09:42.840 --> 00:09:48.070
+So, we execute one of these branches.
+
+00:09:48.080 --> 00:09:49.030
+Um
+
+00:09:49.040 --> 00:09:51.870
+depending on what value this expression
+
+00:09:51.880 --> 00:09:53.030
+takes.
+
+00:09:53.040 --> 00:09:54.990
+All right, so we we can have that.
+
+00:09:55.000 --> 00:09:57.510
+Um the when others is again the catch
+
+00:09:57.520 --> 00:09:59.990
+all, which will execute if none of the
+
+00:10:00.000 --> 00:10:02.390
+previous uh
+
+00:10:02.400 --> 00:10:04.230
+um
+
+00:10:04.240 --> 00:10:06.110
+can do what none of the previous
+
+00:10:06.120 --> 00:10:09.110
+uh values is met. All right. Uh it's not
+
+00:10:09.120 --> 00:10:11.390
+required, um but it is usually good
+
+00:10:11.400 --> 00:10:12.750
+practice.
+
+00:10:12.760 --> 00:10:14.830
+Again, case can only be used inside a
+
+00:10:14.840 --> 00:10:16.150
+process.
+
+00:10:16.160 --> 00:10:17.710
+And I'm going to take the same example
+
+00:10:17.720 --> 00:10:18.870
+as before.
+
+00:10:18.880 --> 00:10:20.150
+We have our
+
+00:10:20.160 --> 00:10:22.350
+uh multiplexer.
+
+00:10:22.360 --> 00:10:24.150
+And we can, of course, represent that in
+
+00:10:24.160 --> 00:10:26.030
+a case statement.
+
+00:10:26.040 --> 00:10:27.990
+So, as before, we've exactly the same
+
+00:10:28.000 --> 00:10:31.190
+entity and uh process sensitivity list
+
+00:10:31.200 --> 00:10:32.590
+as before, and we can have a case. So,
+
+00:10:32.600 --> 00:10:35.310
+case sel, so sel is the input that's
+
+00:10:35.320 --> 00:10:37.390
+conditional on, and then we have the
+
+00:10:37.400 --> 00:10:40.550
+four possible values when 0 0,
+
+00:10:40.560 --> 00:10:43.310
+uh Z goes to in0, and so on. And then we
+
+00:10:43.320 --> 00:10:44.750
+have a when others. This This would
+
+00:10:44.760 --> 00:10:46.470
+execute exactly the same as using the if
+
+00:10:46.480 --> 00:10:47.550
+statements.
+
+00:10:47.560 --> 00:10:48.790
+I think it's actually a little bit
+
+00:10:48.800 --> 00:10:50.190
+easier to read,
+
+00:10:50.200 --> 00:10:52.430
+um and so we do use uh particularly with
+
+00:10:52.440 --> 00:10:54.030
+state machines.
+
+00:10:54.040 --> 00:10:55.310
+All right, so in state machines, we
+
+00:10:55.320 --> 00:10:56.430
+actually have we actually have a
+
+00:10:56.440 --> 00:10:58.190
+condition which depends on what the
+
+00:10:58.200 --> 00:11:00.390
+current state is, and what value it
+
+00:11:00.400 --> 00:11:02.870
+takes, and we will have we will often
+
+00:11:02.880 --> 00:11:05.790
+use this statement um for uh state
+
+00:11:05.800 --> 00:11:07.710
+machines. So, I think this is much
+
+00:11:07.720 --> 00:11:10.910
+clearer than using if statements.
+
+00:11:10.920 --> 00:11:12.550
+Uh we have another example. I wanted to
+
+00:11:12.560 --> 00:11:14.270
+do a slightly a slightly more
+
+00:11:14.280 --> 00:11:16.190
+interesting example
+
+00:11:16.200 --> 00:11:18.750
+implementing this logic function, uh
+
+00:11:18.760 --> 00:11:20.670
+which is a function of three inputs, A,
+
+00:11:20.680 --> 00:11:22.870
+B, and C, to produce an output. We, of
+
+00:11:22.880 --> 00:11:24.310
+course, could have write that in data
+
+00:11:24.320 --> 00:11:26.150
+flow, but I want to show how how we
+
+00:11:26.160 --> 00:11:27.550
+might do it.
+
+00:11:27.560 --> 00:11:28.350
+Um
+
+00:11:28.360 --> 00:11:31.390
+So, what I've done is I've I've actually
+
+00:11:31.400 --> 00:11:34.550
+declared a local signal ABC
+
+00:11:34.560 --> 00:11:36.310
+which is the concatenation of the three
+
+00:11:36.320 --> 00:11:38.270
+inputs. The reason is I can then test
+
+00:11:38.280 --> 00:11:41.950
+for all three inputs in one go.
+
+00:11:41.960 --> 00:11:42.813
+Um
+
+00:11:43.040 --> 00:11:46.230
+and uh I can then use a case statement
+
+00:11:46.240 --> 00:11:48.070
+and you can see I've now I've now got
+
+00:11:48.080 --> 00:11:50.630
+when 100 F is one. I've obviously
+
+00:11:50.640 --> 00:11:52.510
+worked out a truth table
+
+00:11:52.520 --> 00:11:53.430
+um
+
+00:11:53.440 --> 00:11:54.510
+for this
+
+00:11:54.520 --> 00:11:56.790
+and written a case statement.
+
+00:11:56.800 --> 00:11:58.830
+Um
+
+00:11:58.840 --> 00:12:00.550
+So, this is the key That's a case
+
+00:12:00.560 --> 00:12:01.830
+statement looking at the what you know,
+
+00:12:01.840 --> 00:12:03.470
+just I've written down Now, we can
+
+00:12:03.480 --> 00:12:05.350
+actually simplify that just to show you
+
+00:12:05.360 --> 00:12:08.270
+that because we're using standard logic.
+
+00:12:08.280 --> 00:12:11.630
+Uh you'll notice that uh two of these
+
+00:12:11.640 --> 00:12:12.510
+uh
+
+00:12:12.520 --> 00:12:14.470
+statements only differ by one bit. So,
+
+00:12:14.480 --> 00:12:16.470
+we don't care
+
+00:12:16.480 --> 00:12:18.110
+right? What the most significant bit is
+
+00:12:18.120 --> 00:12:21.310
+if it's 011 or 111 and we can represent
+
+00:12:21.320 --> 00:12:23.110
+that with a dash.
+
+00:12:23.120 --> 00:12:25.750
+Right? Because in standard logic
+
+00:12:25.760 --> 00:12:27.990
+uh that's a don't care. So, so that
+
+00:12:28.000 --> 00:12:30.590
+state that statement there
+
+00:12:30.600 --> 00:12:34.150
+actually is is is matches I both of the
+
+00:12:34.160 --> 00:12:35.790
+statements at whether whether the most
+
+00:12:35.800 --> 00:12:37.670
+significant bit is zero or one. So, that
+
+00:12:37.680 --> 00:12:39.470
+was just to show you that you can do
+
+00:12:39.480 --> 00:12:40.910
+that.
+
+00:12:40.920 --> 00:12:42.510
+Let's take So, let's take another
+
+00:12:42.520 --> 00:12:43.990
+example. These are basically
+
+00:12:44.000 --> 00:12:45.990
+combinational logic.
+
+00:12:46.000 --> 00:12:47.670
+The output's always assigned a value
+
+00:12:47.680 --> 00:12:49.310
+depending on the input. Now, a D type
+
+00:12:49.320 --> 00:12:51.470
+flip-flop has memory.
+
+00:12:51.480 --> 00:12:54.150
+Um so, we have a flip-flop. It's got a D
+
+00:12:54.160 --> 00:12:56.630
+input and a clock input and it's got a Q
+
+00:12:56.640 --> 00:13:00.590
+and an inverted Q Q and QB going out.
+
+00:13:00.600 --> 00:13:02.350
+Uh we have
+
+00:13:02.360 --> 00:13:03.670
+Now,
+
+00:13:03.680 --> 00:13:05.550
+I've I have assigned here an internal
+
+00:13:05.560 --> 00:13:08.630
+signal QI.
+
+00:13:08.640 --> 00:13:10.510
+And the you can see that I have that
+
+00:13:10.520 --> 00:13:11.990
+connects to the output. So, we can't
+
+00:13:12.000 --> 00:13:13.110
+read
+
+00:13:13.120 --> 00:13:13.750
+um
+
+00:13:13.760 --> 00:13:16.150
+we can't read output ports inside a
+
+00:13:16.160 --> 00:13:18.350
+process.
+
+00:13:18.360 --> 00:13:20.430
+Um just just a warning you if you use
+
+00:13:20.440 --> 00:13:23.150
+GHDL, it allows you, but it's wrong. So,
+
+00:13:23.160 --> 00:13:25.070
+if you use a a different simulator if
+
+00:13:25.080 --> 00:13:26.230
+you use a valid simulator, it's
+
+00:13:26.240 --> 00:13:28.270
+perfectly fine. So, this is a very
+
+00:13:28.280 --> 00:13:29.510
+common idiom.
+
+00:13:29.520 --> 00:13:30.910
+All right. We want to assign a value to
+
+00:13:30.920 --> 00:13:32.990
+an output, but we also want to read a
+
+00:13:33.000 --> 00:13:34.550
+value. So, we declare an internal
+
+00:13:34.560 --> 00:13:37.670
+signal. Um I suggest you always you give
+
+00:13:37.680 --> 00:13:40.270
+the name of the output underscore I,
+
+00:13:40.280 --> 00:13:42.230
+and that's my recommendation.
+
+00:13:42.240 --> 00:13:44.710
+Uh and then we immediately assign the
+
+00:13:44.720 --> 00:13:46.670
+output. So, the output is just connected
+
+00:13:46.680 --> 00:13:47.750
+to it. That's all we're saying. But, we
+
+00:13:47.760 --> 00:13:51.790
+can read QI cuz it's a signal.
+
+00:13:51.800 --> 00:13:53.590
+I have assigned the output QB as just
+
+00:13:53.600 --> 00:13:55.310
+the invert of that. It's data Again,
+
+00:13:55.320 --> 00:13:57.470
+data flow. And then we have a process.
+
+00:13:57.480 --> 00:13:58.990
+We need a process to represent the
+
+00:13:59.000 --> 00:14:00.630
+flip-flop.
+
+00:14:00.640 --> 00:14:01.270
+Uh
+
+00:14:01.280 --> 00:14:03.230
+now, the the flip-flop only changes when
+
+00:14:03.240 --> 00:14:05.910
+the clock changes. So, we have a clock.
+
+00:14:05.920 --> 00:14:07.950
+Processes are sensitive to the clock.
+
+00:14:07.960 --> 00:14:09.790
+Begin.
+
+00:14:09.800 --> 00:14:13.150
+And rising edge of clock basically is a
+
+00:14:13.160 --> 00:14:15.750
+this if statement will evaluate only
+
+00:14:15.760 --> 00:14:16.910
+when we have a rising edge. So, the
+
+00:14:16.920 --> 00:14:19.630
+clock itself, of course, changes. It has
+
+00:14:19.640 --> 00:14:22.110
+a rising edge and a falling edge.
+
+00:14:22.120 --> 00:14:23.870
+And here we're testing using rising
+
+00:14:23.880 --> 00:14:26.750
+edge. This is a function inside the IEEE
+
+00:14:26.760 --> 00:14:29.110
+standard logic library, which evaluates
+
+00:14:29.120 --> 00:14:32.430
+when when the signal goes or it's a it's
+
+00:14:32.440 --> 00:14:33.350
+a
+
+00:14:33.360 --> 00:14:34.910
+goes or in this case clock goes from
+
+00:14:34.920 --> 00:14:36.430
+zero to one. So, this this is only
+
+00:14:36.440 --> 00:14:38.110
+evaluated.
+
+00:14:38.120 --> 00:14:39.310
+So, now we've got a conditional
+
+00:14:39.320 --> 00:14:41.270
+evaluation.
+
+00:14:41.280 --> 00:14:42.829
+And obviously, what we do here is we
+
+00:14:42.839 --> 00:14:47.070
+copy QI to D. We assign D to QI.
+
+00:14:47.080 --> 00:14:48.510
+Now, because it's conditional and we
+
+00:14:48.520 --> 00:14:50.750
+don't always assign a value,
+
+00:14:50.760 --> 00:14:52.710
+um the synthesis tools will have to
+
+00:14:52.720 --> 00:14:55.070
+store a value. So, this is intentional
+
+00:14:55.080 --> 00:14:56.710
+and effectively it's going to it's going
+
+00:14:56.720 --> 00:14:59.070
+to create a register, a flip-flop or a
+
+00:14:59.080 --> 00:15:01.750
+latch if you want, to store the value.
+
+00:15:01.760 --> 00:15:03.470
+It All right. Because we don't because
+
+00:15:03.480 --> 00:15:05.470
+because the value is only assigned on
+
+00:15:05.480 --> 00:15:07.790
+some conditions, sometimes this this
+
+00:15:07.800 --> 00:15:09.630
+process will be um
+
+00:15:09.640 --> 00:15:11.550
+will evaluate and it won't be assigned.
+
+00:15:11.560 --> 00:15:13.390
+It has to store the value. It's going to
+
+00:15:13.400 --> 00:15:16.510
+use a flip-flop or a latch.
+
+00:15:16.520 --> 00:15:17.655
+Um
+
+00:15:18.480 --> 00:15:19.790
+So, that's basically the simplest
+
+00:15:19.800 --> 00:15:22.470
+possible uh type of synchronous, sorry,
+
+00:15:22.480 --> 00:15:24.070
+sequential logic.
+
+00:15:24.080 --> 00:15:25.270
+Uh and it's synchronous because it's
+
+00:15:25.280 --> 00:15:27.590
+driven by a clock.
+
+00:15:27.600 --> 00:15:29.750
+I just want to mention resets. So, often
+
+00:15:29.760 --> 00:15:31.030
+with synchronous circuits, we have a
+
+00:15:31.040 --> 00:15:33.710
+reset. And there are two types of resets
+
+00:15:33.720 --> 00:15:35.710
+that we might have.
+
+00:15:35.720 --> 00:15:37.350
+Asynchronous or synchronous. And I'm
+
+00:15:37.360 --> 00:15:39.510
+going to show you what they look like.
+
+00:15:39.520 --> 00:15:41.910
+So, here and on the left, I've got an
+
+00:15:41.920 --> 00:15:43.510
+asynchronous. As As you can see, this is
+
+00:15:43.520 --> 00:15:44.830
+similar to before. Now, we've got a
+
+00:15:44.840 --> 00:15:46.990
+reset's input signal, which which sets
+
+00:15:47.000 --> 00:15:49.470
+it back to a zero.
+
+00:15:49.480 --> 00:15:51.190
+And if we look at our process on the
+
+00:15:51.200 --> 00:15:52.950
+left here, all right, such that the
+
+00:15:52.960 --> 00:15:54.790
+clock and reset. You see I test the
+
+00:15:54.800 --> 00:15:56.550
+reset first.
+
+00:15:56.560 --> 00:15:57.390
+So,
+
+00:15:57.400 --> 00:15:59.910
+if the reset changes, irrespective of
+
+00:15:59.920 --> 00:16:01.510
+what the clock's doing, it's going to
+
+00:16:01.520 --> 00:16:03.110
+set the output to zero. That's what we
+
+00:16:03.120 --> 00:16:04.830
+mean by asynchronous.
+
+00:16:04.840 --> 00:16:06.390
+All right? And it will can set the
+
+00:16:06.400 --> 00:16:09.110
+output to uh zero at any time. And then
+
+00:16:09.120 --> 00:16:10.990
+we have the this the test for a rising
+
+00:16:11.000 --> 00:16:13.270
+edge of clock, um which is our our
+
+00:16:13.280 --> 00:16:15.030
+synchronous
+
+00:16:15.040 --> 00:16:17.670
+uh assigning you know, sorry, assigning
+
+00:16:17.680 --> 00:16:19.630
+D to the output. So, that's an
+
+00:16:19.640 --> 00:16:22.750
+asynchronous reset, can All right?
+
+00:16:22.760 --> 00:16:24.590
+Um and
+
+00:16:24.600 --> 00:16:26.470
+alternatively, we could do things the
+
+00:16:26.480 --> 00:16:28.430
+other way around. We could test for the
+
+00:16:28.440 --> 00:16:30.710
+rising edge of clock first.
+
+00:16:30.720 --> 00:16:32.190
+And then inside that, test for the
+
+00:16:32.200 --> 00:16:34.230
+reset. That means we're only testing the
+
+00:16:34.240 --> 00:16:36.790
+reset um on the rising edge of clock.
+
+00:16:36.800 --> 00:16:38.110
+So, now it's synchronous. It can only
+
+00:16:38.120 --> 00:16:40.070
+change It can only reset on the rising
+
+00:16:40.080 --> 00:16:41.750
+edge of the clock. So, these are the two
+
+00:16:41.760 --> 00:16:45.190
+types of reset um um that that you can
+
+00:16:45.200 --> 00:16:46.590
+use. Um
+
+00:16:46.600 --> 00:16:48.230
+just to be aware, particularly with
+
+00:16:48.240 --> 00:16:50.750
+FPGAs, you can't really mix and match
+
+00:16:50.760 --> 00:16:52.870
+these. It's one or the other. And that's
+
+00:16:52.880 --> 00:16:55.270
+kind of to do with the architecture of
+
+00:16:55.280 --> 00:16:57.470
+the uh particular FPGAs we're we're
+
+00:16:57.480 --> 00:16:58.910
+using in the exercises. So,
+
+00:16:58.920 --> 00:17:00.829
+recommendation is is by and large, you
+
+00:17:00.839 --> 00:17:02.829
+don't mix and match.
+
+00:17:02.839 --> 00:17:04.630
+Um which is better? Well, it depends. Do
+
+00:17:04.640 --> 00:17:06.429
+you need Do you need an asynchronous
+
+00:17:06.439 --> 00:17:09.510
+reset? Um sometimes it's helpful because
+
+00:17:09.520 --> 00:17:11.670
+it it it might save you a clock cycle.
+
+00:17:11.680 --> 00:17:13.390
+In some cases, that matters in terms of
+
+00:17:13.400 --> 00:17:14.949
+signal delays.
+
+00:17:14.959 --> 00:17:16.590
+Generally, I would I would
+
+00:17:16.600 --> 00:17:18.350
+use a synchronous reset unless there was
+
+00:17:18.360 --> 00:17:22.510
+a reason to use an asynchronous.
+
+00:17:22.520 --> 00:17:25.630
+So, important points with processes,
+
+00:17:25.640 --> 00:17:27.790
+if the output's not specified for every
+
+00:17:27.800 --> 00:17:30.150
+possible input,
+
+00:17:30.160 --> 00:17:32.150
+storage elements have to be induced by
+
+00:17:32.160 --> 00:17:33.790
+the tools. All right, they have to do
+
+00:17:33.800 --> 00:17:35.510
+this inferred latch.
+
+00:17:35.520 --> 00:17:37.070
+So, this will probably and it's probably
+
+00:17:37.080 --> 00:17:39.110
+unintended, all right? So, you have to
+
+00:17:39.120 --> 00:17:40.590
+decide as I say in this case here, it's
+
+00:17:40.600 --> 00:17:42.390
+not it's intentional
+
+00:17:42.400 --> 00:17:43.590
+because we're doing a synchronous
+
+00:17:43.600 --> 00:17:46.390
+circuit, but quite often, if you forget
+
+00:17:46.400 --> 00:17:48.550
+to assign a value to something, it will
+
+00:17:48.560 --> 00:17:50.830
+latch it and the circuit will not behave
+
+00:17:50.840 --> 00:17:52.750
+as you think. That's one of the most
+
+00:17:52.760 --> 00:17:55.350
+common beginner problems that we see in
+
+00:17:55.360 --> 00:17:57.750
+VHDL.
+
+00:17:57.760 --> 00:17:58.390
+Uh
+
+00:17:58.400 --> 00:17:59.710
+I should say memory elements can be
+
+00:17:59.720 --> 00:18:01.990
+induced by both data flow and behavioral
+
+00:18:02.000 --> 00:18:04.150
+models. I'm focusing on behavioral
+
+00:18:04.160 --> 00:18:05.190
+modeling
+
+00:18:05.200 --> 00:18:07.430
+uh because that's the more more likely
+
+00:18:07.440 --> 00:18:08.990
+case when we're doing these more complex
+
+00:18:09.000 --> 00:18:11.550
+circuits.
+
+00:18:11.560 --> 00:18:13.990
+And if this third this third point here,
+
+00:18:14.000 --> 00:18:15.510
+if a signal
+
+00:18:15.520 --> 00:18:18.150
+in the port specification
+
+00:18:18.160 --> 00:18:20.950
+has a mode of output, it cannot be read,
+
+00:18:20.960 --> 00:18:23.030
+all right? So, you can read input
+
+00:18:23.040 --> 00:18:26.670
+signals from the port, but not outputs.
+
+00:18:26.680 --> 00:18:29.030
+Uh it's overcome, as I've mentioned, by
+
+00:18:29.040 --> 00:18:31.550
+by creating an internal in intermediate
+
+00:18:31.560 --> 00:18:32.590
+signal.
+
+00:18:32.600 --> 00:18:34.310
+Um I I would suggest naming it
+
+00:18:34.320 --> 00:18:36.910
+the output underscore I.
+
+00:18:36.920 --> 00:18:38.550
+Uh and then you can and then assigning
+
+00:18:38.560 --> 00:18:39.990
+the output
+
+00:18:40.000 --> 00:18:42.070
+to be that same value. And now you can
+
+00:18:42.080 --> 00:18:44.310
+read that intermediate circuit using it,
+
+00:18:44.320 --> 00:18:45.550
+all right? So, you use a concurrent
+
+00:18:45.560 --> 00:18:46.950
+statement, so the output's always the
+
+00:18:46.960 --> 00:18:48.590
+same as the internal signal, but you can
+
+00:18:48.600 --> 00:18:50.230
+read the internal.
+
+00:18:50.240 --> 00:18:51.710
+I have seen people and I have seen
+
+00:18:51.720 --> 00:18:54.710
+designs online where people use in out
+
+00:18:54.720 --> 00:18:57.510
+or buffer, and they should be avoided,
+
+00:18:57.520 --> 00:18:59.590
+all right? They're designed
+
+00:18:59.600 --> 00:19:01.070
+really for different purposes, for
+
+00:19:01.080 --> 00:19:02.750
+tri-state buffers
+
+00:19:02.760 --> 00:19:05.270
+or bidirectional buffers.
+
+00:19:05.280 --> 00:19:07.110
+Um sorry, bidirectional signals. Be
+
+00:19:07.120 --> 00:19:08.630
+careful what I say.
+
+00:19:08.640 --> 00:19:10.990
+Um and uh they're not designed for this
+
+00:19:11.000 --> 00:19:12.510
+purpose. I've seen people do it, it's
+
+00:19:12.520 --> 00:19:14.630
+not good practice. It's much clearer if
+
+00:19:14.640 --> 00:19:16.870
+if you do it the way I suggest.
+
+00:19:16.880 --> 00:19:19.790
+So, I just want to mention variables.
+
+00:19:19.800 --> 00:19:21.750
+We declare them in the in the process
+
+00:19:21.760 --> 00:19:23.950
+declaration variable signal name colon
+
+00:19:23.960 --> 00:19:25.190
+equal. All right, we've gone through the
+
+00:19:25.200 --> 00:19:26.470
+syntax.
+
+00:19:26.480 --> 00:19:28.510
+They're used to store data temporarily
+
+00:19:28.520 --> 00:19:29.950
+in a sequential process or
+
+00:19:29.960 --> 00:19:32.710
+sub-processes. They also can be used in
+
+00:19:32.720 --> 00:19:35.270
+processes which we'll we'll cover later.
+
+00:19:35.280 --> 00:19:35.830
+Uh
+
+00:19:35.840 --> 00:19:38.030
+they can can only be used there.
+
+00:19:38.040 --> 00:19:39.950
+So, signals you can declare in the
+
+00:19:39.960 --> 00:19:42.070
+architecture and signals are used to
+
+00:19:42.080 --> 00:19:44.470
+connect data flow and processes
+
+00:19:44.480 --> 00:19:45.750
+together.
+
+00:19:45.760 --> 00:19:48.070
+Inside a particular process, you can
+
+00:19:48.080 --> 00:19:49.910
+then you can also declare variables that
+
+00:19:49.920 --> 00:19:52.110
+are only you can only
+
+00:19:52.120 --> 00:19:55.270
+evaluate or see inside that process.
+
+00:19:55.280 --> 00:19:56.033
+Uh
+
+00:19:56.680 --> 00:19:58.950
+and they're not retained between active
+
+00:19:58.960 --> 00:20:01.630
+process activations. That's that's I
+
+00:20:01.640 --> 00:20:03.150
+have to be a bit clearer about that. The
+
+00:20:03.160 --> 00:20:04.670
+assignment is done using this colon
+
+00:20:04.680 --> 00:20:05.830
+equal. So, it has a different
+
+00:20:05.840 --> 00:20:07.390
+assignment, so it should be obvious when
+
+00:20:07.400 --> 00:20:08.630
+you look at code whether it's you're
+
+00:20:08.640 --> 00:20:10.830
+assigning to a variable or or a signal
+
+00:20:10.840 --> 00:20:12.390
+that really matters.
+
+00:20:12.400 --> 00:20:14.190
+When a variable assignment is executed,
+
+00:20:14.200 --> 00:20:16.110
+it is immediate. All right. So, as I
+
+00:20:16.120 --> 00:20:18.510
+said, that's not in if we go down the
+
+00:20:18.520 --> 00:20:19.950
+the process, that's not true of a
+
+00:20:19.960 --> 00:20:22.070
+signal. In a signal, the the signal is
+
+00:20:22.080 --> 00:20:23.910
+not updated until the very end of the
+
+00:20:23.920 --> 00:20:26.350
+process. A variable, it will have the
+
+00:20:26.360 --> 00:20:29.070
+new value and when you leave done it, it
+
+00:20:29.080 --> 00:20:30.230
+will have the new value that you can
+
+00:20:30.240 --> 00:20:31.270
+read.
+
+00:20:31.280 --> 00:20:33.910
+So, it's immediate.
+
+00:20:33.920 --> 00:20:35.470
+I've got a big warning here why I
+
+00:20:35.480 --> 00:20:37.230
+suggest not to use variables until
+
+00:20:37.240 --> 00:20:39.390
+you've got used to using signals. Don't
+
+00:20:39.400 --> 00:20:41.470
+confuse signals and variables, common
+
+00:20:41.480 --> 00:20:43.550
+mistake.
+
+00:20:43.560 --> 00:20:45.790
+If a an a variable is used in an
+
+00:20:45.800 --> 00:20:48.310
+expression before it is assigned a
+
+00:20:48.320 --> 00:20:49.950
+value,
+
+00:20:49.960 --> 00:20:52.430
+that that infers a latch because it has
+
+00:20:52.440 --> 00:20:54.310
+to it has to then remember a value. So,
+
+00:20:54.320 --> 00:20:55.830
+it will actually remember a value
+
+00:20:55.840 --> 00:20:58.350
+between executions of a process. That's
+
+00:20:58.360 --> 00:21:01.030
+an inferred latch. That's the problem
+
+00:21:01.040 --> 00:21:03.670
+that the student get confused
+
+00:21:03.680 --> 00:21:05.110
+uh by.
+
+00:21:05.120 --> 00:21:05.790
+So, when designing
+
+00:21:05.800 --> 00:21:07.870
+logic, as I suggested, it's best to work
+
+00:21:07.880 --> 00:21:09.750
+with signals, certainly at this early
+
+00:21:09.760 --> 00:21:11.430
+stage.
+
+00:21:11.440 --> 00:21:13.310
+So, we have a for loop
+
+00:21:13.320 --> 00:21:14.430
+um
+
+00:21:14.440 --> 00:21:16.550
+as well and we can use inside processes
+
+00:21:16.560 --> 00:21:18.470
+with an optional label. I suggest using
+
+00:21:18.480 --> 00:21:20.990
+it. For a variable name, we don't have
+
+00:21:21.000 --> 00:21:22.790
+to declare this variable
+
+00:21:22.800 --> 00:21:24.350
+uh beforehand. It's just going to be an
+
+00:21:24.360 --> 00:21:27.030
+integer. In we can select a range of
+
+00:21:27.040 --> 00:21:28.310
+values.
+
+00:21:28.320 --> 00:21:30.550
+Loop and then sequential statements and
+
+00:21:30.560 --> 00:21:32.510
+we can use that. So, the loop control
+
+00:21:32.520 --> 00:21:34.230
+variable is not separately defined and
+
+00:21:34.240 --> 00:21:36.190
+it is not updated within the loop. All
+
+00:21:36.200 --> 00:21:37.390
+right, you can't update it within the
+
+00:21:37.400 --> 00:21:38.590
+loop.
+
+00:21:38.600 --> 00:21:41.110
+Here's an example, process ABC. It's a
+
+00:21:41.120 --> 00:21:44.230
+bitwise and. Now, um I could do this in
+
+00:21:44.240 --> 00:21:45.630
+one one expression. I want to show you
+
+00:21:45.640 --> 00:21:47.310
+how to use a loop.
+
+00:21:47.320 --> 00:21:50.430
+So, I'm assuming that A, B, and C are
+
+00:21:50.440 --> 00:21:51.470
+all
+
+00:21:51.480 --> 00:21:53.230
+Sorry, eight bits long and they go and
+
+00:21:53.240 --> 00:21:56.030
+they go from with a range zero to seven.
+
+00:21:56.040 --> 00:21:57.390
+So, we have a
+
+00:21:57.400 --> 00:22:00.550
+uh a for loop for X in Probably should
+
+00:22:00.560 --> 00:22:03.110
+call it I really. In zero to seven loop.
+
+00:22:03.120 --> 00:22:06.070
+So, this is going to iterate A A A of X,
+
+00:22:06.080 --> 00:22:07.710
+is it? Right? So, it's it looks like any
+
+00:22:07.720 --> 00:22:09.830
+other loop in any other language. This
+
+00:22:09.840 --> 00:22:11.870
+is effectively the same as having eight
+
+00:22:11.880 --> 00:22:13.750
+statements in a row.
+
+00:22:13.760 --> 00:22:15.710
+They're all happening in parallel,
+
+00:22:15.720 --> 00:22:17.710
+right? So, you can think of all of these
+
+00:22:17.720 --> 00:22:19.790
+assignments are happening in parallel,
+
+00:22:19.800 --> 00:22:23.030
+okay? And because A is not updated until
+
+00:22:23.040 --> 00:22:26.230
+the end of the process.
+
+00:22:26.240 --> 00:22:27.510
+Okay? So, it is
+
+00:22:27.520 --> 00:22:30.070
+identical as if you had A of zero is is
+
+00:22:30.080 --> 00:22:32.430
+assigned B of zero and C of zero then A
+
+00:22:32.440 --> 00:22:34.390
+of one and so on. It's It's exactly the
+
+00:22:34.400 --> 00:22:36.430
+same just obviously a bit shorter to
+
+00:22:36.440 --> 00:22:38.390
+write and a bit easier to read.
+
+00:22:38.400 --> 00:22:40.110
+And we have a while loop with a
+
+00:22:40.120 --> 00:22:41.310
+condition.
+
+00:22:41.320 --> 00:22:43.310
+Loop. So, we can do a test with a while
+
+00:22:43.320 --> 00:22:46.030
+loop. We use that um I use that a lot in
+
+00:22:46.040 --> 00:22:47.590
+simulation. So,
+
+00:22:47.600 --> 00:22:49.870
+if the condition involves a variable,
+
+00:22:49.880 --> 00:22:52.630
+then um the variable must be declared
+
+00:22:52.640 --> 00:22:55.150
+and initialized prior to its use, right?
+
+00:22:55.160 --> 00:22:56.110
+Clearly.
+
+00:22:56.120 --> 00:22:57.710
+And it must be updated within the loop,
+
+00:22:57.720 --> 00:22:59.470
+otherwise it would never terminate. So,
+
+00:22:59.480 --> 00:23:02.310
+just a common of have caveats.
+
+00:23:02.320 --> 00:23:03.990
+Should be explicitly in the sequential
+
+00:23:04.000 --> 00:23:06.150
+statements. Otherwise, of course,
+
+00:23:06.160 --> 00:23:08.030
+either the loop never executes or it
+
+00:23:08.040 --> 00:23:09.910
+always executes and never terminates.
+
+00:23:09.920 --> 00:23:12.670
+Probably not what you meant.
+
+00:23:12.680 --> 00:23:14.430
+So, I've covered all the basics that you
+
+00:23:14.440 --> 00:23:16.830
+need for processes. You need to then go
+
+00:23:16.840 --> 00:23:19.190
+through and and make use of these in the
+
+00:23:19.200 --> 00:23:21.270
+architect in the exercises I've given
+
+00:23:21.280 --> 00:23:22.110
+you.
+
+00:23:22.120 --> 00:23:24.110
+Uh so, you need So, the first one of
+
+00:23:24.120 --> 00:23:26.310
+those you do is a clock prescaler, um
+
+00:23:26.320 --> 00:23:28.510
+which is simply dividing a clock down to
+
+00:23:28.520 --> 00:23:30.550
+produce a lower frequency clock enable
+
+00:23:30.560 --> 00:23:31.590
+signal.
+
+00:23:31.600 --> 00:23:33.870
+Um a more interesting one with state and
+
+00:23:33.880 --> 00:23:35.270
+it makes use of quite a lot of these
+
+00:23:35.280 --> 00:23:37.630
+features is the debounce circuit in the
+
+00:23:37.640 --> 00:23:39.230
+exercises.
+
+00:23:39.240 --> 00:23:39.790
+Uh
+
+00:23:39.800 --> 00:23:40.870
+right. So, those are the those are the
+
+00:23:40.880 --> 00:23:42.710
+basic units and then a counter as well.
+
+00:23:42.720 --> 00:23:43.870
+So, they're all they're all you're
+
+00:23:43.880 --> 00:23:45.270
+demonstrating all of the things I've
+
+00:23:45.280 --> 00:23:47.270
+talked about so far. And then the
+
+00:23:47.280 --> 00:23:48.550
+structural bit is when we put them
+
+00:23:48.560 --> 00:23:50.590
+together to make a four counter at the
+
+00:23:50.600 --> 00:23:54.870
+beginning of the introductory exercises.
+
+00:23:54.880 --> 00:23:56.950
+These videos are supported by
+
+00:23:56.960 --> 00:23:59.190
+Ardenoak Consulting Limited, a UK-based
+
+00:23:59.200 --> 00:24:00.390
+management training and business
+
+00:24:00.400 --> 00:24:01.950
+coaching firm.
+
+00:24:01.960 --> 00:24:03.590
+It provides specialist communication and
+
+00:24:03.600 --> 00:24:04.750
+management skills training for the
+
+00:24:04.760 --> 00:24:08.880
+manufacturing and engineering sectors.
+

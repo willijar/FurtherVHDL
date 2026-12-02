@@ -1,0 +1,1195 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:06.040 --> 00:00:08.830
+Hello. My name is John Williams, and I
+
+00:00:08.840 --> 00:00:11.150
+have about 30 years experience in
+
+00:00:11.160 --> 00:00:13.110
+teaching various electronic engineering
+
+00:00:13.120 --> 00:00:15.550
+courses in higher education.
+
+00:00:15.560 --> 00:00:17.670
+And I want to tell you about this course
+
+00:00:17.680 --> 00:00:19.630
+which I'm making available online
+
+00:00:19.640 --> 00:00:22.510
+introducing the design of digital
+
+00:00:22.520 --> 00:00:25.270
+circuits using VHDL.
+
+00:00:25.280 --> 00:00:27.590
+So, this is a course of videos together
+
+00:00:27.600 --> 00:00:29.590
+with a set of practical exercises which
+
+00:00:29.600 --> 00:00:32.190
+you can carry out in parallel.
+
+00:00:32.200 --> 00:00:34.870
+The idea is to introduce the design of
+
+00:00:34.880 --> 00:00:37.990
+synchronous digital circuits using VHDL
+
+00:00:38.000 --> 00:00:40.150
+and the FPGA field programmable gate
+
+00:00:40.160 --> 00:00:41.430
+array
+
+00:00:41.440 --> 00:00:43.350
+design flow.
+
+00:00:43.360 --> 00:00:45.270
+It's intended for both undergraduate
+
+00:00:45.280 --> 00:00:46.550
+students who might want to
+
+00:00:46.560 --> 00:00:48.110
+supplement their studies, but also for
+
+00:00:48.120 --> 00:00:50.550
+independent learners who already know
+
+00:00:50.560 --> 00:00:52.710
+some basic digital electronics, but are
+
+00:00:52.720 --> 00:00:54.430
+new to hardware description language
+
+00:00:54.440 --> 00:00:57.470
+approach.
+
+00:00:57.480 --> 00:00:59.910
+The videos will start with the basics of
+
+00:00:59.920 --> 00:01:01.950
+VHDL, the the hardware description
+
+00:01:01.960 --> 00:01:03.670
+language we're going to be using,
+
+00:01:03.680 --> 00:01:05.509
+focusing on synthesis. What I mean by
+
+00:01:05.519 --> 00:01:07.790
+that is is using it to design hardware
+
+00:01:07.800 --> 00:01:09.870
+rather than just simulation. And then
+
+00:01:09.880 --> 00:01:11.750
+we're also going to cover the design of
+
+00:01:11.760 --> 00:01:13.110
+synchronous circuits, digital
+
+00:01:13.120 --> 00:01:14.790
+synchronous circuits.
+
+00:01:14.800 --> 00:01:17.550
+And state machines.
+
+00:01:17.560 --> 00:01:19.910
+The practical exercises begin with some
+
+00:01:19.920 --> 00:01:22.430
+simple combinational logic
+
+00:01:22.440 --> 00:01:24.950
+just to get you used to using VHDL and
+
+00:01:24.960 --> 00:01:26.630
+build towards a complete stopwatch
+
+00:01:26.640 --> 00:01:28.630
+design with a state machine with a state
+
+00:01:28.640 --> 00:01:30.630
+machine at the end.
+
+00:01:30.640 --> 00:01:32.990
+So, by the end of the course, you should
+
+00:01:33.000 --> 00:01:35.750
+be able to read and write
+
+00:01:35.760 --> 00:01:38.870
+simple synthesizable VHDL.
+
+00:01:38.880 --> 00:01:40.870
+You should be able to design and test
+
+00:01:40.880 --> 00:01:43.030
+combinational and sequential circuits
+
+00:01:43.040 --> 00:01:45.110
+using VHDL.
+
+00:01:45.120 --> 00:01:46.950
+You should be able to use a state
+
+00:01:46.960 --> 00:01:48.790
+machine approach to describe synchronous
+
+00:01:48.800 --> 00:01:51.870
+behavior in digital circuits.
+
+00:01:51.880 --> 00:01:54.870
+Write simple test benches. This course
+
+00:01:54.880 --> 00:01:56.990
+doesn't go very It's not very advanced
+
+00:01:57.000 --> 00:01:58.550
+in terms of testing.
+
+00:01:58.560 --> 00:02:00.190
+Um I do provide you with a lot of tests
+
+00:02:00.200 --> 00:02:01.830
+rather than get you to write them all,
+
+00:02:01.840 --> 00:02:03.430
+but you will do some test benching and
+
+00:02:03.440 --> 00:02:04.950
+and test benches. And also to use
+
+00:02:04.960 --> 00:02:07.510
+simulation to check a design.
+
+00:02:07.520 --> 00:02:09.710
+Uh and you'll be able to synthesize and
+
+00:02:09.720 --> 00:02:12.110
+implement a design on a FPGA, a field
+
+00:02:12.120 --> 00:02:14.430
+programmable gate array.
+
+00:02:14.440 --> 00:02:16.790
+Now, prior knowledge, uh I do assume
+
+00:02:16.800 --> 00:02:18.510
+that you already have some knowledge of
+
+00:02:18.520 --> 00:02:20.910
+basic digital logic concepts such as
+
+00:02:20.920 --> 00:02:22.710
+different types of gates and Boolean
+
+00:02:22.720 --> 00:02:25.630
+logic and or not XOR truth tables and so
+
+00:02:25.640 --> 00:02:26.790
+on.
+
+00:02:26.800 --> 00:02:28.310
+Um so the sort of thing you might cover
+
+00:02:28.320 --> 00:02:29.949
+in the first year of an electronic
+
+00:02:29.959 --> 00:02:31.630
+engineering degree.
+
+00:02:31.640 --> 00:02:33.550
+Um I also I'm going to assume that
+
+00:02:33.560 --> 00:02:34.949
+you've come across some simple
+
+00:02:34.959 --> 00:02:36.870
+sequential logic concepts such as
+
+00:02:36.880 --> 00:02:39.270
+clocks, uh flip-flops, particularly the
+
+00:02:39.280 --> 00:02:40.710
+D-type flip-flop you might have come
+
+00:02:40.720 --> 00:02:44.990
+across, and uh using those as registers.
+
+00:02:45.000 --> 00:02:47.470
+Um we will be using essentially Visual
+
+00:02:47.480 --> 00:02:49.630
+Studio Code as a text editor and
+
+00:02:49.640 --> 00:02:51.190
+potentially the terminal as well. So
+
+00:02:51.200 --> 00:02:52.670
+you'll need some basic knowledge of
+
+00:02:52.680 --> 00:02:53.710
+that.
+
+00:02:53.720 --> 00:02:56.186
+Uh not too much.
+
+00:02:57.120 --> 00:02:59.710
+Um you do not need prior experience of
+
+00:02:59.720 --> 00:03:02.270
+VHDL. So this is this is starting from
+
+00:03:02.280 --> 00:03:04.550
+that you know nothing about VHDL as a
+
+00:03:04.560 --> 00:03:06.110
+hardware description or any hardware
+
+00:03:06.120 --> 00:03:08.509
+description language.
+
+00:03:08.519 --> 00:03:11.470
+So, strategic goals. Um
+
+00:03:11.480 --> 00:03:14.150
+well, at the end of this you should be
+
+00:03:14.160 --> 00:03:16.430
+confident in designing, testing, and
+
+00:03:16.440 --> 00:03:18.949
+debugging debugging sequential digital
+
+00:03:18.959 --> 00:03:20.710
+circuits to accomplish some useful
+
+00:03:20.720 --> 00:03:22.270
+goals.
+
+00:03:22.280 --> 00:03:24.470
+You will cover the basics of design
+
+00:03:24.480 --> 00:03:26.350
+using a hardware description language
+
+00:03:26.360 --> 00:03:28.310
+and concepts, and this is more about the
+
+00:03:28.320 --> 00:03:30.710
+concepts and specific languages central
+
+00:03:30.720 --> 00:03:32.790
+to understanding sequential logic design
+
+00:03:32.800 --> 00:03:34.470
+and state machines.
+
+00:03:34.480 --> 00:03:36.390
+It should therefore prepare you for
+
+00:03:36.400 --> 00:03:37.949
+subsequent studies if you're doing a
+
+00:03:37.959 --> 00:03:39.670
+degree or something like that in digit
+
+00:03:39.680 --> 00:03:41.430
+more advanced digital system design,
+
+00:03:41.440 --> 00:03:43.270
+perhaps using more advanced techniques
+
+00:03:43.280 --> 00:03:47.150
+dealing perhaps uh with unreliable uh
+
+00:03:47.160 --> 00:03:48.949
+inputs and things like that. It should
+
+00:03:48.959 --> 00:03:51.110
+help you feel cons- confident in
+
+00:03:51.120 --> 00:03:53.590
+understanding sequential digital logic
+
+00:03:53.600 --> 00:03:55.710
+and the state machine approach.
+
+00:03:55.720 --> 00:03:57.270
+You should know how digital circuits can
+
+00:03:57.280 --> 00:04:00.910
+be used to tax tackle complex problems.
+
+00:04:00.920 --> 00:04:02.830
+And and hopefully then if you're looking
+
+00:04:02.840 --> 00:04:04.350
+for your career, help you position you
+
+00:04:04.360 --> 00:04:06.390
+for placements, projects, and employment
+
+00:04:06.400 --> 00:04:08.910
+in the future.
+
+00:04:08.920 --> 00:04:11.230
+So, um the first question I suppose for
+
+00:04:11.240 --> 00:04:12.510
+the first thing I might want to tell us
+
+00:04:12.520 --> 00:04:14.150
+say is well, why would you want to learn
+
+00:04:14.160 --> 00:04:17.349
+a hardware description language today?
+
+00:04:17.359 --> 00:04:19.470
+So, we'll start with applications.
+
+00:04:19.480 --> 00:04:20.990
+Uh we're using a field programmable
+
+00:04:21.000 --> 00:04:23.590
+gate array as a prototyping device. And
+
+00:04:23.600 --> 00:04:24.950
+of course, you need to use a hardware
+
+00:04:24.960 --> 00:04:26.710
+description language to program those.
+
+00:04:26.720 --> 00:04:28.710
+So, if So, applications are FPGA
+
+00:04:28.720 --> 00:04:31.150
+prototyping and acceleration. FPGAs are
+
+00:04:31.160 --> 00:04:33.909
+often used to prototype designs before
+
+00:04:33.919 --> 00:04:36.390
+you tape them out for a
+
+00:04:36.400 --> 00:04:38.710
+application-specific circuit. But,
+
+00:04:38.720 --> 00:04:40.909
+they're also used in some
+
+00:04:40.919 --> 00:04:42.710
+as accelerators,
+
+00:04:42.720 --> 00:04:45.950
+for example, for AI, crypto, and signal
+
+00:04:45.960 --> 00:04:47.950
+processing in particular.
+
+00:04:47.960 --> 00:04:49.390
+Um so, you if you're doing those kind of
+
+00:04:49.400 --> 00:04:52.150
+applications, you might well need to use
+
+00:04:52.160 --> 00:04:54.350
+a hardware description language.
+
+00:04:54.360 --> 00:04:55.630
+A hardware description language isn't
+
+00:04:55.640 --> 00:04:57.310
+just for FPGAs, although that's what
+
+00:04:57.320 --> 00:04:58.990
+we're using in this course.
+
+00:04:59.000 --> 00:05:00.870
+Uh you can then take the designs and use
+
+00:05:00.880 --> 00:05:03.670
+them in in application-specific
+
+00:05:03.680 --> 00:05:05.230
+designs for digital circuits for
+
+00:05:05.240 --> 00:05:07.590
+obviously consumer goods, automotive,
+
+00:05:07.600 --> 00:05:10.550
+aerospace, and telecom products.
+
+00:05:10.560 --> 00:05:13.630
+Um and I'll help you understand embedded
+
+00:05:13.640 --> 00:05:15.350
+system on chips where you might use this
+
+00:05:15.360 --> 00:05:17.990
+approach, Internet of Thing devices, and
+
+00:05:18.000 --> 00:05:19.630
+high-performance network hardware where
+
+00:05:19.640 --> 00:05:22.590
+they might well use um FPGAs as well.
+
+00:05:22.600 --> 00:05:24.230
+And also custom hardware for data
+
+00:05:24.240 --> 00:05:26.550
+centers, high-performance computing, and
+
+00:05:26.560 --> 00:05:28.030
+edge computing.
+
+00:05:28.040 --> 00:05:29.310
+On this, we're going to be using this
+
+00:05:29.320 --> 00:05:31.790
+FPGA development board for the practical
+
+00:05:31.800 --> 00:05:33.750
+work, and they are ideal for hands-on
+
+00:05:33.760 --> 00:05:35.190
+learning.
+
+00:05:35.200 --> 00:05:36.990
+Although these are fairly simple devices
+
+00:05:37.000 --> 00:05:38.830
+compared to some that you can get, all
+
+00:05:38.840 --> 00:05:40.670
+the basic principles can be covered
+
+00:05:40.680 --> 00:05:42.070
+using these.
+
+00:05:42.080 --> 00:05:44.550
+So, there are career opportunities um if
+
+00:05:44.560 --> 00:05:46.310
+you if you know a hardware description
+
+00:05:46.320 --> 00:05:49.710
+language. Obviously, F FPGA and ASIC
+
+00:05:49.720 --> 00:05:52.590
+design engineer is an obvious one and a
+
+00:05:52.600 --> 00:05:54.590
+register transfer level engineer, so
+
+00:05:54.600 --> 00:05:56.310
+doing the designs.
+
+00:05:56.320 --> 00:05:58.310
+Um there are also
+
+00:05:58.320 --> 00:05:59.630
+uh plenty of jobs. Indeed, there's a
+
+00:05:59.640 --> 00:06:01.470
+real shortage of people at the moment
+
+00:06:01.480 --> 00:06:03.670
+who can do verification of designs, so a
+
+00:06:03.680 --> 00:06:05.550
+verification engineer. Those are
+
+00:06:05.560 --> 00:06:07.670
+typically done using SystemVerilog and
+
+00:06:07.680 --> 00:06:08.750
+UVM.
+
+00:06:08.760 --> 00:06:09.990
+Um
+
+00:06:10.000 --> 00:06:12.470
+uh and using an EDA tool.
+
+00:06:12.480 --> 00:06:14.470
+Um also, there are career opportunities
+
+00:06:14.480 --> 00:06:15.630
+with this knowledge which will help you
+
+00:06:15.640 --> 00:06:17.630
+in terms of embedded and firmware
+
+00:06:17.640 --> 00:06:20.310
+engineering um on particularly on system
+
+00:06:20.320 --> 00:06:22.390
+on chips using microprocessors and
+
+00:06:22.400 --> 00:06:25.030
+hardware software co-design where you're
+
+00:06:25.040 --> 00:06:26.630
+looking at the boundaries between the
+
+00:06:26.640 --> 00:06:28.670
+hardware and software and the trade-offs
+
+00:06:28.680 --> 00:06:30.190
+of where you put different parts of the
+
+00:06:30.200 --> 00:06:31.310
+design.
+
+00:06:31.320 --> 00:06:32.950
+So, there are roles in semiconductor
+
+00:06:32.960 --> 00:06:36.070
+startups, uh research labs in industry.
+
+00:06:36.080 --> 00:06:39.030
+Um specific roles for FPGAs um
+
+00:06:39.040 --> 00:06:41.590
+in in the UK at least, there are jobs,
+
+00:06:41.600 --> 00:06:44.990
+for example, uh at Rolls-Royce, um
+
+00:06:45.000 --> 00:06:47.670
+British Aerospace.
+
+00:06:54.640 --> 00:06:56.470
+So, learning a hardware description
+
+00:06:56.480 --> 00:06:58.630
+language develops practical skills in
+
+00:06:58.640 --> 00:07:00.790
+RTL design, simulation, synthesis,
+
+00:07:00.800 --> 00:07:02.710
+timing closure, and verification. And
+
+00:07:02.720 --> 00:07:03.950
+these are all skills that are highly
+
+00:07:03.960 --> 00:07:06.950
+sought after in industry.
+
+00:07:06.960 --> 00:07:09.750
+So, I am using VHDL in this course and
+
+00:07:09.760 --> 00:07:11.909
+so why use VHDL? And
+
+00:07:11.919 --> 00:07:13.909
+main main alternative is Verilog. So,
+
+00:07:13.919 --> 00:07:16.790
+I've put a note Verilog. So, main
+
+00:07:16.800 --> 00:07:19.310
+reasons I'm using it are educational.
+
+00:07:19.320 --> 00:07:21.230
+The first thing with uh VHDL is it
+
+00:07:21.240 --> 00:07:23.990
+enforces hardware awareness uh for you
+
+00:07:24.000 --> 00:07:26.550
+as as a when you starting out. So, VHDL
+
+00:07:26.560 --> 00:07:28.750
+prevents you as a student from treating
+
+00:07:28.760 --> 00:07:30.670
+the hardware description like a standard
+
+00:07:30.680 --> 00:07:32.510
+software programming.
+
+00:07:32.520 --> 00:07:34.190
+Unfortunately, Verilog is much closer to
+
+00:07:34.200 --> 00:07:36.590
+a software programming language and it I think
+
+00:07:36.600 --> 00:07:39.190
+it can be confusing when you start out.
+
+00:07:39.200 --> 00:07:41.430
+So, that's that's the first point. The
+
+00:07:41.440 --> 00:07:44.030
+second point is uh VHDL has a very
+
+00:07:44.040 --> 00:07:46.430
+strongly typed safety.
+
+00:07:46.440 --> 00:07:48.270
+It requires explicit data type
+
+00:07:48.280 --> 00:07:50.550
+conversions and that prevents
+
+00:07:50.560 --> 00:07:52.950
+accidental design errors. And again, I I
+
+00:07:52.960 --> 00:07:56.230
+consider strongly typed safety an
+
+00:07:56.240 --> 00:07:58.550
+important especially for beginners.
+
+00:07:58.560 --> 00:08:00.670
+Where when things don't work and without
+
+00:08:00.680 --> 00:08:02.630
+experience, they they don't always know
+
+00:08:02.640 --> 00:08:04.710
+where to look and this will catch many
+
+00:08:04.720 --> 00:08:06.590
+errors before it gets to that stage and
+
+00:08:06.600 --> 00:08:09.350
+give you useful useful messages. VHDL is
+
+00:08:09.360 --> 00:08:12.950
+deterministic has guaranteed behavior
+
+00:08:12.960 --> 00:08:16.110
+with strict simulation semantics meaning
+
+00:08:16.120 --> 00:08:17.909
+that the code behaves identically across
+
+00:08:17.919 --> 00:08:20.190
+different software tools.
+
+00:08:20.200 --> 00:08:21.909
+Again, very useful.
+
+00:08:21.919 --> 00:08:24.750
+VHDL forces students to deliberately
+
+00:08:24.760 --> 00:08:26.350
+choose between wires, registers, and
+
+00:08:26.360 --> 00:08:28.270
+buses. So, you have to be explicit and
+
+00:08:28.280 --> 00:08:30.190
+think about your design. So, explicit
+
+00:08:30.200 --> 00:08:33.029
+resource allocation. And also, I think
+
+00:08:33.039 --> 00:08:34.630
+it has much clearer concurrency
+
+00:08:34.640 --> 00:08:36.190
+concepts. So, we're designing hardware
+
+00:08:36.200 --> 00:08:38.350
+here, not software. So, in software, we
+
+00:08:38.360 --> 00:08:40.070
+think of doing one step at a time.
+
+00:08:40.080 --> 00:08:41.589
+Hardware, we can have lots of things
+
+00:08:41.599 --> 00:08:44.470
+going in parallel and the syntax of VHDL
+
+00:08:44.480 --> 00:08:46.230
+has clearly separates the parallel
+
+00:08:46.240 --> 00:08:48.910
+hardware blocks from sequential process
+
+00:08:48.920 --> 00:08:51.270
+loops.
+
+00:08:51.280 --> 00:08:52.270
+So, those are the educational
+
+00:08:52.280 --> 00:08:53.670
+advantages. There are some technical
+
+00:08:53.680 --> 00:08:55.550
+advantages. The strong typing is very
+
+00:08:55.560 --> 00:08:57.710
+much a technical advantage. It obviously
+
+00:08:57.720 --> 00:08:59.950
+stops typing with mismatch errors. It
+
+00:08:59.960 --> 00:09:03.110
+requires explicit declarations so that
+
+00:09:03.120 --> 00:09:05.430
+so it prevents those during compilation
+
+00:09:05.440 --> 00:09:07.790
+rather than hiding them or failing later
+
+00:09:07.800 --> 00:09:10.070
+in hardware where they're much much
+
+00:09:10.080 --> 00:09:12.816
+harder to diagnose and fix.
+
+00:09:13.320 --> 00:09:15.630
+The deterministic execution is also
+
+00:09:15.640 --> 00:09:17.990
+something is strictly deterministic.
+
+00:09:18.000 --> 00:09:19.710
+Is also something which I consider a
+
+00:09:19.720 --> 00:09:21.630
+technical advantage
+
+00:09:21.640 --> 00:09:24.030
+and it avoids unexpected simulation race
+
+00:09:24.040 --> 00:09:25.430
+conditions.
+
+00:09:25.440 --> 00:09:27.350
+These were common in older Verilog. So,
+
+00:09:27.360 --> 00:09:29.190
+Verilog the language is not does not
+
+00:09:29.200 --> 00:09:30.350
+guarantee
+
+00:09:30.360 --> 00:09:32.430
+is not strictly deterministic. Modern
+
+00:09:32.440 --> 00:09:33.910
+implementations are and it's not a
+
+00:09:33.920 --> 00:09:35.990
+problem. But just to be aware that
+
+00:09:36.000 --> 00:09:37.910
+Verilog as a language does have this
+
+00:09:37.920 --> 00:09:40.750
+issue. And it is also considered better
+
+00:09:40.760 --> 00:09:42.590
+for larger projects in terms of how it
+
+00:09:42.600 --> 00:09:44.550
+hands handles complex packages,
+
+00:09:44.560 --> 00:09:46.430
+unconstrained records,
+
+00:09:46.440 --> 00:09:48.430
+and you can use distinct logic libraries
+
+00:09:48.440 --> 00:09:50.590
+clearly. So, it is considered better for
+
+00:09:50.600 --> 00:09:52.390
+large projects.
+
+00:09:52.400 --> 00:09:54.390
+And in terms of career and industry
+
+00:09:54.400 --> 00:09:55.590
+reasons,
+
+00:09:55.600 --> 00:09:58.750
+defense and aerospace use VHDL a lot in
+
+00:09:58.760 --> 00:10:00.870
+the UK particularly.
+
+00:10:00.880 --> 00:10:02.190
+So, it remains a core requirement for
+
+00:10:02.200 --> 00:10:05.390
+military avionics, space industry, and
+
+00:10:05.400 --> 00:10:07.670
+government contractor projects.
+
+00:10:07.680 --> 00:10:09.950
+In terms of regional demand, VHDL is
+
+00:10:09.960 --> 00:10:12.430
+more commonly used in Europe across
+
+00:10:12.440 --> 00:10:14.150
+European engineering firms and
+
+00:10:14.160 --> 00:10:15.990
+universities. Whereas
+
+00:10:16.000 --> 00:10:17.910
+in Asia and America, I would say Verilog
+
+00:10:17.920 --> 00:10:21.630
+is is more commonly used.
+
+00:10:21.640 --> 00:10:23.510
+Um so, there are some practical
+
+00:10:23.520 --> 00:10:24.870
+exercises that go along with this
+
+00:10:24.880 --> 00:10:27.150
+course. Um we're going to be using this
+
+00:10:27.160 --> 00:10:30.630
+Basys 3 Artix-7 FPGA board. You could
+
+00:10:30.640 --> 00:10:33.310
+use an equivalent board provided it's a
+
+00:10:33.320 --> 00:10:35.870
+similar kind of FPGA. But you would have
+
+00:10:35.880 --> 00:10:37.590
+to make some changes to configuration
+
+00:10:37.600 --> 00:10:39.550
+files if you do that.
+
+00:10:39.560 --> 00:10:41.310
+You will need to install Microsoft
+
+00:10:41.320 --> 00:10:43.070
+Visual Studio Code, which I'm going to
+
+00:10:43.080 --> 00:10:44.670
+use as the interface. It's obviously
+
+00:10:44.680 --> 00:10:46.482
+available from Microsoft.
+
+00:10:46.600 --> 00:10:48.430
+Uh there is my template for the
+
+00:10:48.440 --> 00:10:50.829
+exercises. So, this LearnVHDL is available
+
+00:10:50.839 --> 00:10:52.750
+on GitHub.
+
+00:10:52.760 --> 00:10:54.190
+Um if you're already using Git, I
+
+00:10:54.200 --> 00:10:56.350
+suggest you clone it using Git. If
+
+00:10:56.360 --> 00:10:58.470
+you're not, I suggest you install Git.
+
+00:10:58.480 --> 00:11:00.190
+You can just download it and extract it
+
+00:11:00.200 --> 00:11:02.430
+as an archive from there um if you don't
+
+00:11:02.440 --> 00:11:04.750
+want to use Git for version management.
+
+00:11:04.760 --> 00:11:06.590
+But I really strongly advise using
+
+00:11:06.600 --> 00:11:08.270
+version management.
+
+00:11:08.280 --> 00:11:11.070
+And we're using AMD Vivado Design Suite.
+
+00:11:11.080 --> 00:11:13.270
+So, that is a commercial tool. We have
+
+00:11:13.280 --> 00:11:14.950
+to use a commercial proprietary tool
+
+00:11:14.960 --> 00:11:16.670
+because of course the FPGA is a
+
+00:11:16.680 --> 00:11:18.790
+proprietary device.
+
+00:11:18.800 --> 00:11:21.270
+Um so, we're using their design suite.
+
+00:11:21.280 --> 00:11:23.590
+Um but we are using it with Microsoft
+
+00:11:23.600 --> 00:11:25.550
+Visual Studio Code as the interface
+
+00:11:25.560 --> 00:11:27.390
+rather than using the GUI.
+
+00:11:27.400 --> 00:11:29.990
+So, just to be aware this is commercial
+
+00:11:30.000 --> 00:11:31.750
+software, but there is a free basic
+
+00:11:31.760 --> 00:11:34.190
+license available. So, when you go to
+
+00:11:34.200 --> 00:11:36.790
+their website and to install it, make
+
+00:11:36.800 --> 00:11:38.950
+sure you select the free basic version.
+
+00:11:38.960 --> 00:11:40.670
+You also need to make make sure you
+
+00:11:40.680 --> 00:11:43.430
+select Artix-7 support for this the
+
+00:11:43.440 --> 00:11:45.190
+support for this particular
+
+00:11:45.200 --> 00:11:47.230
+chip. And the other thing you'll have to
+
+00:11:47.240 --> 00:11:48.550
+do when you're do if you go up and
+
+00:11:48.560 --> 00:11:50.310
+install this is keep a record of where
+
+00:11:50.320 --> 00:11:51.710
+you've installed it. You have to
+
+00:11:51.720 --> 00:11:53.910
+installation directory cuz you're later
+
+00:11:53.920 --> 00:11:55.270
+going to have to up
+
+00:11:55.280 --> 00:11:56.950
+put that into one of the configuration
+
+00:11:56.960 --> 00:11:58.750
+files.
+
+00:11:58.760 --> 00:12:01.230
+Um I've designed this and tested it on
+
+00:12:01.240 --> 00:12:04.070
+both Windows or Linux and Linux.
+
+00:12:04.080 --> 00:12:07.390
+Provided Vivado works, the design suite
+
+00:12:07.400 --> 00:12:09.910
+will work on the operating system. This
+
+00:12:09.920 --> 00:12:11.990
+should work.
+
+00:12:12.000 --> 00:12:13.750
+Uh the links for these various things
+
+00:12:13.760 --> 00:12:15.150
+are here and I will provide them in the
+
+00:12:15.160 --> 00:12:19.150
+description below for this video.
+
+00:12:19.160 --> 00:12:20.710
+So, this is this is about as minimum as
+
+00:12:20.720 --> 00:12:22.710
+I can make if you're going to
+
+00:12:22.720 --> 00:12:25.910
+work with FPGAs.
+
+00:12:25.920 --> 00:12:28.150
+Um in terms of the course is designed to
+
+00:12:28.160 --> 00:12:29.830
+be self-contained. You don't need to get
+
+00:12:29.840 --> 00:12:32.030
+textbooks, but I have here a list of
+
+00:12:32.040 --> 00:12:34.230
+textbooks that might be useful to you.
+
+00:12:34.240 --> 00:12:36.270
+Uh the top one I mentioned Mano and Kime
+
+00:12:36.280 --> 00:12:37.870
+Logic and Computer Design Fundamentals.
+
+00:12:37.880 --> 00:12:39.790
+I only mention that because it's a very
+
+00:12:39.800 --> 00:12:42.670
+widely used beginner's textbook in UK
+
+00:12:42.680 --> 00:12:44.310
+university courses. You might already
+
+00:12:44.320 --> 00:12:46.710
+have a copy. And it does it does start
+
+00:12:46.720 --> 00:12:48.630
+out with some basics.
+
+00:12:48.640 --> 00:12:51.350
+However, it isn't sufficient really. Um
+
+00:12:51.360 --> 00:12:52.550
+this course will go beyond what's
+
+00:12:52.560 --> 00:12:54.790
+covered in that book.
+
+00:12:54.800 --> 00:12:56.829
+The book I I most recommend is the
+
+00:12:56.839 --> 00:12:58.430
+second one, Digital System Design with VHDL
+
+00:12:58.440 --> 00:13:00.790
+by Mark Zwolinski. Unfortunately,
+
+00:13:00.800 --> 00:13:02.630
+it's out of print.
+
+00:13:02.640 --> 00:13:03.510
+So, you'll have to try and get a
+
+00:13:03.520 --> 00:13:05.343
+second-hand copy um
+
+00:13:05.680 --> 00:13:08.670
+if you want it. Rushton VHDL for Logic
+
+00:13:08.680 --> 00:13:10.390
+Synthesis and Peter Ashenden The
+
+00:13:10.400 --> 00:13:11.870
+Student's Guide to VHDL are also
+
+00:13:11.880 --> 00:13:16.070
+commonly used textbooks in this area. Um
+
+00:13:16.080 --> 00:13:17.470
+and then and then
+
+00:13:17.480 --> 00:13:19.710
+um and Katz's Contemporary Logic Design.
+
+00:13:19.720 --> 00:13:21.719
+None of these are essential.
+
+00:13:22.680 --> 00:13:23.950
+You'll notice they're all published
+
+00:13:23.960 --> 00:13:25.630
+quite a long time ago.
+
+00:13:25.640 --> 00:13:28.270
+Uh VHDL has not changed much. Just so
+
+00:13:28.280 --> 00:13:30.350
+you're aware in the exercises I'm using
+
+00:13:30.360 --> 00:13:34.150
+VHDL 2008. That is the most recent
+
+00:13:34.160 --> 00:13:37.110
+version of VHDL which is most widely
+
+00:13:37.120 --> 00:13:39.630
+used and there are more recent versions
+
+00:13:39.640 --> 00:13:42.310
+but not all tools not all libraries
+
+00:13:42.320 --> 00:13:44.630
+fully supported. So I'm using the most
+
+00:13:44.640 --> 00:13:46.950
+widely supported most recent version of
+
+00:13:46.960 --> 00:13:49.630
+VHDL VHDL 2008.
+
+00:13:49.640 --> 00:13:51.230
+Finally I have a bit of warning here
+
+00:13:51.240 --> 00:13:54.590
+about online materials. My experience
+
+00:13:54.600 --> 00:13:56.910
+many online materials on VHDL have been
+
+00:13:56.920 --> 00:13:59.230
+written by non-experts or even perhaps
+
+00:13:59.240 --> 00:14:00.870
+by students
+
+00:14:00.880 --> 00:14:03.390
+and often won't synthesize properly for
+
+00:14:03.400 --> 00:14:05.790
+an FPGA or are poorly designed with a
+
+00:14:05.800 --> 00:14:08.310
+bad timing characteristics. So just to
+
+00:14:08.320 --> 00:14:10.110
+be aware of that.
+
+00:14:10.120 --> 00:14:12.830
+Anyway that's it for this video.
+
+00:14:12.840 --> 00:14:14.870
+These videos are supported by Ardenoak Consulting
+
+00:14:14.880 --> 00:14:17.510
+Limited a UK based management
+
+00:14:17.520 --> 00:14:19.910
+training and business coaching firm.
+
+00:14:19.920 --> 00:14:21.550
+It provides specialist communication and
+
+00:14:21.560 --> 00:14:22.710
+management skills training for the
+
+00:14:22.720 --> 00:14:26.840
+manufacturing and engineering sectors.
+

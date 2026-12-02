@@ -1,0 +1,730 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:04.600 --> 00:00:06.510
+So, in this video, I just want to say a
+
+00:00:06.520 --> 00:00:09.630
+little bit on the use of generative AI
+
+00:00:09.640 --> 00:00:10.830
+while you're studying, particularly
+
+00:00:10.840 --> 00:00:12.870
+while you're studying for this course on
+
+00:00:12.880 --> 00:00:14.510
+an introduction to digital design using
+
+00:00:14.520 --> 00:00:16.190
+VHDL.
+
+00:00:16.200 --> 00:00:18.350
+So, clearly AI is out there. It's widely
+
+00:00:18.360 --> 00:00:21.030
+used. The marketing says generative AI
+
+00:00:21.040 --> 00:00:22.990
+assists in coding by automating
+
+00:00:23.000 --> 00:00:25.070
+repetitive tasks, generating code
+
+00:00:25.080 --> 00:00:26.590
+snippets from natural language prompts,
+
+00:00:26.600 --> 00:00:28.470
+debugging, refactoring, and improving
+
+00:00:28.480 --> 00:00:30.950
+code quality and security. Certainly, it
+
+00:00:30.960 --> 00:00:34.150
+can do all of those things.
+
+00:00:34.160 --> 00:00:35.790
+The reality, and I'm going to use quotes
+
+00:00:35.800 --> 00:00:38.870
+from Linus Torvalds, or as he calls it
+
+00:00:38.880 --> 00:00:40.590
+autocorrect on steroids, I think that's
+
+00:00:40.600 --> 00:00:42.750
+a good description, too.
+
+00:00:42.760 --> 00:00:44.910
+Often wrong, always entertaining. So,
+
+00:00:44.920 --> 00:00:46.430
+the problem is
+
+00:00:46.440 --> 00:00:48.310
+it doesn't always give the right answer.
+
+00:00:48.320 --> 00:00:49.710
+And you as an engineer are fully
+
+00:00:49.720 --> 00:00:51.790
+responsible for the design.
+
+00:00:51.800 --> 00:00:53.790
+So, you need enough knowledge to know if
+
+00:00:53.800 --> 00:00:56.830
+what the AI is producing is good, is
+
+00:00:56.840 --> 00:00:59.310
+first of all correct, and also whether
+
+00:00:59.320 --> 00:01:02.190
+it's actually a good design.
+
+00:01:02.200 --> 00:01:04.350
+So, in order to use generative AI in
+
+00:01:04.360 --> 00:01:05.990
+your coding, or in this case in hardware
+
+00:01:06.000 --> 00:01:08.430
+design, you need to know
+
+00:01:08.440 --> 00:01:10.910
+what is correct or good.
+
+00:01:10.920 --> 00:01:12.990
+And you'll only learn that by practicing
+
+00:01:13.000 --> 00:01:15.430
+and doing it by yourself.
+
+00:01:15.440 --> 00:01:17.110
+Okay?
+
+00:01:17.120 --> 00:01:18.910
+So, and and the other thing to bear in
+
+00:01:18.920 --> 00:01:21.630
+mind with the use is it is cheaper to
+
+00:01:21.640 --> 00:01:24.390
+get it right without AI,
+
+00:01:24.400 --> 00:01:27.150
+write yourself, than to use use AI to
+
+00:01:27.160 --> 00:01:29.150
+generate loads of code and then go back
+
+00:01:29.160 --> 00:01:30.990
+and have to fix it later. So, it's
+
+00:01:31.000 --> 00:01:33.190
+always easier to correct problems, to
+
+00:01:33.200 --> 00:01:35.550
+debug, as close as possible to the
+
+00:01:35.560 --> 00:01:37.030
+source of the problem. That's that's
+
+00:01:37.040 --> 00:01:38.590
+just a general principle, and certainly
+
+00:01:38.600 --> 00:01:40.150
+my experience.
+
+00:01:40.160 --> 00:01:42.830
+So, it's much better to get it right,
+
+00:01:42.840 --> 00:01:45.350
+without, you know, as as soon and test
+
+00:01:45.360 --> 00:01:46.190
+it
+
+00:01:46.200 --> 00:01:48.670
+as close as possible to the unit that
+
+00:01:48.680 --> 00:01:51.230
+you're that that you're interested in.
+
+00:01:51.240 --> 00:01:53.190
+So, just to say a few uses of generative
+
+00:01:53.200 --> 00:01:55.270
+AI in assignments in general, this is
+
+00:01:55.280 --> 00:01:56.990
+more of those of you who might be doing
+
+00:01:57.000 --> 00:01:58.990
+assignments for the university. Uh the
+
+00:01:59.000 --> 00:02:00.790
+first thing I should say is GitHub
+
+00:02:00.800 --> 00:02:03.469
+Copilot AI is embedded in VS Code, which
+
+00:02:03.479 --> 00:02:04.870
+we're using in this.
+
+00:02:04.880 --> 00:02:06.350
+So, be The first thing I'm going to say
+
+00:02:06.360 --> 00:02:07.990
+if you're doing this for if you're doing
+
+00:02:08.000 --> 00:02:09.870
+your any design work for any university,
+
+00:02:09.880 --> 00:02:11.870
+be aware and follow the particular
+
+00:02:11.880 --> 00:02:13.310
+university's policies and rules. They'll
+
+00:02:13.320 --> 00:02:15.310
+certainly have some. If they say you're
+
+00:02:15.320 --> 00:02:16.870
+not allowed to use it, then don't use
+
+00:02:16.880 --> 00:02:18.390
+it.
+
+00:02:18.400 --> 00:02:19.470
+Um
+
+00:02:19.480 --> 00:02:21.150
+that if you are going to use it in your
+
+00:02:21.160 --> 00:02:23.949
+design, you must at the end you must be
+
+00:02:23.959 --> 00:02:25.590
+able to answer questions about your
+
+00:02:25.600 --> 00:02:27.070
+submitted work. And if there's an oral
+
+00:02:27.080 --> 00:02:28.590
+examination, they might give you an oral
+
+00:02:28.600 --> 00:02:29.990
+examination. I certainly use oral
+
+00:02:30.000 --> 00:02:31.990
+examinations. If you can't answer a
+
+00:02:32.000 --> 00:02:33.590
+question in your own work, that's
+
+00:02:33.600 --> 00:02:35.350
+probably going to be a problem and
+
+00:02:35.360 --> 00:02:37.390
+affect your mark.
+
+00:02:37.400 --> 00:02:39.750
+Um if you do use an AI tool to help
+
+00:02:39.760 --> 00:02:42.830
+generate code, um you must indicate this
+
+00:02:42.840 --> 00:02:45.150
+in in any submitted work and explain how
+
+00:02:45.160 --> 00:02:47.750
+you've modified or adapted the code
+
+00:02:47.760 --> 00:02:49.550
+to make it your own work. So, what
+
+00:02:49.560 --> 00:02:51.910
+changes you've made.
+
+00:02:51.920 --> 00:02:54.070
+And just to say again in a university
+
+00:02:54.080 --> 00:02:56.870
+context or in a assessed context,
+
+00:02:56.880 --> 00:02:58.510
+failure to do so would be considered
+
+00:02:58.520 --> 00:03:00.910
+academic misconduct and could have quite
+
+00:03:00.920 --> 00:03:03.470
+dire consequences.
+
+00:03:03.480 --> 00:03:06.070
+So, in terms of GitHub Copilot
+
+00:03:06.080 --> 00:03:07.910
+integration, I am going to suggest that
+
+00:03:07.920 --> 00:03:10.710
+we can use AI, but not to do the design
+
+00:03:10.720 --> 00:03:12.030
+for you.
+
+00:03:12.040 --> 00:03:14.190
+So, what I have done is I have given you
+
+00:03:14.200 --> 00:03:17.550
+a prompt. I have embedded in the set of
+
+00:03:17.560 --> 00:03:19.390
+exercises that you download a
+
+00:03:19.400 --> 00:03:21.270
+description of good practice in terms of
+
+00:03:21.280 --> 00:03:22.550
+the design of
+
+00:03:22.560 --> 00:03:24.190
+VHDL. So, that's in the repository that
+
+00:03:24.200 --> 00:03:25.870
+you download to use.
+
+00:03:25.880 --> 00:03:29.030
+I've also provided a code reviewer
+
+00:03:29.040 --> 00:03:30.430
+chat mode or agent I think they call
+
+00:03:30.440 --> 00:03:31.790
+them agents now
+
+00:03:31.800 --> 00:03:33.870
+provided and you and you can use that to
+
+00:03:33.880 --> 00:03:35.949
+provide feedback. And that's the key
+
+00:03:35.959 --> 00:03:38.590
+thing here. The idea is, and this is my
+
+00:03:38.600 --> 00:03:40.110
+recommended workflow when you're doing
+
+00:03:40.120 --> 00:03:41.750
+the exercises,
+
+00:03:41.760 --> 00:03:44.350
+turn off auto complete or auto correct.
+
+00:03:44.360 --> 00:03:45.750
+The reason is that that will give you
+
+00:03:45.760 --> 00:03:48.270
+suggested things and actually they will
+
+00:03:48.280 --> 00:03:50.710
+distract you and slow you down.
+
+00:03:50.720 --> 00:03:52.190
+Because I'm experienced, they actually
+
+00:03:52.200 --> 00:03:54.950
+can be quite useful and save me typing
+
+00:03:54.960 --> 00:03:56.350
+because I know if they're right or wrong
+
+00:03:56.360 --> 00:03:58.470
+and I can immediately, you know, either
+
+00:03:58.480 --> 00:04:00.190
+accept it or not. For you For if you
+
+00:04:00.200 --> 00:04:02.430
+start out, you you will find it that it
+
+00:04:02.440 --> 00:04:03.950
+will slow you down.
+
+00:04:03.960 --> 00:04:04.870
+So,
+
+00:04:04.880 --> 00:04:07.110
+turn off auto correct. Don't use it
+
+00:04:07.120 --> 00:04:09.470
+while you're learning.
+
+00:04:09.480 --> 00:04:12.190
+Um create your own working solution uh
+
+00:04:12.200 --> 00:04:13.949
+based on on, you know, the information
+
+00:04:13.959 --> 00:04:16.509
+I've given you without AI at all. So,
+
+00:04:16.519 --> 00:04:17.750
+we'll turn off, as I said, turn off the
+
+00:04:17.760 --> 00:04:19.110
+auto correct.
+
+00:04:19.120 --> 00:04:21.190
+I've provided test benches or in one
+
+00:04:21.200 --> 00:04:23.190
+case you have to write the test bench.
+
+00:04:23.200 --> 00:04:25.110
+So, you can you can run a simulation
+
+00:04:25.120 --> 00:04:26.710
+with a test bench that will test your
+
+00:04:26.720 --> 00:04:27.909
+design
+
+00:04:27.919 --> 00:04:29.950
+and that will tell you if it's hopefully
+
+00:04:29.960 --> 00:04:31.150
+Well, it will tell you if it's not
+
+00:04:31.160 --> 00:04:32.750
+working correctly.
+
+00:04:32.760 --> 00:04:34.310
+Test benches don't guarantee that the
+
+00:04:34.320 --> 00:04:36.190
+design is correct, but if you fail a
+
+00:04:36.200 --> 00:04:38.030
+test bench, that does guarantee it's not
+
+00:04:38.040 --> 00:04:40.110
+correct. So, run the test bench.
+
+00:04:40.120 --> 00:04:42.110
+And once you're satisfied that it passes
+
+00:04:42.120 --> 00:04:44.150
+the test bench and it's working
+
+00:04:44.160 --> 00:04:46.870
+correctly, you can then go to the chat
+
+00:04:46.880 --> 00:04:49.270
+reviewer chat mode and just ask it to
+
+00:04:49.280 --> 00:04:52.310
+review the file to get feedback.
+
+00:04:52.320 --> 00:04:54.310
+Be aware, it might give you suggestions
+
+00:04:54.320 --> 00:04:56.270
+that are wrong. It is often wrong, as
+
+00:04:56.280 --> 00:04:57.470
+I've said.
+
+00:04:57.480 --> 00:04:59.590
+Um and then you can use that feedback to
+
+00:04:59.600 --> 00:05:01.830
+perhaps enhance your design or improve
+
+00:05:01.840 --> 00:05:03.350
+it. Um
+
+00:05:03.360 --> 00:05:05.510
+So, I will uh
+
+00:05:05.520 --> 00:05:08.070
+now show you how to turn off auto
+
+00:05:08.080 --> 00:05:10.190
+correct and how to use that chat mode in
+
+00:05:10.200 --> 00:05:12.270
+VS Code.
+
+00:05:12.280 --> 00:05:14.470
+So, now I just want to show you how you
+
+00:05:14.480 --> 00:05:16.630
+can set up and configure Visual Studio
+
+00:05:16.640 --> 00:05:21.990
+Code to help you in learning your VHDL.
+
+00:05:22.000 --> 00:05:24.430
+So, here I have VS Code open and you can
+
+00:05:24.440 --> 00:05:26.630
+see I've got the Explorer open and I'm
+
+00:05:26.640 --> 00:05:28.350
+working in the directory where I've
+
+00:05:28.360 --> 00:05:30.750
+downloaded uh the template that I
+
+00:05:30.760 --> 00:05:34.390
+provide for the practical exercises.
+
+00:05:34.400 --> 00:05:37.310
+Um at the moment, there is uh the So,
+
+00:05:37.320 --> 00:05:38.950
+the first thing what you need to do is
+
+00:05:38.960 --> 00:05:42.310
+if we click on this icon down here, uh
+
+00:05:42.320 --> 00:05:44.310
+we can change the settings
+
+00:05:44.320 --> 00:05:47.670
+for uh Copilot. And the first thing I
+
+00:05:47.680 --> 00:05:50.030
+I've I've suggested that you turn off
+
+00:05:50.040 --> 00:05:52.750
+these text suggestions. So, inline
+
+00:05:52.760 --> 00:05:54.950
+suggestions are disabled.
+
+00:05:54.960 --> 00:05:57.070
+Um, and the reason for that is I think
+
+00:05:57.080 --> 00:05:58.710
+they will distract and slow you down
+
+00:05:58.720 --> 00:06:00.030
+while you're learning.
+
+00:06:00.040 --> 00:06:02.830
+Um, this is I guess what Torvalds
+
+00:06:02.840 --> 00:06:03.790
+um,
+
+00:06:03.800 --> 00:06:06.030
+auto correct on steroids. But you need
+
+00:06:06.040 --> 00:06:07.470
+to know if what they're producing is
+
+00:06:07.480 --> 00:06:09.150
+right or wrong.
+
+00:06:09.160 --> 00:06:11.470
+So, turn that off to start with.
+
+00:06:11.480 --> 00:06:15.190
+So, and then do your design, test it.
+
+00:06:15.200 --> 00:06:17.030
+And then, if you want to get feedback on
+
+00:06:17.040 --> 00:06:20.270
+it, we can use the chat mode.
+
+00:06:20.280 --> 00:06:22.670
+So, we need to open the chat window if
+
+00:06:22.680 --> 00:06:25.070
+it's not already open. It's control alt
+
+00:06:25.080 --> 00:06:27.150
+I is the shortcut. So, I've now got a
+
+00:06:27.160 --> 00:06:29.510
+chat window open here. And we need to
+
+00:06:29.520 --> 00:06:32.030
+select the file that we want feedback
+
+00:06:32.040 --> 00:06:34.030
+on. I'm going to use clock prescaler
+
+00:06:34.040 --> 00:06:35.870
+test bench. So, if we look in this
+
+00:06:35.880 --> 00:06:37.550
+bottom bit here where you type what you
+
+00:06:37.560 --> 00:06:39.230
+want, you can see it's got the context
+
+00:06:39.240 --> 00:06:41.270
+of clock prescaler test bench. That's
+
+00:06:41.280 --> 00:06:43.830
+the file. Now, we need to select the
+
+00:06:43.840 --> 00:06:45.950
+agent. I've provided a code reviewer
+
+00:06:45.960 --> 00:06:47.150
+agent
+
+00:06:47.160 --> 00:06:48.430
+in your in the directory. So, you need
+
+00:06:48.440 --> 00:06:50.350
+to select code reviewer agent. And then
+
+00:06:50.360 --> 00:06:51.470
+you simply
+
+00:06:51.480 --> 00:06:54.190
+type review this
+
+00:06:54.200 --> 00:06:56.510
+file. That's it.
+
+00:06:56.520 --> 00:06:58.150
+And let it do its thing. While it's
+
+00:06:58.160 --> 00:07:00.390
+doing that, I just want to explain how
+
+00:07:00.400 --> 00:07:02.510
+the how this is working.
+
+00:07:02.520 --> 00:07:05.110
+If we look in the directory I've given
+
+00:07:05.120 --> 00:07:06.750
+you under the hidden directory
+
+00:07:06.760 --> 00:07:09.710
+.github, there is there are two files.
+
+00:07:09.720 --> 00:07:11.670
+There is first this one called
+
+00:07:11.680 --> 00:07:13.110
+copilot-instructions.
+
+00:07:13.120 --> 00:07:15.630
+And this, if I just minimize this window
+
+00:07:15.640 --> 00:07:16.710
+for a minute,
+
+00:07:16.720 --> 00:07:19.550
+this actually has the basic the
+
+00:07:19.560 --> 00:07:21.230
+conventions, industry standard
+
+00:07:21.240 --> 00:07:23.270
+conventions. These come from white
+
+00:07:23.280 --> 00:07:25.430
+papers from industry from AMD. I've
+
+00:07:25.440 --> 00:07:27.790
+summarized these, what what we should be
+
+00:07:27.800 --> 00:07:29.590
+doing in our code. So, that's the first
+
+00:07:29.600 --> 00:07:31.870
+thing that applies all the time. Then
+
+00:07:31.880 --> 00:07:33.510
+under the agent subdirectory, I've
+
+00:07:33.520 --> 00:07:35.909
+provided this code reviewer agent, and
+
+00:07:35.919 --> 00:07:39.790
+that is what goes through and provides
+
+00:07:39.800 --> 00:07:41.670
+the feedback to you.
+
+00:07:41.680 --> 00:07:44.030
+So, if we now just open and see how we
+
+00:07:44.040 --> 00:07:45.870
+get it get on here, you can see it's
+
+00:07:45.880 --> 00:07:48.390
+provided a very long list of feedback.
+
+00:07:48.400 --> 00:07:50.350
+Uh it starts with strengths, some
+
+00:07:50.360 --> 00:07:52.750
+issues, and inconsistencies it thinks in
+
+00:07:52.760 --> 00:07:55.030
+my my test bench, and some other
+
+00:07:55.040 --> 00:07:56.630
+suggestions,
+
+00:07:56.640 --> 00:07:58.590
+um corrections for naming conventions
+
+00:07:58.600 --> 00:08:00.470
+and things like that. So, my suggestion
+
+00:08:00.480 --> 00:08:02.870
+is you you make use of this feedback to
+
+00:08:02.880 --> 00:08:05.590
+improve your code after you've completed
+
+00:08:05.600 --> 00:08:07.990
+it, um and have done some tests to make
+
+00:08:08.000 --> 00:08:09.830
+sure it's functionally correct. Bear in
+
+00:08:09.840 --> 00:08:11.710
+mind, it may give you suggestions in
+
+00:08:11.720 --> 00:08:13.630
+this feedback which are incorrect as
+
+00:08:13.640 --> 00:08:15.310
+well.
+
+00:08:15.320 --> 00:08:17.350
+These videos are supported by
+
+00:08:17.360 --> 00:08:19.590
+Ardenoak Consulting Limited, a UK-based
+
+00:08:19.600 --> 00:08:20.750
+management training and business
+
+00:08:20.760 --> 00:08:22.390
+coaching firm.
+
+00:08:22.400 --> 00:08:23.990
+It provides specialist communication and
+
+00:08:24.000 --> 00:08:25.150
+management skills training for the
+
+00:08:25.160 --> 00:08:29.280
+manufacturing and engineering sectors.
+

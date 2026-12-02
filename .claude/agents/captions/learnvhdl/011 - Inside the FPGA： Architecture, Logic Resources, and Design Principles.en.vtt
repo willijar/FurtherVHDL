@@ -1,0 +1,1051 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:02.080 --> 00:00:04.550
+So in this video I want to go through
+
+00:00:04.560 --> 00:00:06.710
+the basic architecture of the field
+
+00:00:06.720 --> 00:00:08.150
+programmable gate arrays that we're
+
+00:00:08.160 --> 00:00:11.669
+using uh for the uh practical exercises
+
+00:00:11.679 --> 00:00:13.270
+associated with this course. But before
+
+00:00:13.280 --> 00:00:14.629
+I do that I just want to go through
+
+00:00:14.639 --> 00:00:16.710
+different the evolution of programmable
+
+00:00:16.720 --> 00:00:18.230
+logic devices and how we've ended up
+
+00:00:18.240 --> 00:00:19.670
+down at the field programmable gate
+
+00:00:19.680 --> 00:00:22.630
+array. So the first kind of programmable
+
+00:00:22.640 --> 00:00:24.790
+logic device is simply a ROM readonly
+
+00:00:24.800 --> 00:00:26.710
+memory and that can be used to implement
+
+00:00:26.720 --> 00:00:29.830
+arbitrary combinational logic.
+
+00:00:29.840 --> 00:00:31.589
+Uh the next is a programmable logic
+
+00:00:31.599 --> 00:00:33.510
+array and this is this is really a made
+
+00:00:33.520 --> 00:00:35.910
+up of AND and OR gates. I'll explain how that
+
+00:00:35.920 --> 00:00:37.350
+works in a minute but that can be used
+
+00:00:37.360 --> 00:00:39.110
+to implement combinational logic
+
+00:00:39.120 --> 00:00:42.470
+functions as well. Uh slightly more
+
+00:00:42.480 --> 00:00:43.830
+flexible than that is what's called
+
+00:00:43.840 --> 00:00:45.350
+programmable array logic. I'm not going
+
+00:00:45.360 --> 00:00:46.630
+to go through the differences but
+
+00:00:46.640 --> 00:00:48.069
+basically these these are these are
+
+00:00:48.079 --> 00:00:50.709
+readonly devices uh and are a bit more
+
+00:00:50.719 --> 00:00:52.709
+flexible again can implement arbitrary
+
+00:00:52.719 --> 00:00:56.630
+combinational logic generic array logics
+
+00:00:56.640 --> 00:00:58.389
+similar idea except that these are
+
+00:00:58.399 --> 00:01:01.510
+electrically electrically erasable. So
+
+00:01:01.520 --> 00:01:03.349
+these are devices that they hold their
+
+00:01:03.359 --> 00:01:06.070
+design they hold their their their logic
+
+00:01:06.080 --> 00:01:08.310
+um even if the power is turned off but
+
+00:01:08.320 --> 00:01:10.550
+you can send a special signal and erase
+
+00:01:10.560 --> 00:01:13.750
+them and reprogram them if you want.
+
+00:01:13.760 --> 00:01:16.950
+Then we have CPLDs complex programmable
+
+00:01:16.960 --> 00:01:18.789
+logic devices. These we're adding more
+
+00:01:18.799 --> 00:01:20.710
+and more complexity. These have seas of
+
+00:01:20.720 --> 00:01:22.310
+gates and can produce sum of product
+
+00:01:22.320 --> 00:01:24.789
+expressions. These are typ these are non
+
+00:01:24.799 --> 00:01:27.590
+non uh volatile. So these these don't
+
+00:01:27.600 --> 00:01:29.990
+lose their design uh on power down and
+
+00:01:30.000 --> 00:01:32.550
+can be used as boot loaders. Finally we
+
+00:01:32.560 --> 00:01:34.630
+come to field programmable gate arrays
+
+00:01:34.640 --> 00:01:36.069
+and these use lookup tables and
+
+00:01:36.079 --> 00:01:37.429
+flip-flops and these are what we're
+
+00:01:37.439 --> 00:01:40.310
+going to mainly talk about. Uh they need
+
+00:01:40.320 --> 00:01:42.550
+to be configured on power up. They don't
+
+00:01:42.560 --> 00:01:44.950
+they basically use volatile memory RAM
+
+00:01:44.960 --> 00:01:47.830
+to hold their design. So obviously if
+
+00:01:47.840 --> 00:01:49.510
+you turn the power off the design's gone
+
+00:01:49.520 --> 00:01:51.190
+so they need to be reconfigured and
+
+00:01:51.200 --> 00:01:53.350
+power up. They're not suitable as as a
+
+00:01:53.360 --> 00:01:55.429
+immediately as a boot device. They
+
+00:01:55.439 --> 00:01:57.830
+support much more complex designs um
+
+00:01:57.840 --> 00:02:00.469
+than a CPLD and they're often available
+
+00:02:00.479 --> 00:02:04.310
+with a CPU on the same device to for a
+
+00:02:04.320 --> 00:02:06.709
+system on a chip kind of approach which
+
+00:02:06.719 --> 00:02:08.150
+can then be used for very you know
+
+00:02:08.160 --> 00:02:10.630
+high-speed transceivers, DSPs and so on.
+
+00:02:10.640 --> 00:02:12.229
+just a little bit about programmable
+
+00:02:12.239 --> 00:02:14.070
+logic arrays and and in general how
+
+00:02:14.080 --> 00:02:16.630
+how these might work. The idea is we
+
+00:02:16.640 --> 00:02:20.470
+have um inputs on on the left here. We
+
+00:02:20.480 --> 00:02:22.630
+have a matrix and we can blow fuses to
+
+00:02:22.640 --> 00:02:25.750
+connect the inputs to our in this what's
+
+00:02:25.760 --> 00:02:27.510
+called the AND plane to our AND gates.
+
+00:02:27.520 --> 00:02:29.030
+So we have a set of AND gates with it
+
+00:02:29.040 --> 00:02:31.030
+with the inputs and we can con we can
+
+00:02:31.040 --> 00:02:33.589
+basically blow fuses that will will
+
+00:02:33.599 --> 00:02:36.630
+connect the inputs to various and gates.
+
+00:02:36.640 --> 00:02:38.470
+The outputs of the AND gates go to this
+
+00:02:38.480 --> 00:02:40.710
+OR plane and again we can blow fuses to
+
+00:02:40.720 --> 00:02:43.509
+connect these in the matrix to outputs
+
+00:02:43.519 --> 00:02:45.270
+and so therefore we can implement any
+
+00:02:45.280 --> 00:02:48.550
+sum of products form of a logic function
+
+00:02:48.560 --> 00:02:50.630
+that's the basic principle behind these
+
+00:02:50.640 --> 00:02:54.150
+programmable devices in general
+
+00:02:54.160 --> 00:02:56.550
+an FPGA architecture I've got a picture
+
+00:02:56.560 --> 00:02:58.550
+here of the Artix-7 much more complex
+
+00:02:58.560 --> 00:03:00.309
+it has lots of different types of things
+
+00:03:00.319 --> 00:03:02.949
+on it that you can use the most common
+
+00:03:02.959 --> 00:03:04.309
+thing and that we're going to talk about
+
+00:03:04.319 --> 00:03:07.110
+in more detail is the logic block the
+
+00:03:07.120 --> 00:03:09.030
+CLBs. So you can see there are lots of
+
+00:03:09.040 --> 00:03:10.550
+those and these are the main unit that
+
+00:03:10.560 --> 00:03:12.229
+we use and we think about when we're
+
+00:03:12.239 --> 00:03:15.190
+using our design. Uh there is some block
+
+00:03:15.200 --> 00:03:17.430
+RAM available as well. So if you need
+
+00:03:17.440 --> 00:03:19.190
+storage there's a bit there's block RAM
+
+00:03:19.200 --> 00:03:21.110
+distributed throughout the device. There
+
+00:03:21.120 --> 00:03:23.430
+is there is specialist IO interfaces
+
+00:03:23.440 --> 00:03:24.550
+particularly if you're dealing with
+
+00:03:24.560 --> 00:03:27.750
+asynchronous inputs. Um uh you may need
+
+00:03:27.760 --> 00:03:30.550
+to worry about timing. Um there is a
+
+00:03:30.560 --> 00:03:32.470
+clock management tiles. There are clock
+
+00:03:32.480 --> 00:03:34.550
+management tiles. So one of the things
+
+00:03:34.560 --> 00:03:36.070
+you need to do with these circuits is
+
+00:03:36.080 --> 00:03:37.830
+you need a distributed clock signals
+
+00:03:37.840 --> 00:03:39.110
+throughout them. And so there are
+
+00:03:39.120 --> 00:03:41.670
+specialist tiles for that. There is a
+
+00:03:41.680 --> 00:03:45.430
+specialist logic for FIFO um uh logic
+
+00:03:45.440 --> 00:03:47.030
+where you're implementing first in first
+
+00:03:47.040 --> 00:03:49.589
+out. Uh that makes use of the RAM but it
+
+00:03:49.599 --> 00:03:51.350
+has specialist logic to manage that
+
+00:03:51.360 --> 00:03:54.309
+using the RAM. Uh there are buffers
+
+00:03:54.319 --> 00:03:56.949
+internally for timing uh and things like
+
+00:03:56.959 --> 00:03:58.869
+that and also for distributing signals
+
+00:03:58.879 --> 00:04:01.110
+if needed. There are also specialist
+
+00:04:01.120 --> 00:04:03.270
+buffers for input and output. uh as I
+
+00:04:03.280 --> 00:04:05.429
+said particularly you can force these to
+
+00:04:05.439 --> 00:04:06.949
+be used if you've got asynchronous
+
+00:04:06.959 --> 00:04:08.550
+inputs and you need to worry a bit about
+
+00:04:08.560 --> 00:04:10.869
+the timing and metastability
+
+00:04:10.879 --> 00:04:12.470
+and then there are management tiles that
+
+00:04:12.480 --> 00:04:14.390
+manage the whole thing oh I should say
+
+00:04:14.400 --> 00:04:16.229
+there are also DSPs, digital signal
+
+00:04:16.239 --> 00:04:19.110
+processing devices so these are used uh
+
+00:04:19.120 --> 00:04:23.030
+spread throughout the the the uh uh chip
+
+00:04:23.040 --> 00:04:25.270
+um and these can be used effectively to
+
+00:04:25.280 --> 00:04:26.950
+because so many tasks use multiply
+
+00:04:26.960 --> 00:04:29.270
+accumulate and these do from what I
+
+00:04:29.280 --> 00:04:31.270
+remember it's 48 bit uh multiply
+
+00:04:31.280 --> 00:04:32.950
+accumulates and there's Those are
+
+00:04:32.960 --> 00:04:35.110
+distributed throughout as well. So
+
+00:04:35.120 --> 00:04:37.110
+configurable logic block is the main
+
+00:04:37.120 --> 00:04:38.550
+unit. It's actually made up of two
+
+00:04:38.560 --> 00:04:41.270
+slices connected to the switch matrix.
+
+00:04:41.280 --> 00:04:43.510
+Um typically with a carry in carry out,
+
+00:04:43.520 --> 00:04:46.390
+they chain together. This is what one
+
+00:04:46.400 --> 00:04:49.510
+slice looks like. Uh I should say so the
+
+00:04:49.520 --> 00:04:51.189
+switch matrix switches various signals
+
+00:04:51.199 --> 00:04:53.350
+into these um and distributes them
+
+00:04:53.360 --> 00:04:54.950
+between the different devices. And so
+
+00:04:54.960 --> 00:04:57.749
+you can configure how they're connected.
+
+00:04:57.759 --> 00:05:00.150
+So a slice uh looks quite complex. This
+
+00:05:00.160 --> 00:05:01.830
+is a single slice. We've got four
+
+00:05:01.840 --> 00:05:03.350
+different components. It's got a look
+
+00:05:03.360 --> 00:05:05.270
+lookup tables that can be used to
+
+00:05:05.280 --> 00:05:07.590
+implement each lookup table basically
+
+00:05:07.600 --> 00:05:09.990
+has can do any six input Boolean
+
+00:05:10.000 --> 00:05:11.909
+function but you can use them in other
+
+00:05:11.919 --> 00:05:13.670
+ways. You can do do two arbitrary
+
+00:05:13.680 --> 00:05:16.950
+defined five input functions as long as
+
+00:05:16.960 --> 00:05:20.310
+they um have a common inputs. Uh you can
+
+00:05:20.320 --> 00:05:23.270
+do other combinations of Boolean Boolean
+
+00:05:23.280 --> 00:05:25.270
+inputs. So these are used to imple
+
+00:05:25.280 --> 00:05:27.909
+implement combinational logic. There are
+
+00:05:27.919 --> 00:05:30.469
+eight flip-flops. So we have two two
+
+00:05:30.479 --> 00:05:32.550
+rows here of eight flip-flops in a
+
+00:05:32.560 --> 00:05:35.110
+slice. Uh very and there's lots of
+
+00:05:35.120 --> 00:05:37.830
+flip-flops. Uh we have this carry logic
+
+00:05:37.840 --> 00:05:39.510
+and this is used so that we can do
+
+00:05:39.520 --> 00:05:41.350
+arithmetic
+
+00:05:41.360 --> 00:05:44.550
+um and have special logic for moving the
+
+00:05:44.560 --> 00:05:46.550
+carry signal along. And finally there
+
+00:05:46.560 --> 00:05:48.790
+are these wide multiplexers that allow
+
+00:05:48.800 --> 00:05:51.110
+you to select the signals um and and
+
+00:05:51.120 --> 00:05:52.790
+move them either from one one row of
+
+00:05:52.800 --> 00:05:54.710
+flip-flops to another or to the outputs
+
+00:05:54.720 --> 00:05:56.870
+to the next block and so on. So those
+
+00:05:56.880 --> 00:05:58.710
+are the basic units and these can all be
+
+00:05:58.720 --> 00:06:01.590
+or configured by the management um of
+
+00:06:01.600 --> 00:06:04.150
+the device. There are this is one type
+
+00:06:04.160 --> 00:06:06.070
+of slice. There are uh this is the most
+
+00:06:06.080 --> 00:06:07.830
+common type. There are other slices that
+
+00:06:07.840 --> 00:06:09.749
+are used for to implement distributed
+
+00:06:09.759 --> 00:06:12.309
+RAM and other ones which have 32-bit
+
+00:06:12.319 --> 00:06:14.070
+registers.
+
+00:06:14.080 --> 00:06:15.590
+This is the particular board we're
+
+00:06:15.600 --> 00:06:17.990
+using. This Digilent Basys 3 FPGA
+
+00:06:18.000 --> 00:06:21.830
+board. It has this device number here.
+
+00:06:21.840 --> 00:06:24.070
+It's a very one of the very basic uh
+
+00:06:24.080 --> 00:06:27.990
+FPGAs. It still has 33,280 logic gates.
+
+00:06:28.000 --> 00:06:32.309
+Um, in total across 5,200 slices and
+
+00:06:32.319 --> 00:06:34.230
+each slice, as I said, has these four
+
+00:06:34.240 --> 00:06:36.230
+six input lookup tables and eight
+
+00:06:36.240 --> 00:06:37.830
+flip-flops as I've shown already. That's
+
+00:06:37.840 --> 00:06:40.710
+SLICEM. It has a small amount of RAM,
+
+00:06:40.720 --> 00:06:43.909
+um, 1,800 kil kilobits of fast block
+
+00:06:43.919 --> 00:06:46.950
+RAM, and it has quite a few DSP slices.
+
+00:06:46.960 --> 00:06:48.550
+So, those would be used if you're doing,
+
+00:06:48.560 --> 00:06:49.670
+for example, if you're trying to do a
+
+00:06:49.680 --> 00:06:52.150
+multiply, an integer multiply.
+
+00:06:52.160 --> 00:06:54.469
+Um it has five clock management tiles uh
+
+00:06:54.479 --> 00:06:56.230
+each with a phase lock loop. So these
+
+00:06:56.240 --> 00:06:58.309
+are used effectively to enable you to
+
+00:06:58.319 --> 00:07:00.230
+control and manage different clocks if
+
+00:07:00.240 --> 00:07:02.550
+you need them in your circuit. The base
+
+00:07:02.560 --> 00:07:04.629
+clock uh in fact the only clock we're
+
+00:07:04.639 --> 00:07:06.870
+going to be using is the uh board clock
+
+00:07:06.880 --> 00:07:09.909
+which is 100 megahertz on this board. So
+
+00:07:09.919 --> 00:07:13.589
+the input clocks 100 MHz. You can use uh
+
+00:07:13.599 --> 00:07:14.950
+the one or more of these clock
+
+00:07:14.960 --> 00:07:17.029
+management tiles to derive so sorry to
+
+00:07:17.039 --> 00:07:19.510
+generate extra clocks if you need them
+
+00:07:19.520 --> 00:07:22.150
+uh up to 450 megahertz which is the
+
+00:07:22.160 --> 00:07:24.390
+maximum clock rate at which this uh chip
+
+00:07:24.400 --> 00:07:27.350
+can work at. Now this might quite might
+
+00:07:27.360 --> 00:07:28.710
+seem quite slow compared to a
+
+00:07:28.720 --> 00:07:31.270
+microprocessor but bear in mind of
+
+00:07:31.280 --> 00:07:33.189
+course an FPGA can do lots of things in
+
+00:07:33.199 --> 00:07:34.710
+parallel. The throughput can be much
+
+00:07:34.720 --> 00:07:37.350
+higher than a microprocessor of the same
+
+00:07:37.360 --> 00:07:39.909
+speed. And finally it has an analog to
+
+00:07:39.919 --> 00:07:42.230
+digital converter as well. So just a
+
+00:07:42.240 --> 00:07:43.830
+little bit about doing combinational
+
+00:07:43.840 --> 00:07:47.430
+logic using RAM. Here is a full binary
+
+00:07:47.440 --> 00:07:50.870
+adder circuit. We've got our two input
+
+00:07:50.880 --> 00:07:53.749
+bits and a carry input bit. The output
+
+00:07:53.759 --> 00:07:55.909
+is a sum and a carry out for moving
+
+00:07:55.919 --> 00:07:58.469
+along. So this circuit has it's just a
+
+00:07:58.479 --> 00:08:00.230
+truth table with three inputs and two
+
+00:08:00.240 --> 00:08:02.070
+outputs. And we have eight cases to
+
+00:08:02.080 --> 00:08:05.510
+consider. We can implement that as two
+
+00:08:05.520 --> 00:08:08.869
+one bit memories. So what we have is
+
+00:08:08.879 --> 00:08:10.710
+three bits of address which are the
+
+00:08:10.720 --> 00:08:13.350
+three inputs and we store in the memory
+
+00:08:13.360 --> 00:08:14.950
+what we need as the output for each
+
+00:08:14.960 --> 00:08:17.110
+column and the output. So by loading
+
+00:08:17.120 --> 00:08:19.430
+appropriate values into RAM in the case
+
+00:08:19.440 --> 00:08:21.990
+of an FPGA into one bit memories in
+
+00:08:22.000 --> 00:08:23.830
+general we can implement any logic
+
+00:08:23.840 --> 00:08:27.430
+function we want. Okay. Um now the
+
+00:08:27.440 --> 00:08:29.670
+configuration of how by the way of these
+
+00:08:29.680 --> 00:08:32.070
+slices and why they've got the
+
+00:08:32.080 --> 00:08:34.070
+particular types of lookup tables the
+
+00:08:34.080 --> 00:08:36.949
+six input lookup tables um and why
+
+00:08:36.959 --> 00:08:39.190
+they've also got eight flip-flops that's
+
+00:08:39.200 --> 00:08:41.029
+a design decision considered considered
+
+00:08:41.039 --> 00:08:42.790
+by the manufacturer based on the most
+
+00:08:42.800 --> 00:08:45.509
+common use cases. Clearly there there
+
+00:08:45.519 --> 00:08:47.430
+might be different architectures for for
+
+00:08:47.440 --> 00:08:49.670
+different applications. Now this
+
+00:08:49.680 --> 00:08:52.630
+architecture does uh so we say dictate a
+
+00:08:52.640 --> 00:08:55.990
+little bit about the design flow. Uh
+
+00:08:56.000 --> 00:08:58.230
+there are some limitations.
+
+00:08:58.240 --> 00:09:00.949
+Uh one of them is that on a single CLB a
+
+00:09:00.959 --> 00:09:03.350
+single logic blocks. Uh you can have
+
+00:09:03.360 --> 00:09:05.269
+either a set or a reset. You can't
+
+00:09:05.279 --> 00:09:07.829
+combine them both on the same block. Uh
+
+00:09:07.839 --> 00:09:10.389
+the flip-flops are very abundant. So we
+
+00:09:10.399 --> 00:09:12.150
+make good use of those to support
+
+00:09:12.160 --> 00:09:13.670
+pipelining and we use the register
+
+00:09:13.680 --> 00:09:15.910
+transfer language approach very you
+
+00:09:15.920 --> 00:09:19.190
+know. uh control inputs are come into
+
+00:09:19.200 --> 00:09:21.269
+these are the clock that we need for the
+
+00:09:21.279 --> 00:09:22.389
+flip- flops. There's a clock and
+
+00:09:22.399 --> 00:09:24.790
+specialist clock enable comes in there's
+
+00:09:24.800 --> 00:09:26.630
+a set and reset and write enable. So
+
+00:09:26.640 --> 00:09:28.070
+these are the control signals that come
+
+00:09:28.080 --> 00:09:29.990
+into the flip-flops. They're shared
+
+00:09:30.000 --> 00:09:33.990
+across a slice. So uh or a CLB and the
+
+00:09:34.000 --> 00:09:35.829
+number should be minimized as in
+
+00:09:35.839 --> 00:09:38.949
+obviously uh if the same if if if you
+
+00:09:38.959 --> 00:09:41.910
+have the same if the flip-flops in one
+
+00:09:41.920 --> 00:09:43.750
+um CLB
+
+00:09:43.760 --> 00:09:45.990
+have to have either a set or a reset and
+
+00:09:46.000 --> 00:09:47.829
+have to have the same type of clock and
+
+00:09:47.839 --> 00:09:49.350
+clock and and the clock enabled. It's
+
+00:09:49.360 --> 00:09:51.990
+all shared. Um they're not separate. Six
+
+00:09:52.000 --> 00:09:54.150
+input lookup table can be used as either
+
+00:09:54.160 --> 00:09:56.710
+a 32-bit or two 16- bit shift registers
+
+00:09:56.720 --> 00:09:59.350
+if you need be. That's a provided you
+
+00:09:59.360 --> 00:10:01.829
+don't use control signals. It can also
+
+00:10:01.839 --> 00:10:04.230
+be used as a 64 by1 memory for small
+
+00:10:04.240 --> 00:10:06.389
+storage. So it's what they call
+
+00:10:06.399 --> 00:10:07.990
+distributed RAM. Sometimes you don't
+
+00:10:08.000 --> 00:10:09.350
+need the block RAM. You only need a
+
+00:10:09.360 --> 00:10:10.870
+small unit of storage and it can use the
+
+00:10:10.880 --> 00:10:13.910
+lookup tables in that way. And there's
+
+00:10:13.920 --> 00:10:16.389
+dedicated carry logic as I mentioned as
+
+00:10:16.399 --> 00:10:17.910
+I shown before which is used to
+
+00:10:17.920 --> 00:10:20.150
+implement arithmetic functions add and
+
+00:10:20.160 --> 00:10:22.150
+subtract and things like that.
+
+00:10:22.160 --> 00:10:23.829
+Comparisons will make use of that as
+
+00:10:23.839 --> 00:10:26.230
+well. So that imposes limitations on the
+
+00:10:26.240 --> 00:10:27.590
+design. The first thing is we've got
+
+00:10:27.600 --> 00:10:29.509
+lots of flip-flops. We use pipelining.
+
+00:10:29.519 --> 00:10:31.829
+We use sequential logic.
+
+00:10:31.839 --> 00:10:34.310
+Um to take advantage of that um control
+
+00:10:34.320 --> 00:10:36.069
+signals are used only as necessary. We
+
+00:10:36.079 --> 00:10:38.470
+minimize the type of them if possible.
+
+00:10:38.480 --> 00:10:40.230
+Um as I said because of the the
+
+00:10:40.240 --> 00:10:43.670
+limitations in the and in the blocks. Uh
+
+00:10:43.680 --> 00:10:46.389
+we avoid using a global reset. So uh
+
+00:10:46.399 --> 00:10:48.069
+obviously you often may want to have
+
+00:10:48.079 --> 00:10:49.829
+resets but the problem with having
+
+00:10:49.839 --> 00:10:51.269
+global signals that are distributed
+
+00:10:51.279 --> 00:10:52.470
+global is they take a lot of the
+
+00:10:52.480 --> 00:10:55.030
+switching matrix up. clocks of course
+
+00:10:55.040 --> 00:10:56.710
+are distributed globally and they have
+
+00:10:56.720 --> 00:11:01.110
+special uh if you want uh special trees
+
+00:11:01.120 --> 00:11:03.030
+in the switching matrix for that purpose
+
+00:11:03.040 --> 00:11:05.670
+to minimize uh the delay the delays
+
+00:11:05.680 --> 00:11:07.829
+across the circuit but global cir global
+
+00:11:07.839 --> 00:11:10.470
+signals in general aren't aren't really
+
+00:11:10.480 --> 00:11:13.990
+um wanted uh and obviously we minim and
+
+00:11:14.000 --> 00:11:15.509
+also the suggestion is to minimize the
+
+00:11:15.519 --> 00:11:18.069
+use of local resets that maximizes the
+
+00:11:18.079 --> 00:11:20.790
+opportunity for for basically for the
+
+00:11:20.800 --> 00:11:22.710
+synthesis tools to make best use of the
+
+00:11:22.720 --> 00:11:23.990
+resources
+
+00:11:24.000 --> 00:11:25.990
+The recommendation is to use active high
+
+00:11:26.000 --> 00:11:27.750
+controls and and certainly you should
+
+00:11:27.760 --> 00:11:30.550
+always be consistent in your designs but
+
+00:11:30.560 --> 00:11:32.310
+uh active high if you don't do that it
+
+00:11:32.320 --> 00:11:33.750
+may have to invert them. It has to add
+
+00:11:33.760 --> 00:11:36.630
+in extra logic potentially avoid having
+
+00:11:36.640 --> 00:11:38.389
+set and reset on the same flip-flop. As
+
+00:11:38.399 --> 00:11:40.949
+I said you actually you can't what what
+
+00:11:40.959 --> 00:11:42.550
+it will do is it will try and synthesize
+
+00:11:42.560 --> 00:11:44.389
+what you've asked it to when we come to
+
+00:11:44.399 --> 00:11:45.910
+actually look at the designs and it will
+
+00:11:45.920 --> 00:11:48.230
+end up with something quite complicated.
+
+00:11:48.240 --> 00:11:50.069
+So when you're doing your design using
+
+00:11:50.079 --> 00:11:52.630
+VHDL, you need to kind of be thinking
+
+00:11:52.640 --> 00:11:54.710
+about a little bit about these things so
+
+00:11:54.720 --> 00:11:55.910
+you don't give a design that the
+
+00:11:55.920 --> 00:11:58.150
+synthesis tools will end up producing
+
+00:11:58.160 --> 00:11:59.843
+something that takes a lot of uh
+
+00:11:59.853 --> 00:12:02.230
+a lot of the blocks or does
+
+00:12:02.240 --> 00:12:03.430
+something quite complicated with
+
+00:12:03.440 --> 00:12:05.269
+horrible delays. You have to be aware of
+
+00:12:05.279 --> 00:12:07.829
+this when you're doing the design. Uh
+
+00:12:07.839 --> 00:12:09.829
+finally, avoid control signals and small
+
+00:12:09.839 --> 00:12:12.230
+shift registers and storage. And the
+
+00:12:12.240 --> 00:12:13.670
+reason for that is if you don't have
+
+00:12:13.680 --> 00:12:16.150
+control signals, it can use the lookup
+
+00:12:16.160 --> 00:12:19.670
+tables instead of the flip-flops. Um and
+
+00:12:19.680 --> 00:12:21.509
+and that actually and it therefore can
+
+00:12:21.519 --> 00:12:23.670
+implement um so if you think about it,
+
+00:12:23.680 --> 00:12:26.069
+we've got these 64-bit
+
+00:12:26.079 --> 00:12:28.710
+um essentially 64-bit RAM if you want as
+
+00:12:28.720 --> 00:12:30.710
+a lookup table that can be configured in
+
+00:12:30.720 --> 00:12:33.269
+different ways. And if uh so that's a
+
+00:12:33.279 --> 00:12:36.150
+64-bit storage. If you have to use
+
+00:12:36.160 --> 00:12:37.509
+flip-flops, you've only got eight of
+
+00:12:37.519 --> 00:12:41.829
+those. So 4 * 64 bits is obviously a lot
+
+00:12:41.839 --> 00:12:44.389
+more than um eight flip-flops on the
+
+00:12:44.399 --> 00:12:46.470
+same same block. So these are the kind
+
+00:12:46.480 --> 00:12:48.949
+of basic principles we need to be using.
+
+00:12:48.959 --> 00:12:50.790
+And that's it in terms of the FPGA
+
+00:12:50.800 --> 00:12:53.030
+architecture.
+
+00:12:53.040 --> 00:12:55.269
+These videos are supported by
+
+00:12:55.279 --> 00:12:57.430
+Ardenoak Consulting Limited, a UK based
+
+00:12:57.440 --> 00:12:58.550
+management training and business
+
+00:12:58.560 --> 00:13:01.190
+coaching firm. It provides specialist
+
+00:13:01.200 --> 00:13:02.470
+communication and management skills
+
+00:13:02.480 --> 00:13:03.990
+training for the manufacturing and
+
+00:13:04.000 --> 00:13:07.440
+engineering sectors.
+

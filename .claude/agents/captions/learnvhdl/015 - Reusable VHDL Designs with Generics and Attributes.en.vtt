@@ -1,0 +1,1801 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:03.200 --> 00:00:04.710
+So in this video I just want to
+
+00:00:04.720 --> 00:00:06.710
+introduce some final concepts that we
+
+00:00:06.720 --> 00:00:08.870
+use in this introductory VHDL course
+
+00:00:08.880 --> 00:00:11.509
+that will be useful. This is the use of
+
+00:00:11.519 --> 00:00:14.390
+generic parameters uh and the use of
+
+00:00:14.400 --> 00:00:16.230
+which are used to parameterize our
+
+00:00:16.240 --> 00:00:18.470
+entities or models and then also the use
+
+00:00:18.480 --> 00:00:21.349
+of attributes which allows us to query
+
+00:00:21.359 --> 00:00:24.470
+uh the values or or various entities or
+
+00:00:24.480 --> 00:00:26.550
+objects that we have in VHDL. So I'm
+
+00:00:26.560 --> 00:00:28.710
+going to start with generics. Basically
+
+00:00:28.720 --> 00:00:30.710
+the idea for a generic parameter is it
+
+00:00:30.720 --> 00:00:33.510
+allows you to pass a a parameter into a
+
+00:00:33.520 --> 00:00:35.750
+model and it allows you then to be use
+
+00:00:35.760 --> 00:00:38.549
+that model in and and share it in
+
+00:00:38.559 --> 00:00:41.270
+different ways. So generics
+
+00:00:41.280 --> 00:00:45.030
+um are constant objects.
+
+00:00:45.040 --> 00:00:46.950
+Um you declare them a bit like entity
+
+00:00:46.960 --> 00:00:49.350
+component ports. However, they're they
+
+00:00:49.360 --> 00:00:51.750
+and they must be initialized.
+
+00:00:51.760 --> 00:00:53.670
+They're declared in the entity component
+
+00:00:53.680 --> 00:00:55.750
+before port in the entity. So here we
+
+00:00:55.760 --> 00:00:57.670
+have our entity definition. And now you
+
+00:00:57.680 --> 00:01:00.069
+can see I've got generic and and it's a
+
+00:01:00.079 --> 00:01:05.270
+list of uh values and default values and
+
+00:01:05.280 --> 00:01:07.510
+uh generic name type and assign a value.
+
+00:01:07.520 --> 00:01:09.429
+Obviously we we separate those with
+
+00:01:09.439 --> 00:01:11.830
+semicolons. The end of that generic
+
+00:01:11.840 --> 00:01:13.590
+statement we we close the bracket and
+
+00:01:13.600 --> 00:01:15.429
+add a semicolon. Then we do a port list
+
+00:01:15.439 --> 00:01:19.670
+as usual.
+
+00:01:19.680 --> 00:01:21.510
+So they're specified as part of the
+
+00:01:21.520 --> 00:01:23.510
+interface as I mentioned. They however
+
+00:01:23.520 --> 00:01:25.590
+don't have a physical interpretation. So
+
+00:01:25.600 --> 00:01:27.109
+signals obviously have a physical
+
+00:01:27.119 --> 00:01:30.070
+interpretation. Uh they correspond to to
+
+00:01:30.080 --> 00:01:32.789
+import and so um sorry ports have a
+
+00:01:32.799 --> 00:01:34.630
+physical representation. They are
+
+00:01:34.640 --> 00:01:36.149
+essentially signals and they connect to
+
+00:01:36.159 --> 00:01:39.590
+signals in the in the uh device.
+
+00:01:39.600 --> 00:01:41.270
+Generics don't. However they are
+
+00:01:41.280 --> 00:01:42.950
+parameters that constants that we can
+
+00:01:42.960 --> 00:01:45.270
+use and you can actually by the way just
+
+00:01:45.280 --> 00:01:46.870
+to be clear once you've declared a
+
+00:01:46.880 --> 00:01:49.030
+generic you can actually use it when in
+
+00:01:49.040 --> 00:01:51.510
+inside the port definition.
+
+00:01:51.520 --> 00:01:53.270
+So how do we use those when we
+
+00:01:53.280 --> 00:01:55.030
+instantiate? So if we have an
+
+00:01:55.040 --> 00:01:57.190
+architecture and we declare it. So the
+
+00:01:57.200 --> 00:01:58.389
+first thing is when we declare the
+
+00:01:58.399 --> 00:02:00.069
+component we can also we also declare
+
+00:02:00.079 --> 00:02:03.030
+the generic list
+
+00:02:03.040 --> 00:02:05.270
+um to match the generic list up here as
+
+00:02:05.280 --> 00:02:08.229
+we do and the ports as usual. Um in this
+
+00:02:08.239 --> 00:02:10.869
+component you can also assign a a
+
+00:02:10.879 --> 00:02:12.869
+default value that would override this
+
+00:02:12.879 --> 00:02:14.869
+one. So when you declare the entity, you
+
+00:02:14.879 --> 00:02:17.350
+always have to declare a default value.
+
+00:02:17.360 --> 00:02:19.670
+If the that's the default that this
+
+00:02:19.680 --> 00:02:21.750
+entity will use. Um if you don't then
+
+00:02:21.760 --> 00:02:23.589
+mention it when you instantiate or when
+
+00:02:23.599 --> 00:02:26.309
+you declare the component elsewhere,
+
+00:02:26.319 --> 00:02:27.910
+uh then that would be the value that's
+
+00:02:27.920 --> 00:02:32.390
+used. So I would always um u declare a
+
+00:02:32.400 --> 00:02:34.630
+default value um which is probably the
+
+00:02:34.640 --> 00:02:36.550
+the most common use case or the most
+
+00:02:36.560 --> 00:02:39.509
+obvious use case. So here we declare the
+
+00:02:39.519 --> 00:02:41.110
+component we have and and basically
+
+00:02:41.120 --> 00:02:42.869
+that's what we would need to do.
+
+00:02:42.879 --> 00:02:44.150
+Obviously if we're declaring our
+
+00:02:44.160 --> 00:02:45.670
+components in a package it's still the
+
+00:02:45.680 --> 00:02:47.509
+same syntax rather than the beginning of
+
+00:02:47.519 --> 00:02:51.270
+an architecture.
+
+00:02:51.280 --> 00:02:53.030
+So in the entity declaration that gives
+
+00:02:53.040 --> 00:02:56.869
+a default value. Um you can uh specify
+
+00:02:56.879 --> 00:02:58.710
+the default value in the component
+
+00:02:58.720 --> 00:03:01.350
+declaration as I've mentioned uh to use
+
+00:03:01.360 --> 00:03:02.869
+a different value that will overwrite
+
+00:03:02.879 --> 00:03:05.030
+the the one that's in the entity or it
+
+00:03:05.040 --> 00:03:07.110
+can be specified when we instantiate. So
+
+00:03:07.120 --> 00:03:08.949
+how do we use these when we instantiate?
+
+00:03:08.959 --> 00:03:12.229
+So here I've I've now using some compon
+
+00:03:12.239 --> 00:03:13.670
+I've obviously had to leave out a lot of
+
+00:03:13.680 --> 00:03:15.750
+HDL but here we're we've got an instance
+
+00:03:15.760 --> 00:03:17.670
+instantiate. We're going to instantiate
+
+00:03:17.680 --> 00:03:19.830
+we use the component name as usual and
+
+00:03:19.840 --> 00:03:22.630
+now you do a generic map and you can
+
+00:03:22.640 --> 00:03:24.470
+then declare values for the generic
+
+00:03:24.480 --> 00:03:26.070
+parameter that you want to use and these
+
+00:03:26.080 --> 00:03:28.470
+will be passed into the architectures.
+
+00:03:28.480 --> 00:03:30.789
+The architectures can read those. So we
+
+00:03:30.799 --> 00:03:32.949
+have a generic map. Notice there's no
+
+00:03:32.959 --> 00:03:36.229
+semicolon at the end of this right as
+
+00:03:36.239 --> 00:03:38.309
+compared to when you're uh defining
+
+00:03:38.319 --> 00:03:40.309
+sorry declaring the values and then the
+
+00:03:40.319 --> 00:03:43.270
+port map as usual. So the syntax is very
+
+00:03:43.280 --> 00:03:46.550
+syntaxes are very similar to ports.
+
+00:03:46.560 --> 00:03:48.789
+Um
+
+00:03:48.799 --> 00:03:50.390
+uh and of course when you declare when
+
+00:03:50.400 --> 00:03:51.830
+you're instantiating and you declare the
+
+00:03:51.840 --> 00:03:53.589
+the generic parameters you can leave
+
+00:03:53.599 --> 00:03:55.670
+them out in which case the defaults
+
+00:03:55.680 --> 00:03:57.270
+declared elsewhere will be used if you
+
+00:03:57.280 --> 00:04:00.149
+you um but this obviously has precedence
+
+00:04:00.159 --> 00:04:01.910
+and these are the values that are used.
+
+00:04:01.920 --> 00:04:04.070
+So now we have entities and and we can
+
+00:04:04.080 --> 00:04:05.990
+pass in different generic values that
+
+00:04:06.000 --> 00:04:08.070
+will control how the architecture
+
+00:04:08.080 --> 00:04:10.149
+implements them.
+
+00:04:10.159 --> 00:04:11.990
+So a bit like a function parameter in
+
+00:04:12.000 --> 00:04:16.069
+software I guess. Um,
+
+00:04:16.079 --> 00:04:18.949
+as I said, no semicolon here, but there
+
+00:04:18.959 --> 00:04:20.390
+is a semicolon when when you're
+
+00:04:20.400 --> 00:04:23.430
+declaring the the list.
+
+00:04:23.440 --> 00:04:25.270
+So, here's an example of the use might
+
+00:04:25.280 --> 00:04:27.270
+might make it a bit clearer. Um, we want
+
+00:04:27.280 --> 00:04:29.510
+to make an an input or gate. So, instead
+
+00:04:29.520 --> 00:04:31.990
+of obviously we have or built in, we
+
+00:04:32.000 --> 00:04:33.030
+don't need to, but this is just an
+
+00:04:33.040 --> 00:04:35.270
+example. We've got an an an OR gate and
+
+00:04:35.280 --> 00:04:37.590
+we want to have different numbers of u
+
+00:04:37.600 --> 00:04:39.189
+possible inputs that we want to or
+
+00:04:39.199 --> 00:04:41.830
+together. So, we parameterize n as the
+
+00:04:41.840 --> 00:04:44.629
+number of inputs. So in in our entity we
+
+00:04:44.639 --> 00:04:48.790
+declare n it's a positive number right
+
+00:04:48.800 --> 00:04:51.110
+um that's only a value that makes sense
+
+00:04:51.120 --> 00:04:54.150
+there's no point having less than one um
+
+00:04:54.160 --> 00:04:56.790
+and I've declared an initial value a
+
+00:04:56.800 --> 00:04:59.189
+default value of two by the way positive
+
+00:04:59.199 --> 00:05:01.510
+is is just a subtype of integer and then
+
+00:05:01.520 --> 00:05:03.830
+we have our ports now of course we we we
+
+00:05:03.840 --> 00:05:05.590
+need the number of ports we need depends
+
+00:05:05.600 --> 00:05:09.350
+on n as I mentioned before so here uh by
+
+00:05:09.360 --> 00:05:10.710
+the way I've compressed this to make it
+
+00:05:10.720 --> 00:05:12.150
+fit on the screen I don't like this
+
+00:05:12.160 --> 00:05:14.469
+layout VHDL. Let's just just that's a
+
+00:05:14.479 --> 00:05:17.029
+just be aware of that. Uh we declare our
+
+00:05:17.039 --> 00:05:19.749
+port in one. I've called it it's a
+
+00:05:19.759 --> 00:05:21.830
+standard logic vector. So we now have to
+
+00:05:21.840 --> 00:05:24.629
+use a vector because the length will
+
+00:05:24.639 --> 00:05:26.950
+vary depending on n. So it's a standard
+
+00:05:26.960 --> 00:05:29.270
+logic vector. It's n minus one down to
+
+00:05:29.280 --> 00:05:31.990
+zero. So it's going to have n possible.
+
+00:05:32.000 --> 00:05:33.510
+It's going to have n bits. It's going to
+
+00:05:33.520 --> 00:05:36.550
+be n bits long. And the output is still
+
+00:05:36.560 --> 00:05:38.310
+only a standard logic. As I said, I
+
+00:05:38.320 --> 00:05:39.990
+prefer to write these on separate lines
+
+00:05:40.000 --> 00:05:41.350
+generally, but that's how we would
+
+00:05:41.360 --> 00:05:44.390
+declare this entity. And this is now a
+
+00:05:44.400 --> 00:05:46.150
+definition where we can vary how many
+
+00:05:46.160 --> 00:05:48.710
+input um bits there are for this
+
+00:05:48.720 --> 00:05:51.590
+function in the architecture when we
+
+00:05:51.600 --> 00:05:54.390
+implement it process. It's sensitive to
+
+00:05:54.400 --> 00:05:57.670
+the input bits in one. I've called it it
+
+00:05:57.680 --> 00:06:00.150
+has a variable. Um I'm using a variable
+
+00:06:00.160 --> 00:06:03.270
+here. um you could use a signal but um
+
+00:06:03.280 --> 00:06:04.950
+I'm just showing an example of where a
+
+00:06:04.960 --> 00:06:07.110
+variable does have makes sense standard
+
+00:06:07.120 --> 00:06:09.430
+logic um where we're going to use that
+
+00:06:09.440 --> 00:06:11.110
+to accumulate a value. Why are we doing
+
+00:06:11.120 --> 00:06:13.110
+that? Well, now we have to use a for
+
+00:06:13.120 --> 00:06:14.870
+loop. We we we can't we don't know the
+
+00:06:14.880 --> 00:06:17.110
+number of bits. Well, we know n is the
+
+00:06:17.120 --> 00:06:18.710
+number of bits. It's not a con. It's not
+
+00:06:18.720 --> 00:06:21.189
+just a fixed value. So now we decide
+
+00:06:21.199 --> 00:06:23.270
+that the variable sum which is
+
+00:06:23.280 --> 00:06:25.510
+eventually the result is uh the output
+
+00:06:25.520 --> 00:06:27.830
+is assigned that should actually be it
+
+00:06:27.840 --> 00:06:29.510
+is zed sorry zed is assigned the value
+
+00:06:29.520 --> 00:06:31.510
+sum. We're going to accumulate our value
+
+00:06:31.520 --> 00:06:35.110
+by ORing together sum and each bit in
+
+00:06:35.120 --> 00:06:38.710
+turn. So sum is zero. We loop over the
+
+00:06:38.720 --> 00:06:41.909
+number of input bits. So 0 to n minus
+
+00:06:41.919 --> 00:06:45.029
+one. Right? So it's parameterized on n.
+
+00:06:45.039 --> 00:06:47.350
+It will scale depending on n. And it
+
+00:06:47.360 --> 00:06:50.950
+just says sum is sum or um the bit that
+
+00:06:50.960 --> 00:06:53.430
+we want in one of i. So it's going
+
+00:06:53.440 --> 00:06:55.830
+through each bit in turn ORing it with
+
+00:06:55.840 --> 00:06:58.790
+sum which starts at zero. As soon as one
+
+00:06:58.800 --> 00:07:01.270
+of them is uh one, of course, that would
+
+00:07:01.280 --> 00:07:02.790
+um
+
+00:07:02.800 --> 00:07:05.909
+the value will be one from then on. Um
+
+00:07:05.919 --> 00:07:07.589
+bear in mind, of course, this will
+
+00:07:07.599 --> 00:07:09.510
+expand in this is synthesizable. It'll
+
+00:07:09.520 --> 00:07:12.230
+expand in hardware to the equivalent of
+
+00:07:12.240 --> 00:07:14.070
+as if you had unrolled this loop. Bear
+
+00:07:14.080 --> 00:07:19.189
+that in mind. Um
+
+00:07:19.199 --> 00:07:21.189
+uh zed is then assigned the value sum
+
+00:07:21.199 --> 00:07:23.029
+and that's the end of the process. So
+
+00:07:23.039 --> 00:07:25.589
+that's a classic example of how we would
+
+00:07:25.599 --> 00:07:27.270
+make use of a generic parameter to
+
+00:07:27.280 --> 00:07:29.749
+parameterize um an entity and then how
+
+00:07:29.759 --> 00:07:32.600
+we would use that in the implementation.
+
+00:07:33.280 --> 00:07:36.150
+Um how would we use that in in practice?
+
+00:07:36.160 --> 00:07:38.309
+So I'm going to talk about how we would
+
+00:07:38.319 --> 00:07:40.550
+then use that instantiate that. So I've
+
+00:07:40.560 --> 00:07:42.790
+got my component definition as usual. So
+
+00:07:42.800 --> 00:07:44.469
+on so on here's the instantiation
+
+00:07:44.479 --> 00:07:47.670
+statement generic or um that's in this
+
+00:07:47.680 --> 00:07:49.510
+case I've just assigned N2. I could have
+
+00:07:49.520 --> 00:07:51.270
+left this out because it the default
+
+00:07:51.280 --> 00:07:55.029
+values to um I've got I want to in this
+
+00:07:55.039 --> 00:07:56.390
+case I've basically I haven't written
+
+00:07:56.400 --> 00:07:58.390
+all the VHDL here. I've said that I want
+
+00:07:58.400 --> 00:08:01.510
+to or together S2 and S3. So this
+
+00:08:01.520 --> 00:08:03.189
+statement I haven't really covered this.
+
+00:08:03.199 --> 00:08:05.510
+This actually effectively is making a
+
+00:08:05.520 --> 00:08:07.749
+vector out of S2 and S3 together. So
+
+00:08:07.759 --> 00:08:10.150
+it's two bits long and then the output
+
+00:08:10.160 --> 00:08:12.150
+is connected to see out. So that's just
+
+00:08:12.160 --> 00:08:14.469
+how you would create a vector out of
+
+00:08:14.479 --> 00:08:18.390
+individual components. by the way in in
+
+00:08:18.400 --> 00:08:20.869
+VHDL.
+
+00:08:20.879 --> 00:08:24.230
+So that's um so we've we've covered
+
+00:08:24.240 --> 00:08:26.550
+enough now that we can have for example
+
+00:08:26.560 --> 00:08:28.309
+allocate a number of bits. We we've
+
+00:08:28.319 --> 00:08:30.150
+worked how we can then loop we can use a
+
+00:08:30.160 --> 00:08:32.870
+loop that depends on n the generic
+
+00:08:32.880 --> 00:08:35.029
+parameter the number of bits. Something
+
+00:08:35.039 --> 00:08:37.269
+else we want to do quite often is we
+
+00:08:37.279 --> 00:08:40.630
+want to um have some regular structure
+
+00:08:40.640 --> 00:08:42.630
+in our design. So it's not just the
+
+00:08:42.640 --> 00:08:44.149
+number of bits on a signal that can
+
+00:08:44.159 --> 00:08:46.150
+vary. it might be the number of uh
+
+00:08:46.160 --> 00:08:48.581
+copies of a particular entity, right?
+
+00:08:48.591 --> 00:08:50.949
+Or implementation. So we
+
+00:08:50.959 --> 00:08:52.790
+want so for that we use what's called a
+
+00:08:52.800 --> 00:08:54.790
+generate construct. So this allows us to
+
+00:08:54.800 --> 00:08:58.150
+have a loop to generate or instantiate
+
+00:08:58.160 --> 00:08:59.910
+objects. So previously we've
+
+00:08:59.920 --> 00:09:03.509
+instantiated one at a time. Um fine if
+
+00:09:03.519 --> 00:09:05.430
+they're all diff
+
+00:09:05.440 --> 00:09:07.030
+but let's assume we want to make a whole
+
+00:09:07.040 --> 00:09:09.269
+lot of them the same. An example in the
+
+00:09:09.279 --> 00:09:11.590
+exercises I've given you is the four
+
+00:09:11.600 --> 00:09:15.030
+counter um uh where we have four
+
+00:09:15.040 --> 00:09:16.949
+counters and in which case you can use a
+
+00:09:16.959 --> 00:09:20.870
+loop there to instantiate all four
+
+00:09:20.880 --> 00:09:23.110
+um rather than have four statements. So
+
+00:09:23.120 --> 00:09:24.710
+we have an index variable the name of
+
+00:09:24.720 --> 00:09:27.590
+the variable um we have to give a range
+
+00:09:27.600 --> 00:09:29.990
+and of course the range can depend on a
+
+00:09:30.000 --> 00:09:32.550
+parameter a generic parameter. So now we
+
+00:09:32.560 --> 00:09:35.190
+have we have a structure that that is
+
+00:09:35.200 --> 00:09:38.870
+controlled by um a generic parameter. So
+
+00:09:38.880 --> 00:09:40.710
+so anyway for generate it's used to
+
+00:09:40.720 --> 00:09:42.630
+concisely describe regular structure. It
+
+00:09:42.640 --> 00:09:44.550
+reduces the number of generates uh the
+
+00:09:44.560 --> 00:09:46.389
+number of instantiation statements. We
+
+00:09:46.399 --> 00:09:49.590
+basically use iteration. Uh we do use an
+
+00:09:49.600 --> 00:09:52.389
+optional generate label. Um I really
+
+00:09:52.399 --> 00:09:55.110
+recommend using labels here. Um so when
+
+00:09:55.120 --> 00:09:56.710
+you get error messages it's very clear
+
+00:09:56.720 --> 00:09:58.710
+what what's going on.
+
+00:09:58.720 --> 00:10:00.630
+uh we we basically then have an instance
+
+00:10:00.640 --> 00:10:03.190
+label which we have the this it's the
+
+00:10:03.200 --> 00:10:04.710
+same kind of statement we would normally
+
+00:10:04.720 --> 00:10:08.310
+have for an instance clearly um some
+
+00:10:08.320 --> 00:10:10.470
+some aspects of this instantiation have
+
+00:10:10.480 --> 00:10:13.190
+depend depend on the four variable right
+
+00:10:13.200 --> 00:10:15.190
+the index variable otherwise it's not
+
+00:10:15.200 --> 00:10:16.790
+really they're all going to be exactly
+
+00:10:16.800 --> 00:10:18.310
+the same object connected to the same
+
+00:10:18.320 --> 00:10:20.069
+things
+
+00:10:20.079 --> 00:10:21.910
+um I should say we can we can have
+
+00:10:21.920 --> 00:10:25.750
+generic maps as well um the index
+
+00:10:25.760 --> 00:10:29.430
+variable is uh implicitly declared
+
+00:10:29.440 --> 00:10:31.030
+locally. So you don't need to declare
+
+00:10:31.040 --> 00:10:32.870
+this variable. It's implicit in for
+
+00:10:32.880 --> 00:10:35.030
+loops in VHDL
+
+00:10:35.040 --> 00:10:37.750
+and you will use that to do the the port
+
+00:10:37.760 --> 00:10:39.670
+right connection. So the four variable
+
+00:10:39.680 --> 00:10:40.949
+you're going to use that in your ports
+
+00:10:40.959 --> 00:10:42.949
+to connect so that each instance is
+
+00:10:42.959 --> 00:10:46.069
+connecting to different uh signals ports
+
+00:10:46.079 --> 00:10:48.949
+to different signals. Um just to say all
+
+00:10:48.959 --> 00:10:51.030
+instantiated components using generate
+
+00:10:51.040 --> 00:10:56.962
+have the same instance label.
+
+00:10:57.920 --> 00:11:00.870
+Uh quite often you will have uh a few
+
+00:11:00.880 --> 00:11:02.150
+that are the same and then you'll have
+
+00:11:02.160 --> 00:11:04.470
+one or two perhaps the zeroth element
+
+00:11:04.480 --> 00:11:06.470
+and the last element of of something
+
+00:11:06.480 --> 00:11:09.030
+will have to be different. So here I've
+
+00:11:09.040 --> 00:11:11.509
+got a four bit register. Um so I'm going
+
+00:11:11.519 --> 00:11:13.269
+to start by showing doing that without a
+
+00:11:13.279 --> 00:11:16.150
+loop um without a a generate loop. So,
+
+00:11:16.160 --> 00:11:18.949
+let's assume we want a 4bit uh register.
+
+00:11:18.959 --> 00:11:20.949
+Um, and we're going to use flip-flops.
+
+00:11:20.959 --> 00:11:23.269
+So, I'm assuming we've got DFF declared
+
+00:11:23.279 --> 00:11:24.630
+somewhere as a flip-flop. This, of
+
+00:11:24.640 --> 00:11:25.990
+course, is not how you would do it. We
+
+00:11:26.000 --> 00:11:27.190
+can do it much more easily, but it's
+
+00:11:27.200 --> 00:11:29.110
+just for illustrative purposes. D-type
+
+00:11:29.120 --> 00:11:30.630
+flip-flop. It's got a D input and a
+
+00:11:30.640 --> 00:11:32.710
+clock input. It's got Q output. No other
+
+00:11:32.720 --> 00:11:35.190
+signals. So, if we had to write all four
+
+00:11:35.200 --> 00:11:37.990
+of those separately, we've got an input
+
+00:11:38.000 --> 00:11:39.670
+uh four-bit vector, and we have an
+
+00:11:39.680 --> 00:11:41.509
+output four-bit vector that we we want
+
+00:11:41.519 --> 00:11:43.990
+for a register. We could have four
+
+00:11:44.000 --> 00:11:46.069
+instantiation statements. Each of these
+
+00:11:46.079 --> 00:11:48.630
+you'll notice the input is connected to
+
+00:11:48.640 --> 00:11:51.030
+a different bit of D in and the output
+
+00:11:51.040 --> 00:11:52.949
+is connected to a different bit of Q
+
+00:11:52.959 --> 00:11:55.509
+out. Right? So you can see there's a
+
+00:11:55.519 --> 00:11:56.870
+regular and they're all connected to the
+
+00:11:56.880 --> 00:11:57.990
+same clock. You can see there's a
+
+00:11:58.000 --> 00:11:59.910
+regular structure here. This is classic
+
+00:11:59.920 --> 00:12:02.310
+example. We can replace all of that with
+
+00:12:02.320 --> 00:12:05.590
+a for loop. So so it's the same
+
+00:12:05.600 --> 00:12:07.829
+statement. We've got a gener for
+
+00:12:07.839 --> 00:12:10.870
+generate. We've got for i in and notice
+
+00:12:10.880 --> 00:12:12.790
+here I've used d in range. That's an
+
+00:12:12.800 --> 00:12:13.910
+attribute. I'm going to talk about
+
+00:12:13.920 --> 00:12:16.790
+attributes a bit later in this video. So
+
+00:12:16.800 --> 00:12:19.990
+D so D in range will automatically
+
+00:12:20.000 --> 00:12:22.470
+basically gives you the range of that
+
+00:12:22.480 --> 00:12:24.078
+particular vector automatically.
+
+00:12:24.088 --> 00:12:25.269
+So this is a very common
+
+00:12:25.279 --> 00:12:28.790
+idiom that I use. Um I could have used
+
+00:12:28.800 --> 00:12:33.350
+0 to width. Um I preferred this
+
+00:12:33.360 --> 00:12:36.069
+approach um because of course what
+
+00:12:36.079 --> 00:12:37.750
+you're using the generator over might be
+
+00:12:37.760 --> 00:12:39.190
+some other vector or something else.
+
+00:12:39.200 --> 00:12:40.790
+It's not always just a generic
+
+00:12:40.800 --> 00:12:42.470
+parameter. In this case it is identical
+
+00:12:42.480 --> 00:12:44.870
+of course um you'll notice by the way up
+
+00:12:44.880 --> 00:12:46.790
+here that the width is a parameter in
+
+00:12:46.800 --> 00:12:48.870
+the ports as well right so the number of
+
+00:12:48.880 --> 00:12:52.870
+ports will vary um right so I have used
+
+00:12:52.880 --> 00:12:54.629
+a generic parameter so this isn't just a
+
+00:12:54.639 --> 00:12:57.030
+four bit register by default it's four
+
+00:12:57.040 --> 00:12:59.030
+bits but I could use it for 8 bits 16
+
+00:12:59.040 --> 00:13:02.470
+and so on so we have the for loop um
+
+00:13:02.480 --> 00:13:04.629
+with its label optional but I I like
+
+00:13:04.639 --> 00:13:06.949
+them register and what we'll notice in
+
+00:13:06.959 --> 00:13:08.470
+here is when we're when we're connecting
+
+00:13:08.480 --> 00:13:12.710
+the signals we index the two vectors uh
+
+00:13:12.720 --> 00:13:15.110
+the in vector and the output vector are
+
+00:13:15.120 --> 00:13:16.870
+both indexed with this loop variable I
+
+00:13:16.880 --> 00:13:17.990
+so they're connecting to the
+
+00:13:18.000 --> 00:13:21.030
+corresponding signals
+
+00:13:21.040 --> 00:13:23.750
+um as I said the range uh attribute is
+
+00:13:23.760 --> 00:13:25.829
+very useful in this case where where
+
+00:13:25.839 --> 00:13:27.269
+quite often you want to connect to
+
+00:13:27.279 --> 00:13:30.470
+something over a vector it's probably
+
+00:13:30.480 --> 00:13:32.310
+the most commonly used attribute that we
+
+00:13:32.320 --> 00:13:35.990
+use let's assume we wanted to do um an 8
+
+00:13:36.000 --> 00:13:39.190
+bit carry adder right with carrier now
+
+00:13:39.200 --> 00:13:42.870
+we've got a slight issue here uh in that
+
+00:13:42.880 --> 00:13:45.350
+that the that we have to have a carry-in
+
+00:13:45.360 --> 00:13:48.389
+signal to the the um least significant
+
+00:13:48.399 --> 00:13:50.949
+bit and we also have to have a carry out
+
+00:13:50.959 --> 00:13:53.430
+signal from the most significant bit of
+
+00:13:53.440 --> 00:13:55.670
+an adder.
+
+00:13:55.680 --> 00:13:58.550
+So those those two bits are different to
+
+00:13:58.560 --> 00:14:02.069
+all the other bits. Right? So in this
+
+00:14:02.079 --> 00:14:04.069
+case I've just made it an 8 bit. Um I
+
+00:14:04.079 --> 00:14:06.150
+could have used generic n here. I
+
+00:14:06.160 --> 00:14:09.829
+haven't. Um, so we've got our uh adder.
+
+00:14:09.839 --> 00:14:12.069
+It says I've just said it's 8 bits, but
+
+00:14:12.079 --> 00:14:14.389
+I could have made this n bit just as
+
+00:14:14.399 --> 00:14:16.629
+easily. And the structure would be as
+
+00:14:16.639 --> 00:14:18.470
+you might expect. So this is for
+
+00:14:18.480 --> 00:14:20.389
+illustrative purposes. We've got our
+
+00:14:20.399 --> 00:14:22.949
+input vectors a and b which are both
+
+00:14:22.959 --> 00:14:25.430
+eight bits long. Uh we have a carry-in
+
+00:14:25.440 --> 00:14:27.189
+which is a single bit carried in. We
+
+00:14:27.199 --> 00:14:29.590
+have a carry out single bit carried out.
+
+00:14:29.600 --> 00:14:32.790
+And we have uh the sum value which comes
+
+00:14:32.800 --> 00:14:34.470
+out.
+
+00:14:34.480 --> 00:14:35.750
+Um
+
+00:14:35.760 --> 00:14:37.430
+I'm going to make use of the full adder
+
+00:14:37.440 --> 00:14:40.069
+component that we've already defined uh
+
+00:14:40.079 --> 00:14:41.829
+elsewhere in this. So we've got a full
+
+00:14:41.839 --> 00:14:44.310
+adder entity that we're going to use.
+
+00:14:44.320 --> 00:14:45.910
+How do we use the how do we do this?
+
+00:14:45.920 --> 00:14:47.189
+Well, what we're going to have to have
+
+00:14:47.199 --> 00:14:49.910
+is we'll notice that full adder zero
+
+00:14:49.920 --> 00:14:52.949
+the zero bit has to add has to make use
+
+00:14:52.959 --> 00:14:55.189
+of the carry-in bit. So so what I'm
+
+00:14:55.199 --> 00:14:56.790
+going to say is we declare internal
+
+00:14:56.800 --> 00:15:00.069
+signals for interconnection
+
+00:15:00.079 --> 00:15:02.389
+um which which I've done here. So I've
+
+00:15:02.399 --> 00:15:03.910
+got some intercon I need I need some
+
+00:15:03.920 --> 00:15:05.509
+signals to connect all of these adders
+
+00:15:05.519 --> 00:15:07.670
+together. So that's just a vector of of
+
+00:15:07.680 --> 00:15:09.189
+signals that going to connect the adders
+
+00:15:09.199 --> 00:15:11.990
+together. I just I've written a generate
+
+00:15:12.000 --> 00:15:14.310
+loop and this goes from one to six.
+
+00:15:14.320 --> 00:15:16.470
+These are all the middle bits, right?
+
+00:15:16.480 --> 00:15:19.430
+And and for regular instantiation um and
+
+00:15:19.440 --> 00:15:21.910
+I use uh generates construct for this
+
+00:15:21.920 --> 00:15:23.430
+regular structure. However, the
+
+00:15:23.440 --> 00:15:24.949
+remaining components in the design, the
+
+00:15:24.959 --> 00:15:27.829
+zeroth one has to t has a different
+
+00:15:27.839 --> 00:15:30.230
+structure because one of the input bits
+
+00:15:30.240 --> 00:15:32.790
+is a carry-in which you add to bit zero
+
+00:15:32.800 --> 00:15:35.430
+and then at the end on the seventh bit
+
+00:15:35.440 --> 00:15:38.150
+in this case sorry eighth bit bit number
+
+00:15:38.160 --> 00:15:40.710
+seven we have to connect the output
+
+00:15:40.720 --> 00:15:43.189
+carry to the carry out. So this is again
+
+00:15:43.199 --> 00:15:44.949
+a very common idiom where we'll have the
+
+00:15:44.959 --> 00:15:47.269
+loop for the internal bit and um have
+
+00:15:47.279 --> 00:15:51.430
+the two end um defined separately.
+
+00:15:51.440 --> 00:15:53.910
+So that's all of I wanted to cover on um
+
+00:15:53.920 --> 00:15:56.389
+the the uh generics and the generate
+
+00:15:56.399 --> 00:15:58.150
+statement. These allow you to build very
+
+00:15:58.160 --> 00:16:01.910
+complex uh regular structures of
+
+00:16:01.920 --> 00:16:04.790
+hardware design in VHDL very easily. So
+
+00:16:04.800 --> 00:16:06.230
+I now just want to mention I've only
+
+00:16:06.240 --> 00:16:07.910
+mentioned one attribute the range
+
+00:16:07.920 --> 00:16:10.230
+attribute which gives you the range of
+
+00:16:10.240 --> 00:16:14.069
+indexes of a vector in VHDL.
+
+00:16:14.079 --> 00:16:15.670
+Attributes are just a way to determine
+
+00:16:15.680 --> 00:16:17.990
+some information about an object and
+
+00:16:18.000 --> 00:16:20.069
+occurrence of an event. It can be elapse
+
+00:16:20.079 --> 00:16:22.710
+time if we're doing simulations. Uh
+
+00:16:22.720 --> 00:16:25.430
+previous value again in simulations.
+
+00:16:25.440 --> 00:16:26.710
+Some of these are only useful in
+
+00:16:26.720 --> 00:16:29.990
+simulations. VHDL defines five classes
+
+00:16:30.000 --> 00:16:31.590
+of attributes. Function attributes.
+
+00:16:31.600 --> 00:16:33.189
+They're basically invoke a function that
+
+00:16:33.199 --> 00:16:36.069
+returns a value. For example, an event.
+
+00:16:36.079 --> 00:16:38.150
+We can have value attributes which
+
+00:16:38.160 --> 00:16:40.870
+return a constant value.
+
+00:16:40.880 --> 00:16:43.670
+So we can ask a range of values or
+
+00:16:43.680 --> 00:16:45.030
+something like that. A signal attribute
+
+00:16:45.040 --> 00:16:47.590
+creates a new signal. So that's that's
+
+00:16:47.600 --> 00:16:48.949
+an actually an attribute that is in
+
+00:16:48.959 --> 00:16:51.189
+itself a signal of some sort. A range
+
+00:16:51.199 --> 00:16:53.110
+attributes which we've already covered
+
+00:16:53.120 --> 00:16:55.749
+uh give a range of values. You can do
+
+00:16:55.759 --> 00:16:57.509
+range. You can do you can also get the
+
+00:16:57.519 --> 00:17:00.069
+lowest and highest index
+
+00:17:00.079 --> 00:17:01.910
+or the left and right index as well as
+
+00:17:01.920 --> 00:17:04.470
+we'll see. And then type type attributes
+
+00:17:04.480 --> 00:17:06.710
+support query on the type of the object.
+
+00:17:06.720 --> 00:17:08.549
+So in many cases when you're querying
+
+00:17:08.559 --> 00:17:10.710
+information about an object you can
+
+00:17:10.720 --> 00:17:13.110
+either query it by using the type of the
+
+00:17:13.120 --> 00:17:15.270
+object or actually using a particular
+
+00:17:15.280 --> 00:17:18.150
+instance. Um quite often you can use the
+
+00:17:18.160 --> 00:17:20.470
+actual signal or you can use the type of
+
+00:17:20.480 --> 00:17:22.789
+the signal. For a lot of these um you
+
+00:17:22.799 --> 00:17:25.110
+can you can use either.
+
+00:17:25.120 --> 00:17:28.950
+So function attributes um
+
+00:17:28.960 --> 00:17:30.630
+uh basically is a function call that
+
+00:17:30.640 --> 00:17:32.870
+returns a value. and the one that I've
+
+00:17:32.880 --> 00:17:35.510
+used already as I said I recommend using
+
+00:17:35.520 --> 00:17:38.950
+the rising edge IEEE definition but if
+
+00:17:38.960 --> 00:17:41.590
+clock event so clock quote by the way
+
+00:17:41.600 --> 00:17:43.590
+you you access attributes but with the
+
+00:17:43.600 --> 00:17:46.470
+name of something single uh quote and
+
+00:17:46.480 --> 00:17:49.190
+then the attribute name so clock quote
+
+00:17:49.200 --> 00:17:53.110
+event is when clock changes
+
+00:17:53.120 --> 00:17:55.190
+as I said use rising edge in general and
+
+00:17:55.200 --> 00:17:56.789
+then clock equal one that's of such a
+
+00:17:56.799 --> 00:18:00.097
+it's an idiom you'll see a
+
+00:18:02.080 --> 00:18:03.430
+And we can we have a whole range of
+
+00:18:03.440 --> 00:18:05.590
+these. So we've got event which is when
+
+00:18:05.600 --> 00:18:09.430
+a signal changes it it right. Uh we can
+
+00:18:09.440 --> 00:18:12.870
+actually use um
+
+00:18:12.880 --> 00:18:14.950
+when a read return a varant value when a
+
+00:18:14.960 --> 00:18:18.070
+signal has been assigned a value
+
+00:18:18.080 --> 00:18:20.549
+um even if it's not a new value. So
+
+00:18:20.559 --> 00:18:23.750
+event is when a value changes. Active is
+
+00:18:23.760 --> 00:18:25.270
+just when it's assigned a value but it
+
+00:18:25.280 --> 00:18:27.750
+may not change. we can get the last
+
+00:18:27.760 --> 00:18:29.909
+event. So that's the time since the last
+
+00:18:29.919 --> 00:18:31.830
+event. This is obviously only useful in
+
+00:18:31.840 --> 00:18:34.150
+simulation where you might want to to
+
+00:18:34.160 --> 00:18:36.630
+measure how long something has taken and
+
+00:18:36.640 --> 00:18:39.270
+then test if that's what you expect. Uh
+
+00:18:39.280 --> 00:18:41.510
+last active and last value that that
+
+00:18:41.520 --> 00:18:43.270
+again are of things that you might use
+
+00:18:43.280 --> 00:18:46.390
+in simulations really. Um the event
+
+00:18:46.400 --> 00:18:48.549
+attribute here is probably the most
+
+00:18:48.559 --> 00:18:51.029
+useful one. Um as I said if you're doing
+
+00:18:51.039 --> 00:18:53.510
+clock detecting um rising edges, please
+
+00:18:53.520 --> 00:18:55.190
+use the macro or falling edges, use the
+
+00:18:55.200 --> 00:18:56.549
+macros.
+
+00:18:56.559 --> 00:18:58.470
+Range attributes return the index range
+
+00:18:58.480 --> 00:19:00.870
+of a vector or array uh used in writing
+
+00:19:00.880 --> 00:19:03.909
+loops uh when when you uh when you don't
+
+00:19:03.919 --> 00:19:06.549
+know the size of array up front, right?
+
+00:19:06.559 --> 00:19:08.390
+It's perhaps generic parameter or
+
+00:19:08.400 --> 00:19:10.470
+something. So loop scanning through all
+
+00:19:10.480 --> 00:19:12.710
+the values of of an array. This is
+
+00:19:12.720 --> 00:19:16.070
+basically what you would do.
+
+00:19:16.080 --> 00:19:19.110
+Um and then so type attributes queries
+
+00:19:19.120 --> 00:19:21.510
+about the type of a HDL object. And
+
+00:19:21.520 --> 00:19:22.789
+there's lots of these which have gone
+
+00:19:22.799 --> 00:19:25.029
+onto another page. They return a const
+
+00:19:25.039 --> 00:19:27.110
+by the way they return a constant value.
+
+00:19:27.120 --> 00:19:29.590
+So a range I should say range is also a
+
+00:19:29.600 --> 00:19:32.230
+um constant value but anyway so we can
+
+00:19:32.240 --> 00:19:34.390
+use a type name and we could ask for the
+
+00:19:34.400 --> 00:19:36.710
+leftmost value of a type in its defined
+
+00:19:36.720 --> 00:19:39.669
+range. Now bearing in mind if you go if
+
+00:19:39.679 --> 00:19:41.750
+you have a a vector and it goes down to
+
+00:19:41.760 --> 00:19:44.070
+or up to the left one could be the
+
+00:19:44.080 --> 00:19:46.390
+biggest value or the smallest. So left
+
+00:19:46.400 --> 00:19:48.549
+right I personally prefer to use high
+
+00:19:48.559 --> 00:19:52.310
+and low. Um but obviously some if you're
+
+00:19:52.320 --> 00:19:54.070
+really worried about whether something
+
+00:19:54.080 --> 00:19:56.310
+is is lower bit or higher bit
+
+00:19:56.320 --> 00:19:57.909
+significant.
+
+00:19:57.919 --> 00:19:59.750
+Uh you know if you're dealing with that
+
+00:19:59.760 --> 00:20:03.190
+you might want to use left and right. Um
+
+00:20:03.200 --> 00:20:04.789
+you can ask whether the object is
+
+00:20:04.799 --> 00:20:07.510
+ascending whether the indexes go up or
+
+00:20:07.520 --> 00:20:09.750
+not. Uh you can ask for the number of
+
+00:20:09.760 --> 00:20:11.830
+elements. So length that's a common one
+
+00:20:11.840 --> 00:20:13.270
+that we might use is to ask for the
+
+00:20:13.280 --> 00:20:15.029
+length of a vector. You can then use
+
+00:20:15.039 --> 00:20:17.029
+that when you're declaring another
+
+00:20:17.039 --> 00:20:18.870
+another vector. You can use that length
+
+00:20:18.880 --> 00:20:20.710
+to to declare other types to match the
+
+00:20:20.720 --> 00:20:22.150
+same.
+
+00:20:22.160 --> 00:20:24.310
+Um, as I say, you can
+
+00:20:24.320 --> 00:20:28.630
+use a type name or an array name, right?
+
+00:20:28.640 --> 00:20:30.789
+Uh, for these uh either of those will
+
+00:20:30.799 --> 00:20:32.310
+do.
+
+00:20:32.320 --> 00:20:34.149
+Um, so I just want to say a little bit
+
+00:20:34.159 --> 00:20:36.789
+about uh this top statement here. Type
+
+00:20:36.799 --> 00:20:39.110
+state is so we are going to do state
+
+00:20:39.120 --> 00:20:40.870
+machines. we do state machines in the
+
+00:20:40.880 --> 00:20:42.630
+case study uh and because we do
+
+00:20:42.640 --> 00:20:45.190
+synchronous uh state machines logic and
+
+00:20:45.200 --> 00:20:48.390
+we actually declare our own type um for
+
+00:20:48.400 --> 00:20:50.710
+this to represent the state of a system
+
+00:20:50.720 --> 00:20:52.630
+and that's basically a list of names
+
+00:20:52.640 --> 00:20:54.710
+that we give the states I've called them
+
+00:20:54.720 --> 00:20:56.549
+state zero state one state two please
+
+00:20:56.559 --> 00:20:57.990
+don't do this in real designs use
+
+00:20:58.000 --> 00:20:59.909
+meaningful names that I would recommend
+
+00:20:59.919 --> 00:21:01.669
+drawing a diagram and use and using the
+
+00:21:01.679 --> 00:21:03.270
+same names in the diagram as in your
+
+00:21:03.280 --> 00:21:06.070
+VHDL makes life easy um so in this
+
+00:21:06.080 --> 00:21:07.990
+example state left is state zero and
+
+00:21:08.000 --> 00:21:09.830
+state right is state three and because
+
+00:21:09.840 --> 00:21:12.230
+that's the order we've declared them in.
+
+00:21:12.240 --> 00:21:14.070
+Um and then of course we could we could
+
+00:21:14.080 --> 00:21:16.710
+do an initialize current state is state
+
+00:21:16.720 --> 00:21:19.190
+left. I don't recommend doing it that
+
+00:21:19.200 --> 00:21:22.149
+way but you could um I prefer to
+
+00:21:22.159 --> 00:21:23.990
+actually use the name I want as the
+
+00:21:24.000 --> 00:21:26.630
+initial value to match the diagram um
+
+00:21:26.640 --> 00:21:29.029
+the actual names.
+
+00:21:29.039 --> 00:21:30.710
+So we can do that for types such as
+
+00:21:30.720 --> 00:21:34.149
+these um enumerated types like the state
+
+00:21:34.159 --> 00:21:36.149
+arrays
+
+00:21:36.159 --> 00:21:37.990
+signal attributes create a new signal.
+
+00:21:38.000 --> 00:21:39.669
+So that's another type of attribute and
+
+00:21:39.679 --> 00:21:41.590
+it's an implicit signal. They're
+
+00:21:41.600 --> 00:21:43.190
+actually generated and can be used in
+
+00:21:43.200 --> 00:21:45.590
+the VHDL model. They're actually there.
+
+00:21:45.600 --> 00:21:48.549
+Um I should say this. So delayed by the
+
+00:21:48.559 --> 00:21:50.310
+way what and this is simulation clearly.
+
+00:21:50.320 --> 00:21:52.070
+If you're asking for a delayed signal in
+
+00:21:52.080 --> 00:21:53.270
+time, this can only be used in
+
+00:21:53.280 --> 00:21:55.590
+simulation. It's not synthesized. But
+
+00:21:55.600 --> 00:21:57.430
+this would allow you to get a value of a
+
+00:21:57.440 --> 00:21:59.669
+signal that's delayed by a certain unit
+
+00:21:59.679 --> 00:22:03.430
+of time.
+
+00:22:03.440 --> 00:22:06.149
+uh we have we can create a signal which
+
+00:22:06.159 --> 00:22:08.470
+is basically a value that toggles when a
+
+00:22:08.480 --> 00:22:10.470
+signal is active when a signal changes.
+
+00:22:10.480 --> 00:22:12.230
+So you can create a new signal. So
+
+00:22:12.240 --> 00:22:14.230
+rather than you than just testing for
+
+00:22:14.240 --> 00:22:16.310
+active we could actually create a new
+
+00:22:16.320 --> 00:22:19.350
+signal that we use in our design.
+
+00:22:19.360 --> 00:22:22.070
+Um these are really only simul something
+
+00:22:22.080 --> 00:22:23.590
+you can use in simulation fairly
+
+00:22:23.600 --> 00:22:26.549
+obviously. We can find out whe
+
+00:22:26.559 --> 00:22:29.110
+uh a signal which is true when a value
+
+00:22:29.120 --> 00:22:30.870
+has been quiet for a certain length of
+
+00:22:30.880 --> 00:22:33.669
+time or when it's been stable
+
+00:22:33.679 --> 00:22:35.830
+um for certain units of time because
+
+00:22:35.840 --> 00:22:37.350
+these use units of time. They're just
+
+00:22:37.360 --> 00:22:38.789
+they're only used in simulation. They're
+
+00:22:38.799 --> 00:22:40.950
+not synthesizable. I don't really use
+
+00:22:40.960 --> 00:22:42.789
+these very much. I haven't. But if you
+
+00:22:42.799 --> 00:22:44.310
+use very comp if you're doing more
+
+00:22:44.320 --> 00:22:46.070
+complex test benches that I can see they
+
+00:22:46.080 --> 00:22:48.470
+would be very useful.
+
+00:22:48.480 --> 00:22:50.149
+So I've covered all the basic attributes
+
+00:22:50.159 --> 00:22:53.029
+that I think you need to know about. Um
+
+00:22:53.039 --> 00:22:54.390
+uh some of these are actually more than
+
+00:22:54.400 --> 00:22:56.149
+you know need to know about at this
+
+00:22:56.159 --> 00:22:59.590
+introductory level in VHDL.
+
+00:22:59.600 --> 00:23:01.830
+These videos are supported by
+
+00:23:01.840 --> 00:23:03.990
+Ardenoak Consulting Limited, a UK- based
+
+00:23:04.000 --> 00:23:05.190
+management training and business
+
+00:23:05.200 --> 00:23:07.750
+coaching firm. It provides specialist
+
+00:23:07.760 --> 00:23:09.110
+communication and management skills
+
+00:23:09.120 --> 00:23:10.549
+training for the manufacturing and
+
+00:23:10.559 --> 00:23:14.000
+engineering sectors.
+

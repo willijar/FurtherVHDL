@@ -1,0 +1,1243 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:02.639 --> 00:00:04.150
+So in this video, I'm going to go
+
+00:00:04.160 --> 00:00:06.309
+through the second set of exercises
+
+00:00:06.319 --> 00:00:08.549
+associated with this introductory VHDL
+
+00:00:08.559 --> 00:00:11.030
+course. And this is where you you're
+
+00:00:11.040 --> 00:00:13.190
+going to implement a stopwatch. So a
+
+00:00:13.200 --> 00:00:15.030
+more complex design made up of multiple
+
+00:00:15.040 --> 00:00:17.830
+units. Um, and you're going to carry it
+
+00:00:17.840 --> 00:00:19.830
+the whole way through to hardware uh
+
+00:00:19.840 --> 00:00:22.950
+running on the Basys 3 FPGA board. So
+
+00:00:22.960 --> 00:00:25.349
+it's a basic stopwatch functionality. It
+
+00:00:25.359 --> 00:00:28.070
+will have three buttons coming in.
+
+00:00:28.080 --> 00:00:29.750
+uh sorry,
+
+00:00:29.760 --> 00:00:32.870
+one to start and stop the time.
+
+00:00:32.880 --> 00:00:35.270
+Um one to reset the
+
+00:00:35.280 --> 00:00:37.590
+timer back to zero. And we're also going
+
+00:00:37.600 --> 00:00:40.150
+to implement uh the lap a lap button
+
+00:00:40.160 --> 00:00:41.830
+which will basically freeze what's
+
+00:00:41.840 --> 00:00:43.510
+displayed but the timer will keep
+
+00:00:43.520 --> 00:00:45.270
+running. So we can display lap times
+
+00:00:45.280 --> 00:00:47.270
+every time you press that button. It
+
+00:00:47.280 --> 00:00:49.430
+updates the display to the current time.
+
+00:00:49.440 --> 00:00:51.830
+Now since we've got four digits, um
+
+00:00:51.840 --> 00:00:54.389
+we're going to count up to 99.99
+
+00:00:54.399 --> 00:00:56.229
+seconds. So we're going to work to a
+
+00:00:56.239 --> 00:00:58.950
+100th of a second resolution.
+
+00:00:58.960 --> 00:01:00.869
+Uh I've also I've given this
+
+00:01:00.879 --> 00:01:02.549
+specification in the workbook which I'm
+
+00:01:02.559 --> 00:01:04.310
+showing here and if more than one
+
+00:01:04.320 --> 00:01:06.149
+buttons pressed basically you can ignore
+
+00:01:06.159 --> 00:01:08.630
+them. Um it's ignored. So the basic
+
+00:01:08.640 --> 00:01:10.149
+structure you're going to implement is
+
+00:01:10.159 --> 00:01:11.830
+shown here. We have our three buttons
+
+00:01:11.840 --> 00:01:13.590
+coming in and they're debounced as we've
+
+00:01:13.600 --> 00:01:16.550
+done before using the debounce entity.
+
+00:01:16.560 --> 00:01:19.670
+Uh for that we have a 1 kHz uh clock
+
+00:01:19.680 --> 00:01:21.990
+enable. So we need a clock prescaler to
+
+00:01:22.000 --> 00:01:24.870
+generate a 1 kHz clock enabled signal
+
+00:01:24.880 --> 00:01:27.350
+that's used for debouncing. It also is
+
+00:01:27.360 --> 00:01:29.749
+used to to uh implement the display
+
+00:01:29.759 --> 00:01:31.350
+multiplexing which which we'll I'll
+
+00:01:31.360 --> 00:01:33.910
+discuss later. And since we're counting
+
+00:01:33.920 --> 00:01:35.510
+at a hundredth of a second, we need a
+
+00:01:35.520 --> 00:01:38.149
+second clock enable that outputs at 100
+
+00:01:38.159 --> 00:01:41.749
+hertz to give us our 100th 100th of a
+
+00:01:41.759 --> 00:01:43.910
+second resolution.
+
+00:01:43.920 --> 00:01:45.910
+Uh with this we then have three new
+
+00:01:45.920 --> 00:01:47.350
+entities that we're going to implement.
+
+00:01:47.360 --> 00:01:49.109
+We have a state machine that takes the
+
+00:01:49.119 --> 00:01:52.469
+input buttons and uh and a clock the
+
+00:01:52.479 --> 00:01:54.710
+system clock and generates signals to
+
+00:01:54.720 --> 00:01:57.670
+control the timer entity. Uh the timer
+
+00:01:57.680 --> 00:02:00.069
+entity uh driven by a clock and this 100
+
+00:02:00.079 --> 00:02:03.429
+Hz clock enable has three inputs uh to
+
+00:02:03.439 --> 00:02:05.270
+control it that reset, pause the time
+
+00:02:05.280 --> 00:02:07.590
+and latch the time.
+
+00:02:07.600 --> 00:02:09.589
+And the output of this is is basically
+
+00:02:09.599 --> 00:02:12.309
+going to be 16 bits. It's a binary coded
+
+00:02:12.319 --> 00:02:15.190
+decimal signal. Um so so it's going to
+
+00:02:15.200 --> 00:02:16.949
+it's going to make use of the counters
+
+00:02:16.959 --> 00:02:18.630
+we've used earlier to count up in
+
+00:02:18.640 --> 00:02:21.350
+decimal binary coded decimal and then
+
+00:02:21.360 --> 00:02:23.750
+finally we have the display unit where
+
+00:02:23.760 --> 00:02:26.150
+which generates the segment ano and
+
+00:02:26.160 --> 00:02:29.350
+anode u control signals
+
+00:02:29.360 --> 00:02:32.229
+uh for the seven segment uh display on
+
+00:02:32.239 --> 00:02:34.630
+the unit.
+
+00:02:34.640 --> 00:02:37.110
+So we go through each of those in turn.
+
+00:02:37.120 --> 00:02:39.110
+seven segment displays. Uh it's
+
+00:02:39.120 --> 00:02:42.309
+described in the um workbook, but
+
+00:02:42.319 --> 00:02:46.550
+basically we have uh we have separate we
+
+00:02:46.560 --> 00:02:49.509
+have we have separate cathodes for a for
+
+00:02:49.519 --> 00:02:52.949
+the individual LEDs. The individual LEDs
+
+00:02:52.959 --> 00:02:55.990
+are shown here. A B C D so on up to G.
+
+00:02:56.000 --> 00:02:57.990
+We've got seven of them. We have a
+
+00:02:58.000 --> 00:02:59.750
+separate decimal point as well. So
+
+00:02:59.760 --> 00:03:02.229
+there's actually an eighth LED. uh and
+
+00:03:02.239 --> 00:03:05.430
+of course what we so we have those uh
+
+00:03:05.440 --> 00:03:07.190
+signals that we have and basically eight
+
+00:03:07.200 --> 00:03:09.190
+signals there and then we also have an
+
+00:03:09.200 --> 00:03:13.190
+anode which selects which of the uh four
+
+00:03:13.200 --> 00:03:15.430
+digits is displayed.
+
+00:03:15.440 --> 00:03:18.070
+So that's the basic idea and the idea is
+
+00:03:18.080 --> 00:03:21.030
+that you switch one anode on at a time.
+
+00:03:21.040 --> 00:03:23.830
+Um anodes uh are switched on when they
+
+00:03:23.840 --> 00:03:25.910
+go to zero by the way and that's that's
+
+00:03:25.920 --> 00:03:28.949
+conventional. So the idea is in turn
+
+00:03:28.959 --> 00:03:31.030
+each of the anodes will select a
+
+00:03:31.040 --> 00:03:34.229
+particular uh digit on the display and
+
+00:03:34.239 --> 00:03:36.309
+then of course you also have to select
+
+00:03:36.319 --> 00:03:38.630
+the correct digit that you want
+
+00:03:38.640 --> 00:03:40.949
+displayed in that position. So anodes
+
+00:03:40.959 --> 00:03:43.670
+control the position uh we then have the
+
+00:03:43.680 --> 00:03:45.190
+seven segments controlled which of the
+
+00:03:45.200 --> 00:03:48.229
+LEDs and we need to do to map those. So
+
+00:03:48.239 --> 00:03:50.550
+if we look at the VHDL
+
+00:03:50.560 --> 00:03:54.630
+and um I've given you a a display
+
+00:03:54.640 --> 00:03:56.869
+template, it's got a clock coming in
+
+00:03:56.879 --> 00:03:58.869
+from system clock enabled which will run
+
+00:03:58.879 --> 00:04:02.710
+at a 1 kHz. That's uh perfectly fine for
+
+00:04:02.720 --> 00:04:05.190
+this this particular display. We have an
+
+00:04:05.200 --> 00:04:08.390
+incoming binary coded decimal which I've
+
+00:04:08.400 --> 00:04:11.270
+uh said is six 15 down to zero standard
+
+00:04:11.280 --> 00:04:13.910
+logic vector. Uh I haven't created a new
+
+00:04:13.920 --> 00:04:15.670
+type for this. Um it wasn't really
+
+00:04:15.680 --> 00:04:18.629
+necessary. So that's our four BCD digits
+
+00:04:18.639 --> 00:04:20.469
+really.
+
+00:04:20.479 --> 00:04:23.189
+We also have a decimal point on which is
+
+00:04:23.199 --> 00:04:26.150
+four bits long which basically selects
+
+00:04:26.160 --> 00:04:29.189
+uh which decimal point is enabled uh
+
+00:04:29.199 --> 00:04:31.430
+because we're always going to be having
+
+00:04:31.440 --> 00:04:35.270
+the decimal point between um the sec
+
+00:04:35.280 --> 00:04:36.870
+well in the center of of the four
+
+00:04:36.880 --> 00:04:38.390
+digits. We're actually not going to be
+
+00:04:38.400 --> 00:04:41.270
+changing that in time. Uh we have an out
+
+00:04:41.280 --> 00:04:43.350
+we have outputs. So we have the segments
+
+00:04:43.360 --> 00:04:46.390
+output that is seven segments. So it's
+
+00:04:46.400 --> 00:04:49.350
+six down to zero standard logic vector.
+
+00:04:49.360 --> 00:04:51.189
+We also have a decimal point that's
+
+00:04:51.199 --> 00:04:54.070
+switched on if we want the decimal point
+
+00:04:54.080 --> 00:04:55.909
+the current decimal point switched on
+
+00:04:55.919 --> 00:04:58.150
+depending on and then the anodes which
+
+00:04:58.160 --> 00:05:01.430
+select which of the digits and decimal
+
+00:05:01.440 --> 00:05:04.150
+point are switched on. So those are the
+
+00:05:04.160 --> 00:05:06.870
+signals that we need uh to implement
+
+00:05:06.880 --> 00:05:12.550
+this. Um I've got uh a digit signal
+
+00:05:12.560 --> 00:05:14.310
+because we're going to select one digit
+
+00:05:14.320 --> 00:05:16.390
+at a time. So I've just I've created a
+
+00:05:16.400 --> 00:05:18.310
+signal in the architecture for that. And
+
+00:05:18.320 --> 00:05:20.469
+I've also because we want to both write
+
+00:05:20.479 --> 00:05:22.150
+to control the anodes but we also need
+
+00:05:22.160 --> 00:05:24.469
+to know which anode's been selected to
+
+00:05:24.479 --> 00:05:27.189
+choose which digit. So I've given you
+
+00:05:27.199 --> 00:05:28.950
+this template. It's got some suggestions
+
+00:05:28.960 --> 00:05:32.710
+in it. I've suggested a three process uh
+
+00:05:32.720 --> 00:05:34.950
+architecture for this. The first one is
+
+00:05:34.960 --> 00:05:37.909
+simply a lookup table. So it's basically
+
+00:05:37.919 --> 00:05:40.870
+digit to segment. It takes a digit. So
+
+00:05:40.880 --> 00:05:44.070
+that a digit is four bits, right? It's a
+
+00:05:44.080 --> 00:05:45.749
+basically four bits that goes between
+
+00:05:45.759 --> 00:05:48.870
+zero and nine and it out the it
+
+00:05:48.880 --> 00:05:51.990
+basically sets the segments output. So
+
+00:05:52.000 --> 00:05:54.550
+if the if it's all zeros it sets the
+
+00:05:54.560 --> 00:05:59.830
+segments as one 0 0 0.
+
+00:05:59.840 --> 00:06:02.230
+Okay. So that basically is turning on
+
+00:06:02.240 --> 00:06:04.309
+all of these segments except the
+
+00:06:04.319 --> 00:06:06.390
+horizontal one if you look at it. So
+
+00:06:06.400 --> 00:06:07.830
+I've I've actually written in the
+
+00:06:07.840 --> 00:06:09.830
+comments here so you can do the mapping.
+
+00:06:09.840 --> 00:06:11.189
+You need to complete that for all of the
+
+00:06:11.199 --> 00:06:13.670
+other digits. I've then this is using a
+
+00:06:13.680 --> 00:06:15.350
+case there's other ways of doing it of
+
+00:06:15.360 --> 00:06:17.749
+course. Uh and then if you if if when
+
+00:06:17.759 --> 00:06:19.350
+others is basically turning all of the
+
+00:06:19.360 --> 00:06:22.309
+the um segments off right if it's not if
+
+00:06:22.319 --> 00:06:24.469
+it's not correct so that's process you
+
+00:06:24.479 --> 00:06:26.629
+need to complete yes you can look the
+
+00:06:26.639 --> 00:06:28.309
+answer for this up online is just a
+
+00:06:28.319 --> 00:06:30.230
+lookup table. So this is an example of
+
+00:06:30.240 --> 00:06:32.070
+how you create a lookup table in in
+
+00:06:32.080 --> 00:06:36.230
+VHDL. The second process I have here is
+
+00:06:36.240 --> 00:06:38.390
+the one that controls basically
+
+00:06:38.400 --> 00:06:40.150
+multiplexing. It controls which anode
+
+00:06:40.160 --> 00:06:44.550
+is on. So the idea is that we have uh we
+
+00:06:44.560 --> 00:06:46.790
+will set the anodes. You'll notice here
+
+00:06:46.800 --> 00:06:48.950
+I've initialized it. So it sets the
+
+00:06:48.960 --> 00:06:52.070
+right hand anode um assuming we wire
+
+00:06:52.080 --> 00:06:55.350
+them that way on. So remember that this
+
+00:06:55.360 --> 00:06:57.350
+when you set a zero that's switching on
+
+00:06:57.360 --> 00:06:59.270
+that particular anode and therefore
+
+00:06:59.280 --> 00:07:01.430
+selecting that particular digit. So this
+
+00:07:01.440 --> 00:07:02.870
+is selecting the least significant
+
+00:07:02.880 --> 00:07:04.870
+digit.
+
+00:07:04.880 --> 00:07:07.670
+Every clock cycle it has to select the
+
+00:07:07.680 --> 00:07:09.909
+next digit along. So shift along
+
+00:07:09.919 --> 00:07:12.710
+selected anode per enabled clock cycle.
+
+00:07:12.720 --> 00:07:14.950
+Right? So it's got the master clock and
+
+00:07:14.960 --> 00:07:16.550
+then clock enabled because we only want
+
+00:07:16.560 --> 00:07:19.430
+to do this at 1 kHz.
+
+00:07:19.440 --> 00:07:21.909
+And then the third process we need is
+
+00:07:21.919 --> 00:07:25.029
+based on that. So this this is so this
+
+00:07:25.039 --> 00:07:27.430
+process is uh sensitive just to the
+
+00:07:27.440 --> 00:07:29.909
+digit and it simply sets the segments
+
+00:07:29.919 --> 00:07:32.469
+depending on what digit that we have
+
+00:07:32.479 --> 00:07:34.790
+selected. This is set just sensitive to
+
+00:07:34.800 --> 00:07:36.629
+the clock and it updates the internal
+
+00:07:36.639 --> 00:07:38.710
+anode_i.
+
+00:07:38.720 --> 00:07:44.230
+Um and then finally uh we need to um
+
+00:07:44.240 --> 00:07:47.029
+set the we based on the current anodes
+
+00:07:47.039 --> 00:07:49.110
+today we need to select which digit
+
+00:07:49.120 --> 00:07:51.510
+which of the input digits right
+
+00:07:51.520 --> 00:07:53.589
+depending on what anode we've set. So
+
+00:07:53.599 --> 00:07:55.830
+this is sensitive to the anodes. Oh by
+
+00:07:55.840 --> 00:07:57.510
+the way I I should point out this is an
+
+00:07:57.520 --> 00:07:59.110
+internal signal I' I've talked because
+
+00:07:59.120 --> 00:08:00.869
+we have to update it. remember that you
+
+00:08:00.879 --> 00:08:02.629
+have to connect the external output
+
+00:08:02.639 --> 00:08:05.589
+anodes to that as well.
+
+00:08:05.599 --> 00:08:07.270
+So do remember that. So you need to
+
+00:08:07.280 --> 00:08:10.390
+implement that um to do the display. The
+
+00:08:10.400 --> 00:08:12.550
+second unit we you look at in the
+
+00:08:12.560 --> 00:08:16.070
+workbook is the control state machine
+
+00:08:16.080 --> 00:08:21.990
+and uh if we uh look at the script
+
+00:08:22.000 --> 00:08:23.749
+um here we have this it gives you some
+
+00:08:23.759 --> 00:08:26.150
+suggestions of how to do this. Uh
+
+00:08:26.160 --> 00:08:28.869
+basically we have three control signals
+
+00:08:28.879 --> 00:08:30.710
+going to the timer and we have our three
+
+00:08:30.720 --> 00:08:32.469
+buttons coming in. We have a a button
+
+00:08:32.479 --> 00:08:34.389
+that starts and stops the timer, a reset
+
+00:08:34.399 --> 00:08:37.829
+button and a lap time. Um the outputs
+
+00:08:37.839 --> 00:08:40.790
+from this have to basically are a reset
+
+00:08:40.800 --> 00:08:43.990
+that sets both the timer and the
+
+00:08:44.000 --> 00:08:48.389
+displayed timer to zero. A pause button
+
+00:08:48.399 --> 00:08:51.269
+uh that basically says uh do not update
+
+00:08:51.279 --> 00:08:54.230
+the stops the timer.
+
+00:08:54.240 --> 00:08:57.269
+Um, and then we have a latch button that
+
+00:08:57.279 --> 00:08:59.590
+latches it across. So, I I guess I I
+
+00:08:59.600 --> 00:09:00.870
+didn't mention that at the start, but
+
+00:09:00.880 --> 00:09:04.230
+but if you press uh stop uh the the stop
+
+00:09:04.240 --> 00:09:07.030
+and start button, um it if it's running,
+
+00:09:07.040 --> 00:09:11.269
+it pauses, right? So,
+
+00:09:11.279 --> 00:09:13.750
+so you have to create a state machine um
+
+00:09:13.760 --> 00:09:15.829
+using the state machine techniques I've
+
+00:09:15.839 --> 00:09:19.670
+discussed in the other videos. uh to do
+
+00:09:19.680 --> 00:09:23.590
+that uh at um finite state machine I
+
+00:09:23.600 --> 00:09:27.829
+have provided for you uh a template so
+
+00:09:27.839 --> 00:09:29.670
+um what you need to do is take this this
+
+00:09:29.680 --> 00:09:32.310
+file FSM template this is a three
+
+00:09:32.320 --> 00:09:34.389
+process finite state machine model it's
+
+00:09:34.399 --> 00:09:36.230
+the one that is is very highly
+
+00:09:36.240 --> 00:09:38.550
+recommended very strongly recommended
+
+00:09:38.560 --> 00:09:40.070
+and certainly I find this the best
+
+00:09:40.080 --> 00:09:41.910
+approach to use you will see other
+
+00:09:41.920 --> 00:09:44.389
+people use uh two process I've even seen
+
+00:09:44.399 --> 00:09:46.310
+one process please don't it's very hard
+
+00:09:46.320 --> 00:09:48.230
+to read so there are good reasons for
+
+00:09:48.240 --> 00:09:50.870
+using three process. It is what uh is is
+
+00:09:50.880 --> 00:09:53.670
+recommended for these FPGAs. Anyway, so a
+
+00:09:53.680 --> 00:09:56.310
+three process state machine has a
+
+00:09:56.320 --> 00:09:59.190
+process which is driven by the clock
+
+00:09:59.200 --> 00:10:02.949
+that basically deals with reset and sets
+
+00:10:02.959 --> 00:10:04.710
+the current state to whatever the next
+
+00:10:04.720 --> 00:10:06.870
+state is. So we have to define a state
+
+00:10:06.880 --> 00:10:11.030
+type. Um and then we we uh and then for
+
+00:10:11.040 --> 00:10:12.630
+that we have the current state and the
+
+00:10:12.640 --> 00:10:15.269
+next state. And this all this does is it
+
+00:10:15.279 --> 00:10:17.990
+sets uh when it's reset sets the current
+
+00:10:18.000 --> 00:10:19.590
+the state to whatever you decide the
+
+00:10:19.600 --> 00:10:21.430
+initial state should be in reset. It
+
+00:10:21.440 --> 00:10:22.710
+doesn't have to be S0. That's an
+
+00:10:22.720 --> 00:10:24.470
+example.
+
+00:10:24.480 --> 00:10:26.790
+And then on every clock in every uh
+
+00:10:26.800 --> 00:10:29.269
+rising edge of clock it sets the current
+
+00:10:29.279 --> 00:10:31.110
+state to whatever the next state
+
+00:10:31.120 --> 00:10:34.310
+internal value is. U it then has two
+
+00:10:34.320 --> 00:10:36.150
+other processes. So this is a clocked
+
+00:10:36.160 --> 00:10:39.350
+process. The other processes uh are
+
+00:10:39.360 --> 00:10:41.829
+essentially combinational logic
+
+00:10:41.839 --> 00:10:44.069
+processes only and they correspond to
+
+00:10:44.079 --> 00:10:46.949
+the output signal decoding.
+
+00:10:46.959 --> 00:10:51.990
+And remember that that uh this is a for
+
+00:10:52.000 --> 00:10:54.230
+for a Moore model the output is just a
+
+00:10:54.240 --> 00:10:55.910
+function of state and then for this
+
+00:10:55.920 --> 00:10:58.150
+stopwatch you can use a Moore model. So
+
+00:10:58.160 --> 00:11:01.829
+this basically determines the next state
+
+00:11:01.839 --> 00:11:04.949
+based sorry it determines the outputs
+
+00:11:04.959 --> 00:11:06.949
+whatever the output signals you've you
+
+00:11:06.959 --> 00:11:09.110
+need are based on the current state and
+
+00:11:09.120 --> 00:11:11.350
+that's all it does
+
+00:11:11.360 --> 00:11:14.069
+pure combinational logic and then we have the next state
+
+00:11:14.079 --> 00:11:16.790
+decoding that depends on of course and
+
+00:11:16.800 --> 00:11:19.750
+on the state and inputs so depending on
+
+00:11:19.760 --> 00:11:22.230
+the current state and the inputs it
+
+00:11:22.240 --> 00:11:24.790
+decides what next state is going to be
+
+00:11:24.800 --> 00:11:26.389
+set. So that's the model I'm suggesting
+
+00:11:26.399 --> 00:11:28.949
+I use. Very much recommend that rather
+
+00:11:28.959 --> 00:11:31.190
+than a two process. One of the big
+
+00:11:31.200 --> 00:11:33.670
+advantages of use of using this is when
+
+00:11:33.680 --> 00:11:35.670
+you come to run the the test bench and
+
+00:11:35.680 --> 00:11:38.470
+to test it and you look at the waveform
+
+00:11:38.480 --> 00:11:39.829
+um if you find it's not working
+
+00:11:39.839 --> 00:11:41.990
+correctly, it's really easy to spot to
+
+00:11:42.000 --> 00:11:43.670
+work out where you need to look in the
+
+00:11:43.680 --> 00:11:46.389
+VHDL. So if you look on the uh
+
+00:11:46.399 --> 00:11:49.670
+simulation output of this and you have a
+
+00:11:49.680 --> 00:11:51.350
+look and oh it's not working correctly.
+
+00:11:51.360 --> 00:11:53.509
+What's what have I what have I mapped
+
+00:11:53.519 --> 00:11:55.910
+incorrectly? I actually follow on my
+
+00:11:55.920 --> 00:11:57.910
+diagram. I always always draw a state
+
+00:11:57.920 --> 00:11:59.990
+machine diagram, right? Which is what
+
+00:12:00.000 --> 00:12:02.150
+the workbook asks you to do of the
+
+00:12:02.160 --> 00:12:04.870
+correct type. You can use um either a
+
+00:12:04.880 --> 00:12:06.550
+Moore model state machine for this or
+
+00:12:06.560 --> 00:12:09.190
+a Mealy state machine. I don't mind which I
+
+00:12:09.200 --> 00:12:10.710
+actually follow it by finger as I go
+
+00:12:10.720 --> 00:12:12.870
+along the waveform. And when I find a
+
+00:12:12.880 --> 00:12:14.949
+difference, the difference is either
+
+00:12:14.959 --> 00:12:17.829
+going to be that the outputs are wrong
+
+00:12:17.839 --> 00:12:19.750
+um or that the next state value is
+
+00:12:19.760 --> 00:12:20.949
+wrong. Those are the only two things
+
+00:12:20.959 --> 00:12:23.190
+that can go wrong. And so if the outputs
+
+00:12:23.200 --> 00:12:24.629
+are wrong, I immediately know it's the
+
+00:12:24.639 --> 00:12:27.750
+output process um on this. And if it's
+
+00:12:27.760 --> 00:12:29.030
+the next state, I know it's the next
+
+00:12:29.040 --> 00:12:31.750
+state process. And then since I know the
+
+00:12:31.760 --> 00:12:33.990
+current state, I can go into these case
+
+00:12:34.000 --> 00:12:35.590
+statements and I know within one or two
+
+00:12:35.600 --> 00:12:37.910
+lines. So I can tell within one or two
+
+00:12:37.920 --> 00:12:39.430
+lines where I've made the mistake in my
+
+00:12:39.440 --> 00:12:42.629
+VHDL. So I I very much recommend using,
+
+00:12:42.639 --> 00:12:44.470
+you know, this is much easier to do.
+
+00:12:44.480 --> 00:12:46.949
+It's what's also what's recommended in
+
+00:12:46.959 --> 00:12:49.509
+terms of making sure the synthesis works
+
+00:12:49.519 --> 00:12:51.350
+correctly as well. So you'll have to
+
+00:12:51.360 --> 00:12:53.430
+implement the state machine to do that.
+
+00:12:53.440 --> 00:12:56.069
+copy this across into u whatever name
+
+00:12:56.079 --> 00:12:59.190
+I've called it uh stopwatch SSM
+
+00:12:59.200 --> 00:13:03.030
+stopwatch SSM
+
+00:13:03.040 --> 00:13:05.350
+and the third bit of logic you need to
+
+00:13:05.360 --> 00:13:08.949
+implement is the timer
+
+00:13:08.959 --> 00:13:11.990
+um which I think I've have I given you I
+
+00:13:12.000 --> 00:13:13.750
+haven't given you a template for that or
+
+00:13:13.760 --> 00:13:16.629
+have I no I haven't so uh what I have
+
+00:13:16.639 --> 00:13:18.150
+given you is a suggested entity
+
+00:13:18.160 --> 00:13:21.750
+definition uh in the file uh you'll have
+
+00:13:21.760 --> 00:13:24.389
+to implement the rest of it yourself. Uh
+
+00:13:24.399 --> 00:13:25.829
+so this what has this got coming in?
+
+00:13:25.839 --> 00:13:28.310
+It's got a clock enabled which runs at
+
+00:13:28.320 --> 00:13:31.350
+um 100 hertz because that's your um your
+
+00:13:31.360 --> 00:13:33.430
+count your frequency that you need
+
+00:13:33.440 --> 00:13:36.150
+system clock. It has the three input
+
+00:13:36.160 --> 00:13:38.629
+signals from the state machine and the
+
+00:13:38.639 --> 00:13:42.389
+binary coded decimal output. Um so bear
+
+00:13:42.399 --> 00:13:46.389
+in mind that because you you the output
+
+00:13:46.399 --> 00:13:48.310
+uh sorry because the output can be
+
+00:13:48.320 --> 00:13:50.389
+latched right remember it's got a latch
+
+00:13:50.399 --> 00:13:52.230
+control which basically says that the
+
+00:13:52.240 --> 00:13:53.910
+output isn't changing even if the
+
+00:13:53.920 --> 00:13:56.310
+internal counter is you'll need two
+
+00:13:56.320 --> 00:13:59.030
+registers. One is of course the output
+
+00:13:59.040 --> 00:14:01.189
+binary coded decimal um which is going
+
+00:14:01.199 --> 00:14:03.750
+to be a register. Um and then you'll
+
+00:14:03.760 --> 00:14:05.670
+also need an internal one which is the
+
+00:14:05.680 --> 00:14:07.670
+which is just run off the clock when
+
+00:14:07.680 --> 00:14:10.389
+it's running.
+
+00:14:10.399 --> 00:14:13.590
+So pause pauses the actual timer. Latch
+
+00:14:13.600 --> 00:14:15.670
+if it's true basically copies the timer
+
+00:14:15.680 --> 00:14:18.230
+to the output and reset sets everything
+
+00:14:18.240 --> 00:14:20.310
+to zero. Those are the three inputs. Uh
+
+00:14:20.320 --> 00:14:22.629
+and the output is binary coded decimal.
+
+00:14:22.639 --> 00:14:24.069
+You will make use of the counter
+
+00:14:24.079 --> 00:14:26.710
+entities you've created before. And then
+
+00:14:26.720 --> 00:14:28.790
+finally the idea is you put all of this
+
+00:14:28.800 --> 00:14:30.389
+together.
+
+00:14:30.399 --> 00:14:33.590
+You create a a constraints file. So you
+
+00:14:33.600 --> 00:14:35.829
+copy the template constraints file that
+
+00:14:35.839 --> 00:14:39.829
+I've given you. You will map uh the
+
+00:14:39.839 --> 00:14:41.910
+whatever buttons you want to use for
+
+00:14:41.920 --> 00:14:44.550
+controlling it to the in three input
+
+00:14:44.560 --> 00:14:47.910
+signals. And you also need to map uh the
+
+00:14:47.920 --> 00:14:51.430
+seven segment display. So if we have a
+
+00:14:51.440 --> 00:14:54.550
+look at the uh let's find the master
+
+00:14:54.560 --> 00:14:58.870
+file. Uh here we go. Basys3_Master.
+
+00:14:58.880 --> 00:15:00.629
+So if we look inside the constraints
+
+00:15:00.639 --> 00:15:02.870
+file, copy this constraints file to the
+
+00:15:02.880 --> 00:15:06.629
+appropriate name stopwatch uh.xdc XDC.
+
+00:15:06.639 --> 00:15:08.470
+Um,
+
+00:15:08.480 --> 00:15:13.590
+and uh, if you look down this uh, you'll
+
+00:15:13.600 --> 00:15:15.110
+you'll need to set what do we need to
+
+00:15:15.120 --> 00:15:16.470
+set? We need to set the clock. So,
+
+00:15:16.480 --> 00:15:17.990
+you're going to have to uncomment this.
+
+00:15:18.000 --> 00:15:20.470
+This is already set for a 100 megahertz
+
+00:15:20.480 --> 00:15:21.750
+system clock. So, you just need to
+
+00:15:21.760 --> 00:15:23.990
+uncomment these two lines. You you're
+
+00:15:24.000 --> 00:15:26.310
+going to set buttons to control control
+
+00:15:26.320 --> 00:15:28.069
+it. You'll need three buttons. You'll
+
+00:15:28.079 --> 00:15:29.350
+have to decide what you're going to call
+
+00:15:29.360 --> 00:15:32.470
+them, but these three buttons are uh, as
+
+00:15:32.480 --> 00:15:34.629
+specified. And then the seven segment
+
+00:15:34.639 --> 00:15:37.350
+display we have here which connects to
+
+00:15:37.360 --> 00:15:39.670
+the display driver. We have the signals
+
+00:15:39.680 --> 00:15:41.509
+for the seven segments. We have the
+
+00:15:41.519 --> 00:15:43.189
+decimal point whether it's and then we
+
+00:15:43.199 --> 00:15:44.870
+have the anode select signal the
+
+00:15:44.880 --> 00:15:47.030
+multiplex signal. So all of those will
+
+00:15:47.040 --> 00:15:49.910
+need to be mapped to your VHDL signals
+
+00:15:49.920 --> 00:15:53.670
+as given. Uh then hopefully ideally you
+
+00:15:53.680 --> 00:15:55.829
+synthesize that program the device and
+
+00:15:55.839 --> 00:15:57.590
+you should see a working stopwatch. If
+
+00:15:57.600 --> 00:15:59.509
+we now look um here is one I've
+
+00:15:59.519 --> 00:16:03.269
+programmed earlier. Uh you can see I've
+
+00:16:03.279 --> 00:16:05.269
+uh it's got it's got set at zero to
+
+00:16:05.279 --> 00:16:08.069
+start with. If I push the this bottom
+
+00:16:08.079 --> 00:16:10.389
+button, this is the start and stop. I
+
+00:16:10.399 --> 00:16:13.590
+can pause it. I can have it continue. So
+
+00:16:13.600 --> 00:16:16.470
+that's start and stop. The center button
+
+00:16:16.480 --> 00:16:19.350
+resets it back to zero.
+
+00:16:19.360 --> 00:16:21.990
+Then um if I can remember right. Oh,
+
+00:16:22.000 --> 00:16:24.389
+it's the top button. So the top button
+
+00:16:24.399 --> 00:16:27.030
+has is basically you can see the time is
+
+00:16:27.040 --> 00:16:29.670
+frozen at 6.13. But it now continues
+
+00:16:29.680 --> 00:16:32.870
+again. Goes back to 10.54.
+
+00:16:32.880 --> 00:16:35.269
+So that that's showing a lap time and
+
+00:16:35.279 --> 00:16:37.350
+then I can have it continue counting
+
+00:16:37.360 --> 00:16:40.069
+again. So that's the functionality we're
+
+00:16:40.079 --> 00:16:42.470
+looking for um at the end of this
+
+00:16:42.480 --> 00:16:44.790
+exercise.
+
+00:16:44.800 --> 00:16:47.030
+These videos are supported by
+
+00:16:47.040 --> 00:16:49.189
+Ardenoak Consulting Limited, a UK based
+
+00:16:49.199 --> 00:16:50.389
+management training and business
+
+00:16:50.399 --> 00:16:52.949
+coaching firm. It provides specialist
+
+00:16:52.959 --> 00:16:54.230
+communication and management skills
+
+00:16:54.240 --> 00:16:55.749
+training for the manufacturing and
+
+00:16:55.759 --> 00:16:59.199
+engineering sectors.
+

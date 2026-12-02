@@ -1,0 +1,114 @@
+{ 
+  "version": "2.0.0",
+  "tasks": [
+    {
+     "label": "Analyze",
+     "type": "shell",
+     "command": "task VHDL:analyze:${relativeFile}",
+     "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": {
+        "owner": "vhdl",
+        "fileLocation": "absolute",
+        "source": "task",
+        "pattern": {
+          "regexp": "^(ERROR|WARNING):\\s*\\[(.+)\\]\\s*(.*)\\s+\\[(.*):(\\d+)\\]$",
+          "file": 4,
+          "line": 5,
+          "severity": 1,
+          "code": 2,
+          "message": 3
+        }
+      }
+    },
+    {
+     "label": "Simulate Stage",
+     "type": "shell",
+     "command": "task VHDL:trace:${fileBasenameNoExtension}",
+     "group": {
+        "kind": "build",
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": {
+        "owner": "vhdl",
+        "fileLocation": "absolute",
+        "source": "task",
+        "pattern": {
+          "regexp": "^(ERROR|WARNING):\\s*\\[(.+)\\]\\s*(.*)\\s+\\[(.*):(\\d+)\\]$",
+          "file": 4,
+          "line": 5,
+          "severity": 1,
+          "code": 2,
+          "message": 3
+        }
+      }
+    },
+    {
+     "label": "Plot Trace",
+     "type": "shell",
+     "command": "task ${fileBasenameNoExtension}.view",
+     "group": {
+        "kind": "build",
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+     "label": "Synthesize Bit File",
+     "type": "shell",
+     "command": "task VHDL:synthesize:${fileBasenameNoExtension}",
+     "group": {
+        "kind": "build",
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": {
+        "owner": "vhdl",
+        "fileLocation": "absolute",
+        "source": "task",
+        "pattern": {
+          "regexp": "^(ERROR|WARNING):\\s*\\[(.+)\\]\\s*(.*)\\s+\\[(.*):(\\d+)\\]$",
+          "file": 4,
+          "line": 5,
+          "severity": 1,
+          "code": 2,
+          "message": 3
+        }
+      }
+    },
+    {
+     "label": "Program FPGA",
+     "type": "shell",
+     "command": "task VHDL:program:${fileBasenameNoExtension}.bit",
+     "group": {
+        "kind": "build",
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": {
+        "owner": "vhdl",
+        "fileLocation": "absolute",
+        "source": "task",
+        "pattern": {
+          "regexp": "^(ERROR|WARNING):\\s*\\[(.+)\\]\\s*(.*)\\s+\\[(.*):(\\d+)\\]$",
+          "file": 4,
+          "line": 5,
+          "severity": 1,
+          "code": 2,
+          "message": 3
+        }
+      }
+    }
+  ]
+}

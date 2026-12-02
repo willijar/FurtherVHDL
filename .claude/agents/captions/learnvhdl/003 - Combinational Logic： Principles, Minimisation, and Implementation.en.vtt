@@ -1,0 +1,1843 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.560 --> 00:00:04.470
+This video is part of my introduction to
+
+00:00:04.480 --> 00:00:08.230
+learning VHDL and digital design.
+
+00:00:08.240 --> 00:00:10.709
+It is intended as revision on
+
+00:00:10.719 --> 00:00:12.470
+combinational logic basic logic
+
+00:00:12.480 --> 00:00:14.870
+functions. It isn't intended to teach
+
+00:00:14.880 --> 00:00:16.630
+you from scratch. It I'm assuming that
+
+00:00:16.640 --> 00:00:18.390
+you've already learned these. It is
+
+00:00:18.400 --> 00:00:20.710
+simply a whirlwind tour for revision
+
+00:00:20.720 --> 00:00:22.870
+purposes. And I'm going to go through
+
+00:00:22.880 --> 00:00:25.910
+some of the very basic aspects of uh
+
+00:00:25.920 --> 00:00:29.830
+Boolean algebra uh derived functions
+
+00:00:29.840 --> 00:00:33.510
+minimization a little bit uh and how we
+
+00:00:33.520 --> 00:00:35.670
+might implement them in hardware. This
+
+00:00:35.680 --> 00:00:37.830
+is particularly relevant in terms of how
+
+00:00:37.840 --> 00:00:39.750
+they might for example be implemented
+
+00:00:39.760 --> 00:00:42.549
+using the hardware available on FPGA.
+
+00:00:42.559 --> 00:00:44.549
+and finally just finish in half and full
+
+00:00:44.559 --> 00:00:47.190
+adders. Uh and you'll be implementing
+
+00:00:47.200 --> 00:00:51.590
+um these in VHDL.
+
+00:00:51.600 --> 00:00:53.350
+Um so we're going to start with the very
+
+00:00:53.360 --> 00:00:55.990
+basics of uh what's a binary variable of
+
+00:00:56.000 --> 00:00:58.470
+any variable. X in this case has two
+
+00:00:58.480 --> 00:01:00.310
+states either represented either by a
+
+00:01:00.320 --> 00:01:03.349
+zero or a one. And so we have some basic
+
+00:01:03.359 --> 00:01:05.350
+operators. They are the not function
+
+00:01:05.360 --> 00:01:08.310
+written algebraically as Z equals over
+
+00:01:08.320 --> 00:01:11.429
+bar X. And that basically inverts it. So
+
+00:01:11.439 --> 00:01:15.270
+uh if x is zero, zed is one and if x is
+
+00:01:15.280 --> 00:01:17.910
+one, zed is zero. For the not function,
+
+00:01:17.920 --> 00:01:19.990
+the and function is a function of two
+
+00:01:20.000 --> 00:01:23.030
+variables x and y. And it's one if both
+
+00:01:23.040 --> 00:01:25.590
+are true. A and b. If if x and y are
+
+00:01:25.600 --> 00:01:28.310
+true, zed is true. Otherwise, it's zero.
+
+00:01:28.320 --> 00:01:30.950
+And finally, we have the or function. Z
+
+00:01:30.960 --> 00:01:33.429
+equals x. And we use the plus symbol for
+
+00:01:33.439 --> 00:01:35.749
+or. Uh for the and symbol, we use a dot
+
+00:01:35.759 --> 00:01:39.510
+or a product. For uh or symbol, we use a
+
+00:01:39.520 --> 00:01:43.590
+plus. and zed is true if either x or y
+
+00:01:43.600 --> 00:01:46.389
+are true.
+
+00:01:46.399 --> 00:01:48.230
+If neither are true then it's zero. So
+
+00:01:48.240 --> 00:01:49.990
+those are the basic operators that we
+
+00:01:50.000 --> 00:01:53.270
+need for Boolean algebra
+
+00:01:53.280 --> 00:01:55.429
+and we can represent these in in several
+
+00:01:55.439 --> 00:01:57.590
+different ways. So for these three basic
+
+00:01:57.600 --> 00:02:00.149
+functions we've got the algebraic
+
+00:02:00.159 --> 00:02:02.310
+symbols I've already mentioned. Uh we
+
+00:02:02.320 --> 00:02:04.149
+can represent them as truth tables. So
+
+00:02:04.159 --> 00:02:06.149
+truth table we've got the inputs on the
+
+00:02:06.159 --> 00:02:08.710
+left hand side. So for the not function
+
+00:02:08.720 --> 00:02:11.270
+that's x which is zero or one and then
+
+00:02:11.280 --> 00:02:13.589
+we write the output or output on the
+
+00:02:13.599 --> 00:02:16.229
+right hand side. So I've written that
+
+00:02:16.239 --> 00:02:17.910
+for each of these functions for you to
+
+00:02:17.920 --> 00:02:20.170
+have a look at. Uh we can also
+
+00:02:20.180 --> 00:02:21.990
+use Karnaugh maps and I'm
+
+00:02:22.000 --> 00:02:23.670
+not going to go through much detail on
+
+00:02:23.680 --> 00:02:25.670
+Karnaugh maps but this is a tabular
+
+00:02:25.680 --> 00:02:27.510
+representation which you should have
+
+00:02:27.520 --> 00:02:29.270
+come across and which is useful if
+
+00:02:29.280 --> 00:02:31.990
+you're trying to minimize uh
+
+00:02:32.000 --> 00:02:34.630
+Boolean functions. So this basically we
+
+00:02:34.640 --> 00:02:36.630
+have variables written along the x and
+
+00:02:36.640 --> 00:02:38.790
+input variables along the x and y axis
+
+00:02:38.800 --> 00:02:40.869
+and the output is written inside the
+
+00:02:40.879 --> 00:02:42.790
+table. So I've got that for each of
+
+00:02:42.800 --> 00:02:45.830
+those functions showing uh not and and
+
+00:02:45.840 --> 00:02:47.830
+or function. Finally of course we have
+
+00:02:47.840 --> 00:02:49.750
+the gate representation the circuit
+
+00:02:49.760 --> 00:02:52.150
+representation shown here and these are
+
+00:02:52.160 --> 00:02:54.229
+the the three symbols for the in
+
+00:02:54.239 --> 00:02:56.869
+inverter the not function the and
+
+00:02:56.879 --> 00:03:00.869
+function and the OR function.
+
+00:03:00.879 --> 00:03:02.790
+From these we can of course have some
+
+00:03:02.800 --> 00:03:05.589
+derived functions. Uh these are the
+
+00:03:05.599 --> 00:03:08.390
+NAND. So that's basically just not and
+
+00:03:08.400 --> 00:03:09.910
+and I'm not going to go through all of
+
+00:03:09.920 --> 00:03:11.750
+these representations for each of these.
+
+00:03:11.760 --> 00:03:13.750
+You can do that for yourself. So we've
+
+00:03:13.760 --> 00:03:16.630
+got not and we have overbar, right? We
+
+00:03:16.640 --> 00:03:18.710
+have nor. So the invert of the or
+
+00:03:18.720 --> 00:03:20.949
+inversion of the or function and I
+
+00:03:20.959 --> 00:03:23.030
+should say that to show inversion we add
+
+00:03:23.040 --> 00:03:24.949
+a little circle at the output of the
+
+00:03:24.959 --> 00:03:27.190
+gate representation.
+
+00:03:27.200 --> 00:03:30.070
+Um the next one that uh is very useful
+
+00:03:30.080 --> 00:03:32.229
+is the XOR function. That's exclusive
+
+00:03:32.239 --> 00:03:34.869
+or function. And that basically is true
+
+00:03:34.879 --> 00:03:37.270
+if basically for odd numbers from if the
+
+00:03:37.280 --> 00:03:40.869
+inputs odd. So if either uh so if we if
+
+00:03:40.879 --> 00:03:43.430
+we see here if we've got uh let's have a
+
+00:03:43.440 --> 00:03:46.309
+look if we've got x and y are both zero
+
+00:03:46.319 --> 00:03:50.309
+it's zero. If either of them is one so I
+
+00:03:50.319 --> 00:03:52.470
+it's one but if they're both true the
+
+00:03:52.480 --> 00:03:54.789
+outputs zero. And of course we can in so
+
+00:03:54.799 --> 00:03:57.589
+that's basically uh odd. So if we have
+
+00:03:57.599 --> 00:03:59.830
+an odd number of inputs or one the
+
+00:03:59.840 --> 00:04:01.990
+output is one. So we can generalize this
+
+00:04:02.000 --> 00:04:05.110
+to more than one input. And the xnor is
+
+00:04:05.120 --> 00:04:06.869
+the invert of that. And that's basically
+
+00:04:06.879 --> 00:04:09.110
+showing you if an even number of inputs
+
+00:04:09.120 --> 00:04:13.509
+are true. So uh the output's one right
+
+00:04:13.519 --> 00:04:15.030
+as shown here. So if they're both zero
+
+00:04:15.040 --> 00:04:16.949
+that's even there's an even number of
+
+00:04:16.959 --> 00:04:19.830
+inputs or true it's one. Down here we
+
+00:04:19.840 --> 00:04:21.590
+have an even both both are true. That's
+
+00:04:21.600 --> 00:04:23.350
+two inputs. That's an even number. The
+
+00:04:23.360 --> 00:04:25.670
+output's one. So those are the derived
+
+00:04:25.680 --> 00:04:27.909
+functions.
+
+00:04:27.919 --> 00:04:30.150
+Um how are these physically realized?
+
+00:04:30.160 --> 00:04:32.070
+Well, inverting gates are very easy to
+
+00:04:32.080 --> 00:04:35.110
+build in silicon uh using CMOS gates as
+
+00:04:35.120 --> 00:04:37.909
+shown here. So for the uh NOT, we need
+
+00:04:37.919 --> 00:04:39.830
+two gates. And if we look at these two
+
+00:04:39.840 --> 00:04:42.390
+gates, you'll see that if the input is
+
+00:04:42.400 --> 00:04:44.150
+high,
+
+00:04:44.160 --> 00:04:49.670
+uh the top uh gate here on on the uh is
+
+00:04:49.680 --> 00:04:51.430
+um
+
+00:04:51.440 --> 00:04:53.510
+off. The bottom gate is essentially or
+
+00:04:53.520 --> 00:04:55.189
+sorry non-conducting. The bottom gate is
+
+00:04:55.199 --> 00:04:58.310
+conducting it's grounded and vice versa.
+
+00:04:58.320 --> 00:05:01.350
+Um and similarly we can do for uh NAND
+
+00:05:01.360 --> 00:05:03.189
+and NOR gates. We can build these
+
+00:05:03.199 --> 00:05:05.430
+essentially using four CMOS gates as
+
+00:05:05.440 --> 00:05:07.590
+shown here. um you I'm sure you can work
+
+00:05:07.600 --> 00:05:10.070
+that out for yourself.
+
+00:05:10.080 --> 00:05:11.990
+So Boolean algebra, we have some
+
+00:05:12.000 --> 00:05:13.670
+standard Boolean expressions. I'm not
+
+00:05:13.680 --> 00:05:15.189
+going to go through all of these. These
+
+00:05:15.199 --> 00:05:16.870
+are just the the various identities and
+
+00:05:16.880 --> 00:05:19.029
+expressions. You just need to know these
+
+00:05:19.039 --> 00:05:20.943
+or be familiar with them.
+
+00:05:22.800 --> 00:05:24.790
+Uh one of the most important expressions
+
+00:05:24.800 --> 00:05:26.870
+is De
+
+00:05:26.880 --> 00:05:29.590
+Morgan's, uh, De Morgan's which I've highlighted
+
+00:05:29.600 --> 00:05:33.110
+here. So this basically shows that if uh
+
+00:05:33.120 --> 00:05:36.070
+how we can convert so if between or and
+
+00:05:36.080 --> 00:05:40.710
+and functions. So not x and y. So the
+
+00:05:40.720 --> 00:05:44.070
+left hand here not x and y is equal to
+
+00:05:44.080 --> 00:05:48.790
+not x and sorry or not y right.
+
+00:05:48.800 --> 00:05:50.469
+Alternatively we can put that around and
+
+00:05:50.479 --> 00:05:53.189
+if we look at this then this expression
+
+00:05:53.199 --> 00:05:57.590
+not x or y on the left here is equal to
+
+00:05:57.600 --> 00:06:00.310
+not x and not y. So these are quite
+
+00:06:00.320 --> 00:06:02.390
+important identities because they allow
+
+00:06:02.400 --> 00:06:05.990
+you to convert between or um nor
+
+00:06:06.000 --> 00:06:08.790
+functions and NAND functions essentially.
+
+00:06:08.800 --> 00:06:10.230
+Um you can check the
+
+00:06:10.240 --> 00:06:11.909
+above using truth tables if you want to
+
+00:06:11.919 --> 00:06:14.070
+go through them yourself.
+
+00:06:14.080 --> 00:06:17.990
+Um a warning here is that uh earlier um
+
+00:06:18.000 --> 00:06:21.110
+beginner students often get confused. So
+
+00:06:21.120 --> 00:06:24.309
+not x and not y is not equal to not x
+
+00:06:24.319 --> 00:06:26.790
+and y. Right? From De Morgan it's equal
+
+00:06:26.800 --> 00:06:30.390
+to not x or not y. And similarly not x
+
+00:06:30.400 --> 00:06:34.550
+or not y is not equal to not x or not x
+
+00:06:34.560 --> 00:06:37.909
+or y. So remember De Morgan that's the
+
+00:06:37.919 --> 00:06:40.950
+most important one.
+
+00:06:40.960 --> 00:06:44.870
+So um based on on the Boolean functions
+
+00:06:44.880 --> 00:06:47.350
+all expressions in in Boolean algebra
+
+00:06:47.360 --> 00:06:49.670
+can be reduced to using only nand gates
+
+00:06:49.680 --> 00:06:51.909
+or nor gates and that's very useful from
+
+00:06:51.919 --> 00:06:53.510
+an implementation point of view. If
+
+00:06:53.520 --> 00:06:54.710
+you're trying to make a complicated
+
+00:06:54.720 --> 00:06:57.189
+circuit, uh you can just use one type of
+
+00:06:57.199 --> 00:06:59.849
+gate in your chip or design.
+
+00:07:00.400 --> 00:07:03.830
+So let's start with uh the not function,
+
+00:07:03.840 --> 00:07:06.150
+right? Um we can do that using the NAND
+
+00:07:06.160 --> 00:07:09.270
+gates. So zed is equal to not X. Well,
+
+00:07:09.280 --> 00:07:13.830
+not X is equal to not X and X.
+
+00:07:13.840 --> 00:07:17.830
+Okay. um as as shown in the left or we
+
+00:07:17.840 --> 00:07:19.589
+can do it using the nor it's equal to
+
+00:07:19.599 --> 00:07:22.469
+not x
+
+00:07:22.479 --> 00:07:26.469
+or, sorry, not x or x, right shown here. So we
+
+00:07:26.479 --> 00:07:29.110
+can write an inverter using NAND gates or
+
+00:07:29.120 --> 00:07:31.350
+NOR gates just by pinning the two inputs
+
+00:07:31.360 --> 00:07:33.990
+together essentially
+
+00:07:34.000 --> 00:07:36.629
+and gates. Um so in the left I've
+
+00:07:36.639 --> 00:07:38.870
+written a NAND gate. Uh an AND gate is
+
+00:07:38.880 --> 00:07:41.029
+equal to a NAND gate with an inverter.
+
+00:07:41.039 --> 00:07:42.870
+But remember we can replace the inverter
+
+00:07:42.880 --> 00:07:45.189
+with another NAND gate. So we can use
+
+00:07:45.199 --> 00:07:50.150
+two NAND gates to make an AND. Similarly
+
+00:07:50.160 --> 00:07:52.950
+for NOR gates we need to invert the two
+
+00:07:52.960 --> 00:07:55.589
+inputs. So we now need three gates using
+
+00:07:55.599 --> 00:07:59.430
+NOR gates as shown here.
+
+00:07:59.440 --> 00:08:00.950
+Right? And so we've ended up with a
+
+00:08:00.960 --> 00:08:03.029
+circuit with just NOR gates. We can do
+
+00:08:03.039 --> 00:08:05.270
+the same for the OR function. The or
+
+00:08:05.280 --> 00:08:08.070
+function is written as Z is equal to X
+
+00:08:08.080 --> 00:08:12.309
+or Y. It's equal to not not X or Y. Uh
+
+00:08:12.319 --> 00:08:15.270
+and it's equal to not X and Y. So we can
+
+00:08:15.280 --> 00:08:18.469
+represent it using three NAND gates
+
+00:08:18.479 --> 00:08:21.110
+or two NOR gates as shown here by
+
+00:08:21.120 --> 00:08:23.690
+inverting the input
+
+00:08:24.240 --> 00:08:26.869
+sorry inverting yeah the output as shown
+
+00:08:26.879 --> 00:08:28.390
+here.
+
+00:08:28.400 --> 00:08:30.550
+um
+
+00:08:30.560 --> 00:08:32.709
+just to say that we can uh in in terms
+
+00:08:32.719 --> 00:08:34.310
+of symbols we write a little circle to
+
+00:08:34.320 --> 00:08:36.310
+show an inversion on the output and we
+
+00:08:36.320 --> 00:08:38.790
+can do the same for the inputs. So if we
+
+00:08:38.800 --> 00:08:40.469
+want to draw an inverting input we draw
+
+00:08:40.479 --> 00:08:43.430
+a little circle at that input
+
+00:08:43.440 --> 00:08:45.269
+or more and we can generalize that to
+
+00:08:45.279 --> 00:08:47.670
+any combinations of inputs and of course
+
+00:08:47.680 --> 00:08:51.269
+we can have multiple uh input gates.
+
+00:08:51.279 --> 00:08:53.030
+So we could have a three input now and
+
+00:08:53.040 --> 00:08:54.949
+we just write the number of inputs five
+
+00:08:54.959 --> 00:08:58.790
+input or here we have uh a three input
+
+00:08:58.800 --> 00:09:01.110
+or but two of them are inverting inputs
+
+00:09:01.120 --> 00:09:03.590
+and an XOR with three inputs. So that's
+
+00:09:03.600 --> 00:09:05.910
+how we would draw more complicated uh
+
+00:09:05.920 --> 00:09:09.110
+circuits. Um evaluate
+
+00:09:09.120 --> 00:09:10.389
+the truth tables for these if you want
+
+00:09:10.399 --> 00:09:11.910
+to check for yourself what is meant
+
+00:09:11.920 --> 00:09:14.550
+especially for the multiple input XOR,
+
+00:09:14.560 --> 00:09:18.230
+right. Um
+
+00:09:18.240 --> 00:09:20.070
+so what about implementation of any
+
+00:09:20.080 --> 00:09:22.389
+arbitrary Boolean function? So here we
+
+00:09:22.399 --> 00:09:24.949
+have some arbitrary Boolean function f
+
+00:09:24.959 --> 00:09:29.350
+of uh x y and zed and it's described by
+
+00:09:29.360 --> 00:09:31.430
+a truth table where for all possible
+
+00:09:31.440 --> 00:09:33.509
+combinations will be three inputs. So we
+
+00:09:33.519 --> 00:09:35.269
+have eight rows for all the possible
+
+00:09:35.279 --> 00:09:37.829
+combinations of x y and zed and I simply
+
+00:09:37.839 --> 00:09:40.070
+got a truth table of the output f is one
+
+00:09:40.080 --> 00:09:42.946
+for some of those y and zero for others.
+
+00:09:42.956 --> 00:09:44.550
+Um so the first
+
+00:09:44.560 --> 00:09:46.230
+way we could represent that is what's
+
+00:09:46.240 --> 00:09:47.829
+called you use what are called canonical
+
+00:09:47.839 --> 00:09:51.190
+forms is sum of products.
+
+00:09:51.200 --> 00:09:53.670
+So I've taken that function and I've
+
+00:09:53.680 --> 00:09:57.269
+written out uh the the an
+
+00:09:57.279 --> 00:10:00.389
+expression for it.
+
+00:10:00.399 --> 00:10:02.630
+So we can write that and so for every
+
+00:10:02.640 --> 00:10:05.430
+case where it's one I've I've written
+
+00:10:05.440 --> 00:10:07.910
+the the the combination of x y and zed.
+
+00:10:07.920 --> 00:10:11.509
+So f is one when x is zero, y is zero
+
+00:10:11.519 --> 00:10:13.590
+and y and zed is zero.
+
+00:10:13.600 --> 00:10:16.069
+So I've written that as not x and not y
+
+00:10:16.079 --> 00:10:18.710
+and not zed. And we order that with the
+
+00:10:18.720 --> 00:10:22.630
+next case where f is one which is not x
+
+00:10:22.640 --> 00:10:25.910
+and not y and zed is one. So it's not
+
+00:10:25.920 --> 00:10:27.910
+inverted and we do that. So we can see
+
+00:10:27.920 --> 00:10:31.350
+we've got 1 2 3 4 five cases where the
+
+00:10:31.360 --> 00:10:34.790
+output is one and we've got five uh
+
+00:10:34.800 --> 00:10:36.630
+expressions in this the sum of sum of
+
+00:10:36.640 --> 00:10:38.790
+products. Another way of writing that is
+
+00:10:38.800 --> 00:10:41.590
+sum and we just write uh the the row
+
+00:10:41.600 --> 00:10:43.829
+numbers here. How would we write that in
+
+00:10:43.839 --> 00:10:45.910
+a circuit? Well, we've got our five
+
+00:10:45.920 --> 00:10:48.870
+combinations here, right? So we've got
+
+00:10:48.880 --> 00:10:51.350
+our five combinations using uh and gates
+
+00:10:51.360 --> 00:10:53.990
+with different inverting in um with the
+
+00:10:54.000 --> 00:10:56.790
+inverting inputs corresponding to the
+
+00:10:56.800 --> 00:11:00.470
+the uh cases where x y and zed are zero
+
+00:11:00.480 --> 00:11:02.230
+and then we or it together. So this is
+
+00:11:02.240 --> 00:11:05.350
+the sum of products. We do our products
+
+00:11:05.360 --> 00:11:08.150
+and then we sum them together.
+
+00:11:08.160 --> 00:11:09.590
+Um the other way we
+
+00:11:09.600 --> 00:11:11.509
+could uh do this is what's called
+
+00:11:11.519 --> 00:11:14.790
+product of sums.
+
+00:11:14.800 --> 00:11:17.269
+And in this case uh we look at all the
+
+00:11:17.279 --> 00:11:21.110
+cases where it's zero. So fbar I've
+
+00:11:21.120 --> 00:11:23.350
+looked at all the cases of fbar. So
+
+00:11:23.360 --> 00:11:25.110
+we're really making use of De Morgan's
+
+00:11:25.120 --> 00:11:27.110
+theorem here. All the cases were at
+
+00:11:27.120 --> 00:11:30.310
+zero. And so I've got uh it's zero when
+
+00:11:30.320 --> 00:11:32.870
+we've got not x and y and zed. So that
+
+00:11:32.880 --> 00:11:34.630
+is
+
+00:11:34.640 --> 00:11:39.110
+not x and y. Sorry it's inverted. So
+
+00:11:39.120 --> 00:11:41.829
+it's zero when it's uh yeah not x and y
+
+00:11:41.839 --> 00:11:44.710
+and zed. So that's this row. And we do
+
+00:11:44.720 --> 00:11:46.949
+that for all the cases where f is a
+
+00:11:46.959 --> 00:11:50.310
+zero. We can obviously uh write that as
+
+00:11:50.320 --> 00:11:53.030
+an expression as a product. So in terms
+
+00:11:53.040 --> 00:11:55.190
+of product of sums in this case we've
+
+00:11:55.200 --> 00:11:57.990
+got uh three cases where it's zero. So
+
+00:11:58.000 --> 00:12:01.110
+we've got three uh OR gates and then we
+
+00:12:01.120 --> 00:12:04.550
+add them together as shown here.
+
+00:12:04.560 --> 00:12:07.509
+Note that uh in this particular example
+
+00:12:07.519 --> 00:12:09.829
+uh the product of sums takes fewer logic
+
+00:12:09.839 --> 00:12:13.590
+gates because we have fewer zeros.
+
+00:12:13.600 --> 00:12:15.750
+Um, so one of the things
+
+00:12:15.760 --> 00:12:18.069
+we often want to do is minimize analyze
+
+00:12:18.079 --> 00:12:20.470
+a Boolean expression to produce a design
+
+00:12:20.480 --> 00:12:23.030
+to a given criterion such as requiring a
+
+00:12:23.040 --> 00:12:24.389
+minimum number of gates. And this is
+
+00:12:24.399 --> 00:12:25.990
+often what students are taught when they
+
+00:12:26.000 --> 00:12:28.629
+start out. Um, just minimize the number
+
+00:12:28.639 --> 00:12:30.310
+of gates. That isn't always what we're
+
+00:12:30.320 --> 00:12:32.150
+trying to do. Um, I have
+
+00:12:32.160 --> 00:12:33.509
+to be honest, sometimes you want to
+
+00:12:33.519 --> 00:12:35.350
+reduce the delay. So you might want to
+
+00:12:35.360 --> 00:12:38.150
+reduce the depth of the number of gates.
+
+00:12:38.160 --> 00:12:42.310
+Um so let's take uh a particular um
+
+00:12:42.320 --> 00:12:45.829
+Boolean expression
+
+00:12:45.839 --> 00:12:47.509
+um
+
+00:12:47.519 --> 00:12:49.190
+as shown here. So so here we have a
+
+00:12:49.200 --> 00:12:51.990
+truth table for a logic function. Uh and
+
+00:12:52.000 --> 00:12:54.790
+in this case uh we can deduce just by
+
+00:12:54.800 --> 00:12:56.470
+inspection of the truth table there are
+
+00:12:56.480 --> 00:12:59.430
+two cases where it's one and so the
+
+00:12:59.440 --> 00:13:02.069
+function is just not x or not y. So by
+
+00:13:02.079 --> 00:13:03.990
+inspection yes we can do that works for
+
+00:13:04.000 --> 00:13:05.590
+very simple cases where you have a small
+
+00:13:05.600 --> 00:13:07.350
+number of zeros or a small number of
+
+00:13:07.360 --> 00:13:12.230
+ones uh and the output
+
+00:13:12.240 --> 00:13:15.030
+uh we can uh you do do the sum of
+
+00:13:15.040 --> 00:13:16.870
+products using so we're not using two-level
+
+00:13:16.880 --> 00:13:20.310
+logic we're using uh two rows note that
+
+00:13:20.320 --> 00:13:22.470
+well now we've got these two levels of
+
+00:13:22.480 --> 00:13:24.550
+logic of course that would double the
+
+00:13:24.560 --> 00:13:26.949
+delay in a circuit
+
+00:13:26.959 --> 00:13:28.870
+um so we can do a product of sums
+
+00:13:28.880 --> 00:13:31.110
+approach
+
+00:13:31.120 --> 00:13:33.670
+um that I've I've already talked about.
+
+00:13:33.680 --> 00:13:35.509
+Um so we have a row of
+
+00:13:35.519 --> 00:13:38.629
+AND gates followed by an OR gate or we
+
+00:13:38.639 --> 00:13:40.150
+can do it the other way around. We can
+
+00:13:40.160 --> 00:13:42.790
+we can implement them as product of sums
+
+00:13:42.800 --> 00:13:45.430
+in both of the in this case it's uh
+
+00:13:45.440 --> 00:13:47.509
+OR gates followed by an AND gate. Note that
+
+00:13:47.519 --> 00:13:49.750
+these are very easy to implement and and
+
+00:13:49.760 --> 00:13:51.670
+how you would implement them in uh
+
+00:13:51.680 --> 00:13:54.469
+programmable logic.
+
+00:13:54.479 --> 00:13:55.750
+Um easy to implement.
+
+00:13:55.760 --> 00:13:57.750
+However, if you hand minimize or hand
+
+00:13:57.760 --> 00:13:59.829
+derive these expressions, it's easy to
+
+00:13:59.839 --> 00:14:01.990
+make a mistake. It's also easy to make a
+
+00:14:02.000 --> 00:14:05.030
+mistake in schematic capture. Uh, and of
+
+00:14:05.040 --> 00:14:06.389
+course, if you want to change the
+
+00:14:06.399 --> 00:14:08.470
+output, you have to do a major redesign.
+
+00:14:08.480 --> 00:14:10.790
+Luckily, if we're using VHDL, it will
+
+00:14:10.800 --> 00:14:12.310
+take care of all of this for us. We can
+
+00:14:12.320 --> 00:14:13.829
+write Boolean expressions and it will
+
+00:14:13.839 --> 00:14:16.230
+work out the optimum format for the
+
+00:14:16.240 --> 00:14:18.710
+hardware we've got.
+
+00:14:18.720 --> 00:14:20.389
+Um, so how how else can
+
+00:14:20.399 --> 00:14:21.829
+we implement them? So, we can, as I
+
+00:14:21.839 --> 00:14:23.670
+said, we can use sum of products or
+
+00:14:23.680 --> 00:14:26.150
+product of sums. We can also do a direct
+
+00:14:26.160 --> 00:14:28.790
+implementation using multiplexers.
+
+00:14:28.800 --> 00:14:31.030
+So a multiplexer is basically a circuit
+
+00:14:31.040 --> 00:14:34.069
+where we have inputs which selects which
+
+00:14:34.079 --> 00:14:37.829
+we have control inputs X Y and Z um
+
+00:14:37.839 --> 00:14:41.030
+going into in this case S0 1 and two and
+
+00:14:41.040 --> 00:14:43.829
+these select one of the puts in this
+
+00:14:43.839 --> 00:14:46.230
+case eight inputs which is connected to
+
+00:14:46.240 --> 00:14:49.189
+the output. So from our truth table we
+
+00:14:49.199 --> 00:14:51.430
+take all the ones all the cases where
+
+00:14:51.440 --> 00:14:53.269
+it's one and we connect that particular
+
+00:14:53.279 --> 00:14:57.750
+input to the one input to a one and we
+
+00:14:57.760 --> 00:14:59.829
+connect all the zeros for all of the
+
+00:14:59.839 --> 00:15:01.910
+rows that where the output should be
+
+00:15:01.920 --> 00:15:03.910
+zero. So now this will select either one
+
+00:15:03.920 --> 00:15:06.150
+or zero from the truth table. So this is a
+
+00:15:06.160 --> 00:15:09.030
+very direct and obvious implementation
+
+00:15:09.040 --> 00:15:12.470
+and very easy.
+
+00:15:12.480 --> 00:15:14.629
+Um by inspection looking
+
+00:15:14.639 --> 00:15:17.269
+at this we can actually see that uh we
+
+00:15:17.279 --> 00:15:19.590
+could reduce the circuit to actually
+
+00:15:19.600 --> 00:15:23.590
+only need a two um uh
+
+00:15:23.600 --> 00:15:27.670
+uh 4x2 input uh and we can actually
+
+00:15:27.680 --> 00:15:29.350
+simplify the circuit by having a not
+
+00:15:29.360 --> 00:15:34.069
+gate. So we can see that f is x2 f uh um
+
+00:15:34.079 --> 00:15:37.670
+for for one case and not x2 for another.
+
+00:15:37.680 --> 00:15:40.470
+So we can reduce we we can reduce the
+
+00:15:40.480 --> 00:15:42.949
+logic. Uh what what else can we do? We
+
+00:15:42.959 --> 00:15:45.165
+can use decoders. So decoders
+
+00:15:47.199 --> 00:15:50.230
+um basically set an output
+
+00:15:50.240 --> 00:15:53.269
+uh to one. Uh we have in this case we
+
+00:15:53.279 --> 00:15:55.990
+have a three three uh selection. So s0 1
+
+00:15:56.000 --> 00:15:58.470
+and two and it just sets one of these to
+
+00:15:58.480 --> 00:16:02.069
+one depending on the binary input. So
+
+00:16:02.079 --> 00:16:04.389
+we've got the the binary input here. And
+
+00:16:04.399 --> 00:16:06.790
+then we can connect that to or gates as
+
+00:16:06.800 --> 00:16:08.629
+shown here. So from a truth table, we've
+
+00:16:08.639 --> 00:16:11.350
+got four LEDs that we want to select and
+
+00:16:11.360 --> 00:16:14.629
+we just or together. So LED 4 is true
+
+00:16:14.639 --> 00:16:17.430
+for two cases. So we or together the two
+
+00:16:17.440 --> 00:16:19.749
+the two cases where it's one and we do
+
+00:16:19.759 --> 00:16:21.430
+that for all of them. Obviously if there
+
+00:16:21.440 --> 00:16:23.910
+was only one example
+
+00:16:23.920 --> 00:16:25.590
+um
+
+00:16:25.600 --> 00:16:29.590
+uh which I uh which I don't have here uh
+
+00:16:29.600 --> 00:16:32.550
+we would um only we can connect it
+
+00:16:32.560 --> 00:16:34.710
+directly to the output. There are many
+
+00:16:34.720 --> 00:16:36.230
+other techniques. We could for example
+
+00:16:36.240 --> 00:16:39.670
+use a ROM or uh in the case of an FPGA
+
+00:16:39.680 --> 00:16:42.629
+it will actually often do lookup tables
+
+00:16:42.639 --> 00:16:49.350
+uh using uh RAM.
+
+00:16:49.360 --> 00:16:50.470
+So
+
+00:16:50.480 --> 00:16:53.829
+uh an implementation example at this
+
+00:16:53.839 --> 00:16:56.150
+point I'd like you to pause the video
+
+00:16:56.160 --> 00:16:58.389
+and determine which of these particular
+
+00:16:58.399 --> 00:17:01.110
+expressions is not correct. So this is
+
+00:17:01.120 --> 00:17:02.790
+just an example for you to do yourself.
+
+00:17:02.800 --> 00:17:04.870
+I would suggest you pause the video. As
+
+00:17:04.880 --> 00:17:06.949
+soon as I move on, um you're going to
+
+00:17:06.959 --> 00:17:12.949
+see the answer. And um
+
+00:17:12.959 --> 00:17:16.069
+okay, so we we have to do some algebraic
+
+00:17:16.079 --> 00:17:18.069
+manipulation. Uh and in fact, this is
+
+00:17:18.079 --> 00:17:20.230
+the one that was wrong. Uh how would we
+
+00:17:20.240 --> 00:17:21.909
+work this out? Well, we have to go
+
+00:17:21.919 --> 00:17:24.549
+through and uh there are many ways to go
+
+00:17:24.559 --> 00:17:28.069
+all of which correct. Uh we can take the
+
+00:17:28.079 --> 00:17:29.590
+expression and we can, you know, we can
+
+00:17:29.600 --> 00:17:31.110
+do lots of algebraic manipulations. As
+
+00:17:31.120 --> 00:17:33.669
+you can see, there are many ways of
+
+00:17:33.679 --> 00:17:36.950
+determining whether it's correct. Um,
+
+00:17:36.960 --> 00:17:38.390
+you just have to go through it manually.
+
+00:17:38.400 --> 00:17:39.750
+You can see there's a lot of chance of
+
+00:17:39.760 --> 00:17:43.067
+error by doing it this way.
+
+00:17:44.559 --> 00:17:48.549
+So, as I said, oops. Um,
+
+00:17:48.559 --> 00:17:52.230
+so as I said, we can minimize this
+
+00:17:52.240 --> 00:17:55.669
+in lots of different ways. Um and and as
+
+00:17:55.679 --> 00:17:57.110
+I said there isn't one correct answer
+
+00:17:57.120 --> 00:17:59.590
+for minimization and often it depends
+
+00:17:59.600 --> 00:18:01.590
+what you're trying to do. A technique
+
+00:18:01.600 --> 00:18:03.750
+that's often c taught is to use Karnaugh
+
+00:18:03.760 --> 00:18:05.750
+maps. So for this particular truth table
+
+00:18:05.760 --> 00:18:08.470
+I've got on the left I've got two inputs
+
+00:18:08.480 --> 00:18:10.549
+X and Y which I've drawn in the
+
+00:18:10.559 --> 00:18:12.789
+horizontal axis and then I've drawn the
+
+00:18:12.799 --> 00:18:15.990
+other one uh in the uh Y input on the
+
+00:18:16.000 --> 00:18:17.669
+vertical axis and you can I put in all
+
+00:18:17.679 --> 00:18:20.470
+the cases where they're one in K map for
+
+00:18:20.480 --> 00:18:22.950
+minimization we look for where we've got
+
+00:18:22.960 --> 00:18:24.870
+two ones next to each other and where
+
+00:18:24.880 --> 00:18:27.590
+we've got two ones next to each other um
+
+00:18:27.600 --> 00:18:30.390
+we we either have uh in
+
+00:18:30.400 --> 00:18:31.990
+this case we've got two ones in a
+
+00:18:32.000 --> 00:18:34.070
+diagonal that's an XOR gate
+
+00:18:34.080 --> 00:18:37.430
+So remember I'd give you the Karnaugh maps uh
+
+00:18:37.440 --> 00:18:39.190
+for the different logic functions. So we
+
+00:18:39.200 --> 00:18:42.789
+look for those essentially in here.
+
+00:18:42.799 --> 00:18:45.029
+So in this case I've got a one. I've
+
+00:18:45.039 --> 00:18:48.230
+drawn a a circle around a single one. So
+
+00:18:48.240 --> 00:18:51.110
+that's not x and if you look at it x y
+
+00:18:51.120 --> 00:18:53.110
+and zed are all zero. So that's not x
+
+00:18:53.120 --> 00:18:55.430
+and not y and zed. And then I've got the
+
+00:18:55.440 --> 00:18:59.430
+case uh I've got two XOR functions and
+
+00:18:59.440 --> 00:19:01.990
+it works out as x in fact both of these
+
+00:19:02.000 --> 00:19:05.750
+together by inspection but um really
+
+00:19:05.760 --> 00:19:11.190
+really really uh is x x or y x or zed
+
+00:19:11.200 --> 00:19:13.270
+but there are other ways we can we can
+
+00:19:13.280 --> 00:19:14.950
+uh write this. In fact there are many
+
+00:19:14.960 --> 00:19:16.870
+possible combinations.
+
+00:19:16.880 --> 00:19:18.310
+Um of course once you've done a
+
+00:19:18.320 --> 00:19:20.310
+minimization you have to check it by
+
+00:19:20.320 --> 00:19:22.070
+inspection by reproducing the truth
+
+00:19:22.080 --> 00:19:24.070
+table. So that's how you would check
+
+00:19:24.080 --> 00:19:26.390
+your design. Similarly, if I was uh
+
+00:19:26.400 --> 00:19:29.909
+wanting to check uh a design in my VHDL
+
+00:19:29.919 --> 00:19:32.870
+for example for logic, I might uh have
+
+00:19:32.880 --> 00:19:34.630
+an implementation that I've written as a
+
+00:19:34.640 --> 00:19:37.190
+logic function. But in the test bench, I
+
+00:19:37.200 --> 00:19:39.669
+would probably use a truth table, an
+
+00:19:39.679 --> 00:19:41.909
+alternative approach to check if it's
+
+00:19:41.919 --> 00:19:43.830
+correct. Um when when trying to test
+
+00:19:43.840 --> 00:19:45.270
+something, there's no point testing it.
+
+00:19:45.280 --> 00:19:46.789
+Use the same technique you use to
+
+00:19:46.799 --> 00:19:48.390
+generate it. You obviously use need to
+
+00:19:48.400 --> 00:19:50.230
+use a different technique. So a common
+
+00:19:50.240 --> 00:19:52.710
+thing I might do to test my logic would
+
+00:19:52.720 --> 00:19:55.430
+be to to use a truth table for example
+
+00:19:55.440 --> 00:19:59.669
+in the um in the test bench in VHDL uh
+
+00:19:59.679 --> 00:20:01.990
+to test a particular logic function I've
+
+00:20:02.000 --> 00:20:04.549
+written.
+
+00:20:04.559 --> 00:20:07.430
+So gate level implementations there are
+
+00:20:07.440 --> 00:20:10.549
+uh of that particular design we or
+
+00:20:10.559 --> 00:20:14.070
+together our XOR gate and our AND gate as
+
+00:20:14.080 --> 00:20:16.070
+shown here. We can of course implement
+
+00:20:16.080 --> 00:20:17.909
+it using a multiplexer as I've already
+
+00:20:17.919 --> 00:20:21.110
+de um discussed.
+
+00:20:21.120 --> 00:20:23.830
+Uh we can implement it. Uh so what other
+
+00:20:23.840 --> 00:20:25.029
+things can we so I just wanted to go
+
+00:20:25.039 --> 00:20:26.549
+through a couple of decoders and
+
+00:20:26.559 --> 00:20:27.990
+multiplexers how they're implemented.
+
+00:20:28.000 --> 00:20:29.590
+Decoder is simply so we can have a one
+
+00:20:29.600 --> 00:20:32.549
+to two line decoder. We have one input
+
+00:20:32.559 --> 00:20:34.710
+two outputs and the outputs are either
+
+00:20:34.720 --> 00:20:38.549
+not a or a two a two-line input. We've
+
+00:20:38.559 --> 00:20:41.350
+got a0 and a1 coming in and we
+
+00:20:41.360 --> 00:20:43.909
+basically select that one of these will
+
+00:20:43.919 --> 00:20:45.830
+be one
+
+00:20:45.840 --> 00:20:48.870
+uh for each of the four combinations. So
+
+00:20:48.880 --> 00:20:53.029
+0 0 this one is one 0 0 1 1 0 and 1 one.
+
+00:20:53.039 --> 00:20:54.630
+So that's all a decoder is obviously you
+
+00:20:54.640 --> 00:20:57.430
+can extend that uh to a 3-to-8 line
+
+00:20:57.440 --> 00:20:59.270
+decoder is shown here. And of course a
+
+00:20:59.280 --> 00:21:01.190
+3-to-8 line decoder could be represented
+
+00:21:01.200 --> 00:21:04.149
+using a two to four line decoder.
+
+00:21:04.159 --> 00:21:07.750
+um
+
+00:21:07.760 --> 00:21:10.470
+uh and and uh so this has got three
+
+00:21:10.480 --> 00:21:12.549
+inputs on the AND gates. This has got
+
+00:21:12.559 --> 00:21:14.710
+two inputs and we've used a two to four
+
+00:21:14.720 --> 00:21:16.710
+line decoder.
+
+00:21:16.720 --> 00:21:21.350
+Um multiplexers basically select uh one
+
+00:21:21.360 --> 00:21:23.270
+of the inputs and switch it to the
+
+00:21:23.280 --> 00:21:24.630
+output. That's what we mean by
+
+00:21:24.640 --> 00:21:26.630
+multiplexing. So you can have a two to
+
+00:21:26.640 --> 00:21:27.750
+one line. So if we look at this
+
+00:21:27.760 --> 00:21:31.110
+particular case, S is a select. So you
+
+00:21:31.120 --> 00:21:33.669
+can see we've got not s at the top and s
+
+00:21:33.679 --> 00:21:36.549
+at the bottom and obviously one of these
+
+00:21:36.559 --> 00:21:39.430
+and gates uh is going to be true at any
+
+00:21:39.440 --> 00:21:42.230
+one time and it's going to select uh i
+
+00:21:42.240 --> 00:21:44.549
+or i1. We or them together and that's
+
+00:21:44.559 --> 00:21:48.070
+the output. We can of course extend that
+
+00:21:48.080 --> 00:21:51.110
+to a 4:1 line decoder. So we have two
+
+00:21:51.120 --> 00:21:54.149
+selection inputs s0 and s1 and it
+
+00:21:54.159 --> 00:21:55.990
+selects all four possibilities. So we
+
+00:21:56.000 --> 00:21:58.710
+need four and gates and then we or all
+
+00:21:58.720 --> 00:22:00.549
+of them together. And we can do that. We
+
+00:22:00.559 --> 00:22:04.070
+can again represent um implement that.
+
+00:22:04.080 --> 00:22:06.070
+Um so this is using three input gates.
+
+00:22:06.080 --> 00:22:08.310
+Want to use two input gates. We can use
+
+00:22:08.320 --> 00:22:11.270
+a four to one line multiplexer
+
+00:22:11.280 --> 00:22:13.590
+uh and a two to four line decoder. So
+
+00:22:13.600 --> 00:22:15.110
+finally I just want to finish a little
+
+00:22:15.120 --> 00:22:16.710
+bit about adders because you're going to
+
+00:22:16.720 --> 00:22:19.909
+implement these in your designs. Um so
+
+00:22:19.919 --> 00:22:20.789
+we start with what's
+
+00:22:20.799 --> 00:22:22.950
+called a binary full adder. So an adder
+
+00:22:22.960 --> 00:22:25.990
+um we add we so full adder sorry binary
+
+00:22:26.000 --> 00:22:28.070
+half adder. We have two inputs. We're
+
+00:22:28.080 --> 00:22:32.390
+only adding two inputs X and Y. Um,
+
+00:22:32.400 --> 00:22:35.270
+and we have an output which is the sum
+
+00:22:35.280 --> 00:22:37.909
+of them and then a carry. Right? So one
+
+00:22:37.919 --> 00:22:40.789
+bit output. So if we add zero and zero
+
+00:22:40.799 --> 00:22:42.950
+together the out output is zero and
+
+00:22:42.960 --> 00:22:45.830
+there's no carry. If we add zero and one
+
+00:22:45.840 --> 00:22:48.549
+the sum of those is one and we have no
+
+00:22:48.559 --> 00:22:51.669
+carry bit. If if similarly if we add one
+
+00:22:51.679 --> 00:22:53.270
+to zero obviously we can swap them
+
+00:22:53.280 --> 00:22:55.669
+around. the sum output, the S output is
+
+00:22:55.679 --> 00:22:58.310
+one and carries zero. And finally, if we
+
+00:22:58.320 --> 00:23:00.950
+add one and one together, uh that does
+
+00:23:00.960 --> 00:23:04.149
+obviously two. So we've got a zero um
+
+00:23:04.159 --> 00:23:07.590
+output and a one carry. So that's a half
+
+00:23:07.600 --> 00:23:10.549
+adder. Um and we can
+
+00:23:10.559 --> 00:23:12.149
+work out the logic functions for those.
+
+00:23:12.159 --> 00:23:16.470
+So the sum is equal to X X or Y and the
+
+00:23:16.480 --> 00:23:19.110
+carry is equal to X and Y. And we can we
+
+00:23:19.120 --> 00:23:20.470
+can obviously draw a circuit for that.
+
+00:23:20.480 --> 00:23:23.029
+you're asked to to write
+
+00:23:23.039 --> 00:23:24.390
+what about a full adder. So a full
+
+00:23:24.400 --> 00:23:27.750
+adder uh we're adding we basically have
+
+00:23:27.760 --> 00:23:30.149
+two inputs. So if we want to make a say
+
+00:23:30.159 --> 00:23:34.070
+an 8 bit adder, right? We need to be
+
+00:23:34.080 --> 00:23:37.830
+able to add a carry bit uh and two bits
+
+00:23:37.840 --> 00:23:39.110
+together. So we've got our two bits
+
+00:23:39.120 --> 00:23:40.470
+we're going to add. We might have a
+
+00:23:40.480 --> 00:23:42.390
+carry coming in from the least
+
+00:23:42.400 --> 00:23:43.669
+significant bit and we're going to
+
+00:23:43.679 --> 00:23:45.909
+cascade those along. So a full adder, we
+
+00:23:45.919 --> 00:23:47.430
+actually have three inputs that we're
+
+00:23:47.440 --> 00:23:49.669
+adding together. the two bits we're
+
+00:23:49.679 --> 00:23:52.470
+adding plus a carry bit from the the
+
+00:23:52.480 --> 00:23:55.270
+next least significant bit. So we can
+
+00:23:55.280 --> 00:23:56.710
+obviously work that out. If all of them
+
+00:23:56.720 --> 00:24:00.470
+are zero, uh the output's zero.
+
+00:24:00.480 --> 00:24:04.149
+If any two of them are one,
+
+00:24:04.159 --> 00:24:06.630
+uh the sorry, if any one of one bit
+
+00:24:06.640 --> 00:24:09.990
+coming in is one, the output's one.
+
+00:24:10.000 --> 00:24:13.190
+If any two bits coming in are one, if we
+
+00:24:13.200 --> 00:24:14.870
+add them together, that's going to
+
+00:24:14.880 --> 00:24:16.950
+produce as with a half adder, we've got
+
+00:24:16.960 --> 00:24:19.750
+a zero carry one. And if all three bits
+
+00:24:19.760 --> 00:24:22.230
+are one, we have one carry one. So
+
+00:24:22.240 --> 00:24:23.830
+that's how it differs. So we need to
+
+00:24:23.840 --> 00:24:25.269
+write that. We can again work out the
+
+00:24:25.279 --> 00:24:26.630
+truth tables for these. I've asked you
+
+00:24:26.640 --> 00:24:29.029
+to do this in the coursework. Um but
+
+00:24:29.039 --> 00:24:30.390
+obviously I've given I give you the
+
+00:24:30.400 --> 00:24:32.230
+answers here. So the output sum as
+
+00:24:32.240 --> 00:24:33.830
+always is just XORing all the bits
+
+00:24:33.840 --> 00:24:35.269
+together.
+
+00:24:35.279 --> 00:24:37.029
+Um
+
+00:24:37.039 --> 00:24:39.669
+so we XOR the carry bit with the X
+
+00:24:39.679 --> 00:24:42.630
+and Y input bits and then we have to
+
+00:24:42.640 --> 00:24:44.390
+work out the carry bit and we just have
+
+00:24:44.400 --> 00:24:46.549
+to go through and derive the function.
+
+00:24:46.559 --> 00:24:48.789
+And this is what how it would look like
+
+00:24:48.799 --> 00:24:50.789
+in an implementation
+
+00:24:50.799 --> 00:24:52.870
+uh for a binary full adder. Once we've
+
+00:24:52.880 --> 00:24:55.269
+got this for for add together two bits
+
+00:24:55.279 --> 00:24:57.350
+in a carry, we can obviously have if we
+
+00:24:57.360 --> 00:24:58.710
+need an eight bit, we would have eight
+
+00:24:58.720 --> 00:25:01.430
+of these working in in together in
+
+00:25:01.440 --> 00:25:04.870
+parallel uh with the uh sum bit um sorry
+
+00:25:04.880 --> 00:25:06.789
+with the carry bit connecting together.
+
+00:25:06.799 --> 00:25:10.549
+Just to say in using uh the FPGAs they
+
+00:25:10.559 --> 00:25:12.630
+will often have special logic that will
+
+00:25:12.640 --> 00:25:15.750
+do this for you. Um so they they won't
+
+00:25:15.760 --> 00:25:17.110
+implement it necessarily this way.
+
+00:25:17.120 --> 00:25:18.630
+They'll have special adding and carry
+
+00:25:18.640 --> 00:25:20.789
+logic.
+
+00:25:20.799 --> 00:25:22.870
+So in summary, I've done
+
+00:25:22.880 --> 00:25:25.269
+a whirlwind tour of the basics of combinational
+
+00:25:25.279 --> 00:25:27.110
+logic.
+
+00:25:27.120 --> 00:25:28.470
+The assumption is you've done this
+
+00:25:28.480 --> 00:25:29.990
+before and it's just meant to be a
+
+00:25:30.000 --> 00:25:31.990
+reminder.
+
+00:25:32.000 --> 00:25:34.230
+These videos are supported by
+
+00:25:34.240 --> 00:25:36.390
+Ardenoak Consulting Limited, a UK-based
+
+00:25:36.400 --> 00:25:37.510
+management training and business
+
+00:25:37.520 --> 00:25:40.149
+coaching firm. It provides specialist
+
+00:25:40.159 --> 00:25:41.430
+communication and management skills
+
+00:25:41.440 --> 00:25:42.950
+training for the manufacturing and
+
+00:25:42.960 --> 00:25:46.400
+engineering sectors.
+

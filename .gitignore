@@ -1,0 +1,21 @@
+*.bit
+*.ghw
+*.cf
+*.tim
+*err
+*.log
+*.jou
+*.wdb
+xelab*
+xsim*
+xvhdl*
+*.wcfg
+xsim.dir/
+tmp/
+log/
+tight_setup_hold_pins.txt
+# Claude Code tutor: per-student memory, local settings and the simulation-result trigger file
+.claude/agent-memory-local/
+.claude/settings.local.json
+sim_result.txt
+.task/

@@ -1,0 +1,1309 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:02.520 --> 00:00:05.270
+This video is part of my series on the
+
+00:00:05.280 --> 00:00:06.910
+introduction to digital design using
+
+00:00:06.920 --> 00:00:10.390
+VHDL, and I want to do brief outline of
+
+00:00:10.400 --> 00:00:12.550
+the timing associated with finite state
+
+00:00:12.560 --> 00:00:14.510
+machines.
+
+00:00:14.520 --> 00:00:17.030
+Um so previously, this is the
+
+00:00:17.040 --> 00:00:19.390
+diagram of how we represent a finite
+
+00:00:19.400 --> 00:00:21.750
+state machine made of three blocks.
+
+00:00:21.760 --> 00:00:23.390
+We've got the next state logic, we've
+
+00:00:23.400 --> 00:00:24.870
+got a state register which holds the
+
+00:00:24.880 --> 00:00:27.790
+current state, and then we've got output
+
+00:00:27.800 --> 00:00:30.270
+logic either
+
+00:00:30.280 --> 00:00:32.470
+combinational logic either output which
+
+00:00:32.480 --> 00:00:35.310
+is a function just of the current state
+
+00:00:35.320 --> 00:00:36.350
+uh
+
+00:00:36.360 --> 00:00:38.710
+or also outputs immediate outputs which
+
+00:00:38.720 --> 00:00:40.230
+are a function of the current state and
+
+00:00:40.240 --> 00:00:42.830
+any inputs which change.
+
+00:00:42.840 --> 00:00:45.790
+So, the key thing with a finite with
+
+00:00:45.800 --> 00:00:47.590
+synchronous finite state machine is the
+
+00:00:47.600 --> 00:00:49.950
+inputs must be stable just before the
+
+00:00:49.960 --> 00:00:51.830
+state register changes. So, we want the
+
+00:00:51.840 --> 00:00:53.510
+the next state inputs to the state
+
+00:00:53.520 --> 00:00:55.670
+register have to be stable
+
+00:00:55.680 --> 00:00:57.150
+before
+
+00:00:57.160 --> 00:00:59.390
+the state register is clocked to avoid
+
+00:00:59.400 --> 00:01:01.670
+violation of the setup and hold times
+
+00:01:01.680 --> 00:01:03.950
+associated with that register with the
+
+00:01:03.960 --> 00:01:06.550
+the flip-flops if you want.
+
+00:01:06.560 --> 00:01:08.710
+Um and then of course the outputs will
+
+00:01:08.720 --> 00:01:10.870
+always change just after the state
+
+00:01:10.880 --> 00:01:12.950
+register is clocked.
+
+00:01:12.960 --> 00:01:16.110
+Uh and right. So, as long as the
+
+00:01:16.120 --> 00:01:17.910
+clock period is long enough, we can then
+
+00:01:17.920 --> 00:01:20.230
+feed the outputs of this into the inputs
+
+00:01:20.240 --> 00:01:21.910
+of the next section in a register
+
+00:01:21.920 --> 00:01:23.230
+transfer
+
+00:01:23.240 --> 00:01:26.390
+uh design.
+
+00:01:26.400 --> 00:01:27.670
+So,
+
+00:01:27.680 --> 00:01:28.950
+I'm going to go through
+
+00:01:28.960 --> 00:01:30.790
+timing diagrams associated using an algorithmic
+
+00:01:30.800 --> 00:01:33.110
+state machine chart. Problems will occur
+
+00:01:33.120 --> 00:01:35.110
+if inputs are asynchronous and if they
+
+00:01:35.120 --> 00:01:36.630
+can change
+
+00:01:36.640 --> 00:01:37.630
+um
+
+00:01:37.640 --> 00:01:40.190
+and violate the setup and hold times of
+
+00:01:40.200 --> 00:01:42.470
+the register, then we've got a problem.
+
+00:01:42.480 --> 00:01:45.870
+Um and so what can happen then is well,
+
+00:01:45.880 --> 00:01:47.590
+either the outputs are undefined of the
+
+00:01:47.600 --> 00:01:50.150
+register or uh might have hazards to
+
+00:01:50.160 --> 00:01:51.950
+worry about in terms of various timings
+
+00:01:51.960 --> 00:01:53.430
+or we might we might have and
+
+00:01:53.440 --> 00:01:54.950
+potentially might have metastability
+
+00:01:54.960 --> 00:01:56.990
+where it'll start oscillating.
+
+00:01:57.000 --> 00:01:59.590
+So, if if So, problems also arise if an
+
+00:01:59.600 --> 00:02:01.710
+output is conditional or an immediate
+
+00:02:01.720 --> 00:02:04.150
+output. If it's an immediate output and
+
+00:02:04.160 --> 00:02:05.670
+can change immediately following change
+
+00:02:05.680 --> 00:02:07.830
+of an input qualifier, then clearly that
+
+00:02:07.840 --> 00:02:11.646
+is also an asynchronous signal.
+
+00:02:11.959 --> 00:02:13.150
+So, just So, we're going to deal with
+
+00:02:13.160 --> 00:02:15.150
+use ASM charts. That's covered in
+
+00:02:15.160 --> 00:02:17.110
+previous videos. If you haven't If you
+
+00:02:17.120 --> 00:02:18.430
+don't know what those are, please watch
+
+00:02:18.440 --> 00:02:20.230
+some of my earlier videos.
+
+00:02:20.240 --> 00:02:22.790
+But, we have a state box. We we give We
+
+00:02:22.800 --> 00:02:25.030
+give each state an identifier and and
+
+00:02:25.040 --> 00:02:26.550
+that possibly a binary code of for
+
+00:02:26.560 --> 00:02:27.949
+allocating the codes and doing the
+
+00:02:27.959 --> 00:02:30.670
+design ourselves. In VHDL, we might
+
+00:02:30.680 --> 00:02:32.870
+let the sync the tools the synthesis
+
+00:02:32.880 --> 00:02:35.430
+tools decide for us or we might give it
+
+00:02:35.440 --> 00:02:36.910
+some guidance.
+
+00:02:36.920 --> 00:02:38.710
+We've got state outputs, a list of
+
+00:02:38.720 --> 00:02:41.670
+outputs. We've got input qualifiers and
+
+00:02:41.680 --> 00:02:43.830
+alternative state paths, which is the
+
+00:02:43.840 --> 00:02:45.190
+control flow.
+
+00:02:45.200 --> 00:02:46.710
+And then conditional outputs, which are
+
+00:02:46.720 --> 00:02:48.870
+those which can change immediately after
+
+00:02:48.880 --> 00:02:50.670
+an input changes.
+
+00:02:50.680 --> 00:02:52.350
+So, let's take a very simple state
+
+00:02:52.360 --> 00:02:53.990
+sequence.
+
+00:02:54.000 --> 00:02:55.990
+The only input here is a clock.
+
+00:02:56.000 --> 00:02:58.190
+Um there's no other control inputs.
+
+00:02:58.200 --> 00:03:00.670
+We've got four states uh and we've got
+
+00:03:00.680 --> 00:03:02.949
+and they've got state bits X2, X1, and
+
+00:03:02.959 --> 00:03:06.030
+zero. And we start with the state 010.
+
+00:03:06.040 --> 00:03:07.790
+So, here's our timing diagram. Time
+
+00:03:07.800 --> 00:03:09.229
+horizontally. We've got the clock at the
+
+00:03:09.239 --> 00:03:12.990
+top. Uh rising edge um the states change
+
+00:03:13.000 --> 00:03:14.310
+on the rising edge of the clock. So,
+
+00:03:14.320 --> 00:03:17.790
+with the arrows. So, we start 010 state
+
+00:03:17.800 --> 00:03:20.550
+and on the on on the clock edge
+
+00:03:20.560 --> 00:03:21.790
+well, what's going to happen is we move
+
+00:03:21.800 --> 00:03:24.470
+to the second state state B. Uh so, we
+
+00:03:24.480 --> 00:03:26.630
+now have 110.
+
+00:03:26.640 --> 00:03:27.990
+You'll notice the time I've shown the
+
+00:03:28.000 --> 00:03:30.190
+timing of this with a slight slope to
+
+00:03:30.200 --> 00:03:32.550
+show that it's delayed just after the
+
+00:03:32.560 --> 00:03:34.310
+clock edge. So, that's when the state
+
+00:03:34.320 --> 00:03:35.509
+changes.
+
+00:03:35.519 --> 00:03:37.270
+Similarly, for the next state we move to
+
+00:03:37.280 --> 00:03:40.830
+state 100. So, we've got 100
+
+00:03:40.840 --> 00:03:43.430
+and again changes just after the change.
+
+00:03:43.440 --> 00:03:46.310
+So, the states change just after um
+
+00:03:46.320 --> 00:03:47.750
+Now, the outputs, if we have any
+
+00:03:47.760 --> 00:03:49.310
+outputs, will change just after the
+
+00:03:49.320 --> 00:03:51.670
+state register. So, to show that, here
+
+00:03:51.680 --> 00:03:52.870
+I've got
+
+00:03:52.880 --> 00:03:54.390
+a simple sequence with some state
+
+00:03:54.400 --> 00:03:55.830
+outputs. So, the next level of
+
+00:03:55.840 --> 00:03:57.390
+complexity.
+
+00:03:57.400 --> 00:03:59.870
+We've got our state bits X2, X1, and 0
+
+00:03:59.880 --> 00:04:01.310
+shown at the top here. And then, I've
+
+00:04:01.320 --> 00:04:03.670
+now got these set of outputs.
+
+00:04:03.680 --> 00:04:04.710
+Um
+
+00:04:04.720 --> 00:04:05.790
+So,
+
+00:04:05.800 --> 00:04:07.590
+when we draw state outputs in a Mealy
+
+00:04:07.600 --> 00:04:10.470
+state machine, they are active only uh
+
+00:04:10.480 --> 00:04:11.710
+throughout the state in which they are
+
+00:04:11.720 --> 00:04:14.190
+listed. Right? So, that's the key thing.
+
+00:04:14.200 --> 00:04:16.110
+And if they're not listed in a state,
+
+00:04:16.120 --> 00:04:18.630
+they are deasserted. Right?
+
+00:04:18.640 --> 00:04:20.069
+And the other thing here is I've I've
+
+00:04:20.079 --> 00:04:22.150
+got some of the uh outputs I've labeled
+
+00:04:22.160 --> 00:04:25.390
+with H as they're active high.
+
+00:04:25.400 --> 00:04:27.030
+Um but we can also have active low
+
+00:04:27.040 --> 00:04:29.470
+outputs, which I've labeled uh with a
+
+00:04:29.480 --> 00:04:31.390
+bracket and a low next to them. So, we
+
+00:04:31.400 --> 00:04:32.990
+might have some outputs which are active
+
+00:04:33.000 --> 00:04:34.790
+low.
+
+00:04:34.800 --> 00:04:36.870
+And we want to see how those progress.
+
+00:04:36.880 --> 00:04:39.710
+So, we start in the top state. We assert
+
+00:04:39.720 --> 00:04:42.030
+LED1 high.
+
+00:04:42.040 --> 00:04:43.950
+On the top state is 010. So, if we look
+
+00:04:43.960 --> 00:04:47.909
+at X2, X1, and uh X0, it's 010.
+
+00:04:47.919 --> 00:04:53.150
+Um so, we're going to have LED1 is high.
+
+00:04:53.160 --> 00:04:54.950
+Right? Because it's asserted.
+
+00:04:54.960 --> 00:04:55.830
+Uh
+
+00:04:55.840 --> 00:04:59.470
+the next one down, CNTLD L, is is not
+
+00:04:59.480 --> 00:05:01.909
+asserted.
+
+00:05:01.919 --> 00:05:03.950
+But, it's an active low signal, so it's
+
+00:05:03.960 --> 00:05:05.510
+high.
+
+00:05:05.520 --> 00:05:10.230
+Uh and the same for SHREN low is also uh
+
+00:05:10.240 --> 00:05:11.950
+deasserted, so it's high because it's
+
+00:05:11.960 --> 00:05:14.750
+an active low. And WNEH is a is an
+
+00:05:14.760 --> 00:05:16.470
+active high, so it's low. So, that shows
+
+00:05:16.480 --> 00:05:19.790
+the outputs for this.
+
+00:05:19.800 --> 00:05:21.710
+On a clock edge, we just go from that's
+
+00:05:21.720 --> 00:05:24.510
+that state down to the next state. So,
+
+00:05:24.520 --> 00:05:27.550
+LED is now deasserted. LED1 is now
+
+00:05:27.560 --> 00:05:30.030
+deasserted. It goes low.
+
+00:05:30.040 --> 00:05:33.030
+Uh the next two signals are asserted.
+
+00:05:33.040 --> 00:05:37.350
+Right? Assert at CNTLD and uh SHREN.
+
+00:05:37.360 --> 00:05:38.870
+They're So, that means because they're
+
+00:05:38.880 --> 00:05:40.909
+active high, they go low. And of course,
+
+00:05:40.919 --> 00:05:44.270
+WNEH does the same. Note that the state,
+
+00:05:44.280 --> 00:05:46.830
+as before, changes just after the clock
+
+00:05:46.840 --> 00:05:48.350
+edge.
+
+00:05:48.360 --> 00:05:50.070
+And these outputs will change just
+
+00:05:50.080 --> 00:05:51.630
+slightly later than that. It's very hard
+
+00:05:51.640 --> 00:05:53.750
+to see in this diagram, but essentially
+
+00:05:53.760 --> 00:05:55.950
+they will change obviously just slightly
+
+00:05:55.960 --> 00:05:57.950
+later because of delays in the output
+
+00:05:57.960 --> 00:05:59.990
+combinational logic.
+
+00:06:00.000 --> 00:06:01.270
+And we can follow that through to the
+
+00:06:01.280 --> 00:06:04.430
+third state. The third state we we we
+
+00:06:04.440 --> 00:06:06.510
+uh LED1 stays the same.
+
+00:06:06.520 --> 00:06:08.030
+Right, so we've gone to the third state
+
+00:06:08.040 --> 00:06:11.870
+100 100 here. Um
+
+00:06:11.880 --> 00:06:15.670
+so LED1 stays the same. CNTLD is
+
+00:06:15.680 --> 00:06:20.790
+also asserted, so it stays low. Um
+
+00:06:20.800 --> 00:06:23.870
+SHREN goes high because it's
+
+00:06:23.880 --> 00:06:26.550
+uh deasserted and win, right? And then
+
+00:06:26.560 --> 00:06:28.310
+we go to the final state.
+
+00:06:28.320 --> 00:06:31.710
+And very similar.
+
+00:06:31.720 --> 00:06:33.310
+So obviously we need to think about
+
+00:06:33.320 --> 00:06:34.750
+alternative state sequence with some
+
+00:06:34.760 --> 00:06:37.030
+sort of input qualifier.
+
+00:06:37.040 --> 00:06:39.909
+So we have a state box. Uh we now have a
+
+00:06:39.919 --> 00:06:42.390
+qualifier inside the state, and we have
+
+00:06:42.400 --> 00:06:45.470
+two possible paths coming out.
+
+00:06:45.480 --> 00:06:47.830
+So here we have our clock as before.
+
+00:06:47.840 --> 00:06:49.390
+I've drawn an input signal now, a
+
+00:06:49.400 --> 00:06:51.190
+control signal here.
+
+00:06:51.200 --> 00:06:54.670
+Um it's a it's it goes high some point
+
+00:06:54.680 --> 00:06:57.390
+here between the two clock edges.
+
+00:06:57.400 --> 00:06:59.350
+Um I haven't it's it's on it's you know,
+
+00:06:59.360 --> 00:07:00.750
+doesn't really matter when as long as
+
+00:07:00.760 --> 00:07:04.110
+it's uh changes far enough away from the
+
+00:07:04.120 --> 00:07:06.990
+uh clock edge. So synchronous inputs
+
+00:07:07.000 --> 00:07:08.990
+change normally normally change just
+
+00:07:09.000 --> 00:07:10.750
+after a clock edge. I've exaggerated
+
+00:07:10.760 --> 00:07:12.294
+that here, um
+
+00:07:12.320 --> 00:07:15.350
+I should say.
+
+00:07:15.360 --> 00:07:18.750
+So I um as long as they are uh they do
+
+00:07:18.760 --> 00:07:20.790
+change in that time period before the
+
+00:07:20.800 --> 00:07:22.990
+clock edge, everything is stable. And so
+
+00:07:23.000 --> 00:07:24.990
+that's down to making sure there's not
+
+00:07:25.000 --> 00:07:26.670
+so much clock skew
+
+00:07:26.680 --> 00:07:28.430
+um such that it might be it might be
+
+00:07:28.440 --> 00:07:31.790
+delayed more than one clock period.
+
+00:07:31.800 --> 00:07:33.390
+So here we have our signal. We've got
+
+00:07:33.400 --> 00:07:34.390
+our
+
+00:07:34.400 --> 00:07:36.790
+uh three state bits X2, X1, and X0.
+
+00:07:36.800 --> 00:07:38.950
+Starts at 010.
+
+00:07:38.960 --> 00:07:40.790
+Uh there's no outputs asserted. with
+
+00:07:40.800 --> 00:07:42.750
+only got one output in this diagram.
+
+00:07:42.760 --> 00:07:45.510
+It's a low signal active low, so it's
+
+00:07:45.520 --> 00:07:47.590
+deasserted, so it's high.
+
+00:07:47.600 --> 00:07:49.230
+So, we Well, on the clock edge, we
+
+00:07:49.240 --> 00:07:51.190
+change state.
+
+00:07:51.200 --> 00:07:53.790
+S, as this is an active high signal, is
+
+00:07:53.800 --> 00:07:57.550
+still false. So, we go to state 100,
+
+00:07:57.560 --> 00:07:59.230
+that's state C.
+
+00:07:59.240 --> 00:08:01.350
+Um so, what does that mean? Uh so,
+
+00:08:01.360 --> 00:08:04.630
+that's 100, and of course, the output
+
+00:08:04.640 --> 00:08:06.870
+goes low because we're asserting it in
+
+00:08:06.880 --> 00:08:08.670
+this case.
+
+00:08:08.680 --> 00:08:10.190
+Uh what is So, here's another another
+
+00:08:10.200 --> 00:08:11.950
+example of an alternative state sequence
+
+00:08:11.960 --> 00:08:13.909
+with an input qualifier. Here, we've got
+
+00:08:13.919 --> 00:08:15.710
+an input Z of L,
+
+00:08:15.720 --> 00:08:17.270
+um which I've changed it I've drawn in
+
+00:08:17.280 --> 00:08:19.230
+red here. We've got our state bits, and
+
+00:08:19.240 --> 00:08:21.950
+we start at state 010.
+
+00:08:21.960 --> 00:08:24.190
+Um so, what's going to happen here is as
+
+00:08:24.200 --> 00:08:28.310
+long as Z is active,
+
+00:08:28.320 --> 00:08:31.550
+which is right. Uh and active is low, so
+
+00:08:31.560 --> 00:08:33.709
+when Z is low, it's active, we stay in
+
+00:08:33.719 --> 00:08:36.070
+state 010. So, if we go to the next
+
+00:08:36.080 --> 00:08:38.149
+clock edge, we stay on the that state.
+
+00:08:38.159 --> 00:08:40.790
+Next clock edge, we stay on it.
+
+00:08:40.800 --> 00:08:43.070
+On this clock edge, with the Z of L has
+
+00:08:43.080 --> 00:08:45.510
+been asserted, we're now going to switch
+
+00:08:45.520 --> 00:08:48.710
+to the other state, state B.
+
+00:08:48.720 --> 00:08:50.990
+Okay.
+
+00:08:51.000 --> 00:08:54.710
+Um so, that's just another example.
+
+00:08:54.720 --> 00:08:57.230
+Here a slightly more complex example
+
+00:08:57.240 --> 00:08:58.710
+where we have a conditional output as
+
+00:08:58.720 --> 00:09:00.350
+well. So, we want to look at the timing
+
+00:09:00.360 --> 00:09:02.750
+for our conditional outputs.
+
+00:09:02.760 --> 00:09:04.150
+So, they're active from the occurrence
+
+00:09:04.160 --> 00:09:05.990
+of an input qualifier,
+
+00:09:06.000 --> 00:09:08.190
+and it they're drawn on the next state
+
+00:09:08.200 --> 00:09:10.150
+arc, but they're actually part of the
+
+00:09:10.160 --> 00:09:12.750
+state. So, this temp R L qualifier in
+
+00:09:12.760 --> 00:09:14.230
+the in the blue
+
+00:09:14.240 --> 00:09:18.750
+um ellipse, if you want, uh that is
+
+00:09:18.760 --> 00:09:21.470
+associated with the state A, right? With
+
+00:09:21.480 --> 00:09:23.910
+state 01. So, here we have we've got uh
+
+00:09:23.920 --> 00:09:25.950
+three states. I've got two state bits,
+
+00:09:25.960 --> 00:09:29.270
+X1 and X2. I've got an input signal.
+
+00:09:29.280 --> 00:09:31.110
+Uh I've got How many outputs? I've got
+
+00:09:31.120 --> 00:09:33.070
+four outputs cuz I've got L E If you
+
+00:09:33.080 --> 00:09:36.030
+look at the diagram, I've got three
+
+00:09:36.040 --> 00:09:39.470
+state outputs, zero, LED one, and LED
+
+00:09:39.480 --> 00:09:40.470
+two.
+
+00:09:40.480 --> 00:09:43.830
+Then I've got this immediate output.
+
+00:09:43.840 --> 00:09:47.750
+So, we start on state A, which is 0 1.
+
+00:09:47.760 --> 00:09:51.630
+LED zero is asserted. LED one
+
+00:09:51.640 --> 00:09:53.910
+is deasserted, as is LED two. So, that
+
+00:09:53.920 --> 00:09:55.550
+So, they're low.
+
+00:09:55.560 --> 00:09:57.270
+And what about temp L? Well, temp L
+
+00:09:57.280 --> 00:09:58.710
+initially
+
+00:09:58.720 --> 00:10:01.590
+right? Because sig of H is low,
+
+00:10:01.600 --> 00:10:04.270
+sig sig of H is low,
+
+00:10:04.280 --> 00:10:08.830
+then it's asserted.
+
+00:10:08.840 --> 00:10:11.350
+Sorry, if sig of H is low,
+
+00:10:11.360 --> 00:10:13.670
+uh it's deasserted. So, temp of L is
+
+00:10:13.680 --> 00:10:16.350
+high initially. However, as soon as sig
+
+00:10:16.360 --> 00:10:18.710
+of H changes, you'll see that temp temp
+
+00:10:18.720 --> 00:10:20.070
+L changes.
+
+00:10:20.080 --> 00:10:22.230
+Right? So, that's associated with the
+
+00:10:22.240 --> 00:10:23.910
+state
+
+00:10:23.920 --> 00:10:25.990
+uh 0 1. So, what happens on the clock
+
+00:10:26.000 --> 00:10:27.470
+edge? So, you notice sig of H stays
+
+00:10:27.480 --> 00:10:29.590
+high. On the clock edge, of course, we
+
+00:10:29.600 --> 00:10:31.510
+move to a new state.
+
+00:10:31.520 --> 00:10:34.630
+And the new state we move to is state C.
+
+00:10:34.640 --> 00:10:37.070
+Now, state C doesn't list that. So,
+
+00:10:37.080 --> 00:10:39.390
+you'll see that that this signal goes
+
+00:10:39.400 --> 00:10:40.630
+high
+
+00:10:40.640 --> 00:10:43.390
+okay? Immediately on the clock edge. And
+
+00:10:43.400 --> 00:10:46.110
+of course, we disassert LED zero and LED
+
+00:10:46.120 --> 00:10:47.030
+one,
+
+00:10:47.040 --> 00:10:49.910
+and LED two is asserted.
+
+00:10:49.920 --> 00:10:52.150
+Okay, so conditional outputs can be So,
+
+00:10:52.160 --> 00:10:54.030
+the key point here is the conditional
+
+00:10:54.040 --> 00:10:56.030
+output could be active for much shorter
+
+00:10:56.040 --> 00:10:58.070
+than a full clock cycle.
+
+00:10:58.080 --> 00:11:00.070
+Um so, you need to be aware of that and
+
+00:11:00.080 --> 00:11:02.070
+then thinking about your design. If you
+
+00:11:02.080 --> 00:11:03.630
+If you meant If you need this to be
+
+00:11:03.640 --> 00:11:05.150
+active longer, you might have had to
+
+00:11:05.160 --> 00:11:06.430
+make it uh
+
+00:11:06.440 --> 00:11:08.470
+a state output for state C and then add
+
+00:11:08.480 --> 00:11:12.027
+some extra logic perhaps inside state C.
+
+00:11:12.640 --> 00:11:14.270
+Um
+
+00:11:14.280 --> 00:11:17.670
+So, as I said, it is possible that uh
+
+00:11:17.680 --> 00:11:19.390
+conditional outputs are active for very
+
+00:11:19.400 --> 00:11:21.950
+short times. Um something to be
+
+00:11:21.960 --> 00:11:24.670
+uh cautious about.
+
+00:11:24.680 --> 00:11:27.150
+Um So, here we have um
+
+00:11:27.160 --> 00:11:30.870
+more another conditional output.
+
+00:11:30.880 --> 00:11:32.190
+Um
+
+00:11:32.200 --> 00:11:34.110
+I've drawn the same as No, we've got a
+
+00:11:34.120 --> 00:11:37.270
+loop again. So, we start in state
+
+00:11:37.280 --> 00:11:39.110
+01. We've got our state bits. We've got
+
+00:11:39.120 --> 00:11:42.590
+three outputs. LED 2 active high is a
+
+00:11:42.600 --> 00:11:44.350
+conditional output.
+
+00:11:44.360 --> 00:11:47.390
+That will go high as soon as if we stay
+
+00:11:47.400 --> 00:11:49.150
+if we're in state
+
+00:11:49.160 --> 00:11:50.190
+A
+
+00:11:50.200 --> 00:11:52.430
+which is where we start
+
+00:11:52.440 --> 00:11:54.510
+and we stay in state A as long as Z of L
+
+00:11:54.520 --> 00:11:56.150
+is
+
+00:11:56.160 --> 00:11:59.110
+high cuz it's active false. So, on the
+
+00:11:59.120 --> 00:12:01.150
+first clock edge we stay in state A
+
+00:12:01.160 --> 00:12:03.750
+because Z of L is active false. Nothing
+
+00:12:03.760 --> 00:12:08.710
+We we assert C and T and R and and uh
+
+00:12:08.720 --> 00:12:11.470
+these two signals are deasserted. So,
+
+00:12:11.480 --> 00:12:14.910
+as I said as soon as Z of L changes LED
+
+00:12:14.920 --> 00:12:16.870
+2 goes high.
+
+00:12:16.880 --> 00:12:19.670
+It will then go low on the clock edge
+
+00:12:19.680 --> 00:12:21.310
+the next clock edge because we've
+
+00:12:21.320 --> 00:12:24.270
+deasserted Z of L. So, Z of L causes
+
+00:12:24.280 --> 00:12:27.350
+causes to go high. Next clock edge
+
+00:12:27.360 --> 00:12:29.390
+we go to state B.
+
+00:12:29.400 --> 00:12:31.870
+State B doesn't list LED 2, so it goes
+
+00:12:31.880 --> 00:12:33.390
+low.
+
+00:12:33.400 --> 00:12:35.070
+And of course we assert the state
+
+00:12:35.080 --> 00:12:36.350
+output.
+
+00:12:36.360 --> 00:12:37.910
+So, that's just another example showing
+
+00:12:37.920 --> 00:12:40.630
+how we can have an output active for a
+
+00:12:40.640 --> 00:12:43.750
+very short time.
+
+00:12:43.760 --> 00:12:46.150
+Uh it is conventional and and quite
+
+00:12:46.160 --> 00:12:48.829
+convenient to show the causal nature of
+
+00:12:48.839 --> 00:12:51.510
+changes in signals by an arrow. So, here
+
+00:12:51.520 --> 00:12:52.670
+in the diagram when you're drawing these
+
+00:12:52.680 --> 00:12:54.670
+timing diagrams
+
+00:12:54.680 --> 00:12:55.630
+um
+
+00:12:55.640 --> 00:12:58.150
+it's quite often we will mark them with
+
+00:12:58.160 --> 00:13:01.510
+an arrow where we start from this
+
+00:13:01.520 --> 00:13:03.790
+the enabling signal and the triggering
+
+00:13:03.800 --> 00:13:05.990
+signal and then mark what that causes to
+
+00:13:06.000 --> 00:13:07.790
+change. And that can make them much
+
+00:13:07.800 --> 00:13:09.350
+easier to read. So, here you'll see I've
+
+00:13:09.360 --> 00:13:11.390
+shown the clock edge
+
+00:13:11.400 --> 00:13:14.750
+uh changing this output because uh
+
+00:13:14.760 --> 00:13:17.150
+uh C 2 and and then here I've shown that
+
+00:13:17.160 --> 00:13:19.310
+the the input changing right because
+
+00:13:19.320 --> 00:13:21.710
+this is an immediate output changes this
+
+00:13:21.720 --> 00:13:25.430
+edge of the output. So, this is Z of L.
+
+00:13:25.440 --> 00:13:28.030
+Uh we're in state A uh, and that means
+
+00:13:28.040 --> 00:13:30.430
+that uh, this output is conditional on
+
+00:13:30.440 --> 00:13:32.670
+Z, which is active low, so it goes low
+
+00:13:32.680 --> 00:13:34.830
+when that changes.
+
+00:13:34.840 --> 00:13:36.910
+But it goes high again on the next clock
+
+00:13:36.920 --> 00:13:39.790
+edge, and so we've shown shown that
+
+00:13:39.800 --> 00:13:42.230
+uh, with this arrow. We've made it clear
+
+00:13:42.240 --> 00:13:46.670
+what's causing what to change.
+
+00:13:46.680 --> 00:13:48.590
+So, in addition to adding arrows to a
+
+00:13:48.600 --> 00:13:51.590
+chart, it is uh, quite useful to add
+
+00:13:51.600 --> 00:13:53.430
+comments. Might be very helpful to add
+
+00:13:53.440 --> 00:13:55.830
+comments, as you would do to any sort of
+
+00:13:55.840 --> 00:13:58.390
+graphical representation in a notebook.
+
+00:13:58.400 --> 00:14:00.390
+Uh, and quite often when we're drawing
+
+00:14:00.400 --> 00:14:02.190
+timing diagrams or trying to explain
+
+00:14:02.200 --> 00:14:04.590
+timing, um, we would show the fragment
+
+00:14:04.600 --> 00:14:06.510
+of the algorithmic state machine next to
+
+00:14:06.520 --> 00:14:07.390
+it.
+
+00:14:07.400 --> 00:14:08.990
+Uh, and and this allows direct
+
+00:14:09.000 --> 00:14:10.950
+verification of the actual response,
+
+00:14:10.960 --> 00:14:12.550
+that is the waveforms generated by the
+
+00:14:12.560 --> 00:14:14.070
+circuit, against the behavior in the
+
+00:14:14.080 --> 00:14:16.310
+chart. So, it can So, that's basically
+
+00:14:16.320 --> 00:14:18.070
+how we would use these timing diagrams
+
+00:14:18.080 --> 00:14:19.350
+as well as well as
+
+00:14:19.360 --> 00:14:23.710
+ASM charts when analyzing the timing.
+
+00:14:23.720 --> 00:14:25.790
+So, and if if a finite So, here we've
+
+00:14:25.800 --> 00:14:27.350
+got if a if a finite state machine is
+
+00:14:27.360 --> 00:14:29.350
+used to control another circuit, then
+
+00:14:29.360 --> 00:14:32.030
+all the state outputs should be enabling
+
+00:14:32.040 --> 00:14:33.510
+circuits,
+
+00:14:33.520 --> 00:14:35.670
+not clocking signals.
+
+00:14:35.680 --> 00:14:37.870
+So, that's that's kind of important, so
+
+00:14:37.880 --> 00:14:39.350
+that the controlled output can use the
+
+00:14:39.360 --> 00:14:41.870
+same clock. So, key thing in our design,
+
+00:14:41.880 --> 00:14:43.030
+and particularly when we're designing
+
+00:14:43.040 --> 00:14:44.870
+using FPGAs, but in fact any sort of
+
+00:14:44.880 --> 00:14:46.870
+synchronous design, is we really want
+
+00:14:46.880 --> 00:14:48.670
+everything to run on essentially the
+
+00:14:48.680 --> 00:14:50.110
+same clock.
+
+00:14:50.120 --> 00:14:51.910
+Um, it is possible to have multiple
+
+00:14:51.920 --> 00:14:53.550
+clock domains, that's beyond the scope
+
+00:14:53.560 --> 00:14:55.190
+of this course, but generally we want
+
+00:14:55.200 --> 00:14:57.470
+things on the same clock.
+
+00:14:57.480 --> 00:14:58.870
+Um, if you're not doing that, you have
+
+00:14:58.880 --> 00:15:01.470
+to add in extra circuitry to synchronize
+
+00:15:01.480 --> 00:15:02.750
+signals,
+
+00:15:02.760 --> 00:15:04.670
+um, or perhaps add in buffers and things
+
+00:15:04.680 --> 00:15:05.990
+like that.
+
+00:15:06.000 --> 00:15:08.390
+Um, so to do that, we need that the
+
+00:15:08.400 --> 00:15:10.950
+outputs are enabling circuits. That is,
+
+00:15:10.960 --> 00:15:13.310
+they are outputs which are then read
+
+00:15:13.320 --> 00:15:15.190
+and they control the next state machine
+
+00:15:15.200 --> 00:15:17.150
+on the clock edge. They're not outputs
+
+00:15:17.160 --> 00:15:18.430
+which change in the immediate cause an
+
+00:15:18.440 --> 00:15:21.190
+immediate change, let's say, in a state.
+
+00:15:21.200 --> 00:15:23.350
+So, immediate and enable outputs are
+
+00:15:23.360 --> 00:15:24.790
+asserted by the finite state machine
+
+00:15:24.800 --> 00:15:26.590
+just after the occurrence of the clock,
+
+00:15:26.600 --> 00:15:29.590
+so so as I mentioned before.
+
+00:15:29.600 --> 00:15:32.550
+So, state outputs are um
+
+00:15:32.560 --> 00:15:34.150
+uh are generated just after entering
+
+00:15:34.160 --> 00:15:36.550
+state, and they affect a change on the
+
+00:15:36.560 --> 00:15:38.710
+control circuit on the next clock edge.
+
+00:15:38.720 --> 00:15:40.830
+So, bear that in mind.
+
+00:15:40.840 --> 00:15:42.670
+If if a if one circuit one synchronous
+
+00:15:42.680 --> 00:15:44.510
+state machine changes,
+
+00:15:44.520 --> 00:15:47.430
+the outputs change just after
+
+00:15:47.440 --> 00:15:49.430
+that will impact the next state machine
+
+00:15:49.440 --> 00:15:51.990
+one clock edge later. So, if one cycle
+
+00:15:52.000 --> 00:15:54.270
+later and so on.
+
+00:15:54.280 --> 00:15:55.990
+And that's it in terms of this brief
+
+00:15:56.000 --> 00:15:57.710
+summary of timing in this introductory
+
+00:15:57.720 --> 00:16:00.390
+course.
+
+00:16:00.400 --> 00:16:02.430
+These videos are supported by Ardenoak
+
+00:16:02.440 --> 00:16:04.670
+Consulting Limited, a UK-based
+
+00:16:04.680 --> 00:16:05.830
+management training and business
+
+00:16:05.840 --> 00:16:07.470
+coaching firm.
+
+00:16:07.480 --> 00:16:09.070
+It provides specialist communication and
+
+00:16:09.080 --> 00:16:10.230
+management skills training for the
+
+00:16:10.240 --> 00:16:14.360
+manufacturing and engineering sectors.
+

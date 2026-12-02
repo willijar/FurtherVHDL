@@ -1,0 +1,1459 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:04.240 --> 00:00:06.310
+So, in this video, I just want to
+
+00:00:06.320 --> 00:00:08.630
+briefly go through the first set of
+
+00:00:08.640 --> 00:00:11.510
+introductory exercises that you are
+
+00:00:11.520 --> 00:00:13.190
+asked to carry out
+
+00:00:13.200 --> 00:00:15.070
+um use it from the workbook digital
+
+00:00:15.080 --> 00:00:17.070
+design using VHDL. So, I'm assuming
+
+00:00:17.080 --> 00:00:19.310
+you've already download and set up and
+
+00:00:19.320 --> 00:00:21.150
+check that everything's working. You've
+
+00:00:21.160 --> 00:00:24.190
+got this workbook in your directory.
+
+00:00:24.200 --> 00:00:26.030
+Um and so we go through it. So, if we
+
+00:00:26.040 --> 00:00:28.230
+look at this this workbook
+
+00:00:28.240 --> 00:00:30.230
+um and we look at the contents, there's
+
+00:00:30.240 --> 00:00:32.109
+some introductory material at the start
+
+00:00:32.119 --> 00:00:33.990
+which you need to reuse
+
+00:00:34.000 --> 00:00:36.910
+read to read um
+
+00:00:36.920 --> 00:00:39.190
+and this the work the main work itself
+
+00:00:39.200 --> 00:00:41.310
+starts in in section two and that's what
+
+00:00:41.320 --> 00:00:44.350
+I'm going to cover in this video.
+
+00:00:44.360 --> 00:00:46.870
+Um and this starts by going through with
+
+00:00:46.880 --> 00:00:49.630
+a very simple the design workflow. I've
+
+00:00:49.640 --> 00:00:51.190
+I've shown you how that works with
+
+00:00:51.200 --> 00:00:53.670
+the AND gate for testing purposes.
+
+00:00:53.680 --> 00:00:54.750
+Here, you're going to you're going to
+
+00:00:54.760 --> 00:00:56.670
+create your own entities.
+
+00:00:56.680 --> 00:00:59.350
+So, if we jump to that section,
+
+00:00:59.360 --> 00:01:02.590
+um and the first thing it asks you to do
+
+00:01:02.600 --> 00:01:05.470
+is to create a full adder.
+
+00:01:05.480 --> 00:01:06.390
+Um
+
+00:01:06.400 --> 00:01:08.110
+I should say it's mentioned when this
+
+00:01:08.120 --> 00:01:09.710
+mentions a make file, that's only if
+
+00:01:09.720 --> 00:01:11.950
+you're using Linux. Um we are I would
+
+00:01:11.960 --> 00:01:13.950
+generally suggest using the tasks which
+
+00:01:13.960 --> 00:01:15.950
+I've provided for you in both Linux and
+
+00:01:15.960 --> 00:01:17.230
+Windows.
+
+00:01:17.240 --> 00:01:19.630
+So, the idea is to make to make to
+
+00:01:19.640 --> 00:01:23.070
+create a full adder. Um it
+
+00:01:23.080 --> 00:01:25.670
+basically asks you to look at the files
+
+00:01:25.680 --> 00:01:27.990
+um
+
+00:01:28.000 --> 00:01:30.790
+and complete the full adder. So, it asks
+
+00:01:30.800 --> 00:01:32.910
+you to to work out the logic and if we
+
+00:01:32.920 --> 00:01:34.910
+open the full adder
+
+00:01:34.920 --> 00:01:37.630
+.vhd file provided, this is the file
+
+00:01:37.640 --> 00:01:39.470
+that's provided for you.
+
+00:01:39.480 --> 00:01:42.110
+Uh you can see it's got two it's got
+
+00:01:42.120 --> 00:01:45.750
+three inputs um X and Y and carry in.
+
+00:01:45.760 --> 00:01:47.350
+This is a full adder.
+
+00:01:47.360 --> 00:01:48.470
+It's got
+
+00:01:48.480 --> 00:01:52.510
+the output sum and it's got a carry out.
+
+00:01:52.520 --> 00:01:54.830
+So, you what you're asked to do is to
+
+00:01:54.840 --> 00:01:56.230
+insert your logic which you've
+
+00:01:56.240 --> 00:01:58.150
+determined for this full adder, based on
+
+00:01:58.160 --> 00:01:59.390
+the circuit that's given in the
+
+00:01:59.400 --> 00:02:00.510
+handbook.
+
+00:02:00.520 --> 00:02:02.030
+Type these in.
+
+00:02:02.040 --> 00:02:03.950
+When you've done that, you analyze the
+
+00:02:03.960 --> 00:02:06.390
+file. Remember, control shift B runs
+
+00:02:06.400 --> 00:02:08.109
+analysis. Make sure the syntax is
+
+00:02:08.119 --> 00:02:09.630
+correct.
+
+00:02:09.640 --> 00:02:10.630
+Um
+
+00:02:10.640 --> 00:02:13.550
+that's that's the
+
+00:02:13.560 --> 00:02:15.870
+uh first thing you need to do.
+
+00:02:15.880 --> 00:02:16.990
+Um
+
+00:02:17.000 --> 00:02:19.590
+The next thing it asks you to do is
+
+00:02:19.600 --> 00:02:21.230
+uh to create your own test bench. So,
+
+00:02:21.240 --> 00:02:22.870
+you want to test is your circuit working
+
+00:02:22.880 --> 00:02:24.230
+correctly.
+
+00:02:24.240 --> 00:02:26.070
+Um I don't provide you with a file for
+
+00:02:26.080 --> 00:02:28.190
+that. I ask you to create your own. I
+
+00:02:28.200 --> 00:02:30.870
+have provided a test bench template,
+
+00:02:30.880 --> 00:02:32.310
+which you could copy. Now, the test
+
+00:02:32.320 --> 00:02:35.030
+bench has to be called full
+
+00:02:35.040 --> 00:02:37.070
+uh the basically the name of the
+
+00:02:37.080 --> 00:02:39.630
+top-level entity full_adder, followed
+
+00:02:39.640 --> 00:02:42.270
+by _testbench.vhd.
+
+00:02:42.280 --> 00:02:45.070
+So, if you copy this to that file name,
+
+00:02:45.080 --> 00:02:48.750
+and you can up uh update it as needed.
+
+00:02:48.760 --> 00:02:51.670
+Um if we look at these these these um
+
+00:02:51.680 --> 00:02:54.310
+script the workbook, um it actually asks
+
+00:02:54.320 --> 00:02:56.750
+you first to write out a truth table.
+
+00:02:56.760 --> 00:02:59.550
+So, in the VHDL, you write out the
+
+00:02:59.560 --> 00:03:01.270
+combinational logic functions. Here, I'm
+
+00:03:01.280 --> 00:03:02.949
+asking you to write out a truth table,
+
+00:03:02.959 --> 00:03:04.509
+cuz we're going to we're going to
+
+00:03:04.519 --> 00:03:05.110
+uh
+
+00:03:05.120 --> 00:03:06.870
+write the test bench using the truth
+
+00:03:06.880 --> 00:03:08.150
+table.
+
+00:03:08.160 --> 00:03:09.830
+Uh that's that's quite a good thing to
+
+00:03:09.840 --> 00:03:11.470
+do in your test bench. Use a different
+
+00:03:11.480 --> 00:03:13.110
+technique to the one you've used in your
+
+00:03:13.120 --> 00:03:14.430
+design. Otherwise, you're not really
+
+00:03:14.440 --> 00:03:17.310
+testing anything.
+
+00:03:17.320 --> 00:03:18.550
+So, the instructions are create this
+
+00:03:18.560 --> 00:03:20.630
+full adder test bench.
+
+00:03:20.640 --> 00:03:21.830
+Uh
+
+00:03:21.840 --> 00:03:24.070
+update as according to the script, and
+
+00:03:24.080 --> 00:03:25.790
+write your test bench.
+
+00:03:25.800 --> 00:03:27.990
+Uh you it it basically go through the
+
+00:03:28.000 --> 00:03:30.830
+script. Um you have three inputs to set
+
+00:03:30.840 --> 00:03:32.750
+here, and I go through a little bit
+
+00:03:32.760 --> 00:03:34.750
+about how you might set all three inputs
+
+00:03:34.760 --> 00:03:36.990
+at once, so you don't have to basically
+
+00:03:37.000 --> 00:03:38.670
+makes it a little bit but easier to do.
+
+00:03:38.680 --> 00:03:40.310
+How you connect it all up. So, follow
+
+00:03:40.320 --> 00:03:42.270
+all of those instructions.
+
+00:03:42.280 --> 00:03:44.070
+And at the end of it, you should be able
+
+00:03:44.080 --> 00:03:46.150
+to uh
+
+00:03:46.160 --> 00:03:48.830
+run the test bench. So, it says here you
+
+00:03:48.840 --> 00:03:51.390
+can either go in here,
+
+00:03:51.400 --> 00:03:53.190
+and there should be a full adder test
+
+00:03:53.200 --> 00:03:54.670
+bench.
+
+00:03:54.680 --> 00:03:56.390
+And if you run that, it will and when
+
+00:03:56.400 --> 00:03:57.790
+you're when you're test bench and you
+
+00:03:57.800 --> 00:04:00.350
+should test your your your design.
+
+00:04:00.360 --> 00:04:02.310
+The next stage that we do is we try and
+
+00:04:02.320 --> 00:04:03.830
+implement that on an F field
+
+00:04:03.840 --> 00:04:05.510
+programmable gate array.
+
+00:04:05.520 --> 00:04:07.990
+Uh, and again for this, uh, you you
+
+00:04:08.000 --> 00:04:11.110
+you're asked to take the template
+
+00:04:11.120 --> 00:04:13.390
+constraints file, copy it to which is
+
+00:04:13.400 --> 00:04:15.070
+Basys3_Master. That's the
+
+00:04:15.080 --> 00:04:16.710
+constraints file, remember, maps the
+
+00:04:16.720 --> 00:04:19.110
+pins on the hardware to your signals.
+
+00:04:19.120 --> 00:04:20.710
+Create a copy of that full
+
+00:04:20.720 --> 00:04:23.350
+full_adder.xdc.
+
+00:04:23.360 --> 00:04:24.630
+Uh,
+
+00:04:24.640 --> 00:04:27.310
+modify it so that it correctly matches
+
+00:04:27.320 --> 00:04:29.870
+three switches to your three inputs
+
+00:04:29.880 --> 00:04:33.350
+and your two outputs to the two, uh,
+
+00:04:33.360 --> 00:04:35.190
+LEDs.
+
+00:04:35.200 --> 00:04:38.110
+Um, once you've done that, uh, you can
+
+00:04:38.120 --> 00:04:40.750
+then run the task. Uh, where are we?
+
+00:04:40.760 --> 00:04:42.909
+full_adder.bit
+
+00:04:42.919 --> 00:04:45.270
+which will read the the constraints file
+
+00:04:45.280 --> 00:04:48.110
+and your full adder VHDL file and create
+
+00:04:48.120 --> 00:04:49.710
+a bit file.
+
+00:04:49.720 --> 00:04:50.990
+Um,
+
+00:04:51.000 --> 00:04:53.270
+and then you sh-
+
+00:04:53.280 --> 00:04:55.430
+should be able to Sorry, I I
+
+00:04:55.440 --> 00:04:57.310
+um, so
+
+00:04:57.320 --> 00:05:00.190
+um, and then so if run run this
+
+00:05:00.200 --> 00:05:04.110
+full_adder. Sorry, full_adder.bit task.
+
+00:05:04.120 --> 00:05:07.230
+Uh, and you should then be able to, uh,
+
+00:05:07.240 --> 00:05:09.110
+create a bit file. Run program full
+
+00:05:09.120 --> 00:05:11.110
+adder will program the hardware and
+
+00:05:11.120 --> 00:05:12.950
+hopefully you can use the switches to
+
+00:05:12.960 --> 00:05:14.790
+see if it's working correctly. So,
+
+00:05:14.800 --> 00:05:16.230
+that's the first thing. It just gets you
+
+00:05:16.240 --> 00:05:17.990
+through the process of what we're going
+
+00:05:18.000 --> 00:05:20.630
+to do. Main task in this then is to
+
+00:05:20.640 --> 00:05:23.510
+create some components.
+
+00:05:23.520 --> 00:05:25.110
+Um, these are building blocks that
+
+00:05:25.120 --> 00:05:26.990
+you're going to use later on in the case
+
+00:05:27.000 --> 00:05:28.310
+study.
+
+00:05:28.320 --> 00:05:30.030
+The first building block that we're
+
+00:05:30.040 --> 00:05:33.030
+going to use, um, is to create a clock
+
+00:05:33.040 --> 00:05:34.909
+pre-scaler.
+
+00:05:34.919 --> 00:05:37.190
+Okay, so I've given you it, uh, if we
+
+00:05:37.200 --> 00:05:39.990
+look at the VHDL files, I have given you
+
+00:05:40.000 --> 00:05:43.430
+a file to modify.
+
+00:05:43.440 --> 00:05:45.950
+So, if we look at the files
+
+00:05:45.960 --> 00:05:47.870
+in VS Code, I've given you clock
+
+00:05:47.880 --> 00:05:49.430
+prescaler.
+
+00:05:49.440 --> 00:05:52.670
+It has a clock coming in
+
+00:05:52.680 --> 00:05:54.670
+and and it has a divided clock going
+
+00:05:54.680 --> 00:05:56.350
+out. So, the idea of the clock prescaler
+
+00:05:56.360 --> 00:05:58.070
+is it takes the master clock, the system
+
+00:05:58.080 --> 00:05:59.790
+clock coming in,
+
+00:05:59.800 --> 00:06:01.830
+and it divides it down by some integer
+
+00:06:01.840 --> 00:06:05.430
+n, which is a generic parameter, and
+
+00:06:05.440 --> 00:06:07.870
+produces an output pulse. This is an
+
+00:06:07.880 --> 00:06:09.670
+enabling pulse.
+
+00:06:09.680 --> 00:06:11.750
+Uh that is it goes high for the duration
+
+00:06:11.760 --> 00:06:13.390
+of one clock pulse, and it's used to
+
+00:06:13.400 --> 00:06:15.670
+select specific clock pulse.
+
+00:06:15.680 --> 00:06:17.390
+So, this is a general principle in
+
+00:06:17.400 --> 00:06:19.470
+designing synchronous circuits. We want
+
+00:06:19.480 --> 00:06:20.909
+to use one master clock and run
+
+00:06:20.919 --> 00:06:22.750
+everything off it. We don't use
+
+00:06:22.760 --> 00:06:24.750
+generated or derived clocks because then
+
+00:06:24.760 --> 00:06:26.830
+the delays are are difficult to account
+
+00:06:26.840 --> 00:06:29.030
+for, and the tools don't don't in fact
+
+00:06:29.040 --> 00:06:31.030
+don't work so well. But in general, we
+
+00:06:31.040 --> 00:06:32.470
+want to use one master clock. And what
+
+00:06:32.480 --> 00:06:34.950
+we do is we use the clock prescaler to
+
+00:06:34.960 --> 00:06:37.470
+select, let's say, every hundredth clock
+
+00:06:37.480 --> 00:06:40.030
+or every hundred thousandth clock pulse.
+
+00:06:40.040 --> 00:06:42.190
+The master clock that we use uh with
+
+00:06:42.200 --> 00:06:43.790
+this hardware, the Basys 3 hardware is
+
+00:06:43.800 --> 00:06:45.470
+100 MHz.
+
+00:06:45.480 --> 00:06:48.310
+Um and so, we you know, if if we want to
+
+00:06:48.320 --> 00:06:50.030
+sample at a kilohertz, we have to divide
+
+00:06:50.040 --> 00:06:53.590
+that down by 100,000.
+
+00:06:53.600 --> 00:06:54.750
+So, we're going to we're going to create
+
+00:06:54.760 --> 00:06:55.790
+this.
+
+00:06:55.800 --> 00:06:57.750
+Um I've given you some basic In the
+
+00:06:57.760 --> 00:06:59.670
+templates, you'll find I have written
+
+00:06:59.680 --> 00:07:01.990
+some suggestions of how you implement
+
+00:07:02.000 --> 00:07:03.230
+them in here
+
+00:07:03.240 --> 00:07:06.070
+that matches what's in the workbook. Um
+
+00:07:06.080 --> 00:07:07.990
+please uh take account of those
+
+00:07:08.000 --> 00:07:10.190
+suggestions. Some of them Some of them
+
+00:07:10.200 --> 00:07:12.590
+the behavior is required.
+
+00:07:12.600 --> 00:07:14.470
+Uh I'm saying this because I I do know
+
+00:07:14.480 --> 00:07:16.670
+that students will sometimes look online
+
+00:07:16.680 --> 00:07:18.190
+and try and find solutions there. They
+
+00:07:18.200 --> 00:07:20.030
+may not work in the way that I have
+
+00:07:20.040 --> 00:07:21.470
+specified.
+
+00:07:21.480 --> 00:07:23.190
+So, I have specified it in the workbook,
+
+00:07:23.200 --> 00:07:25.390
+and the recommendations here are to meet
+
+00:07:25.400 --> 00:07:27.590
+that specification.
+
+00:07:27.600 --> 00:07:29.630
+So, in the workbook, the idea was you go
+
+00:07:29.640 --> 00:07:31.990
+down that. As usual, you will check
+
+00:07:32.000 --> 00:07:34.070
+analyze your solution.
+
+00:07:34.080 --> 00:07:36.790
+I have provided you with a test bench.
+
+00:07:36.800 --> 00:07:38.550
+Okay. So, it says here, run the test
+
+00:07:38.560 --> 00:07:41.110
+bench. Going back to VS Code,
+
+00:07:41.120 --> 00:07:44.310
+go to our tasks, run the test bench. If
+
+00:07:44.320 --> 00:07:46.430
+the test bench is saying it's got any
+
+00:07:46.440 --> 00:07:48.310
+errors, you need to go back to your
+
+00:07:48.320 --> 00:07:50.670
+design and change it to make sure to
+
+00:07:50.680 --> 00:07:52.830
+check it. So, let's be clear about this.
+
+00:07:52.840 --> 00:07:55.990
+Test benches check functionality.
+
+00:07:56.000 --> 00:07:58.390
+Uh they can test if things fail. Just
+
+00:07:58.400 --> 00:08:00.070
+because it passes the test bench, I
+
+00:08:00.080 --> 00:08:01.830
+should say, does not necessarily mean
+
+00:08:01.840 --> 00:08:04.150
+it's correct. The test bench, and
+
+00:08:04.160 --> 00:08:06.030
+certainly my test benches, may not test
+
+00:08:06.040 --> 00:08:08.830
+every possible way things can go wrong.
+
+00:08:08.840 --> 00:08:10.510
+So, bear that in mind. Anyway, let's
+
+00:08:10.520 --> 00:08:12.030
+assume you've run that and run the test
+
+00:08:12.040 --> 00:08:13.470
+bench.
+
+00:08:13.480 --> 00:08:16.310
+And you've now got a clock prescaler
+
+00:08:16.320 --> 00:08:17.830
+that you can use. This is This got a
+
+00:08:17.840 --> 00:08:19.950
+generic parameter. Um so, we can use
+
+00:08:19.960 --> 00:08:21.710
+this prescaler for lots of different
+
+00:08:21.720 --> 00:08:23.150
+lots of different places and lots of
+
+00:08:23.160 --> 00:08:25.150
+different ways simply to generate a
+
+00:08:25.160 --> 00:08:28.670
+derived enabling signal from the clock
+
+00:08:28.680 --> 00:08:30.190
+uh where it's divided down by some
+
+00:08:30.200 --> 00:08:32.870
+integer. And we're going to use that um
+
+00:08:32.880 --> 00:08:34.950
+particularly in for our hardware.
+
+00:08:34.960 --> 00:08:37.510
+And the next stage after doing clock
+
+00:08:37.520 --> 00:08:40.790
+generation is debouncing buttons.
+
+00:08:40.800 --> 00:08:43.070
+Okay? So, if we go to our script, the
+
+00:08:43.080 --> 00:08:45.270
+next section is debouncing.
+
+00:08:45.280 --> 00:08:46.870
+And the idea is to create set create an
+
+00:08:46.880 --> 00:08:48.950
+entity which takes it an input master
+
+00:08:48.960 --> 00:08:51.070
+clock and our clock enable.
+
+00:08:51.080 --> 00:08:53.110
+And we want to divide down. We're going
+
+00:08:53.120 --> 00:08:55.110
+to use it to divide down to get a a 1
+
+00:08:55.120 --> 00:08:57.030
+kHz sample rate.
+
+00:08:57.040 --> 00:08:58.150
+So, you might have done button
+
+00:08:58.160 --> 00:09:00.630
+debouncing before using analog circuitry
+
+00:09:00.640 --> 00:09:02.910
+using resistor and a capacitor, perhaps.
+
+00:09:02.920 --> 00:09:04.710
+So, what what happens if you have a a
+
+00:09:04.720 --> 00:09:07.230
+manual switch or a mechanical switch
+
+00:09:07.240 --> 00:09:09.390
+or a button, when you press it or switch
+
+00:09:09.400 --> 00:09:11.750
+it, it doesn't just produce one you
+
+00:09:11.760 --> 00:09:12.910
+know, it doesn't just switch from zero
+
+00:09:12.920 --> 00:09:14.710
+to one. It might produce what's called
+
+00:09:14.720 --> 00:09:17.230
+bouncing, several pulses. Clearly,
+
+00:09:17.240 --> 00:09:19.150
+that's not not something you want as an
+
+00:09:19.160 --> 00:09:20.990
+input to a digital circuit. It'll see
+
+00:09:21.000 --> 00:09:22.990
+all of them. So, you want to actually
+
+00:09:23.000 --> 00:09:25.950
+just generate one smooth pulse.
+
+00:09:25.960 --> 00:09:28.350
+Uh in analog, we just use a low-pass um
+
+00:09:28.360 --> 00:09:29.550
+filter.
+
+00:09:29.560 --> 00:09:31.750
+In digital, this what we do is we use a
+
+00:09:31.760 --> 00:09:34.030
+debounce circuit. And the idea was we're
+
+00:09:34.040 --> 00:09:36.150
+going to sample the input um at a
+
+00:09:36.160 --> 00:09:38.270
+kilohertz. And when we've got three
+
+00:09:38.280 --> 00:09:40.830
+samples that are identical, it's stable,
+
+00:09:40.840 --> 00:09:42.630
+and that's the output.
+
+00:09:42.640 --> 00:09:43.510
+So,
+
+00:09:43.520 --> 00:09:46.590
+again, if if we go to the
+
+00:09:46.600 --> 00:09:47.630
+um
+
+00:09:47.640 --> 00:09:49.870
+actual VHDL file, I've given you a
+
+00:09:49.880 --> 00:09:52.990
+template file to modify for this case.
+
+00:09:53.000 --> 00:09:55.270
+We look at the VHDL file, as I said,
+
+00:09:55.280 --> 00:09:58.070
+we've got an input clock, a clock enable
+
+00:09:58.080 --> 00:09:59.150
+that will come from the clock
+
+00:09:59.160 --> 00:10:00.350
+pre-scaler.
+
+00:10:00.360 --> 00:10:02.790
+We have the button or switch connected.
+
+00:10:02.800 --> 00:10:04.870
+We have the debounced output.
+
+00:10:04.880 --> 00:10:07.430
+And I've also asked you to to produce a
+
+00:10:07.440 --> 00:10:10.190
+down event, which which is an enable if
+
+00:10:10.200 --> 00:10:12.190
+if it's an enabling signal, it's only
+
+00:10:12.200 --> 00:10:14.430
+high for one clock pulse when when it
+
+00:10:14.440 --> 00:10:16.350
+says that the button is pressed, when it
+
+00:10:16.360 --> 00:10:18.670
+goes from zero to one. So, this is a
+
+00:10:18.680 --> 00:10:21.470
+little bit more complex, right? This
+
+00:10:21.480 --> 00:10:23.550
+debounces and how I've asked you to
+
+00:10:23.560 --> 00:10:25.070
+implement it. So, we've got here the
+
+00:10:25.080 --> 00:10:26.750
+architecture. I've I've written some
+
+00:10:26.760 --> 00:10:28.350
+hints in here. There's some hints in the
+
+00:10:28.360 --> 00:10:30.110
+workbook.
+
+00:10:30.120 --> 00:10:31.990
+Um yeah, the the the basic idea is we
+
+00:10:32.000 --> 00:10:35.150
+sample we take three samples that are
+
+00:10:35.160 --> 00:10:37.350
+um a millisecond apart at a kilohertz,
+
+00:10:37.360 --> 00:10:38.990
+and if they're stable, we we change
+
+00:10:39.000 --> 00:10:40.550
+state. Uh if they're all one, we know
+
+00:10:40.560 --> 00:10:41.910
+we're switching to a one. If they're all
+
+00:10:41.920 --> 00:10:45.150
+zero, we're switching to a zero.
+
+00:10:45.160 --> 00:10:47.790
+That will take kind of the bouncing.
+
+00:10:47.800 --> 00:10:49.190
+Because we're running this off the
+
+00:10:49.200 --> 00:10:51.710
+master clock, this this implementation
+
+00:10:51.720 --> 00:10:53.230
+of a debouncer
+
+00:10:53.240 --> 00:10:54.870
+will guarantee that the output is
+
+00:10:54.880 --> 00:10:57.150
+derived is driven by the master clock,
+
+00:10:57.160 --> 00:10:59.790
+not by the uh right? We're using an
+
+00:10:59.800 --> 00:11:02.310
+enable signal um on that. So, it's
+
+00:11:02.320 --> 00:11:04.030
+synchronized fully synchronized with the
+
+00:11:04.040 --> 00:11:05.390
+main clock.
+
+00:11:05.400 --> 00:11:06.670
+That's something we want to do in a
+
+00:11:06.680 --> 00:11:08.030
+digital circuit. We want to run
+
+00:11:08.040 --> 00:11:10.510
+everything possible off the same clock.
+
+00:11:10.520 --> 00:11:12.030
+Things get complicated when you have
+
+00:11:12.040 --> 00:11:14.190
+multiple clock domains.
+
+00:11:14.200 --> 00:11:16.750
+Um it also provides a down event output,
+
+00:11:16.760 --> 00:11:18.510
+which can be useful for some circuits
+
+00:11:18.520 --> 00:11:19.710
+where you just want to see it when
+
+00:11:19.720 --> 00:11:21.270
+somebody's pressed a button. And we
+
+00:11:21.280 --> 00:11:22.910
+don't right?
+
+00:11:22.920 --> 00:11:24.630
+Whereas the debounced output will stay
+
+00:11:24.640 --> 00:11:25.910
+high
+
+00:11:25.920 --> 00:11:27.430
+while it's pressed and then go low when
+
+00:11:27.440 --> 00:11:29.350
+it's lifted. This only goes high for one
+
+00:11:29.360 --> 00:11:31.790
+clock pulse. The third thing that this
+
+00:11:31.800 --> 00:11:33.630
+this implementation and how I've asked
+
+00:11:33.640 --> 00:11:36.310
+you to implement it is is we use these
+
+00:11:36.320 --> 00:11:38.590
+samples are like a shift register.
+
+00:11:38.600 --> 00:11:40.870
+And one of the challenges we have with
+
+00:11:40.880 --> 00:11:43.150
+an asynchronous input, that is something
+
+00:11:43.160 --> 00:11:45.070
+that's not synchronized to a clock on
+
+00:11:45.080 --> 00:11:47.030
+the on a digital circuit,
+
+00:11:47.040 --> 00:11:49.150
+is if if the asynchronous input changes
+
+00:11:49.160 --> 00:11:50.590
+state
+
+00:11:50.600 --> 00:11:53.150
+um right too close to the edge of the
+
+00:11:53.160 --> 00:11:55.070
+clock on a on a flip-flop, which is what
+
+00:11:55.080 --> 00:11:56.870
+we're sampling it with,
+
+00:11:56.880 --> 00:11:58.950
+then it can't the flip-flop can become
+
+00:11:58.960 --> 00:12:01.390
+unstable and produce oscillations.
+
+00:12:01.400 --> 00:12:03.070
+There's various things can happen. So,
+
+00:12:03.080 --> 00:12:05.430
+it's what's called metastability.
+
+00:12:05.440 --> 00:12:07.990
+Um you can't get rid of that totally.
+
+00:12:08.000 --> 00:12:10.390
+The solution to reduce it and to reduce
+
+00:12:10.400 --> 00:12:12.070
+it to a level where it's not an issue is
+
+00:12:12.080 --> 00:12:13.750
+to use what's called a synchronization
+
+00:12:13.760 --> 00:12:16.070
+circuit. And that's where you basically
+
+00:12:16.080 --> 00:12:17.630
+take the output of that flip-flop and
+
+00:12:17.640 --> 00:12:18.830
+pass it through another one and then
+
+00:12:18.840 --> 00:12:20.830
+another one run off the the clock. So,
+
+00:12:20.840 --> 00:12:22.710
+you're now delaying the signal by one
+
+00:12:22.720 --> 00:12:24.630
+clock pulse at a time.
+
+00:12:24.640 --> 00:12:26.990
+And typically three or four of those
+
+00:12:27.000 --> 00:12:28.830
+make a synchronization circuit to the
+
+00:12:28.840 --> 00:12:31.270
+point where the metastability the
+
+00:12:31.280 --> 00:12:33.070
+chances of metastability getting through
+
+00:12:33.080 --> 00:12:35.470
+to the main circuit is is basically
+
+00:12:35.480 --> 00:12:38.030
+reduced to such a low probability it's
+
+00:12:38.040 --> 00:12:40.310
+insignificant. And this circuit is also
+
+00:12:40.320 --> 00:12:41.950
+doing that because we have three
+
+00:12:41.960 --> 00:12:43.710
+flip-flops in a row and they've got a
+
+00:12:43.720 --> 00:12:46.550
+long delay between them.
+
+00:12:46.560 --> 00:12:48.550
+Um so, that's the second unit. We're
+
+00:12:48.560 --> 00:12:49.950
+going to use that a lot because we're
+
+00:12:49.960 --> 00:12:51.910
+going to use real inputs from the and
+
+00:12:51.920 --> 00:12:53.790
+the hardware.
+
+00:12:53.800 --> 00:12:55.230
+Uh and that's the next unit that you
+
+00:12:55.240 --> 00:12:56.829
+have to work on in the workbook. Let's
+
+00:12:56.839 --> 00:12:58.550
+go further down.
+
+00:12:58.560 --> 00:13:00.030
+The the next section we do is an
+
+00:13:00.040 --> 00:13:01.990
+introduction is I get you to implement a
+
+00:13:02.000 --> 00:13:04.030
+bi a counter. I explain a little bit
+
+00:13:04.040 --> 00:13:07.030
+about counters in here.
+
+00:13:07.040 --> 00:13:09.510
+Uh and the idea is to to
+
+00:13:09.520 --> 00:13:12.190
+produce a general purpose synchronous
+
+00:13:12.200 --> 00:13:15.670
+counter.
+
+00:13:15.680 --> 00:13:18.510
+Uh so, again, as before, if we look at
+
+00:13:18.520 --> 00:13:20.190
+the VHDL file, I've given you a
+
+00:13:20.200 --> 00:13:23.390
+template. The idea is it takes uh three
+
+00:13:23.400 --> 00:13:24.829
+parameters.
+
+00:13:24.839 --> 00:13:26.310
+It needs to know where it's counting
+
+00:13:26.320 --> 00:13:27.470
+from.
+
+00:13:27.480 --> 00:13:28.950
+All right, in this case the default is
+
+00:13:28.960 --> 00:13:30.510
+zero.
+
+00:13:30.520 --> 00:13:32.110
+It needs to know what it's counting up
+
+00:13:32.120 --> 00:13:34.110
+to, nine. So, this this is a counter
+
+00:13:34.120 --> 00:13:36.790
+that's going to count in decimal, zero
+
+00:13:36.800 --> 00:13:39.230
+up to nine. And how many bits it needs
+
+00:13:39.240 --> 00:13:41.270
+as well. Clearly, to count from zero to
+
+00:13:41.280 --> 00:13:43.590
+nine we need four bits for the for the
+
+00:13:43.600 --> 00:13:45.630
+counter itself.
+
+00:13:45.640 --> 00:13:49.070
+As an input, it has the system clock.
+
+00:13:49.080 --> 00:13:51.230
+It has a clock enable, so when the clock
+
+00:13:51.240 --> 00:13:53.990
+enable is one is and the it will then
+
+00:13:54.000 --> 00:13:56.710
+count on the the system clock edge.
+
+00:13:56.720 --> 00:13:59.190
+It has a reset to set it to zero.
+
+00:13:59.200 --> 00:14:01.550
+It of course has an output count.
+
+00:14:01.560 --> 00:14:03.470
+And I also ask that you generate a
+
+00:14:03.480 --> 00:14:05.550
+terminal count that goes to one. A
+
+00:14:05.560 --> 00:14:07.950
+terminal count is when it's at nine.
+
+00:14:07.960 --> 00:14:09.390
+All right? And we use that for
+
+00:14:09.400 --> 00:14:10.830
+cascading.
+
+00:14:10.840 --> 00:14:12.670
+And the idea is we can cascade these
+
+00:14:12.680 --> 00:14:15.390
+together to produce a longer counter or
+
+00:14:15.400 --> 00:14:17.390
+a bigger counter.
+
+00:14:17.400 --> 00:14:19.270
+Or as we'll find later on, we we could
+
+00:14:19.280 --> 00:14:22.230
+use four of these, each counting zero to
+
+00:14:22.240 --> 00:14:25.070
+nine to create a BCD counter.
+
+00:14:25.080 --> 00:14:27.470
+So, follow the instructions, both the
+
+00:14:27.480 --> 00:14:29.829
+advice given in the the file, but also
+
+00:14:29.839 --> 00:14:32.110
+follow the instructions as before, fill
+
+00:14:32.120 --> 00:14:33.950
+in the implementation.
+
+00:14:33.960 --> 00:14:36.630
+As usual, control shift B, analyze your
+
+00:14:36.640 --> 00:14:38.350
+file, check that there's no syntax
+
+00:14:38.360 --> 00:14:40.670
+errors.
+
+00:14:40.680 --> 00:14:42.510
+And and so on.
+
+00:14:42.520 --> 00:14:45.310
+Um and there is a test bench for that as
+
+00:14:45.320 --> 00:14:46.710
+well, by the way, so you can run the
+
+00:14:46.720 --> 00:14:49.950
+test bench uh counter test bench.
+
+00:14:49.960 --> 00:14:52.590
+Um again, that will just check that it's
+
+00:14:52.600 --> 00:14:54.990
+that it's working as expected. It will
+
+00:14:55.000 --> 00:14:57.030
+um and that you can cascade them and so
+
+00:14:57.040 --> 00:14:57.910
+on.
+
+00:14:57.920 --> 00:14:58.990
+So,
+
+00:14:59.000 --> 00:15:00.750
+uh okay, so once you've you're happy
+
+00:15:00.760 --> 00:15:03.190
+that your counter's working, the final
+
+00:15:03.200 --> 00:15:05.710
+part in this introduction is to put it
+
+00:15:05.720 --> 00:15:07.430
+all together and to do a hierarchical
+
+00:15:07.440 --> 00:15:10.070
+design. So, here is our design.
+
+00:15:10.080 --> 00:15:11.430
+And we're going to make use of what
+
+00:15:11.440 --> 00:15:12.870
+we're going to have a two clock
+
+00:15:12.880 --> 00:15:14.350
+prescalers.
+
+00:15:14.360 --> 00:15:17.270
+One is dividing by 100,000 to generate a
+
+00:15:17.280 --> 00:15:19.750
+1 kHz clock. That is used to sample
+
+00:15:19.760 --> 00:15:21.829
+buttons to debounce. We have two
+
+00:15:21.839 --> 00:15:24.470
+buttons, a reset button, and a button
+
+00:15:24.480 --> 00:15:26.830
+that if pressed causes the counter to
+
+00:15:26.840 --> 00:15:28.390
+work.
+
+00:15:28.400 --> 00:15:29.630
+So, we need we have a two clock
+
+00:15:29.640 --> 00:15:31.790
+prescalers. One is for for the debouncer
+
+00:15:31.800 --> 00:15:33.870
+example at a kilohertz. The other,
+
+00:15:33.880 --> 00:15:35.550
+because I don't because you don't want a
+
+00:15:35.560 --> 00:15:37.830
+kilohertz is still too fast to watch,
+
+00:15:37.840 --> 00:15:39.710
+the idea is to divide your master 100
+
+00:15:39.720 --> 00:15:41.710
+megahertz clocks down to a two hertz
+
+00:15:41.720 --> 00:15:43.990
+clock, and that is used so that the
+
+00:15:44.000 --> 00:15:47.670
+counter is going to count at two hertz.
+
+00:15:47.680 --> 00:15:49.110
+We obviously have our logic for the
+
+00:15:49.120 --> 00:15:51.590
+terminal. We have four
+
+00:15:51.600 --> 00:15:52.870
+digits here.
+
+00:15:52.880 --> 00:15:55.190
+Um and the reason I use four is is in
+
+00:15:55.200 --> 00:15:57.590
+fact on this hardware we have 16 bits at
+
+00:15:57.600 --> 00:16:00.070
+the output. We connect this to the LEDs
+
+00:16:00.080 --> 00:16:01.590
+for the moment. We're not going to use
+
+00:16:01.600 --> 00:16:03.350
+the display that comes in later in the
+
+00:16:03.360 --> 00:16:05.350
+case study. So, this is a simple
+
+00:16:05.360 --> 00:16:07.270
+counter. It's display is on binary on
+
+00:16:07.280 --> 00:16:09.350
+the hardware. You go through the full
+
+00:16:09.360 --> 00:16:12.230
+process of doing a structural design
+
+00:16:12.240 --> 00:16:15.670
+where you have units for two prescalers,
+
+00:16:15.680 --> 00:16:17.870
+two debouncers, there's
+
+00:16:17.880 --> 00:16:20.030
+some AND logic that you put in there,
+
+00:16:20.040 --> 00:16:22.270
+and your four counters all wired up. So,
+
+00:16:22.280 --> 00:16:23.550
+this is the point where you've you're
+
+00:16:23.560 --> 00:16:25.070
+taking all of the things you've
+
+00:16:25.080 --> 00:16:27.070
+developed already, and putting them all
+
+00:16:27.080 --> 00:16:28.190
+together.
+
+00:16:28.200 --> 00:16:29.990
+Uh follow the instructions as usual,
+
+00:16:30.000 --> 00:16:31.910
+implement it on hardware, and see if
+
+00:16:31.920 --> 00:16:33.230
+it's working.
+
+00:16:33.240 --> 00:16:35.430
+So, at this point this is the point
+
+00:16:35.440 --> 00:16:36.950
+where you've done all the basics you
+
+00:16:36.960 --> 00:16:37.990
+need
+
+00:16:38.000 --> 00:16:40.110
+uh to work them on to a more complex
+
+00:16:40.120 --> 00:16:41.750
+case study, which I'll cover in another
+
+00:16:41.760 --> 00:16:43.310
+video.
+
+00:16:43.320 --> 00:16:45.350
+These videos are supported by Ardenoak
+
+00:16:45.360 --> 00:16:47.630
+Consulting Limited, a UK-based
+
+00:16:47.640 --> 00:16:48.790
+management training and business
+
+00:16:48.800 --> 00:16:50.390
+coaching firm.
+
+00:16:50.400 --> 00:16:52.030
+It provides specialist communication and
+
+00:16:52.040 --> 00:16:53.150
+management skills training for the
+
+00:16:53.160 --> 00:16:57.240
+manufacturing and engineering sectors.
+

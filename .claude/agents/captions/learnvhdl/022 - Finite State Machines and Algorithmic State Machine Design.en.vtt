@@ -1,0 +1,2494 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:03.200 --> 00:00:05.390
+So, this video is part of my series on
+
+00:00:05.400 --> 00:00:07.550
+the introduction to digital design using
+
+00:00:07.560 --> 00:00:10.750
+VHDL, and I'm talking about finite state
+
+00:00:10.760 --> 00:00:12.870
+machines and synchronous state machines.
+
+00:00:12.880 --> 00:00:14.390
+And in this video, I'm going to look at
+
+00:00:14.400 --> 00:00:15.870
+using the algorithmic state machine
+
+00:00:15.880 --> 00:00:18.030
+approach to design general finite state
+
+00:00:18.040 --> 00:00:19.430
+machines
+
+00:00:19.440 --> 00:00:22.590
+where we combine both the uh
+
+00:00:22.600 --> 00:00:25.070
+Mealy approach and the Moore approach.
+
+00:00:25.080 --> 00:00:27.510
+So, we have outputs, uh next the next
+
+00:00:27.520 --> 00:00:29.070
+state of the state machine, and the
+
+00:00:29.080 --> 00:00:30.830
+outputs of the state machine are both
+
+00:00:30.840 --> 00:00:33.630
+functions of the current state and the
+
+00:00:33.640 --> 00:00:36.150
+current inputs. So, our next state in
+
+00:00:36.160 --> 00:00:37.790
+our state machine, so this is an diagram
+
+00:00:37.800 --> 00:00:39.230
+of a state machine.
+
+00:00:39.240 --> 00:00:41.110
+We have a as usual, we have our state
+
+00:00:41.120 --> 00:00:43.550
+register, the output of that is our
+
+00:00:43.560 --> 00:00:44.870
+current state.
+
+00:00:44.880 --> 00:00:47.470
+Uh we have some combinational logic
+
+00:00:47.480 --> 00:00:49.430
+which the current state is fed into
+
+00:00:49.440 --> 00:00:51.070
+together with external inputs that
+
+00:00:51.080 --> 00:00:53.190
+determines the next state. So, that the
+
+00:00:53.200 --> 00:00:54.590
+current the next state becomes the
+
+00:00:54.600 --> 00:00:56.310
+current state on a clock edge. It's a
+
+00:00:56.320 --> 00:00:58.230
+synchronous state machine. If we look at
+
+00:00:58.240 --> 00:01:00.110
+outputs, we have two types of outputs.
+
+00:01:00.120 --> 00:01:01.870
+We have state outputs that are a
+
+00:01:01.880 --> 00:01:04.189
+function just of the current state.
+
+00:01:04.199 --> 00:01:06.510
+Then we also have immediate outputs
+
+00:01:06.520 --> 00:01:07.750
+which are a function of the current
+
+00:01:07.760 --> 00:01:10.150
+inputs and the current state.
+
+00:01:10.160 --> 00:01:12.350
+So, this this FSM provides both
+
+00:01:12.360 --> 00:01:15.990
+immediate and state outputs.
+
+00:01:16.000 --> 00:01:17.030
+Um
+
+00:01:17.040 --> 00:01:18.990
+so, the technique we use for designing
+
+00:01:19.000 --> 00:01:21.270
+these is the algorithmic state machine
+
+00:01:21.280 --> 00:01:22.950
+approach. There are many formal
+
+00:01:22.960 --> 00:01:24.790
+techniques for describing finite state
+
+00:01:24.800 --> 00:01:27.630
+machines such as uh set theory or
+
+00:01:27.640 --> 00:01:29.990
+process algebra.
+
+00:01:30.000 --> 00:01:32.910
+Um in practice, uh this graphical
+
+00:01:32.920 --> 00:01:35.830
+approach tangible graphic notation ASM
+
+00:01:35.840 --> 00:01:36.990
+uh
+
+00:01:37.000 --> 00:01:40.550
+really is uh much easier to use uh and
+
+00:01:40.560 --> 00:01:41.870
+brings to the fore of the functional
+
+00:01:41.880 --> 00:01:43.470
+specification of what we're trying to
+
+00:01:43.480 --> 00:01:45.350
+achieve, but hides the underlying
+
+00:01:45.360 --> 00:01:47.150
+mathematics. So, this is a more
+
+00:01:47.160 --> 00:01:48.630
+practical approach than a purely
+
+00:01:48.640 --> 00:01:51.510
+mathematical one.
+
+00:01:51.520 --> 00:01:52.790
+It's been developed specifically for the
+
+00:01:52.800 --> 00:01:55.270
+use in digital systems um and it's a
+
+00:01:55.280 --> 00:01:56.710
+structured approach. So, this is an
+
+00:01:56.720 --> 00:01:58.190
+engineering structured approach to
+
+00:01:58.200 --> 00:01:59.950
+developing a design
+
+00:01:59.960 --> 00:02:01.270
+with an easily understood graphical
+
+00:02:01.280 --> 00:02:05.790
+notation and with an underlying
+
+00:02:05.800 --> 00:02:07.469
+implicit mathematical structure and
+
+00:02:07.479 --> 00:02:09.790
+operational semantics.
+
+00:02:09.800 --> 00:02:11.030
+Um the other thing about using this
+
+00:02:11.040 --> 00:02:13.430
+approach is this designer process is the
+
+00:02:13.440 --> 00:02:14.910
+designs from different designers are
+
+00:02:14.920 --> 00:02:16.990
+likely to converge
+
+00:02:17.000 --> 00:02:19.590
+uh into a common solution
+
+00:02:19.600 --> 00:02:21.590
+or solutions which have common features
+
+00:02:21.600 --> 00:02:23.350
+that everybody can easily assimilate and
+
+00:02:23.360 --> 00:02:26.110
+design. Um so, other designers can use.
+
+00:02:26.120 --> 00:02:27.750
+So, from an engineering point of view,
+
+00:02:27.760 --> 00:02:30.470
+this approach this of uh
+
+00:02:30.480 --> 00:02:32.830
+producing a design and communicating it
+
+00:02:32.840 --> 00:02:36.190
+is very important in team teamwork uh
+
+00:02:36.200 --> 00:02:37.870
+where the design is a common property of
+
+00:02:37.880 --> 00:02:40.390
+the team.
+
+00:02:40.400 --> 00:02:41.310
+So,
+
+00:02:41.320 --> 00:02:43.990
+the ASM we do uh we use what's called an
+
+00:02:44.000 --> 00:02:46.430
+algorithmic state machine chart and we
+
+00:02:46.440 --> 00:02:49.030
+start with the idea that we have a state
+
+00:02:49.040 --> 00:02:51.110
+block. Now, I've drawn a white box a
+
+00:02:51.120 --> 00:02:53.470
+shaded line around this is this the
+
+00:02:53.480 --> 00:02:55.350
+scope of the state. Often, that's
+
+00:02:55.360 --> 00:02:57.670
+actually left out of the diagram.
+
+00:02:57.680 --> 00:02:59.790
+The important thing here is I've got a
+
+00:02:59.800 --> 00:03:02.509
+state box in the inside. So, we've got a
+
+00:03:02.519 --> 00:03:04.350
+state block which can have several
+
+00:03:04.360 --> 00:03:06.470
+things. In this one, it's just a state.
+
+00:03:06.480 --> 00:03:07.990
+We've got a single state box in the
+
+00:03:08.000 --> 00:03:09.630
+inside.
+
+00:03:09.640 --> 00:03:12.430
+And it's got a state output list.
+
+00:03:12.440 --> 00:03:14.910
+Right? So, you write inside the box
+
+00:03:14.920 --> 00:03:17.630
+which outputs what the outputs are.
+
+00:03:17.640 --> 00:03:18.509
+Um
+
+00:03:18.519 --> 00:03:20.630
+as with other models, you might just
+
+00:03:20.640 --> 00:03:22.870
+write the list of outputs which are
+
+00:03:22.880 --> 00:03:24.070
+asserted
+
+00:03:24.080 --> 00:03:25.870
+or you might write in some Boolean
+
+00:03:25.880 --> 00:03:28.509
+expressions for for uh
+
+00:03:28.519 --> 00:03:30.830
+those.
+
+00:03:30.840 --> 00:03:32.550
+But, these are state outputs, remember.
+
+00:03:32.560 --> 00:03:33.990
+Right? So, we've got a state box. With
+
+00:03:34.000 --> 00:03:36.350
+that, we need two things. We need an
+
+00:03:36.360 --> 00:03:39.550
+identifier, a state identifier, a label.
+
+00:03:39.560 --> 00:03:41.590
+And we might also assign a binary code
+
+00:03:41.600 --> 00:03:43.190
+to the states. We might write that in
+
+00:03:43.200 --> 00:03:44.830
+the diagram. When we're designing in
+
+00:03:44.840 --> 00:03:47.190
+VHDL, we probably won't need to do that.
+
+00:03:47.200 --> 00:03:49.270
+We might only need the labels. Um but,
+
+00:03:49.280 --> 00:03:51.030
+if you want, you can also write a state
+
+00:03:51.040 --> 00:03:52.950
+identifier use as a binary code that
+
+00:03:52.960 --> 00:03:55.310
+would be how it would be represented.
+
+00:03:55.320 --> 00:03:57.830
+So, this is a simple state.
+
+00:03:57.840 --> 00:04:00.470
+We've got and that the next state is
+
+00:04:00.480 --> 00:04:01.830
+we've got a path coming out. We've got
+
+00:04:01.840 --> 00:04:03.470
+an entry path coming into the state
+
+00:04:03.480 --> 00:04:06.030
+block and an exit path going out.
+
+00:04:06.040 --> 00:04:08.390
+Uh we can only have one entry path.
+
+00:04:08.400 --> 00:04:10.390
+But, we could have multiple exit paths
+
+00:04:10.400 --> 00:04:12.870
+going on to different subsequent states.
+
+00:04:12.880 --> 00:04:14.470
+So, the exit path to the new state the
+
+00:04:14.480 --> 00:04:16.150
+next state is it just a function of the
+
+00:04:16.160 --> 00:04:17.990
+current state.
+
+00:04:18.000 --> 00:04:19.710
+In this particular one because we've no
+
+00:04:19.720 --> 00:04:21.630
+inputs and the outputs are just a
+
+00:04:21.640 --> 00:04:23.990
+function of the current states. So, just
+
+00:04:24.000 --> 00:04:26.550
+to say each state block has to have one
+
+00:04:26.560 --> 00:04:29.950
+state box. All right, that's kind of
+
+00:04:29.960 --> 00:04:32.230
+and the state outputs are listed.
+
+00:04:32.240 --> 00:04:34.510
+Transitions are given by the arcs.
+
+00:04:34.520 --> 00:04:36.030
+And the state label is an alphanumeric
+
+00:04:36.040 --> 00:04:38.470
+label as before. I suggest if you're
+
+00:04:38.480 --> 00:04:40.550
+designing for VHDL
+
+00:04:40.560 --> 00:04:42.990
+and use a name that is valid in in in
+
+00:04:43.000 --> 00:04:45.270
+the language in VHDL. And the state
+
+00:04:45.280 --> 00:04:47.110
+identifier if we're writing them in the
+
+00:04:47.120 --> 00:04:50.190
+in the ASM chart is a unique binary
+
+00:04:50.200 --> 00:04:51.670
+code.
+
+00:04:51.680 --> 00:04:53.990
+So, with that we can simply we can
+
+00:04:54.000 --> 00:04:55.670
+easily do counters.
+
+00:04:55.680 --> 00:04:58.830
+Um so, here is a set of states. In this
+
+00:04:58.840 --> 00:05:00.390
+case, the state as I said the state
+
+00:05:00.400 --> 00:05:02.230
+block outline that I drew is actually
+
+00:05:02.240 --> 00:05:04.470
+understood and not drawn specifically
+
+00:05:04.480 --> 00:05:06.830
+explicitly. And this
+
+00:05:06.840 --> 00:05:08.950
+already we have enough to synthesize
+
+00:05:08.960 --> 00:05:11.150
+simple fixed function sequences or
+
+00:05:11.160 --> 00:05:13.190
+counters if you want with state output
+
+00:05:13.200 --> 00:05:14.830
+such as ring counters. Here I've on the
+
+00:05:14.840 --> 00:05:16.470
+left I've got a four-bit counter
+
+00:05:16.480 --> 00:05:18.230
+counting in binary.
+
+00:05:18.240 --> 00:05:19.350
+Uh on the right I've an
+
+00:05:19.360 --> 00:05:20.790
+eight-bit um
+
+00:05:20.800 --> 00:05:22.510
+counting in binary. So, the only input
+
+00:05:22.520 --> 00:05:24.590
+to this system it's a synchronous system
+
+00:05:24.600 --> 00:05:26.710
+is the clock. We change from one state
+
+00:05:26.720 --> 00:05:29.310
+to another. And since the output is just
+
+00:05:29.320 --> 00:05:30.870
+a binary sequence, I've just written the
+
+00:05:30.880 --> 00:05:35.150
+binary sequence into each state.
+
+00:05:35.160 --> 00:05:37.510
+Obviously, we want to deal with uh
+
+00:05:37.520 --> 00:05:39.830
+things that respond to input signals.
+
+00:05:39.840 --> 00:05:43.190
+So, we need uh to have branches, a
+
+00:05:43.200 --> 00:05:44.550
+decision and so we have what's called a
+
+00:05:44.560 --> 00:05:46.950
+decision box. So, at the output of the
+
+00:05:46.960 --> 00:05:50.150
+state uh box, we have an input qualifier
+
+00:05:50.160 --> 00:05:51.630
+expression. So, we have some sort of
+
+00:05:51.640 --> 00:05:54.350
+expression in there,
+
+00:05:54.360 --> 00:05:56.670
+which is either true or false.
+
+00:05:56.680 --> 00:05:59.310
+Uh if it's true, we go to one exit path,
+
+00:05:59.320 --> 00:06:01.470
+and if it's false, we go to a different
+
+00:06:01.480 --> 00:06:02.350
+one.
+
+00:06:02.360 --> 00:06:03.790
+So, a decision box constructs
+
+00:06:03.800 --> 00:06:06.270
+conditional next state. This next state
+
+00:06:06.280 --> 00:06:08.910
+is now a function of the current state
+
+00:06:08.920 --> 00:06:11.230
+and the inputs. The outputs are still
+
+00:06:11.240 --> 00:06:13.990
+just listed in the state box.
+
+00:06:14.000 --> 00:06:16.390
+Okay, so this correspond to all we need
+
+00:06:16.400 --> 00:06:17.870
+for a Mealy model,
+
+00:06:17.880 --> 00:06:19.990
+as it happens. Typically, the exit path
+
+00:06:20.000 --> 00:06:21.790
+is determined by the input on the next
+
+00:06:21.800 --> 00:06:23.950
+clock edge. Like that's that's basically
+
+00:06:23.960 --> 00:06:26.150
+what uh is going to happen.
+
+00:06:26.160 --> 00:06:28.230
+As I said, but just be careful. You only
+
+00:06:28.240 --> 00:06:30.190
+ever have one entry path, and that
+
+00:06:30.200 --> 00:06:32.909
+always goes in to the top of the state
+
+00:06:32.919 --> 00:06:35.310
+box.
+
+00:06:35.320 --> 00:06:36.710
+So, as I said, this is sequential
+
+00:06:36.720 --> 00:06:38.190
+machines which generate state outputs,
+
+00:06:38.200 --> 00:06:41.390
+Mealy model type state machines.
+
+00:06:41.400 --> 00:06:44.070
+The final element that we need, so we
+
+00:06:44.080 --> 00:06:46.030
+only really need three elements,
+
+00:06:46.040 --> 00:06:49.070
+is we need some mechanism to uh
+
+00:06:49.080 --> 00:06:51.950
+define conditional or immediate output.
+
+00:06:51.960 --> 00:06:53.750
+So, we cover So, I've drawn that on one
+
+00:06:53.760 --> 00:06:55.790
+of the branches after the input
+
+00:06:55.800 --> 00:06:57.710
+qualifier. I've drawn
+
+00:06:57.720 --> 00:06:59.870
+uh with this um
+
+00:06:59.880 --> 00:07:01.550
+box here, this this second blue box,
+
+00:07:01.560 --> 00:07:03.150
+which says conditional immediate output
+
+00:07:03.160 --> 00:07:04.110
+list.
+
+00:07:04.120 --> 00:07:06.870
+So, these depend on the current state
+
+00:07:06.880 --> 00:07:10.030
+we're in and the inputs, right?
+
+00:07:10.040 --> 00:07:11.710
+They're still part of the current state,
+
+00:07:11.720 --> 00:07:12.950
+but they're they're a function of the
+
+00:07:12.960 --> 00:07:15.750
+inputs as well.
+
+00:07:15.760 --> 00:07:17.070
+Um so, these are what are called and
+
+00:07:17.080 --> 00:07:19.390
+they're placed on the exit path with So,
+
+00:07:19.400 --> 00:07:21.470
+with the associated decision box,
+
+00:07:21.480 --> 00:07:23.550
+typically. So, we have
+
+00:07:23.560 --> 00:07:25.350
+um Now, we have the next state is a
+
+00:07:25.360 --> 00:07:26.830
+function of inputs and the current
+
+00:07:26.840 --> 00:07:28.270
+state. The output is a function of
+
+00:07:28.280 --> 00:07:30.710
+inputs and the current state as well.
+
+00:07:30.720 --> 00:07:32.350
+These are conditional outputs. Of
+
+00:07:32.360 --> 00:07:33.950
+course, we also have outputs which are a
+
+00:07:33.960 --> 00:07:35.830
+function just of the state, the ones we
+
+00:07:35.840 --> 00:07:37.840
+list in the state output box.
+
+00:07:38.120 --> 00:07:41.190
+Um and that's really it for uh syntax,
+
+00:07:41.200 --> 00:07:43.430
+sufficient to synthesize most sequential
+
+00:07:43.440 --> 00:07:45.110
+machines which generate state outputs
+
+00:07:45.120 --> 00:07:48.510
+and immediate outputs.
+
+00:07:48.520 --> 00:07:50.350
+I just want to say a little bit about
+
+00:07:50.360 --> 00:07:52.630
+state assignment. So, um,
+
+00:07:52.640 --> 00:07:54.990
+when we do this in VHDL, often there are
+
+00:07:55.000 --> 00:07:56.630
+there are ways of telling the synthesis
+
+00:07:56.640 --> 00:07:58.670
+tools, so we don't we don't necessarily
+
+00:07:58.680 --> 00:08:00.630
+explicitly write our own, um, bit
+
+00:08:00.640 --> 00:08:02.550
+allocation for states, but I want to
+
+00:08:02.560 --> 00:08:04.830
+talk a little bit about how you think
+
+00:08:04.840 --> 00:08:06.590
+about this and how the how the synthesis
+
+00:08:06.600 --> 00:08:08.190
+tools might work.
+
+00:08:08.200 --> 00:08:09.280
+So, uh,
+
+00:08:09.600 --> 00:08:12.030
+it's a major step in the design process,
+
+00:08:12.040 --> 00:08:13.470
+uh, and a good state machine what do we
+
+00:08:13.480 --> 00:08:15.750
+need to do? We want to make sure that we
+
+00:08:15.760 --> 00:08:18.710
+have deterministic, hazard-free dynamic
+
+00:08:18.720 --> 00:08:20.710
+operation at critical points.
+
+00:08:20.720 --> 00:08:22.670
+Uh, what we mean by that is we we want
+
+00:08:22.680 --> 00:08:24.950
+to be a little bit careful about, uh, if
+
+00:08:24.960 --> 00:08:27.630
+we've got asynchronous inputs,
+
+00:08:27.640 --> 00:08:29.710
+uh, what's going to happen? And we want
+
+00:08:29.720 --> 00:08:31.590
+to want to design our codes in a way to
+
+00:08:31.600 --> 00:08:34.230
+avoid hazards and things like that.
+
+00:08:34.240 --> 00:08:36.110
+The other thing, once we've done that,
+
+00:08:36.120 --> 00:08:37.550
+so we want to make sure we've got a a
+
+00:08:37.560 --> 00:08:38.950
+good stable,
+
+00:08:38.960 --> 00:08:39.550
+um,
+
+00:08:39.560 --> 00:08:41.750
+deterministic uh,
+
+00:08:41.760 --> 00:08:43.589
+system. Once we've done that, we
+
+00:08:43.599 --> 00:08:45.710
+typically want to minimize the changes
+
+00:08:45.720 --> 00:08:48.390
+in signals at non-critical points. So,
+
+00:08:48.400 --> 00:08:51.070
+we've got a non-critical part, just
+
+00:08:51.080 --> 00:08:52.510
+minimize the changes, and that's why I
+
+00:08:52.520 --> 00:08:54.470
+use a gray code in many examples I've
+
+00:08:54.480 --> 00:08:56.710
+given. A gray code, when we go from one
+
+00:08:56.720 --> 00:08:59.150
+state to the next, changes in only one
+
+00:08:59.160 --> 00:09:01.270
+bit, um, the the smallest possible
+
+00:09:01.280 --> 00:09:02.790
+change.
+
+00:09:02.800 --> 00:09:04.790
+Um,
+
+00:09:04.800 --> 00:09:06.670
+so, simple sequence of states, like our
+
+00:09:06.680 --> 00:09:08.750
+counter, we just have the only input is
+
+00:09:08.760 --> 00:09:10.870
+a clock, we just have a of state boxes
+
+00:09:10.880 --> 00:09:12.910
+as I've shown for the counters. So,
+
+00:09:12.920 --> 00:09:14.990
+we've got state one, state two, each of
+
+00:09:15.000 --> 00:09:17.590
+them has its own output list.
+
+00:09:17.600 --> 00:09:18.790
+Uh, we have to make sure the clock
+
+00:09:18.800 --> 00:09:20.790
+period is long enough so that the next
+
+00:09:20.800 --> 00:09:22.950
+state signals are stable before the next
+
+00:09:22.960 --> 00:09:24.790
+clock edge. If we were passing the
+
+00:09:24.800 --> 00:09:26.829
+outputs of this to the next section the
+
+00:09:26.839 --> 00:09:29.150
+next stage, then of course it would be
+
+00:09:29.160 --> 00:09:31.110
+clocked, and so the outputs of this
+
+00:09:31.120 --> 00:09:33.430
+would be read by the next stage on the
+
+00:09:33.440 --> 00:09:35.710
+next clock edge.
+
+00:09:35.720 --> 00:09:38.190
+Um, so, this type of diagram,
+
+00:09:38.200 --> 00:09:39.910
+uh, this the state identifiers are not
+
+00:09:39.920 --> 00:09:41.150
+critical, right? There's nothing
+
+00:09:41.160 --> 00:09:42.750
+critical about this.
+
+00:09:42.760 --> 00:09:44.990
+As I said, so this is non-critical. You
+
+00:09:45.000 --> 00:09:47.070
+might choose typically choose to
+
+00:09:47.080 --> 00:09:49.670
+minimize the state variable activity.
+
+00:09:49.680 --> 00:09:51.470
+Um, which as I said, I've I've often
+
+00:09:51.480 --> 00:09:53.390
+done. That minimizes the number of bits
+
+00:09:53.400 --> 00:09:54.750
+that are you know, you only change by
+
+00:09:54.760 --> 00:09:57.590
+one bit as we go along the sequence.
+
+00:09:57.600 --> 00:09:59.110
+Um, the other thing we might do is we
+
+00:09:59.120 --> 00:10:01.790
+might change the state bits to simplify
+
+00:10:01.800 --> 00:10:03.710
+either the next state logic or the
+
+00:10:03.720 --> 00:10:05.470
+output logic. So you'll see when I've
+
+00:10:05.480 --> 00:10:08.110
+done counters, I might define that the
+
+00:10:08.120 --> 00:10:11.350
+state the state and the output uh, have
+
+00:10:11.360 --> 00:10:13.110
+the same values just to simplify the
+
+00:10:13.120 --> 00:10:15.190
+logic. So that's how I've chosen the
+
+00:10:15.200 --> 00:10:18.510
+identifiers to simplify the logic.
+
+00:10:18.520 --> 00:10:20.390
+Um, so here we have an example here. If
+
+00:10:20.400 --> 00:10:21.870
+we state assignment could be simple
+
+00:10:21.880 --> 00:10:24.790
+binary count sequence uh, as I've shown
+
+00:10:24.800 --> 00:10:26.550
+um, in this.
+
+00:10:26.560 --> 00:10:27.830
+You'll notice
+
+00:10:27.840 --> 00:10:29.230
+that uh,
+
+00:10:29.240 --> 00:10:29.830
+uh,
+
+00:10:29.840 --> 00:10:32.510
+uh, I on on these I've on the left-hand
+
+00:10:32.520 --> 00:10:35.030
+one, I have assigned a simple binary
+
+00:10:35.040 --> 00:10:36.710
+sequence the output. So if you look at
+
+00:10:36.720 --> 00:10:38.270
+the left-hand state machine, the output
+
+00:10:38.280 --> 00:10:40.829
+is just a function of the current state.
+
+00:10:40.839 --> 00:10:42.750
+If you look at the right-hand one,
+
+00:10:42.760 --> 00:10:44.430
+I've now used a gray sequence for the
+
+00:10:44.440 --> 00:10:46.590
+state assignments marked just outside
+
+00:10:46.600 --> 00:10:48.670
+the box. Uh, and the outputs are are
+
+00:10:48.680 --> 00:10:50.990
+also a binary sequence.
+
+00:10:51.000 --> 00:10:53.110
+So if we if we if we do the left-hand
+
+00:10:53.120 --> 00:10:55.470
+one with a simple binary sequence, that
+
+00:10:55.480 --> 00:10:57.590
+doesn't minimize the state variable
+
+00:10:57.600 --> 00:10:59.510
+activity because you can see as we move
+
+00:10:59.520 --> 00:11:02.870
+from state 001 to state 010, we've
+
+00:11:02.880 --> 00:11:04.910
+changed two bits. We have multiple bit
+
+00:11:04.920 --> 00:11:06.390
+changes between states. Or we could have
+
+00:11:06.400 --> 00:11:08.670
+three bit changes from a 111 back to a
+
+00:11:08.680 --> 00:11:10.670
+000.
+
+00:11:10.680 --> 00:11:12.790
+However, state output state IDs are
+
+00:11:12.800 --> 00:11:14.350
+identical avoiding the need for next
+
+00:11:14.360 --> 00:11:16.190
+state logic. Uh, what about the gray
+
+00:11:16.200 --> 00:11:17.950
+code as shown in the right-hand one
+
+00:11:17.960 --> 00:11:20.390
+example here, this minimizes the state
+
+00:11:20.400 --> 00:11:22.670
+variable activity, right? We only change
+
+00:11:22.680 --> 00:11:24.390
+by if we go go through each of these
+
+00:11:24.400 --> 00:11:26.310
+states, the state variable
+
+00:11:26.320 --> 00:11:30.510
+state identity only changes by one bit.
+
+00:11:30.520 --> 00:11:31.950
+However, the output logic would be
+
+00:11:31.960 --> 00:11:33.630
+somewhat more complex to generate a
+
+00:11:33.640 --> 00:11:36.070
+binary output.
+
+00:11:36.080 --> 00:11:37.550
+Um that's really all I'm going to say on
+
+00:11:37.560 --> 00:11:39.630
+that and this uh
+
+00:11:39.640 --> 00:11:44.123
+introductory course.
+
+00:11:44.400 --> 00:11:44.950
+Uh
+
+00:11:44.960 --> 00:11:46.550
+so consider an ASM with a sequence of
+
+00:11:46.560 --> 00:11:48.070
+states with a simple decision which
+
+00:11:48.080 --> 00:11:50.150
+depends on an input qualifier. So this
+
+00:11:50.160 --> 00:11:52.350
+is a more complicated example.
+
+00:11:52.360 --> 00:11:54.470
+Uh before we do state assignment, we
+
+00:11:54.480 --> 00:11:56.550
+need to examine the nature of the input.
+
+00:11:56.560 --> 00:11:58.590
+So it will depend on the input qualifier
+
+00:11:58.600 --> 00:12:02.630
+and the effect it will have.
+
+00:12:02.640 --> 00:12:05.910
+So a synchronous input um changes input
+
+00:12:05.920 --> 00:12:07.990
+after an active clock edge and remains
+
+00:12:08.000 --> 00:12:09.870
+stable for the next clock edge.
+
+00:12:09.880 --> 00:12:11.830
+So the input if we have a a synchronous
+
+00:12:11.840 --> 00:12:14.430
+input, we know that the input qualifier
+
+00:12:14.440 --> 00:12:16.430
+has stable values.
+
+00:12:16.440 --> 00:12:18.110
+So this is non-critical. If we have
+
+00:12:18.120 --> 00:12:19.830
+synchronous inputs
+
+00:12:19.840 --> 00:12:21.310
+um on a synchronous circuit, it's
+
+00:12:21.320 --> 00:12:23.270
+non-critical and any convenient state
+
+00:12:23.280 --> 00:12:25.190
+assignment might be chosen. As I said
+
+00:12:25.200 --> 00:12:27.990
+before, it might be to min. So we might
+
+00:12:28.000 --> 00:12:31.030
+for example, um do In this case example
+
+00:12:31.040 --> 00:12:32.670
+I've shown here, you'll see that from
+
+00:12:32.680 --> 00:12:35.430
+the first state to state one to state
+
+00:12:35.440 --> 00:12:36.470
+two
+
+00:12:36.480 --> 00:12:37.150
+uh
+
+00:12:37.160 --> 00:12:39.070
+it uh
+
+00:12:39.080 --> 00:12:41.590
+we've gone from 000
+
+00:12:41.600 --> 00:12:43.829
+only difference in one bit.
+
+00:12:43.839 --> 00:12:46.829
+If we've gone from state one to state
+
+00:12:46.839 --> 00:12:50.150
+three, I've also changed one bit.
+
+00:12:50.160 --> 00:12:51.470
+However, so there's one bit each
+
+00:12:51.480 --> 00:12:53.110
+transition is only one bit. It's
+
+00:12:53.120 --> 00:12:55.030
+non-critical.
+
+00:12:55.040 --> 00:12:56.630
+Uh if we look at these two states, they
+
+00:12:56.640 --> 00:12:59.950
+of course differ by two bits. Okay? So
+
+00:12:59.960 --> 00:13:01.310
+the difference in it here that that
+
+00:13:01.320 --> 00:13:02.990
+looks we'll see where that matters when
+
+00:13:03.000 --> 00:13:05.950
+we come to the next one.
+
+00:13:05.960 --> 00:13:07.110
+So in this case if the
+
+00:13:07.120 --> 00:13:09.070
+state in this example, the state changes
+
+00:13:09.080 --> 00:13:11.470
+involved changes of one bit only either
+
+00:13:11.480 --> 00:13:13.430
+from state one to state two or from
+
+00:13:13.440 --> 00:13:16.950
+state one to state three.
+
+00:13:16.960 --> 00:13:19.110
+And the so-called what's called the
+
+00:13:19.120 --> 00:13:21.110
+minimum state locus technique tries to
+
+00:13:21.120 --> 00:13:23.110
+find an optimal state assignment which
+
+00:13:23.120 --> 00:13:25.110
+minimizes the state locus for the whole
+
+00:13:25.120 --> 00:13:27.150
+ASM state diagram.
+
+00:13:27.160 --> 00:13:28.270
+In general, that could be quite a
+
+00:13:28.280 --> 00:13:31.350
+complex, difficult task. Um suitable for
+
+00:13:31.360 --> 00:13:33.550
+an algorithm in a right or some sort of
+
+00:13:33.560 --> 00:13:35.230
+computational algorithm
+
+00:13:35.240 --> 00:13:36.150
+or
+
+00:13:36.160 --> 00:13:39.030
+um search technique.
+
+00:13:39.040 --> 00:13:40.510
+However,
+
+00:13:40.520 --> 00:13:42.310
+what if we've got an asynchronous input?
+
+00:13:42.320 --> 00:13:44.950
+If we've an asynchronous input,
+
+00:13:44.960 --> 00:13:47.150
+so it can change at any time in the
+
+00:13:47.160 --> 00:13:48.910
+clock sequence.
+
+00:13:48.920 --> 00:13:50.750
+If the
+
+00:13:50.760 --> 00:13:52.670
+change in the state variable involves
+
+00:13:52.680 --> 00:13:55.870
+more than one bit,
+
+00:13:55.880 --> 00:13:56.950
+then
+
+00:13:56.960 --> 00:13:59.430
+it's possible when we latch, one of the
+
+00:13:59.440 --> 00:14:01.030
+bits has changed. So, let's assume there
+
+00:14:01.040 --> 00:14:02.910
+were two bits between different between
+
+00:14:02.920 --> 00:14:05.070
+these two states.
+
+00:14:05.080 --> 00:14:07.150
+One of the bits might have changed and
+
+00:14:07.160 --> 00:14:08.630
+the other one won't. So, we'll end up in
+
+00:14:08.640 --> 00:14:10.190
+an invalid state.
+
+00:14:10.200 --> 00:14:12.070
+Right? So, that's what I mean by a by by
+
+00:14:12.080 --> 00:14:14.310
+critical timing. Potentially, because we
+
+00:14:14.320 --> 00:14:16.390
+have an asynchronous input, we might
+
+00:14:16.400 --> 00:14:18.670
+have the output the output values from
+
+00:14:18.680 --> 00:14:21.110
+our next state logic won't won't
+
+00:14:21.120 --> 00:14:23.350
+necessarily have finally settled
+
+00:14:23.360 --> 00:14:25.590
+at the point of the clock edge and we
+
+00:14:25.600 --> 00:14:27.910
+might end up either and
+
+00:14:27.920 --> 00:14:30.150
+uh so, the solution to that is if they
+
+00:14:30.160 --> 00:14:32.110
+only differ by one bit,
+
+00:14:32.120 --> 00:14:33.550
+then it's one of the other, right? It's
+
+00:14:33.560 --> 00:14:35.510
+either a zero or a one.
+
+00:14:35.520 --> 00:14:36.390
+Right?
+
+00:14:36.400 --> 00:14:37.550
+So, the value of the state variable
+
+00:14:37.560 --> 00:14:39.470
+latched it it it it may be
+
+00:14:39.480 --> 00:14:41.510
+indeterminate, but it's definitely going
+
+00:14:41.520 --> 00:14:43.710
+to be a valid state.
+
+00:14:43.720 --> 00:14:45.870
+So, right? So,
+
+00:14:45.880 --> 00:14:47.710
+um which is the the key point I'm making
+
+00:14:47.720 --> 00:14:49.550
+here. So, minimum state dependency
+
+00:14:49.560 --> 00:14:51.310
+ensures state to some extent of target
+
+00:14:51.320 --> 00:14:53.990
+states differ by only one bit.
+
+00:14:54.000 --> 00:14:55.510
+So, that only one bit is affected in
+
+00:14:55.520 --> 00:14:58.110
+asynchronous changes just before a clock
+
+00:14:58.120 --> 00:14:59.829
+edge. And it ensures the state that is I
+
+00:14:59.839 --> 00:15:01.310
+said the state is either state two or
+
+00:15:01.320 --> 00:15:02.750
+state three, right? Cuz there's only one
+
+00:15:02.760 --> 00:15:04.390
+bit changed, right? So, we don't have to
+
+00:15:04.400 --> 00:15:05.790
+worry about the timing. Either it's
+
+00:15:05.800 --> 00:15:07.110
+changed before the clock edge or it's
+
+00:15:07.120 --> 00:15:09.430
+just changed after. And and it's so it's
+
+00:15:09.440 --> 00:15:12.070
+either state two or state three.
+
+00:15:12.080 --> 00:15:14.310
+Um so, it's what's called reasonably
+
+00:15:14.320 --> 00:15:15.750
+well-behaved
+
+00:15:15.760 --> 00:15:20.950
+um even if not absolutely deterministic.
+
+00:15:20.960 --> 00:15:21.990
+Um
+
+00:15:22.000 --> 00:15:23.430
+so, those are the two approaches that we
+
+00:15:23.440 --> 00:15:25.950
+might use in doing state bit assignment.
+
+00:15:25.960 --> 00:15:28.110
+Um and if this and if in the video that
+
+00:15:28.120 --> 00:15:31.150
+where I cover doing synthesis and
+
+00:15:31.160 --> 00:15:34.430
+designing finite state machines in VHDL
+
+00:15:34.440 --> 00:15:36.350
+using the template I give,
+
+00:15:36.360 --> 00:15:37.910
+um mostly we are leaving the the
+
+00:15:37.920 --> 00:15:39.990
+synthesis tools to assign the state bits
+
+00:15:40.000 --> 00:15:40.990
+for us.
+
+00:15:41.000 --> 00:15:42.950
+But, there are options and attributes
+
+00:15:42.960 --> 00:15:45.350
+you can use uh for the VHDL which will
+
+00:15:45.360 --> 00:15:47.350
+tell it how you might want to allocate
+
+00:15:47.360 --> 00:15:48.870
+the bits in different approaches. So,
+
+00:15:48.880 --> 00:15:50.470
+there are different ways in which you
+
+00:15:50.480 --> 00:15:52.830
+can tell the tools to do it for you. Um
+
+00:15:52.840 --> 00:15:56.190
+which is generally what you would do.
+
+00:15:56.200 --> 00:15:58.230
+Anyway, so we've done this. So, we then
+
+00:15:58.240 --> 00:16:00.030
+have to do an ASM truth table. This is
+
+00:16:00.040 --> 00:16:01.310
+going to be very similar to what we've
+
+00:16:01.320 --> 00:16:03.390
+done before. It's just an ASM table.
+
+00:16:03.400 --> 00:16:04.830
+It's a Boolean logic description of the
+
+00:16:04.840 --> 00:16:06.910
+logic states, state transitions, and
+
+00:16:06.920 --> 00:16:09.670
+outputs included in a chart. So, it's
+
+00:16:09.680 --> 00:16:11.590
+just a characteristic table.
+
+00:16:11.600 --> 00:16:12.990
+Uh the chart defines the next state
+
+00:16:13.000 --> 00:16:15.310
+behavior of a sequential system uh and
+
+00:16:15.320 --> 00:16:16.750
+it's just identifying the next state
+
+00:16:16.760 --> 00:16:18.710
+logic function for each state transition
+
+00:16:18.720 --> 00:16:20.750
+in the chart. So, it's just the same as
+
+00:16:20.760 --> 00:16:22.070
+producing truth tables from Moore and
+
+00:16:22.080 --> 00:16:25.310
+Mealy model state diagrams.
+
+00:16:25.320 --> 00:16:27.550
+Obviously, if we're here is an example
+
+00:16:27.560 --> 00:16:29.790
+of a chart, an ASM table for a simple
+
+00:16:29.800 --> 00:16:33.630
+two-state uh with no no input. Uh as
+
+00:16:33.640 --> 00:16:35.230
+expected, the next state is a function
+
+00:16:35.240 --> 00:16:37.630
+of the current state only, one row per
+
+00:16:37.640 --> 00:16:39.070
+entry.
+
+00:16:39.080 --> 00:16:41.150
+Uh if we've got a branch, so here is a
+
+00:16:41.160 --> 00:16:43.070
+ASM chart where we've got a branch
+
+00:16:43.080 --> 00:16:45.110
+between two states.
+
+00:16:45.120 --> 00:16:45.670
+Um
+
+00:16:45.680 --> 00:16:47.870
+so, we need two rows depending on the
+
+00:16:47.880 --> 00:16:49.350
+input. So, we've got the input qualifier
+
+00:16:49.360 --> 00:16:50.390
+P.
+
+00:16:50.400 --> 00:16:52.470
+The initial state is 01, and either we
+
+00:16:52.480 --> 00:16:56.070
+go to state 11 if P is false, and we go
+
+00:16:56.080 --> 00:16:59.230
+to state 10 on the left of the diagram
+
+00:16:59.240 --> 00:17:01.550
+if the input is true.
+
+00:17:01.560 --> 00:17:05.069
+So, that's for that fragment of ASM.
+
+00:17:05.079 --> 00:17:07.230
+Uh what about if we've got a loop? Uh
+
+00:17:07.240 --> 00:17:08.990
+simple loop back
+
+00:17:09.000 --> 00:17:10.510
+as I've drawn here. We can of course
+
+00:17:10.520 --> 00:17:12.470
+loop back to the to the input. Remember,
+
+00:17:12.480 --> 00:17:15.150
+we only ever have one input. Um
+
+00:17:15.160 --> 00:17:16.750
+So, this is an example where we where
+
+00:17:16.760 --> 00:17:19.110
+basically we're waiting for S to change.
+
+00:17:19.120 --> 00:17:22.630
+If S is false, we loop back to state 01.
+
+00:17:22.640 --> 00:17:24.670
+So, it's going to sit on that state and
+
+00:17:24.680 --> 00:17:26.870
+only move on to state the second state,
+
+00:17:26.880 --> 00:17:29.750
+state 11, when it's true. So, again,
+
+00:17:29.760 --> 00:17:31.910
+uh we have a function of the input
+
+00:17:31.920 --> 00:17:33.750
+qualifier, two entries, and note the
+
+00:17:33.760 --> 00:17:36.990
+state dependency
+
+00:17:37.000 --> 00:17:39.792
+on this.
+
+00:17:40.040 --> 00:17:44.310
+Here's a more complicated example with a
+
+00:17:44.320 --> 00:17:47.350
+a loop and with several outputs. So, now
+
+00:17:47.360 --> 00:17:48.910
+we've got outputs,
+
+00:17:48.920 --> 00:17:51.470
+and so we have to write the output
+
+00:17:51.480 --> 00:17:53.630
+So, in this case, we write the state
+
+00:17:53.640 --> 00:17:56.670
+outputs inside the state box.
+
+00:17:56.680 --> 00:17:58.510
+And we just write the list of ones that
+
+00:17:58.520 --> 00:18:00.310
+are asserted. So, if an output is not
+
+00:18:00.320 --> 00:18:04.030
+listed in a box, it's not asserted. And
+
+00:18:04.040 --> 00:18:06.110
+uh we will normally assume that one is
+
+00:18:06.120 --> 00:18:07.750
+asserted and zero is not asserted.
+
+00:18:07.760 --> 00:18:10.070
+Obviously, if you have signals which are
+
+00:18:10.080 --> 00:18:12.710
+negated uh or inverted and inverted
+
+00:18:12.720 --> 00:18:15.630
+signals, it'll be the other way around.
+
+00:18:15.640 --> 00:18:17.550
+But, in this case, typically, I'm going
+
+00:18:17.560 --> 00:18:19.190
+to I'm only going to use
+
+00:18:19.200 --> 00:18:22.070
+signals where one represents truth. So,
+
+00:18:22.080 --> 00:18:24.470
+state 00,
+
+00:18:24.480 --> 00:18:26.390
+uh the next state is definitely 01
+
+00:18:26.400 --> 00:18:28.390
+because there's no no um
+
+00:18:28.400 --> 00:18:30.710
+no dependency in an input.
+
+00:18:30.720 --> 00:18:33.310
+Um and we go into that state
+
+00:18:33.320 --> 00:18:36.030
+and we've got the output LED 0 is set to
+
+00:18:36.040 --> 00:18:38.350
+one, the rest is zero. We go to state
+
+00:18:38.360 --> 00:18:40.630
+01.
+
+00:18:40.640 --> 00:18:43.070
+We output two LEDs,
+
+00:18:43.080 --> 00:18:45.670
+uh one and two, and the next state is
+
+00:18:45.680 --> 00:18:46.990
+11.
+
+00:18:47.000 --> 00:18:49.110
+And And then, in state 11, we just set
+
+00:18:49.120 --> 00:18:51.390
+LED two, and we sit on that state. So,
+
+00:18:51.400 --> 00:18:52.870
+the next state is the same, one. So,
+
+00:18:52.880 --> 00:18:57.738
+that's another simple chart.
+
+00:18:58.840 --> 00:19:00.430
+So, note whenever there are multiple row
+
+00:19:00.440 --> 00:19:02.350
+entries for a particular state, in this
+
+00:19:02.360 --> 00:19:04.870
+case, we've got state 01.
+
+00:19:04.880 --> 00:19:06.750
+So, state 01,
+
+00:19:06.760 --> 00:19:08.270
+uh
+
+00:19:08.280 --> 00:19:09.670
+in this particular chart, that
+
+00:19:09.680 --> 00:19:11.430
+corresponds to the second state. We
+
+00:19:11.440 --> 00:19:13.790
+assert LED 1,
+
+00:19:13.800 --> 00:19:15.550
+but we obviously have, depending on the
+
+00:19:15.560 --> 00:19:18.470
+input qualifier, we go back to either
+
+00:19:18.480 --> 00:19:20.350
+to the same state 01 or we move on to
+
+00:19:20.360 --> 00:19:22.030
+11.
+
+00:19:22.040 --> 00:19:23.910
+Um so, note that you have to write the
+
+00:19:23.920 --> 00:19:26.510
+state outputs for all row entries for a
+
+00:19:26.520 --> 00:19:28.750
+particular state, right?
+
+00:19:28.760 --> 00:19:30.030
+So, that's just the important thing
+
+00:19:30.040 --> 00:19:32.030
+here. You have to write the row entries
+
+00:19:32.040 --> 00:19:33.990
+for both for for for both all of the
+
+00:19:34.000 --> 00:19:38.510
+transitions for the current state.
+
+00:19:38.520 --> 00:19:40.590
+State outputs are a
+
+00:19:40.600 --> 00:19:42.110
+And again, I'm I'm writing I'm I'm
+
+00:19:42.120 --> 00:19:44.390
+emphasizing this cuz I've seen students
+
+00:19:44.400 --> 00:19:46.750
+often make this mistake. When you write
+
+00:19:46.760 --> 00:19:48.470
+the state outputs,
+
+00:19:48.480 --> 00:19:50.390
+they're a function of the current state,
+
+00:19:50.400 --> 00:19:52.550
+not the next state, cuz I've as I said,
+
+00:19:52.560 --> 00:19:54.470
+it's something I've seen students do
+
+00:19:54.480 --> 00:19:58.070
+quite a lot.
+
+00:19:58.080 --> 00:20:00.630
+So, here is an example where we have uh
+
+00:20:00.640 --> 00:20:02.670
+we've got all three elements of our ASM.
+
+00:20:02.680 --> 00:20:05.590
+We've got our state boxes. We've got a
+
+00:20:05.600 --> 00:20:08.110
+condition Q. We've got some immediate
+
+00:20:08.120 --> 00:20:10.870
+output called temp. And we've got
+
+00:20:10.880 --> 00:20:12.470
+another state We've got state outputs.
+
+00:20:12.480 --> 00:20:13.990
+If you look at this diagram, we've got a
+
+00:20:14.000 --> 00:20:16.950
+state output LED 1 associated with state
+
+00:20:16.960 --> 00:20:18.390
+01.
+
+00:20:18.400 --> 00:20:21.150
+We've got a state output uh C on T or
+
+00:20:21.160 --> 00:20:22.230
+REN
+
+00:20:22.240 --> 00:20:24.110
+associated with state 1, but we've also
+
+00:20:24.120 --> 00:20:26.390
+got an immediate output temp.
+
+00:20:26.400 --> 00:20:30.230
+This is associated with state 01, right?
+
+00:20:30.240 --> 00:20:32.550
+Right, so it's still state 01 at this
+
+00:20:32.560 --> 00:20:35.510
+point, but it's also a function of Q.
+
+00:20:35.520 --> 00:20:37.830
+So, we then have to write our outputs
+
+00:20:37.840 --> 00:20:40.350
+here.
+
+00:20:40.360 --> 00:20:42.270
+And this is for I'm only I've only drawn
+
+00:20:42.280 --> 00:20:44.110
+two rows, and this is for state current
+
+00:20:44.120 --> 00:20:45.870
+state 01.
+
+00:20:45.880 --> 00:20:49.270
+Right? We have an input qualifier Q,
+
+00:20:49.280 --> 00:20:52.150
+and we go to our next state 10,
+
+00:20:52.160 --> 00:20:55.190
+or we go to our next state 11.
+
+00:20:55.200 --> 00:20:56.310
+Right? So, those are the two
+
+00:20:56.320 --> 00:20:57.790
+possibilities depending on Q. If you
+
+00:20:57.800 --> 00:21:00.310
+look at the outputs for this state,
+
+00:21:00.320 --> 00:21:03.830
+uh LED 1 is set to 1 for the state. It's
+
+00:21:03.840 --> 00:21:05.750
+a state output. But, notice the
+
+00:21:05.760 --> 00:21:08.830
+qualifier uh the immediate output
+
+00:21:08.840 --> 00:21:12.990
+depends on both the qualifier Q and the
+
+00:21:13.000 --> 00:21:16.150
+current input state. Right, so Q here,
+
+00:21:16.160 --> 00:21:18.790
+it's So, just be clear again, the output
+
+00:21:18.800 --> 00:21:21.230
+is a function of the current state which
+
+00:21:21.240 --> 00:21:23.870
+is 01. Temp is a function of 01, that
+
+00:21:23.880 --> 00:21:28.830
+state, and the input Q.
+
+00:21:28.840 --> 00:21:30.390
+So, typically these are occurring in
+
+00:21:30.400 --> 00:21:31.790
+states with multiple row entries in the
+
+00:21:31.800 --> 00:21:34.630
+ASM table. Um right.
+
+00:21:34.640 --> 00:21:36.510
+Um the immediate output is present only
+
+00:21:36.520 --> 00:21:38.070
+in those rows in which the output is
+
+00:21:38.080 --> 00:21:39.630
+asserted.
+
+00:21:39.640 --> 00:21:44.430
+Okay, which is what I've shown here.
+
+00:21:44.440 --> 00:21:46.190
+So, when and when reading the truth
+
+00:21:46.200 --> 00:21:48.030
+table, if an output is asserted in some
+
+00:21:48.040 --> 00:21:50.190
+but not all of the rows associated with
+
+00:21:50.200 --> 00:21:51.630
+the name, then that output must be an
+
+00:21:51.640 --> 00:21:53.070
+immediate output. So, if you want to
+
+00:21:53.080 --> 00:21:55.230
+work back to the diagram,
+
+00:21:55.240 --> 00:21:56.510
+then that's how you work out it's an
+
+00:21:56.520 --> 00:22:00.150
+immediate output, not a state output.
+
+00:22:00.160 --> 00:22:02.150
+Here is a more complicated example. You
+
+00:22:02.160 --> 00:22:03.790
+might I'm going to suggest you pause the
+
+00:22:03.800 --> 00:22:06.670
+video at this point,
+
+00:22:06.680 --> 00:22:09.030
+and look at this diagram, and just see
+
+00:22:09.040 --> 00:22:10.510
+for yourself
+
+00:22:10.520 --> 00:22:13.510
+uh that this diagram corresponds to this
+
+00:22:13.520 --> 00:22:15.190
+particular algorithmic state machine.
+
+00:22:15.200 --> 00:22:18.750
+So, if we start at uh the first I'm
+
+00:22:18.760 --> 00:22:19.910
+going to just do the first couple of
+
+00:22:19.920 --> 00:22:22.870
+rows. Um so, if we start on the on the
+
+00:22:22.880 --> 00:22:25.230
+input, um we've got two inputs here, by
+
+00:22:25.240 --> 00:22:27.470
+the way. If we look inside our decision
+
+00:22:27.480 --> 00:22:31.310
+boxes, I've got P as an input and Q as
+
+00:22:31.320 --> 00:22:32.870
+an input. We could, of course, have some
+
+00:22:32.880 --> 00:22:34.590
+complicated logic expressions of the
+
+00:22:34.600 --> 00:22:37.510
+inputs written in here as well. So, the
+
+00:22:37.520 --> 00:22:39.070
+Bear in mind the decision boxes are just
+
+00:22:39.080 --> 00:22:41.230
+true or false. If we have more complex
+
+00:22:41.240 --> 00:22:42.830
+decisions, we need multiple decision
+
+00:22:42.840 --> 00:22:45.070
+boxes, which I Right. In any case, if we
+
+00:22:45.080 --> 00:22:49.510
+look at state 00, um you'll see that it
+
+00:22:49.520 --> 00:22:51.870
+all it basically has no dependency on
+
+00:22:51.880 --> 00:22:53.910
+any inputs, and it always goes to state
+
+00:22:53.920 --> 00:22:55.350
+011.
+
+00:22:55.360 --> 00:22:57.270
+So, on the row here, I've left P and Q
+
+00:22:57.280 --> 00:22:59.270
+empty. We don't care what P and Q are in
+
+00:22:59.280 --> 00:23:00.830
+that state. There's no decision to be
+
+00:23:00.840 --> 00:23:01.870
+made.
+
+00:23:01.880 --> 00:23:05.510
+The current state 000 always go to 011.
+
+00:23:05.520 --> 00:23:07.990
+It asserts LED1.
+
+00:23:08.000 --> 00:23:09.230
+And again, let's look at how many
+
+00:23:09.240 --> 00:23:10.630
+outputs we've got here. Well, I've
+
+00:23:10.640 --> 00:23:14.510
+listed them in state boxes, LED0, 2, and
+
+00:23:14.520 --> 00:23:15.670
+3.
+
+00:23:15.680 --> 00:23:17.550
+But I've also got one output I've put in
+
+00:23:17.560 --> 00:23:19.990
+a an immediate output box, flash. So,
+
+00:23:20.000 --> 00:23:22.790
+I've got four outputs in this diagram.
+
+00:23:22.800 --> 00:23:27.390
+I've got 1 2 3 4 5 states.
+
+00:23:27.400 --> 00:23:29.310
+Um so, as I said, for state for the
+
+00:23:29.320 --> 00:23:31.710
+first state 000, we only need one row
+
+00:23:31.720 --> 00:23:33.870
+because we always go on to the next
+
+00:23:33.880 --> 00:23:34.990
+state, and there's no conditional
+
+00:23:35.000 --> 00:23:36.230
+output.
+
+00:23:36.240 --> 00:23:39.750
+What about uh the next state, 011? It
+
+00:23:39.760 --> 00:23:42.870
+has a decision. Uh is it I is it It's a
+
+00:23:42.880 --> 00:23:45.350
+function of P what the next state is.
+
+00:23:45.360 --> 00:23:48.750
+So, it's got two rows because it it has
+
+00:23:48.760 --> 00:23:50.670
+um
+
+00:23:50.680 --> 00:23:52.790
+uh a branch, and it either stays in the
+
+00:23:52.800 --> 00:23:56.190
+same state or it moves on to state 010.
+
+00:23:56.200 --> 00:23:58.390
+So, we have two rows for state 011. For
+
+00:23:58.400 --> 00:24:02.190
+state 010, uh 0, we also have a branch.
+
+00:24:02.200 --> 00:24:04.550
+So, here we also see two rows.
+
+00:24:04.560 --> 00:24:06.550
+The next state uh
+
+00:24:06.560 --> 00:24:09.310
+uh depends The next state value depends
+
+00:24:09.320 --> 00:24:11.150
+on which part of the branch we take,
+
+00:24:11.160 --> 00:24:12.550
+depending on
+
+00:24:12.560 --> 00:24:13.470
+uh
+
+00:24:13.480 --> 00:24:14.550
+Q.
+
+00:24:14.560 --> 00:24:15.750
+All right. So, we've got a function of
+
+00:24:15.760 --> 00:24:16.750
+Q.
+
+00:24:16.760 --> 00:24:18.630
+And then we have an immediate output,
+
+00:24:18.640 --> 00:24:22.070
+which also depends on that written here.
+
+00:24:22.080 --> 00:24:24.350
+So, the flash output here, remember, is
+
+00:24:24.360 --> 00:24:27.590
+a is a function of the state state 010,
+
+00:24:27.600 --> 00:24:29.750
+all right, and Q.
+
+00:24:29.760 --> 00:24:31.550
+That's done in the diagram. So, we've
+
+00:24:31.560 --> 00:24:34.030
+written all the rows we need
+
+00:24:34.040 --> 00:24:37.030
+in our table.
+
+00:24:37.040 --> 00:24:38.390
+We can implement it It's the same
+
+00:24:38.400 --> 00:24:41.270
+technique as before.
+
+00:24:41.280 --> 00:24:43.870
+Um so, we have our algorithm, if you
+
+00:24:43.880 --> 00:24:45.750
+want. We allocate state bits, and if
+
+00:24:45.760 --> 00:24:46.950
+there's any critical if we've any
+
+00:24:46.960 --> 00:24:48.470
+asynchronous inputs, we might want to
+
+00:24:48.480 --> 00:24:50.132
+think about critical paths
+
+00:24:50.320 --> 00:24:55.510
+to make sure that we have um at least um
+
+00:24:55.520 --> 00:24:57.350
+if if not entirely deterministic, at
+
+00:24:57.360 --> 00:24:59.310
+they're a well-behaved possibility and
+
+00:24:59.320 --> 00:25:00.710
+transitions are only different by one
+
+00:25:00.720 --> 00:25:02.830
+state, as I mentioned earlier.
+
+00:25:02.840 --> 00:25:04.110
+We I was going to say we specify the
+
+00:25:04.120 --> 00:25:05.710
+type of memory elements. I'm always
+
+00:25:05.720 --> 00:25:06.670
+going to be
+
+00:25:06.680 --> 00:25:07.910
+really going to be thinking about D
+
+00:25:07.920 --> 00:25:09.430
+types.
+
+00:25:09.440 --> 00:25:11.470
+Um particularly as when we're writing
+
+00:25:11.480 --> 00:25:13.990
+this in VHDL, um
+
+00:25:14.000 --> 00:25:15.070
+you know, we we actually just write
+
+00:25:15.080 --> 00:25:17.390
+logic functions in any case. Uh
+
+00:25:17.400 --> 00:25:19.350
+so, we we So, but if you're using JK
+
+00:25:19.360 --> 00:25:20.710
+flip-flops, you have to then use a
+
+00:25:20.720 --> 00:25:22.710
+characteristic table.
+
+00:25:22.720 --> 00:25:24.230
+And we use common same combinational
+
+00:25:24.240 --> 00:25:26.390
+design techniques that we used before.
+
+00:25:26.400 --> 00:25:28.350
+State outputs logic from the current
+
+00:25:28.360 --> 00:25:31.350
+state and immediate output logic from
+
+00:25:31.360 --> 00:25:35.390
+the current state and external inputs.
+
+00:25:35.400 --> 00:25:36.950
+So, if you're going to implement these
+
+00:25:36.960 --> 00:25:39.830
+in uh not using VHDL in hardware, you
+
+00:25:39.840 --> 00:25:41.510
+should really be thinking about using
+
+00:25:41.520 --> 00:25:43.110
+all sorts of combinational logic
+
+00:25:43.120 --> 00:25:44.750
+techniques, two-level logic,
+
+00:25:44.760 --> 00:25:47.117
+multiplexers, decoders.
+
+00:25:48.160 --> 00:25:51.510
+Um hazard cover should be provided
+
+00:25:51.520 --> 00:25:53.830
+if the signals have a direct effect. So,
+
+00:25:53.840 --> 00:25:56.430
+what what we mean that is This is This
+
+00:25:56.440 --> 00:25:59.830
+is just to be clear about this. Um we
+
+00:25:59.840 --> 00:26:00.790
+shh
+
+00:26:00.800 --> 00:26:05.110
+If you have a signal which
+
+00:26:05.120 --> 00:26:07.150
+uh has a direct effect, and that would
+
+00:26:07.160 --> 00:26:09.110
+be clearing a register, or you were
+
+00:26:09.120 --> 00:26:11.150
+going to um um please don't do this. If
+
+00:26:11.160 --> 00:26:12.390
+you're going to try and use it to clock
+
+00:26:12.400 --> 00:26:14.670
+a circuit, has an immediate effect.
+
+00:26:14.680 --> 00:26:16.150
+That's what I mean by direct. An
+
+00:26:16.160 --> 00:26:18.230
+enabling effect, such as an asserting a
+
+00:26:18.240 --> 00:26:21.110
+signal on an input to a register,
+
+00:26:21.120 --> 00:26:23.030
+uh that's that's that's the alternative.
+
+00:26:23.040 --> 00:26:25.430
+So, if you have a direct effect,
+
+00:26:25.440 --> 00:26:26.870
+right? So, it's effectively it's
+
+00:26:26.880 --> 00:26:28.870
+asynchronous.
+
+00:26:28.880 --> 00:26:30.430
+So, you need to then make sure you've
+
+00:26:30.440 --> 00:26:32.830
+got some hazard cover to make sure that
+
+00:26:32.840 --> 00:26:34.190
+if you've got multiple bits, that
+
+00:26:34.200 --> 00:26:35.590
+they're that that
+
+00:26:35.600 --> 00:26:38.190
+um it's not going to cause a problem.
+
+00:26:38.200 --> 00:26:39.870
+Right? Ideally, if you've got these as
+
+00:26:39.880 --> 00:26:41.310
+one bit, it's uh obviously simpler if
+
+00:26:41.320 --> 00:26:42.750
+there's one bit.
+
+00:26:42.760 --> 00:26:43.870
+You're changing it it's either one or a
+
+00:26:43.880 --> 00:26:45.310
+zero, that's probably easier. But if
+
+00:26:45.320 --> 00:26:46.950
+you've got two bits, and it's they're
+
+00:26:46.960 --> 00:26:49.430
+having uh a direct effect, you might
+
+00:26:49.440 --> 00:26:50.910
+have to worry about the timing between
+
+00:26:50.920 --> 00:26:52.230
+them because they're not synchronous,
+
+00:26:52.240 --> 00:26:53.630
+and they may not change the exactly the
+
+00:26:53.640 --> 00:26:55.230
+same time. On the other hand, if they're
+
+00:26:55.240 --> 00:26:57.550
+enabling, and that means that they
+
+00:26:57.560 --> 00:26:59.750
+they go to the input of a register,
+
+00:26:59.760 --> 00:27:00.950
+which is loaded on the next rising
+
+00:27:00.960 --> 00:27:02.430
+clock, we don't have to worry about
+
+00:27:02.440 --> 00:27:03.870
+that.
+
+00:27:03.880 --> 00:27:06.310
+So, here is design implementation for
+
+00:27:06.320 --> 00:27:08.070
+bit ring counter with a count sequence
+
+00:27:08.080 --> 00:27:09.710
+I've given here. This is obviously
+
+00:27:09.720 --> 00:27:12.750
+counting. State output is ABCD, four
+
+00:27:12.760 --> 00:27:15.190
+outputs.
+
+00:27:15.200 --> 00:27:16.430
+Here we have our
+
+00:27:16.440 --> 00:27:19.350
+outputs ABCD. I've allocated two bits
+
+00:27:19.360 --> 00:27:21.990
+for each state, and I've All right, it's
+
+00:27:22.000 --> 00:27:25.990
+very simple ASM table, and you can see
+
+00:27:26.000 --> 00:27:28.110
+I've got the four outputs listed, from
+
+00:27:28.120 --> 00:27:31.110
+which we can derive
+
+00:27:31.120 --> 00:27:33.870
+uh we can use it We need two bits on our
+
+00:27:33.880 --> 00:27:35.510
+flip-flops.
+
+00:27:35.520 --> 00:27:36.990
+Uh I haven't gone through it in detail,
+
+00:27:37.000 --> 00:27:38.510
+but we can derive from this that the
+
+00:27:38.520 --> 00:27:40.270
+next state zero is equal to not the
+
+00:27:40.280 --> 00:27:42.830
+current state one, and next state one is
+
+00:27:42.840 --> 00:27:44.550
+current state zero. That's how I've
+
+00:27:44.560 --> 00:27:47.150
+defined the bits in a gray sequence uh
+
+00:27:47.160 --> 00:27:48.510
+Is it a gray sequence?
+
+00:27:48.520 --> 00:27:49.990
+Uh yes, it is.
+
+00:27:50.000 --> 00:27:52.190
+Uh and then we need to have set the
+
+00:27:52.200 --> 00:27:54.270
+outputs. So, a decoder would be
+
+00:27:54.280 --> 00:27:57.270
+appropriate. Right? Two bits come from
+
+00:27:57.280 --> 00:27:58.830
+the current state.
+
+00:27:58.840 --> 00:28:00.750
+Uh that can be mapped in a decoder to
+
+00:28:00.760 --> 00:28:03.390
+four outputs, which are ABCD, and only
+
+00:28:03.400 --> 00:28:05.350
+one of those is asserted at a time.
+
+00:28:05.360 --> 00:28:06.710
+Right? So, that's how we might think of
+
+00:28:06.720 --> 00:28:08.910
+implementing that.
+
+00:28:08.920 --> 00:28:11.830
+So, let's delete that.
+
+00:28:11.840 --> 00:28:13.630
+So, in summary, I've covered a lot in
+
+00:28:13.640 --> 00:28:15.710
+this, really, but it builds upon what
+
+00:28:15.720 --> 00:28:16.990
+I've covered previously. We have a
+
+00:28:17.000 --> 00:28:18.430
+finite state machine model, the
+
+00:28:18.440 --> 00:28:20.310
+algorithmic state machine design
+
+00:28:20.320 --> 00:28:22.030
+technique, which is a practical design
+
+00:28:22.040 --> 00:28:23.390
+technique.
+
+00:28:23.400 --> 00:28:25.350
+The the theory behind it is kind of
+
+00:28:25.360 --> 00:28:27.590
+implicit behind the scenes. This is a
+
+00:28:27.600 --> 00:28:29.310
+good technique for an engineering point
+
+00:28:29.320 --> 00:28:31.350
+of view for doing the design.
+
+00:28:31.360 --> 00:28:32.870
+Practical in terms of communicating
+
+00:28:32.880 --> 00:28:35.190
+designs using ASM charts and state
+
+00:28:35.200 --> 00:28:37.230
+blocks. How we might think about state
+
+00:28:37.240 --> 00:28:39.630
+assignment. And there are
+
+00:28:39.640 --> 00:28:41.470
+example problems of that from minimum
+
+00:28:41.480 --> 00:28:43.390
+state locus and minimum state dependency
+
+00:28:43.400 --> 00:28:46.550
+in the attached file with this course.
+
+00:28:46.560 --> 00:28:48.470
+Talked about state outputs, decision
+
+00:28:48.480 --> 00:28:50.390
+mechanisms, conditional outputs, all of
+
+00:28:50.400 --> 00:28:52.590
+which can be combined together, and how
+
+00:28:52.600 --> 00:28:54.110
+we might implement those in discrete
+
+00:28:54.120 --> 00:28:56.670
+logic. In a separate video, I cover in
+
+00:28:56.680 --> 00:28:58.550
+general how we implement finite state
+
+00:28:58.560 --> 00:29:00.750
+machines in VHDL.
+
+00:29:00.760 --> 00:29:02.870
+Um so, some of the things that I talk
+
+00:29:02.880 --> 00:29:05.390
+about here about deciding on logic, the
+
+00:29:05.400 --> 00:29:07.470
+synthesis tools will do for you. They'll
+
+00:29:07.480 --> 00:29:08.910
+they'll take care of combinational logic
+
+00:29:08.920 --> 00:29:10.670
+for you.
+
+00:29:10.680 --> 00:29:12.790
+Uh and that's it on synchronous state
+
+00:29:12.800 --> 00:29:14.150
+machines.
+
+00:29:14.160 --> 00:29:17.470
+Uh design techniques, at least.
+
+00:29:17.480 --> 00:29:19.550
+These videos are supported by
+
+00:29:19.560 --> 00:29:21.790
+Ardenoak Consulting Limited, a UK-based
+
+00:29:21.800 --> 00:29:22.910
+management training and business
+
+00:29:22.920 --> 00:29:24.550
+coaching firm.
+
+00:29:24.560 --> 00:29:26.190
+It provides specialist communication and
+
+00:29:26.200 --> 00:29:27.350
+management skills training for the
+
+00:29:27.360 --> 00:29:31.520
+manufacturing and engineering sectors.
+

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "agent": "tutor-agent",
+  "permissions": {
+    "allow": [
+      "Edit(/.claude/agent-memory-local/**)"
+    ],
+    "deny": [
+      "Edit(**/*.vhd)",
+      "Edit(**/*.vhdl)",
+      "Edit(**/*.xdc)",
+      "Edit(**/*.yml)",
+      "Edit(**/Makefile)",
+      "Edit(**/*.mk)",
+      "Edit(**/*.tcl)",
+      "Edit(**/*.ps1)",
+      "Edit(/CLAUDE.md)",
+      "Edit(/.gitignore)",
+      "Edit(/.github/**)",
+      "Edit(/.vscode/**)",
+      "Edit(/.claude/agents/**)",
+      "Edit(/.claude/settings.json)"
+    ]
+  },
+  "hooks": {
+    "FileChanged": [
+      {
+        "matcher": "sim_result.txt",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "asyncRewake": true,
+            "timeout": 30,
+            "command": "[ \"$OS\" = \"Windows_NT\" ] && exit 0; sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/sim-passed.sh\""
+          },
+          {
+            "type": "command",
+            "shell": "powershell",
+            "asyncRewake": true,
+            "timeout": 30,
+            "command": "if ($env:OS -ne 'Windows_NT') { exit 0 }; powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$env:CLAUDE_PROJECT_DIR\\.claude\\hooks\\sim-passed.ps1\"; exit $LASTEXITCODE"
+          }
+        ]
+      }
+    ]
+  }
+}

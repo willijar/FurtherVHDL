@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+# Copyright 2025 John Williams. All Rights Reserved
+"""Plot tim or cap traces, or output to file (pdf/pgf or txt files for pgfplots)."""
+
+import argparse
+import re
+from pathlib import Path
+from matplotlib import pyplot as plt
+import matplotlib.ticker as ticker
+
+def main():
+    "Main top level routine"
+    args = get_args()
+    if args.filename.suffix == ".cap":
+        (times,data,labels,basis) = read_cap(args.filename)
+    elif args.filename.suffix == ".tim":
+        (times,data,labels,basis) = read_tim(args.filename)
+    else:
+        raise TypeError("Only tim or cap files accepted")
+    if args.end==None: args.end=max(times[0])
+    #filter traces by times and start and end points
+    for i in range(len(data)):
+        (times[i],data[i])=filter_data(times[i],data[i],
+                start=args.start,end=args.end)
+    #filter data by sig args if needed
+    if args.sig:
+        newtimes=[]
+        newdata=[]
+        newlabels=[]
+        newbasis=[]
+        for sig in args.sig:
+            i=labels.index(sig)
+            newtimes.append(times[i])
+            newlabels.append(labels[i])
+            newdata.append(data[i])
+            newbasis.append(basis[i])
+        times=newtimes
+        data=newdata
+        labels=newlabels
+        basis=newbasis
+    if args.output and args.output.suffix==".txt":
+        write_traces(times,data,labels,path=args.output)
+    else:
+        plot_traces(times,data,labels,basis,title=args.filename,start=args.start,end=args.end)
+        if args.output:
+            plt.rcParams['figure.constrained_layout.use'] = True
+            if args.output.suffix==".pgf":
+                plt.rcParams["pgf.texsystem"] = "pdflatex"
+                plt.savefig(args.output, backend='pgf',bbox_inches='tight')
+            else:
+                plt.savefig(args.output, bbox_inches='tight')
+        else:
+            plt.show()
+
+def get_args():
+    """Parse and return  commandline arguments for thus programme"""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('-s','--start', type=float, default=0.0, help="Start time for plot")
+    parser.add_argument('-e','--end', type=float, default=None, help="Start time for plot")
+    parser.add_argument("--sig", action="append", help="signal to output (more than one can be given)")
+    parser.add_argument(
+        '-o',
+        '--output',
+        default=None,
+        type=Path,
+        help="If specificed graphs will be saved to this filename.")
+    parser.add_argument('filename', type=Path, help="The file to be processed")
+    args = parser.parse_args()
+    return args
+
+def read_cap(filename):
+    with open(filename,"rt") as file:
+        # read and check first line
+        line = file.readline()
+        if line[0]=='#': #if titles provided use them
+            titles=line[1:].split()[:-1:]
+            line=file.readline()
+        else: #else use numbers as titles
+            titles=[str(n) for n in range(len(line)-1)]
+        #determine base from field len 
+        #if 1 digit is binary, if 2 digits is hex (only two types accepted)
+        bases=[{1: 2, 2: 16}[len(f)] for f in line.split()[:-2]]
+        timescales={"sec": 1, "ms": 1e-3, "us" :1e-6, "ns": 1e-9, "ps": 1e-12, "fs": 1e-16}
+        times=[]
+        data=[[] for x in range(len(titles))]
+        while(line):
+            cols=line.split()
+            for i in range(len(titles)):
+                data[i].append(int(cols[i],bases[i]))
+            times.append(float(cols[-2])*timescales[cols[-1]])
+            line=file.readline()
+    return([times]*len(data),data,titles,bases)
+
+def filter_data(times,data,start,end):
+    """Filter cap data to only hold transitions. Also ensure correct value at start and end"""
+    fdata=[]
+    ftimes=[]
+    last_value=0
+    if start==None or start==0.0:
+        fdata.append(data[0])
+        ftimes.append(times[0])
+        last_value=data[0]
+    for (time,value) in zip(times,data):
+        if time<start: 
+            last_value=value
+            continue
+        if time>end:
+            fdata.append(last_value)
+            ftimes.append(end) 
+            break
+        if len(fdata)==0:
+            ftimes.append(start)
+            fdata.append(last_value)
+        if value!=last_value:
+            ftimes.append(time)
+            fdata.append(value)
+            last_value=value
+    return(ftimes,fdata)
+
+def read_tim(filename):
+    "Read tim file and return arrays of times, data, field titles and field bases"
+    times=[]
+    data=[]
+    titles=[]
+    bases=[]
+    with open(filename,"rt") as file:
+        line = file.readline()
+        time_scale=None
+        while(line):
+            if line[0]!=" ":
+                name=None
+                base=2
+                start_value=0
+            else:
+                m=re.match(r'\s*([^:]+):\s+(.*)',line)
+                if m.group(1)=="Time_Scale":
+                    time_scale=float(m.group(2))
+                elif m.group(1)=="Name": #new signal
+                    name=m.group(2)
+                    titles.append(name)
+                elif m.group(1)=="Start_State":
+                    start_value=m.group(2)
+                elif m.group(1)=="State_Format":
+                    if m.group(2)=="Hex":
+                        base=16
+                elif m.group(1)=="Edge":
+                    if len(data)<len(titles): # first edge
+                        if start_value=="X":
+                            times.append([])
+                            data.append([])
+                        else:             
+                            times.append([0.0])
+                            data.append([int(start_value,base)])
+                        bases.append(base)
+                    v=m.group(2).split()
+                    times[-1].append(float(v[0])*time_scale)
+                    data[-1].append(int(v[1],base))
+            line = file.readline()
+    return (times,data,titles,bases)
+
+
+def plot_traces(times,data,labels,bases,title="",start=None,end=None):
+    """Plot oscilloscope traces"""
+    if end==None: end=max(times[0])
+    if start==None: start=min(times[0])
+    if (end-start)<10:
+        major=1
+        minor=0.1
+    elif (end-start)>100:
+        major=20
+        minor=5
+    else:
+        major=10
+        minor=1
+
+    def doplot(axis,times,data,label,base):
+        axis.grid(True,axis="x",which="major",markevery=0.1)
+        axis.tick_params(axis="x", which="both", pad=1)
+        axis.tick_params(axis="y", which="both", pad=1)
+        axis.step(times,data,where="post",linewidth=1)
+        axis.set_ylabel(label, rotation="vertical", ha="center",va="center")
+        axis.set_xlim(xmin=start,xmax=end)
+        # yaxis is different for binary or hex formats
+        axis.set_ylim(ymin=0,ymax={2 : 1.1, 16 : 1.1*max(data)}[base])
+ 
+        axis.set_yticks({2 : [], 16 : [0, max(data)]}[base])
+        axis.xaxis.set_major_locator(ticker.MultipleLocator(major))
+        axis.xaxis.set_minor_locator(ticker.MultipleLocator(minor))
+
+    fig,axis=plt.subplots(len(data), 1, sharex=True, figsize=[7,0.8*len(data)], gridspec_kw={'hspace': 0.1, 'wspace': 0.9} )
+    if len(data)<4: fig.subplots_adjust(bottom=0.2)
+    fig.supxlabel("Time (s)")
+    if len(data)==1: axis=[axis]
+    for i in range(len(data)):
+        doplot(axis[i],times[i],data[i],labels[i],bases[i])
+
+def write_traces(times,data,labels,path):
+    for (time,data,name) in zip(times,data,labels):
+            with open(path.with_stem(path.stem+"-"+name.replace("_","-")),"wt") as file:
+                for (t,m) in zip(time,data):
+                    file.write(f"{t}\t{m}\n")
+
+if __name__ == "__main__":
+    main()

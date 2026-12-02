@@ -1,0 +1,1024 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:05.400 --> 00:00:07.110
+So in this video, I want to go through
+
+00:00:07.120 --> 00:00:09.630
+the setting up and installation process
+
+00:00:09.640 --> 00:00:11.270
+you need to carry out the practical
+
+00:00:11.280 --> 00:00:13.510
+exercises associated with this video
+
+00:00:13.520 --> 00:00:14.990
+course.
+
+00:00:15.000 --> 00:00:16.590
+Um so the first thing is you'll need the
+
+00:00:16.600 --> 00:00:18.550
+Basys 3 development board. It's
+
+00:00:18.560 --> 00:00:20.670
+available from Digikey.
+
+00:00:20.680 --> 00:00:22.870
+Um so this is the web page for it.
+
+00:00:22.880 --> 00:00:24.550
+Uh and if you look here at the moment,
+
+00:00:24.560 --> 00:00:27.150
+it's currently 143 pounds. So you'll
+
+00:00:27.160 --> 00:00:29.150
+need to have one of those and obviously
+
+00:00:29.160 --> 00:00:31.750
+plug it into your computer.
+
+00:00:31.760 --> 00:00:33.230
+Uh the first
+
+00:00:33.240 --> 00:00:34.590
+piece of software that you'll need,
+
+00:00:34.600 --> 00:00:36.150
+you'll need to use we're going to use
+
+00:00:36.160 --> 00:00:37.990
+Visual Studio Code available from
+
+00:00:38.000 --> 00:00:40.750
+Microsoft. So we can go to its page.
+
+00:00:40.760 --> 00:00:42.950
+Um as I said, we can do these exercises
+
+00:00:42.960 --> 00:00:45.670
+on uh in Linux or Windows. So choose the
+
+00:00:45.680 --> 00:00:47.270
+appropriate version for your operating
+
+00:00:47.280 --> 00:00:49.670
+system and the appropriate download and
+
+00:00:49.680 --> 00:00:51.590
+install that.
+
+00:00:51.600 --> 00:00:53.830
+And the second major piece of software
+
+00:00:53.840 --> 00:00:56.190
+that we need uh for for use with this
+
+00:00:56.200 --> 00:00:58.950
+board is the AMD Vivado Design Suite. So
+
+00:00:58.960 --> 00:01:00.710
+if you go to their landing page for
+
+00:01:00.720 --> 00:01:02.710
+download, click download now, it goes to
+
+00:01:02.720 --> 00:01:04.829
+a second landing page.
+
+00:01:04.839 --> 00:01:06.750
+Um and the choice what you need to do is
+
+00:01:06.760 --> 00:01:10.070
+choose this AMD unified installer.
+
+00:01:10.080 --> 00:01:11.910
+So this installer actually install in
+
+00:01:11.920 --> 00:01:13.350
+the install is
+
+00:01:13.360 --> 00:01:14.790
+enables you to install lots of other
+
+00:01:14.800 --> 00:01:15.990
+software.
+
+00:01:16.000 --> 00:01:18.190
+So when you run it when you run it, um
+
+00:01:18.200 --> 00:01:20.190
+you will have to give your details and
+
+00:01:20.200 --> 00:01:21.790
+lots of information because it is
+
+00:01:21.800 --> 00:01:23.550
+restricted software in terms of
+
+00:01:23.560 --> 00:01:24.910
+licensing.
+
+00:01:24.920 --> 00:01:25.590
+Uh
+
+00:01:25.600 --> 00:01:27.430
+when you run this, make sure you choose
+
+00:01:27.440 --> 00:01:29.750
+Vivado Design Suite, the basic version
+
+00:01:29.760 --> 00:01:31.790
+which is free. So you So you will need a
+
+00:01:31.800 --> 00:01:34.630
+license. Um follow the instructions.
+
+00:01:34.640 --> 00:01:36.550
+And when you And you also need to make
+
+00:01:36.560 --> 00:01:38.470
+sure that you select the series seven or
+
+00:01:38.480 --> 00:01:40.950
+the Artix seven devices as well. So it
+
+00:01:40.960 --> 00:01:42.510
+installs the correct support for the
+
+00:01:42.520 --> 00:01:44.870
+hardware that we are using.
+
+00:01:44.880 --> 00:01:46.870
+So at this point, you should have the
+
+00:01:46.880 --> 00:01:48.910
+necessary software.
+
+00:01:48.920 --> 00:01:52.550
+And you need to run Visual Studio Code.
+
+00:01:52.560 --> 00:01:54.030
+Hopefully, you'll get a window that
+
+00:01:54.040 --> 00:01:55.990
+looks something like this. It won't be
+
+00:01:56.000 --> 00:01:57.710
+identical because I've already got some
+
+00:01:57.720 --> 00:01:59.990
+things installed on this.
+
+00:02:00.000 --> 00:02:03.070
+And we now need to
+
+00:02:03.080 --> 00:02:04.230
+to
+
+00:02:04.240 --> 00:02:06.070
+clone or to get
+
+00:02:06.080 --> 00:02:07.590
+the
+
+00:02:07.600 --> 00:02:09.790
+set of exercises, the templates. So, to
+
+00:02:09.800 --> 00:02:12.870
+use that, we use Clone Git Repository.
+
+00:02:12.880 --> 00:02:14.670
+If the If the option isn't here, you can
+
+00:02:14.680 --> 00:02:16.710
+do control shift P to bring up the
+
+00:02:16.720 --> 00:02:18.590
+command window.
+
+00:02:18.600 --> 00:02:19.630
+Clone.
+
+00:02:19.640 --> 00:02:21.790
+Git: Clone. Okay?
+
+00:02:21.800 --> 00:02:23.990
+You then type in the URL for the clone.
+
+00:02:24.000 --> 00:02:26.470
+Hopefully, that's not the right URL.
+
+00:02:26.480 --> 00:02:28.910
+Let's type in the URL for the for the
+
+00:02:28.920 --> 00:02:36.990
+repository.
+
+00:02:37.000 --> 00:02:39.550
+Clone. Clone that return. Would you like
+
+00:02:39.560 --> 00:02:41.430
+to open? I'm going to open it in this
+
+00:02:41.440 --> 00:02:43.390
+window. I already had it, so it's going
+
+00:02:43.400 --> 00:02:45.270
+to the to the version the what I have
+
+00:02:45.280 --> 00:02:47.910
+already. Um and you can see it's already
+
+00:02:47.920 --> 00:02:48.590
+got a
+
+00:02:48.600 --> 00:02:51.510
+So, you should end up with with the If
+
+00:02:51.520 --> 00:02:53.710
+you open the explorer here,
+
+00:02:53.720 --> 00:02:55.310
+you should see a whole list of files in
+
+00:02:55.320 --> 00:02:56.230
+here,
+
+00:02:56.240 --> 00:02:57.430
+um which shows that you've got the
+
+00:02:57.440 --> 00:02:58.790
+repository.
+
+00:02:58.800 --> 00:03:01.509
+When you download that, um it will ask
+
+00:03:01.519 --> 00:03:02.910
+you to if you want to install some
+
+00:03:02.920 --> 00:03:04.949
+extensions, and these are recommended
+
+00:03:04.959 --> 00:03:07.270
+extensions. So, if we go to extensions
+
+00:03:07.280 --> 00:03:09.030
+here, I think it's that one. There are
+
+00:03:09.040 --> 00:03:11.750
+two essential uh extensions that you
+
+00:03:11.760 --> 00:03:15.229
+need. So, the first is
+
+00:03:15.239 --> 00:03:16.550
+task
+
+00:03:16.560 --> 00:03:18.310
+task runner. So, you that's an essential
+
+00:03:18.320 --> 00:03:20.590
+extension that you will need.
+
+00:03:20.600 --> 00:03:23.310
+And the other one that you will need for
+
+00:03:23.320 --> 00:03:25.710
+these this work is the VHDL extension
+
+00:03:25.720 --> 00:03:27.150
+that will do highlighting and various
+
+00:03:27.160 --> 00:03:28.710
+other things. So, uh once you've
+
+00:03:28.720 --> 00:03:30.470
+installed those two extensions,
+
+00:03:30.480 --> 00:03:32.470
+particularly the task one, you will have
+
+00:03:32.480 --> 00:03:34.630
+you should have a task option
+
+00:03:34.640 --> 00:03:37.110
+here, and it should give a list of tasks
+
+00:03:37.120 --> 00:03:39.790
+that you can carry out.
+
+00:03:39.800 --> 00:03:41.190
+Um so, at this point, we've got the
+
+00:03:41.200 --> 00:03:42.910
+software there, and we just want to make
+
+00:03:42.920 --> 00:03:44.630
+sure that everything's working properly
+
+00:03:44.640 --> 00:03:46.870
+and that the VHDL is working.
+
+00:03:46.880 --> 00:03:49.790
+Um to do that, I have provided a very
+
+00:03:49.800 --> 00:03:53.350
+simple AND gate implementation in VHDL.
+
+00:03:53.360 --> 00:03:55.150
+Uh this is the So, we click on it. We've
+
+00:03:55.160 --> 00:03:57.510
+got the VHDL file. It's very simple.
+
+00:03:57.520 --> 00:04:00.310
+It's got two inputs, A and B,
+
+00:04:00.320 --> 00:04:03.830
+an output result, and the output is
+
+00:04:03.840 --> 00:04:07.310
+given the signal is given by A and B.
+
+00:04:07.320 --> 00:04:09.750
+So, the first step we we do when we we
+
+00:04:09.760 --> 00:04:11.270
+do when we're
+
+00:04:11.280 --> 00:04:14.230
+in the process is we need to analyze
+
+00:04:14.240 --> 00:04:15.830
+this file.
+
+00:04:15.840 --> 00:04:18.470
+And I have configured uh your Vivado
+
+00:04:18.480 --> 00:04:20.590
+install So, your installation such that
+
+00:04:20.600 --> 00:04:22.590
+the build command, that's control shift
+
+00:04:22.600 --> 00:04:25.310
+and B. If you press control shift and B,
+
+00:04:25.320 --> 00:04:28.190
+uh in the in that runs build. And in
+
+00:04:28.200 --> 00:04:30.430
+this case, it actually runs the analysis
+
+00:04:30.440 --> 00:04:33.750
+tools. It runs the task VHDL analyze
+
+00:04:33.760 --> 00:04:36.909
+and_gate.vhd as shown here.
+
+00:04:36.919 --> 00:04:39.550
+You can see it's run successfully
+
+00:04:39.560 --> 00:04:41.190
+and it's and it's opened it's opened a
+
+00:04:41.200 --> 00:04:42.750
+new terminal window and it's run
+
+00:04:42.760 --> 00:04:44.350
+successfully.
+
+00:04:44.360 --> 00:04:45.990
+Um if I just put a syntax error in
+
+00:04:46.000 --> 00:04:48.710
+there, I'm going to delete a semicolon.
+
+00:04:48.720 --> 00:04:50.510
+And I'm going to press control shift B
+
+00:04:50.520 --> 00:04:52.790
+again, and you can see it's run. It's
+
+00:04:52.800 --> 00:04:55.550
+got an error. Um and it's listed a
+
+00:04:55.560 --> 00:04:58.230
+problem, and it will tell you what what
+
+00:04:58.240 --> 00:05:00.230
+that error is, and you can then go and
+
+00:05:00.240 --> 00:05:03.630
+fix it. So, let's go back. Save again.
+
+00:05:03.640 --> 00:05:05.270
+Control shift B analyze the correct
+
+00:05:05.280 --> 00:05:06.150
+file.
+
+00:05:06.160 --> 00:05:08.950
+So, if this is working correctly, um
+
+00:05:08.960 --> 00:05:12.310
+that means that the the Vivado analysis
+
+00:05:12.320 --> 00:05:14.270
+tool xvhdl is working. It also means
+
+00:05:14.280 --> 00:05:15.510
+you've set up the directory. So, it's
+
+00:05:15.520 --> 00:05:16.830
+not working,
+
+00:05:16.840 --> 00:05:18.750
+make sure that you've correctly set the
+
+00:05:18.760 --> 00:05:21.750
+directory to the in the task file to
+
+00:05:21.760 --> 00:05:23.830
+point to the correct directory where all
+
+00:05:23.840 --> 00:05:27.670
+of the Vivado tools are sitting.
+
+00:05:27.680 --> 00:05:29.710
+So, okay, that's the first step. We've
+
+00:05:29.720 --> 00:05:31.950
+analyzed the file. What next? Uh the
+
+00:05:31.960 --> 00:05:33.470
+next thing we often do is we want to
+
+00:05:33.480 --> 00:05:36.070
+test them in simulation, and for that,
+
+00:05:36.080 --> 00:05:38.110
+we use test benches.
+
+00:05:38.120 --> 00:05:40.190
+In some cases, I provide the test bench.
+
+00:05:40.200 --> 00:05:42.190
+In a couple of cases, you'll have to
+
+00:05:42.200 --> 00:05:44.110
+write or at least extend them to to
+
+00:05:44.120 --> 00:05:46.430
+write your own test bench. In this case,
+
+00:05:46.440 --> 00:05:49.710
+I've provided a a test bench VHDL file.
+
+00:05:49.720 --> 00:05:51.510
+I'm not going to go through that here.
+
+00:05:51.520 --> 00:05:53.790
+It basically generates some input
+
+00:05:53.800 --> 00:05:56.310
+signals for A and B. Um and then and
+
+00:05:56.320 --> 00:05:58.830
+then I've got right, which are um
+
+00:05:58.840 --> 00:06:00.590
+so that we can test is it working
+
+00:06:00.600 --> 00:06:01.990
+correctly.
+
+00:06:02.000 --> 00:06:04.110
+Um to run a test bench, we go to the
+
+00:06:04.120 --> 00:06:05.470
+tasks.
+
+00:06:05.480 --> 00:06:07.550
+Um you'll find something and_gate underscore
+
+00:06:07.560 --> 00:06:08.870
+test bench. You can see
+
+00:06:08.880 --> 00:06:10.830
+there's a whole lot of test benches.
+
+00:06:10.840 --> 00:06:13.950
+Um we click click the run task. Um that
+
+00:06:13.960 --> 00:06:15.910
+will hopefully run the task down here.
+
+00:06:15.920 --> 00:06:18.430
+Um it will take a couple of seconds
+
+00:06:18.440 --> 00:06:20.790
+uh to run that. That has run the
+
+00:06:20.800 --> 00:06:22.190
+simulation.
+
+00:06:22.200 --> 00:06:25.390
+It also then opens the simulation window
+
+00:06:25.400 --> 00:06:27.710
+or the waveform viewer window, so we can
+
+00:06:27.720 --> 00:06:30.030
+view that. So, I'll just need give me a
+
+00:06:30.040 --> 00:06:31.510
+second. I will bring that up on the
+
+00:06:31.520 --> 00:06:32.870
+screen.
+
+00:06:32.880 --> 00:06:35.350
+Um so we can see it. So, you should end
+
+00:06:35.360 --> 00:06:37.350
+up with a simulation window. It looks a
+
+00:06:37.360 --> 00:06:39.630
+little bit like this. This is the
+
+00:06:39.640 --> 00:06:40.710
+Vivado
+
+00:06:40.720 --> 00:06:42.270
+uh GUI.
+
+00:06:42.280 --> 00:06:44.350
+Open up with the simulation. Uh we've
+
+00:06:44.360 --> 00:06:45.470
+got the the
+
+00:06:45.480 --> 00:06:48.310
+uh entities here, um test bench and then
+
+00:06:48.320 --> 00:06:49.990
+the device under test, which is the AND
+
+00:06:50.000 --> 00:06:52.230
+gate. Uh some objects that we're looking
+
+00:06:52.240 --> 00:06:54.270
+at and the actual waveform is shown
+
+00:06:54.280 --> 00:06:56.710
+here. Um we've got the the various
+
+00:06:56.720 --> 00:06:58.950
+signals, time along this axis, and we've
+
+00:06:58.960 --> 00:07:00.430
+run a simulation, and we can look at
+
+00:07:00.440 --> 00:07:02.550
+that and analyze it.
+
+00:07:02.560 --> 00:07:05.909
+So, that's the second step. Uh the third
+
+00:07:05.919 --> 00:07:08.909
+step that we do in our uh process is we
+
+00:07:08.919 --> 00:07:11.150
+need to create a bit file.
+
+00:07:11.160 --> 00:07:14.990
+And you'll notice here I've got a VHDL
+
+00:07:15.000 --> 00:07:17.470
+So, our task called and gate dot bit,
+
+00:07:17.480 --> 00:07:20.030
+that creates the and gate dot bit file.
+
+00:07:20.040 --> 00:07:23.870
+So, that basically takes our VHDL file
+
+00:07:23.880 --> 00:07:26.310
+uh that we've created. It also needs a
+
+00:07:26.320 --> 00:07:28.550
+constraints file, and I've provided one
+
+00:07:28.560 --> 00:07:31.310
+for you for this. The constraints file
+
+00:07:31.320 --> 00:07:33.750
+uh it is uh is specific to the hardware
+
+00:07:33.760 --> 00:07:35.830
+that we've got. The template is called
+
+00:07:35.840 --> 00:07:38.190
+this Basys3_Master is a template, but
+
+00:07:38.200 --> 00:07:39.590
+you need to create one of these with the
+
+00:07:39.600 --> 00:07:41.070
+appropriate name
+
+00:07:41.080 --> 00:07:42.790
+for every top-level entity you want to
+
+00:07:42.800 --> 00:07:44.190
+synthesize,
+
+00:07:44.200 --> 00:07:46.710
+so this maps various signal sets various
+
+00:07:46.720 --> 00:07:48.910
+parameters and and in case of how we're
+
+00:07:48.920 --> 00:07:50.910
+using it, maps signals
+
+00:07:50.920 --> 00:07:53.550
+on the actual hardware pins to the
+
+00:07:53.560 --> 00:07:55.790
+signal names in VHDL.
+
+00:07:55.800 --> 00:07:57.110
+So we go down this most of it's
+
+00:07:57.120 --> 00:07:58.670
+commented out cuz we're not using very
+
+00:07:58.680 --> 00:08:01.750
+many many of the signals. These three
+
+00:08:01.760 --> 00:08:03.390
+things are just leave set. They're just
+
+00:08:03.400 --> 00:08:05.190
+required for this particular piece of
+
+00:08:05.200 --> 00:08:06.710
+hardware.
+
+00:08:06.720 --> 00:08:08.750
+Uh these two lines are commented out or
+
+00:08:08.760 --> 00:08:11.390
+or to produce the clock signal. Um we're
+
+00:08:11.400 --> 00:08:13.350
+not using a clock in this design. It's a
+
+00:08:13.360 --> 00:08:14.909
+very simple design, so I've commented
+
+00:08:14.919 --> 00:08:16.350
+them out.
+
+00:08:16.360 --> 00:08:17.710
+I then I'm going to connect some
+
+00:08:17.720 --> 00:08:19.909
+switches. So we have 16 switches on the
+
+00:08:19.919 --> 00:08:21.270
+hardware.
+
+00:08:21.280 --> 00:08:24.390
+And I connect switch one to port A here.
+
+00:08:24.400 --> 00:08:25.670
+So I I've
+
+00:08:25.680 --> 00:08:28.670
+This is port A. I connected
+
+00:08:28.680 --> 00:08:31.030
+uh pin It's actually uh switch two to
+
+00:08:31.040 --> 00:08:33.149
+pin two. I've commented out Sorry, it's
+
+00:08:33.159 --> 00:08:34.670
+switch zero and switch one is how
+
+00:08:34.680 --> 00:08:36.110
+they're numbered on this.
+
+00:08:36.120 --> 00:08:37.430
+Uh then we've got all the switches we're
+
+00:08:37.440 --> 00:08:39.230
+not connecting. They're commented out.
+
+00:08:39.240 --> 00:08:40.830
+And then I want to know the LED so I can
+
+00:08:40.840 --> 00:08:42.310
+see the output on the hardware and
+
+00:08:42.320 --> 00:08:43.709
+that's set with this. I've set the
+
+00:08:43.719 --> 00:08:46.750
+result is connected to the zero for LED.
+
+00:08:46.760 --> 00:08:48.750
+And that's all I need to set.
+
+00:08:48.760 --> 00:08:51.710
+So go back to our tasks and we run the
+
+00:08:51.720 --> 00:08:55.070
+the and_gate.bit task.
+
+00:08:55.080 --> 00:08:58.790
+So you'll see that's now running uh the
+
+00:08:58.800 --> 00:08:59.750
+uh
+
+00:08:59.760 --> 00:09:02.310
+task and_gate.bit down here.
+
+00:09:02.320 --> 00:09:03.950
+This takes a bit of time. We're going to
+
+00:09:03.960 --> 00:09:06.070
+have to wait. Um it is quite a long
+
+00:09:06.080 --> 00:09:08.110
+process. There is a lot of output if we
+
+00:09:08.120 --> 00:09:09.670
+look at this this terminal window that
+
+00:09:09.680 --> 00:09:11.590
+is open, but there's huge amount of
+
+00:09:11.600 --> 00:09:12.750
+output.
+
+00:09:12.760 --> 00:09:14.590
+While this is working, just to point out
+
+00:09:14.600 --> 00:09:16.950
+that this output is actually also dumped
+
+00:09:16.960 --> 00:09:19.230
+into a log file.
+
+00:09:19.240 --> 00:09:21.270
+So you can have a permanent record when
+
+00:09:21.280 --> 00:09:23.150
+you synthesize that you can look at as
+
+00:09:23.160 --> 00:09:24.350
+well.
+
+00:09:24.360 --> 00:09:26.470
+Okay, under the log directory. But we're
+
+00:09:26.480 --> 00:09:27.790
+just going to have to wait a second for
+
+00:09:27.800 --> 00:09:29.790
+that to complete.
+
+00:09:29.800 --> 00:09:33.070
+Um I should say these two files here uh
+
+00:09:33.080 --> 00:09:35.110
+have just been generated previously in
+
+00:09:35.120 --> 00:09:36.590
+the simulation.
+
+00:09:36.600 --> 00:09:38.670
+Um you can view them without running the
+
+00:09:38.680 --> 00:09:42.670
+simulation again.
+
+00:09:42.680 --> 00:09:44.750
+So, here we have at the end, it says
+
+00:09:44.760 --> 00:09:47.270
+creating bitstream, writing bitstream,
+
+00:09:47.280 --> 00:09:49.190
+bitgen completed successfully. That's
+
+00:09:49.200 --> 00:09:51.030
+what we want to hear.
+
+00:09:51.040 --> 00:09:54.870
+Right, in the terminal.
+
+00:09:54.880 --> 00:09:57.390
+And what we should now see is we've got
+
+00:09:57.400 --> 00:10:00.990
+a file called and_gate.bit.
+
+00:10:01.000 --> 00:10:04.750
+So, we've been successful.
+
+00:10:04.760 --> 00:10:08.470
+So, the next step that we want to do is
+
+00:10:08.480 --> 00:10:11.470
+we want to to take that bit file and use
+
+00:10:11.480 --> 00:10:16.510
+it to program the the FPGA.
+
+00:10:16.520 --> 00:10:19.950
+So, plug the Basys 3 board into your
+
+00:10:19.960 --> 00:10:20.510
+um
+
+00:10:20.520 --> 00:10:24.270
+into your computer.
+
+00:10:24.280 --> 00:10:26.630
+Uh we need to now go and switch on the
+
+00:10:26.640 --> 00:10:29.030
+board. So, we've now got the device
+
+00:10:29.040 --> 00:10:31.870
+connected. We go to our next next task,
+
+00:10:31.880 --> 00:10:34.510
+which is program. And I've it's
+
+00:10:34.520 --> 00:10:35.750
+program_and_gate.
+
+00:10:35.760 --> 00:10:38.350
+Uh this reuses the Vivado tool to take
+
+00:10:38.360 --> 00:10:40.350
+the bit file and upload it to the
+
+00:10:40.360 --> 00:10:42.270
+device. So, when I click this, if the
+
+00:10:42.280 --> 00:10:44.590
+device is connected correctly,
+
+00:10:44.600 --> 00:10:47.350
+uh what should happen is we will see
+
+00:10:47.360 --> 00:10:50.310
+that the LEDs will change the LED
+
+00:10:50.320 --> 00:10:52.790
+display on the board. You should see
+
+00:10:52.800 --> 00:10:54.190
+should see
+
+00:10:54.200 --> 00:10:56.350
+uh once it starts connecting to it
+
+00:10:56.360 --> 00:10:57.910
+and programming it.
+
+00:10:57.920 --> 00:10:59.950
+Um and you can see the LA LEDs gone off,
+
+00:10:59.960 --> 00:11:02.470
+the green one over there has come on,
+
+00:11:02.480 --> 00:11:04.510
+and it has given a message that it has
+
+00:11:04.520 --> 00:11:05.910
+programmed.
+
+00:11:05.920 --> 00:11:07.510
+If it says it cannot connect to the
+
+00:11:07.520 --> 00:11:09.950
+hardware, that's possible. Uh make sure
+
+00:11:09.960 --> 00:11:11.950
+that the hardware is connected properly
+
+00:11:11.960 --> 00:11:14.110
+in the USB. If you're running it under
+
+00:11:14.120 --> 00:11:16.390
+Linux, you have to install some drivers
+
+00:11:16.400 --> 00:11:18.270
+as well. So, if you forgotten to install
+
+00:11:18.280 --> 00:11:20.150
+those as part of the Vivado installation
+
+00:11:20.160 --> 00:11:22.230
+process, you need to do that.
+
+00:11:22.240 --> 00:11:24.670
+And the other thing is if you're running
+
+00:11:24.680 --> 00:11:26.550
+under a virtual machine, say running
+
+00:11:26.560 --> 00:11:28.670
+Linux under a virtual machine, common
+
+00:11:28.680 --> 00:11:30.870
+mistake is you possibly have forgotten
+
+00:11:30.880 --> 00:11:33.190
+to connect the virtual machine to the to
+
+00:11:33.200 --> 00:11:34.230
+the
+
+00:11:34.240 --> 00:11:35.710
+the Basys 3 board to the correct
+
+00:11:35.720 --> 00:11:37.590
+device. Hopefully, if you've got all of
+
+00:11:37.600 --> 00:11:39.030
+those right, it's programmed and we've
+
+00:11:39.040 --> 00:11:42.150
+now got a working circuit. So, if I now
+
+00:11:42.160 --> 00:11:44.590
+switch on both of A and B are switched
+
+00:11:44.600 --> 00:11:46.950
+on, so the light has come on. If I
+
+00:11:46.960 --> 00:11:49.670
+switch one of them off, it goes off. I
+
+00:11:49.680 --> 00:11:51.470
+switch the other one off, it goes off
+
+00:11:51.480 --> 00:11:53.270
+and if both off. So, we've now got our
+
+00:11:53.280 --> 00:11:58.110
+AND gate programmed into the circuit.
+
+00:11:58.120 --> 00:12:00.230
+And so, that's it. We've now tested
+
+00:12:00.240 --> 00:12:01.390
+everything and we've got all the
+
+00:12:01.400 --> 00:12:03.830
+components that we need to carry out the
+
+00:12:03.840 --> 00:12:05.550
+VHDL
+
+00:12:05.560 --> 00:12:07.630
+exercises and implement designs on
+
+00:12:07.640 --> 00:12:10.470
+hardware.
+
+00:12:10.480 --> 00:12:12.470
+These videos are supported by
+
+00:12:12.480 --> 00:12:14.790
+Ardenoak Consulting Limited, a UK-based
+
+00:12:14.800 --> 00:12:15.910
+management training and business
+
+00:12:15.920 --> 00:12:17.550
+coaching firm.
+
+00:12:17.560 --> 00:12:19.150
+It provides specialist communication and
+
+00:12:19.160 --> 00:12:20.310
+management skills training for the
+
+00:12:20.320 --> 00:12:24.440
+manufacturing and engineering sectors.
+

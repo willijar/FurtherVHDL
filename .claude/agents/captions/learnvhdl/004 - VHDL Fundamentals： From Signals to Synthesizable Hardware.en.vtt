@@ -1,0 +1,2935 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:02.639 --> 00:00:04.070
+So, we're now going to look at some of
+
+00:00:04.080 --> 00:00:05.749
+the very basics that we need to
+
+00:00:05.759 --> 00:00:08.870
+understand about VHDL.
+
+00:00:08.880 --> 00:00:10.950
+Um, in outline in this video, I'm going
+
+00:00:10.960 --> 00:00:13.669
+to look at the basic types, identifiers,
+
+00:00:13.679 --> 00:00:15.430
+data types, and operators that we have
+
+00:00:15.440 --> 00:00:18.390
+in VHDL. We're going to look at signals.
+
+00:00:18.400 --> 00:00:19.910
+These are what we use to represent
+
+00:00:19.920 --> 00:00:22.710
+electronic signals in a circuit. Um, I
+
+00:00:22.720 --> 00:00:24.630
+will mention variables, but at this
+
+00:00:24.640 --> 00:00:26.710
+beginner level, I advise that we only
+
+00:00:26.720 --> 00:00:29.189
+use signals. We're going to use at the
+
+00:00:29.199 --> 00:00:31.669
+main design unit in VHDL which is the
+
+00:00:31.679 --> 00:00:34.870
+entity architecture construct going to
+
+00:00:34.880 --> 00:00:36.709
+mention about using libraries and
+
+00:00:36.719 --> 00:00:37.990
+packages. We're not going to be creating
+
+00:00:38.000 --> 00:00:40.310
+our own in this introductory course but
+
+00:00:40.320 --> 00:00:43.030
+we will need to use the IEEE libraries
+
+00:00:43.040 --> 00:00:45.430
+of for numerical types and for standard
+
+00:00:45.440 --> 00:00:48.069
+logic and then I'm going to go through a
+
+00:00:48.079 --> 00:00:50.790
+simple design example uh using a data
+
+00:00:50.800 --> 00:00:52.470
+flow approach. So remember that we've
+
+00:00:52.480 --> 00:00:54.549
+got our three approaches data flow
+
+00:00:54.559 --> 00:00:56.470
+structural and behavioral. At the moment
+
+00:00:56.480 --> 00:00:59.670
+I'm only going to look at data flow.
+
+00:00:59.680 --> 00:01:01.189
+So the first thing is we need to name
+
+00:01:01.199 --> 00:01:03.750
+various objects and we need identifiers.
+
+00:01:03.760 --> 00:01:05.350
+They're used as the names of signals and
+
+00:01:05.360 --> 00:01:07.350
+variables constants and the various
+
+00:01:07.360 --> 00:01:10.310
+design units entities and architectures.
+
+00:01:10.320 --> 00:01:12.070
+It's just a sequence of characters as
+
+00:01:12.080 --> 00:01:15.030
+shown here. So it's either A to Z to 9
+
+00:01:15.040 --> 00:01:17.749
+or an underscore. It's case insensitive.
+
+00:01:17.759 --> 00:01:19.670
+So it doesn't differentiate uppercase
+
+00:01:19.680 --> 00:01:22.310
+and lowerase in the language itself. You
+
+00:01:22.320 --> 00:01:24.310
+can use uppercase or lower case if you
+
+00:01:24.320 --> 00:01:27.030
+want. uh might help the reader and for
+
+00:01:27.040 --> 00:01:29.910
+example I often will write constants in
+
+00:01:29.920 --> 00:01:32.630
+uppercase to make it obvious. However,
+
+00:01:32.640 --> 00:01:34.870
+the language doesn't differentiate if
+
+00:01:34.880 --> 00:01:37.990
+you change case. Uh it must start with a
+
+00:01:38.000 --> 00:01:39.590
+letter. Identifiers must start with a
+
+00:01:39.600 --> 00:01:41.590
+letter, must not end with an underscore
+
+00:01:41.600 --> 00:01:43.429
+and must not have two underscores in
+
+00:01:43.439 --> 00:01:44.870
+them. So those are the rules for
+
+00:01:44.880 --> 00:01:46.550
+identifiers. And you're not allowed to
+
+00:01:46.560 --> 00:01:48.149
+use any of the reserved words, of
+
+00:01:48.159 --> 00:01:52.310
+course. Uh when choosing uh names of
+
+00:01:52.320 --> 00:01:56.149
+things, try to be consistent. um uh
+
+00:01:56.159 --> 00:01:58.469
+intelligent choices for identifiers make
+
+00:01:58.479 --> 00:02:01.350
+your VHDL code much more readable. So
+
+00:02:01.360 --> 00:02:03.109
+the synthesis tools and simulators don't
+
+00:02:03.119 --> 00:02:05.990
+care but code is really written for
+
+00:02:06.000 --> 00:02:07.910
+other people to be able to read and for
+
+00:02:07.920 --> 00:02:09.510
+you aren't for you at a later time as
+
+00:02:09.520 --> 00:02:11.350
+well. So the idea is to make it easy to
+
+00:02:11.360 --> 00:02:14.710
+read and understand uh and more and more
+
+00:02:14.720 --> 00:02:16.309
+impressive to co-workers and superiors
+
+00:02:16.319 --> 00:02:17.510
+that says actually this is about
+
+00:02:17.520 --> 00:02:19.990
+communication skills. So the basic data
+
+00:02:20.000 --> 00:02:22.550
+types we have
+
+00:02:22.560 --> 00:02:25.270
+um in VHDL are signals and that's mainly
+
+00:02:25.280 --> 00:02:27.190
+what we're going to be using uh in this
+
+00:02:27.200 --> 00:02:30.309
+course uh with and constants. So we can
+
+00:02:30.319 --> 00:02:32.390
+declare constant values. We have
+
+00:02:32.400 --> 00:02:33.750
+variables as you have in other
+
+00:02:33.760 --> 00:02:35.990
+languages. However, their behavior is a
+
+00:02:36.000 --> 00:02:38.229
+little more complicated and I suggest we
+
+00:02:38.239 --> 00:02:39.910
+don't use those at the beginning. And
+
+00:02:39.920 --> 00:02:41.670
+then we also have files which we won't
+
+00:02:41.680 --> 00:02:44.309
+be needing to use in this course. So
+
+00:02:44.319 --> 00:02:46.390
+signals data systems are obviously about
+
+00:02:46.400 --> 00:02:49.910
+signals and their values.
+
+00:02:49.920 --> 00:02:51.670
+uh they're also made up of components.
+
+00:02:51.680 --> 00:02:53.670
+So components are things like gates,
+
+00:02:53.680 --> 00:02:55.270
+flip-flops which are incon
+
+00:02:55.280 --> 00:02:57.509
+interconnected by those wires and they
+
+00:02:57.519 --> 00:02:59.830
+take transform some input signals into
+
+00:02:59.840 --> 00:03:01.589
+output signals. That's basically what
+
+00:03:01.599 --> 00:03:04.949
+we're doing. And if we think of the the
+
+00:03:04.959 --> 00:03:07.110
+sequence of assigned values of a signal
+
+00:03:07.120 --> 00:03:10.070
+over time, it's a waveform.
+
+00:03:10.080 --> 00:03:12.949
+Um so when assigned a value and the
+
+00:03:12.959 --> 00:03:14.949
+operator we use to assign a value to a
+
+00:03:14.959 --> 00:03:16.869
+signal is this less than or equal than
+
+00:03:16.879 --> 00:03:19.110
+symbol.
+
+00:03:19.120 --> 00:03:21.110
+uh if it's in a process.
+
+00:03:21.120 --> 00:03:23.509
+So we have to be careful here. So um if
+
+00:03:23.519 --> 00:03:25.270
+you do an assign signal assignment in a
+
+00:03:25.280 --> 00:03:27.670
+process, the signal is not updated until
+
+00:03:27.680 --> 00:03:30.710
+the process suspends or terminates.
+
+00:03:30.720 --> 00:03:32.309
+We'll see what processes are later.
+
+00:03:32.319 --> 00:03:34.070
+However, if you do it in data flow,
+
+00:03:34.080 --> 00:03:35.910
+which is what I'm going to mention here,
+
+00:03:35.920 --> 00:03:37.670
+the assignment is just like the same as
+
+00:03:37.680 --> 00:03:39.830
+wiring things. It's immediate. So I
+
+00:03:39.840 --> 00:03:41.430
+mention this because it's a it's a
+
+00:03:41.440 --> 00:03:43.190
+common thing that people misunderstand
+
+00:03:43.200 --> 00:03:45.750
+when they write their processes. We have
+
+00:03:45.760 --> 00:03:47.830
+variables as well. I suggest you don't
+
+00:03:47.840 --> 00:03:49.990
+use variables at this beginner level
+
+00:03:50.000 --> 00:03:51.830
+because their behavior is a bit more
+
+00:03:51.840 --> 00:03:53.990
+complicated than signals and can be
+
+00:03:54.000 --> 00:03:56.550
+confusing. Um they're used to store
+
+00:03:56.560 --> 00:03:59.830
+values temporarily in processes
+
+00:03:59.840 --> 00:04:01.670
+and when a value is assigned it's got a
+
+00:04:01.680 --> 00:04:03.110
+different assignment operator. So we
+
+00:04:03.120 --> 00:04:05.030
+declare them in a different way. We use
+
+00:04:05.040 --> 00:04:07.110
+a different assignment operator and the
+
+00:04:07.120 --> 00:04:09.190
+value is updated immediately in a
+
+00:04:09.200 --> 00:04:12.710
+process as compared to signals.
+
+00:04:12.720 --> 00:04:15.110
+Synthesis tools do handle variables. So
+
+00:04:15.120 --> 00:04:17.030
+you can use them and in fact you will
+
+00:04:17.040 --> 00:04:18.629
+they can be very useful to use in more
+
+00:04:18.639 --> 00:04:21.349
+complex designs. Uh but they they of the
+
+00:04:21.359 --> 00:04:23.350
+way they do it is confusing to the
+
+00:04:23.360 --> 00:04:25.830
+inexperienced and they may accidentally
+
+00:04:25.840 --> 00:04:27.670
+introduce extra latches and things in
+
+00:04:27.680 --> 00:04:30.150
+the circuits. So at this stage I'm
+
+00:04:30.160 --> 00:04:31.590
+suggesting we avoid them and we just
+
+00:04:31.600 --> 00:04:33.749
+stick to signals until you're
+
+00:04:33.759 --> 00:04:36.310
+experienced just use uh just use
+
+00:04:36.320 --> 00:04:39.030
+variables in uh simple constructs such
+
+00:04:39.040 --> 00:04:42.390
+as uh loops loop counters uh generate
+
+00:04:42.400 --> 00:04:44.950
+loop counters. So the first thing is we
+
+00:04:44.960 --> 00:04:47.350
+have to declare signals. Um so we have
+
+00:04:47.360 --> 00:04:49.749
+we have a signal to declare it. We give
+
+00:04:49.759 --> 00:04:53.510
+it its identity it signal name colon a
+
+00:04:53.520 --> 00:04:56.550
+signal type um and then we can
+
+00:04:56.560 --> 00:04:59.430
+initialize it with right colon equal and
+
+00:04:59.440 --> 00:05:02.550
+a constant value of some sort. Example
+
+00:05:02.560 --> 00:05:05.590
+here I've declared a signal count its
+
+00:05:05.600 --> 00:05:07.590
+standard logic is the type of it. That's
+
+00:05:07.600 --> 00:05:09.670
+one of the IEEE types which I'll discuss
+
+00:05:09.680 --> 00:05:12.070
+later. And generally we'll use IEEE
+
+00:05:12.080 --> 00:05:13.830
+types when we're talking about hardware
+
+00:05:13.840 --> 00:05:17.189
+designs. Um uh and we don't we're not
+
+00:05:17.199 --> 00:05:19.270
+initializing it. So it hasn't got a
+
+00:05:19.280 --> 00:05:22.629
+predefined initial value.
+
+00:05:22.639 --> 00:05:24.710
+Um we've the second signal signal of
+
+00:05:24.720 --> 00:05:27.430
+vector a. This is another standard logic
+
+00:05:27.440 --> 00:05:29.990
+vector. Uh it's another IEEE type. It's
+
+00:05:30.000 --> 00:05:31.749
+a vector of of bits if you want of
+
+00:05:31.759 --> 00:05:34.550
+standard logic types seven down to zero.
+
+00:05:34.560 --> 00:05:36.008
+It's eight bits wide.
+
+00:05:36.160 --> 00:05:39.189
+And finally, I've declared a type um num
+
+00:05:39.199 --> 00:05:41.749
+three, which is an integer in a range 0
+
+00:05:41.759 --> 00:05:44.950
+to 8. That's that's just a normal VHDL
+
+00:05:44.960 --> 00:05:48.070
+type. So um you can specify a value
+
+00:05:48.080 --> 00:05:50.310
+range for integers and the tools will
+
+00:05:50.320 --> 00:05:51.990
+make sure you don't go will try and make
+
+00:05:52.000 --> 00:05:54.070
+sure you don't go outsize them. Uh
+
+00:05:54.080 --> 00:05:56.710
+typically we are limited to 32 bits in
+
+00:05:56.720 --> 00:05:58.950
+most implementations of VHDL for
+
+00:05:58.960 --> 00:06:01.590
+integers. Uh that is a limitation. is
+
+00:06:01.600 --> 00:06:04.390
+partly to so it is possible in in some
+
+00:06:04.400 --> 00:06:06.950
+implementations to use 64 bits but you
+
+00:06:06.960 --> 00:06:09.110
+sometimes have to specify it. The reason
+
+00:06:09.120 --> 00:06:11.909
+is originally when VHDL came out that
+
+00:06:11.919 --> 00:06:14.390
+was the kind of limit in the AR in the
+
+00:06:14.400 --> 00:06:16.070
+um hardware that was used the pro the
+
+00:06:16.080 --> 00:06:17.590
+computers that were used uh to
+
+00:06:17.600 --> 00:06:19.990
+synthesize it and so we have kind of got
+
+00:06:20.000 --> 00:06:23.350
+lots of cases where this is assumed
+
+00:06:23.360 --> 00:06:25.430
+um however modern implementations can
+
+00:06:25.440 --> 00:06:29.029
+support um up to 64-bit integers. The
+
+00:06:29.039 --> 00:06:31.189
+second data object type we we often want
+
+00:06:31.199 --> 00:06:32.870
+is to declare constants that we're going
+
+00:06:32.880 --> 00:06:35.590
+to use in in the in our designs. So
+
+00:06:35.600 --> 00:06:37.029
+let's just declare it with a constant
+
+00:06:37.039 --> 00:06:39.990
+name, a name, a type, very similar to
+
+00:06:40.000 --> 00:06:42.390
+signals. And we assign an a constant
+
+00:06:42.400 --> 00:06:45.110
+value. It's only allowed to be declared
+
+00:06:45.120 --> 00:06:46.710
+initialized at the start of the
+
+00:06:46.720 --> 00:06:48.390
+simulation. You can't change constants
+
+00:06:48.400 --> 00:06:50.469
+later. They're constant. And an example
+
+00:06:50.479 --> 00:06:52.629
+here is we've declared a constant max,
+
+00:06:52.639 --> 00:06:55.670
+which is an integer of a value 25.
+
+00:06:55.680 --> 00:06:57.510
+or we've declared a constant of a
+
+00:06:57.520 --> 00:07:00.629
+gate delay which has is a time type that's
+
+00:07:00.639 --> 00:07:02.469
+not synthesizable by the way that's only
+
+00:07:02.479 --> 00:07:04.309
+useful in simulation we can't use time
+
+00:07:04.319 --> 00:07:08.309
+types in in um uh synthesizable hardware
+
+00:07:08.319 --> 00:07:13.110
+designs um except directly and it's two
+
+00:07:13.120 --> 00:07:14.790
+nanoseconds
+
+00:07:14.800 --> 00:07:18.230
+so we use the colon equal um initialize
+
+00:07:18.240 --> 00:07:20.790
+uh it's assignment symbol here uh and
+
+00:07:20.800 --> 00:07:22.230
+they're only as I say only initialized
+
+00:07:22.240 --> 00:07:24.870
+and declared at the start so VHDL has a
+
+00:07:24.880 --> 00:07:27.110
+number of standard types.
+
+00:07:27.120 --> 00:07:29.830
+We of course have integers uh which we
+
+00:07:29.840 --> 00:07:31.510
+we and I've already mentioned we declare
+
+00:07:31.520 --> 00:07:33.909
+a range for them if we want. Uh
+
+00:07:33.919 --> 00:07:35.749
+technically the range of values is
+
+00:07:35.759 --> 00:07:37.189
+implementation defined. The language
+
+00:07:37.199 --> 00:07:39.589
+doesn't limit it but in many
+
+00:07:39.599 --> 00:07:41.350
+implementations we are limited to 32
+
+00:07:41.360 --> 00:07:44.790
+bits. We can have real numbers. Um so
+
+00:07:44.800 --> 00:07:47.350
+that's basically floating point numbers.
+
+00:07:47.360 --> 00:07:49.909
+We can have Boolean values types which
+
+00:07:49.919 --> 00:07:52.629
+can take a value of true or false. We
+
+00:07:52.639 --> 00:07:55.110
+can have characters values uh and these
+
+00:07:55.120 --> 00:07:57.510
+are defined in this in in a package a
+
+00:07:57.520 --> 00:07:59.990
+library called standard. Uh we can have
+
+00:08:00.000 --> 00:08:03.110
+bits which have a value of zero or one.
+
+00:08:03.120 --> 00:08:04.950
+Um so representing bits not
+
+00:08:04.960 --> 00:08:07.110
+surprisingly. Bit vectors which are are
+
+00:08:07.120 --> 00:08:09.589
+of course an array or a vector of those.
+
+00:08:09.599 --> 00:08:11.670
+Uh which each element of that vector is
+
+00:08:11.680 --> 00:08:14.710
+a type of a bit. We can have time. Um
+
+00:08:14.720 --> 00:08:17.430
+the range of values is implementation um
+
+00:08:17.440 --> 00:08:19.350
+defined in that. But for example the as
+
+00:08:19.360 --> 00:08:21.029
+I said I've rather used constant gate
+
+00:08:21.039 --> 00:08:23.749
+delay time 25 milliseconds. We can have
+
+00:08:23.759 --> 00:08:25.670
+strings which are a sequence of
+
+00:08:25.680 --> 00:08:27.830
+characters uh that's quoted in double
+
+00:08:27.840 --> 00:08:30.950
+quotes. Uh naturals which are just a
+
+00:08:30.960 --> 00:08:33.110
+subrange of integer and natural is zero
+
+00:08:33.120 --> 00:08:35.509
+to a maximum a maximum integer. And
+
+00:08:35.519 --> 00:08:37.190
+again you could declare what that
+
+00:08:37.200 --> 00:08:40.870
+maximum value is and using the range um
+
+00:08:40.880 --> 00:08:42.630
+classification. And we can have
+
+00:08:42.640 --> 00:08:45.750
+positives as well if you want numbers uh
+
+00:08:45.760 --> 00:08:47.269
+numbers that can only take positive
+
+00:08:47.279 --> 00:08:49.990
+values. So these are the inbuilt VHDL
+
+00:08:50.000 --> 00:08:52.070
+data types.
+
+00:08:52.080 --> 00:08:53.829
+And of course we also have a set of
+
+00:08:53.839 --> 00:08:55.750
+inbuilt operators. We have the all the
+
+00:08:55.760 --> 00:08:57.829
+various operators you would expect. We
+
+00:08:57.839 --> 00:09:00.070
+have logic operators of the types that
+
+00:09:00.080 --> 00:09:01.430
+you'd expect for different types of
+
+00:09:01.440 --> 00:09:05.350
+logic gates AND, OR and NOR, XOR
+
+00:09:05.360 --> 00:09:08.470
+so on. We can do uh relational operators
+
+00:09:08.480 --> 00:09:11.269
+comparisons between numeric types. So
+
+00:09:11.279 --> 00:09:13.110
+less than equal and not equal.
+
+00:09:13.120 --> 00:09:16.230
+Notice not equal is forward slash equal
+
+00:09:16.240 --> 00:09:18.389
+uh less than equal and so on. We have
+
+00:09:18.399 --> 00:09:20.949
+inbuilt shift operators which can shift
+
+00:09:20.959 --> 00:09:23.910
+the bits in a in a vector left or right
+
+00:09:23.920 --> 00:09:26.230
+uh arithmetic um of various types. I'm
+
+00:09:26.240 --> 00:09:27.990
+not going to go through all of those. Um
+
+00:09:28.000 --> 00:09:29.509
+just to mention as I've mentioned as a
+
+00:09:29.519 --> 00:09:32.310
+caveat at the bottom generally you don't
+
+00:09:32.320 --> 00:09:35.509
+use shift left uh shift shift left
+
+00:09:35.519 --> 00:09:38.070
+logical and shift right logical SLL and
+
+00:09:38.080 --> 00:09:41.190
+SRL. Uh we don't typically use those in
+
+00:09:41.200 --> 00:09:43.509
+our VHDL designs.
+
+00:09:43.519 --> 00:09:46.230
+There are reasons why instead we would
+
+00:09:46.240 --> 00:09:49.030
+often use the the stat shift left and
+
+00:09:49.040 --> 00:09:51.509
+shift right functions given in an IEEE
+
+00:09:51.519 --> 00:09:54.150
+library and these are guaranteed to do
+
+00:09:54.160 --> 00:09:56.389
+the right things essentially. There is
+
+00:09:56.399 --> 00:09:59.350
+some sh so we say confusion and shift
+
+00:09:59.360 --> 00:10:02.310
+left and shift right uh inbuilt don't
+
+00:10:02.320 --> 00:10:04.870
+work as many people might expect. Anyway
+
+00:10:04.880 --> 00:10:07.030
+uh we have addition and subtraction. We
+
+00:10:07.040 --> 00:10:09.110
+also have concatenation operator. So
+
+00:10:09.120 --> 00:10:11.430
+ampersand is used for concatenation. So
+
+00:10:11.440 --> 00:10:13.509
+here if we look at this line here we've
+
+00:10:13.519 --> 00:10:15.590
+got the resulting value is eight bits
+
+00:10:15.600 --> 00:10:17.750
+long. It's made up of starts with two
+
+00:10:17.760 --> 00:10:21.110
+zeros concatenated with bits seven down
+
+00:10:21.120 --> 00:10:23.670
+to two. So it still adds up to eight
+
+00:10:23.680 --> 00:10:25.190
+bits otherwise we'd get an error
+
+00:10:25.200 --> 00:10:27.509
+message. So if you want we've shifted
+
+00:10:27.519 --> 00:10:29.509
+the jump value uh let's think about it
+
+00:10:29.519 --> 00:10:34.710
+to the left. Yes, we've no to the right
+
+00:10:34.720 --> 00:10:36.949
+get this right and added two zeros. So
+
+00:10:36.959 --> 00:10:38.389
+we've shifted to the right two bits and
+
+00:10:38.399 --> 00:10:40.389
+added two zeros to the beginning. We
+
+00:10:40.399 --> 00:10:42.710
+have multiply and divide. Uh we have
+
+00:10:42.720 --> 00:10:45.350
+modulus takes the modulus and rem to
+
+00:10:45.360 --> 00:10:47.030
+take the remainder to give the
+
+00:10:47.040 --> 00:10:50.150
+remainder. And we also have absolute for
+
+00:10:50.160 --> 00:10:55.269
+an absolute value and um not to invert.
+
+00:10:55.279 --> 00:10:56.790
+So those are all of the sets of
+
+00:10:56.800 --> 00:10:58.630
+operators that we have. There is a
+
+00:10:58.640 --> 00:11:00.870
+precedence order of these. It's as we go
+
+00:11:00.880 --> 00:11:03.910
+down this graph. So uh the um let's get
+
+00:11:03.920 --> 00:11:07.030
+this right. Uh logical operators have
+
+00:11:07.040 --> 00:11:08.949
+higher precedence. Generally when
+
+00:11:08.959 --> 00:11:10.949
+writing expressions in VHDL I really
+
+00:11:10.959 --> 00:11:13.190
+recommend using brackets and not just
+
+00:11:13.200 --> 00:11:15.990
+relying on the precedence. it makes it
+
+00:11:16.000 --> 00:11:17.990
+easier to read and clearer and you don't
+
+00:11:18.000 --> 00:11:19.350
+have to keep remembering all of the
+
+00:11:19.360 --> 00:11:21.590
+precedents.
+
+00:11:21.600 --> 00:11:22.870
+So now we're going to look at the
+
+00:11:22.880 --> 00:11:26.710
+structures of VHDL entities. Um and the
+
+00:11:26.720 --> 00:11:28.790
+idea is that an entity represents a
+
+00:11:28.800 --> 00:11:31.350
+basic design unit and we have an entity
+
+00:11:31.360 --> 00:11:33.670
+declaration. Uh and then we have
+
+00:11:33.680 --> 00:11:35.990
+possibly one or more architectures
+
+00:11:36.000 --> 00:11:38.630
+specified for that entity. So the
+
+00:11:38.640 --> 00:11:40.230
+description takes a form of an entity
+
+00:11:40.240 --> 00:11:43.269
+architecture pair. The entity basically
+
+00:11:43.279 --> 00:11:46.470
+is the interface of the thing uh of the
+
+00:11:46.480 --> 00:11:48.470
+model. Uh it might also include
+
+00:11:48.480 --> 00:11:50.550
+attributes um and some further
+
+00:11:50.560 --> 00:11:52.470
+descriptions such as assertions. We're
+
+00:11:52.480 --> 00:11:54.389
+not covering that in this course. In
+
+00:11:54.399 --> 00:11:55.990
+this course, entities will basically
+
+00:11:56.000 --> 00:11:59.030
+specify what the inputs and outputs of a
+
+00:11:59.040 --> 00:12:01.110
+piece of circuit are. Uh and it might
+
+00:12:01.120 --> 00:12:03.269
+we're also going to discuss later on how
+
+00:12:03.279 --> 00:12:05.590
+we can make general entities with
+
+00:12:05.600 --> 00:12:07.590
+generic values. So we can for example
+
+00:12:07.600 --> 00:12:09.190
+change the bit widths and things as we
+
+00:12:09.200 --> 00:12:11.430
+we use them. So the entity is like a
+
+00:12:11.440 --> 00:12:13.670
+specification for an interface and the
+
+00:12:13.680 --> 00:12:15.910
+architecture is the implementation and
+
+00:12:15.920 --> 00:12:18.550
+we can have one or more implementations
+
+00:12:18.560 --> 00:12:20.870
+of the model and you might use different
+
+00:12:20.880 --> 00:12:22.389
+implementations
+
+00:12:22.399 --> 00:12:24.389
+uh for example at different levels of
+
+00:12:24.399 --> 00:12:27.430
+abstraction in the design process or you
+
+00:12:27.440 --> 00:12:29.509
+might have different variants. So an
+
+00:12:29.519 --> 00:12:31.110
+example is we might have one
+
+00:12:31.120 --> 00:12:34.710
+architecture which is uh optimized for
+
+00:12:34.720 --> 00:12:37.269
+say speed.
+
+00:12:37.279 --> 00:12:39.190
+Um so and we might have another one
+
+00:12:39.200 --> 00:12:41.110
+which is optimized to take up less space
+
+00:12:41.120 --> 00:12:42.629
+or we might have one that's optimized to
+
+00:12:42.639 --> 00:12:45.269
+take less power.
+
+00:12:45.279 --> 00:12:46.790
+Um so we can we can have multiple
+
+00:12:46.800 --> 00:12:48.629
+architectures and then when we bind
+
+00:12:48.639 --> 00:12:51.030
+everything together um we can specify
+
+00:12:51.040 --> 00:12:53.110
+which architecture we're using at a
+
+00:12:53.120 --> 00:12:55.269
+particular part in our design for a
+
+00:12:55.279 --> 00:12:59.110
+particular entity.
+
+00:12:59.120 --> 00:13:01.590
+So let's start with the design entities.
+
+00:13:01.600 --> 00:13:03.670
+Uh we start with an entity declaration.
+
+00:13:03.680 --> 00:13:06.550
+We give it a an identifier a name unique
+
+00:13:06.560 --> 00:13:10.470
+name is and very basic thing we have to
+
+00:13:10.480 --> 00:13:12.389
+do is to declare a list of the input and
+
+00:13:12.399 --> 00:13:14.389
+output signals using port port
+
+00:13:14.399 --> 00:13:16.150
+definition. So the entity is a primary
+
+00:13:16.160 --> 00:13:18.470
+design corresponds if you want to a
+
+00:13:18.480 --> 00:13:21.110
+circuit unit, a register, a logic block,
+
+00:13:21.120 --> 00:13:24.470
+a chip, a board or a system.
+
+00:13:24.480 --> 00:13:25.829
+describes the interface to the outside
+
+00:13:25.839 --> 00:13:28.470
+world and other components and we have a
+
+00:13:28.480 --> 00:13:31.910
+list of ports. Uh uh each port must be a
+
+00:13:31.920 --> 00:13:34.230
+signal. Um so effectively they're a
+
+00:13:34.240 --> 00:13:36.470
+signal. Uh it has a type as I've
+
+00:13:36.480 --> 00:13:37.750
+mentioned already the same as we have
+
+00:13:37.760 --> 00:13:40.069
+for signals. For example, bit bit vector
+
+00:13:40.079 --> 00:13:42.470
+standard logic and so on. And it also
+
+00:13:42.480 --> 00:13:44.629
+has a mode. So we can declare it as an
+
+00:13:44.639 --> 00:13:47.670
+input signal or an output signal or a
+
+00:13:47.680 --> 00:13:50.870
+bidirectional signal or a buffer. Um so we
+
+00:13:50.880 --> 00:13:52.550
+declare them as shown here. So we have a
+
+00:13:52.560 --> 00:13:54.629
+list of ports
+
+00:13:54.639 --> 00:13:57.990
+um all separated by semicolons.
+
+00:13:58.000 --> 00:14:00.310
+Uh and you'll see that the port so this
+
+00:14:00.320 --> 00:14:02.550
+is a common mistake. Port declaration
+
+00:14:02.560 --> 00:14:04.389
+after the bracket here at the end has a
+
+00:14:04.399 --> 00:14:07.269
+semicolon. There is no semicolon at the
+
+00:14:07.279 --> 00:14:10.069
+end of the last signal in the list.
+
+00:14:10.079 --> 00:14:12.470
+Semicolons delimit signals. They don't
+
+00:14:12.480 --> 00:14:14.310
+you don't use one at the termination but
+
+00:14:14.320 --> 00:14:16.739
+you do have one at the end of port.
+
+00:14:16.749 --> 00:14:19.829
+So here is uh an example of the
+
+00:14:19.839 --> 00:14:21.430
+declarations we would have for two
+
+00:14:21.440 --> 00:14:23.110
+different circuits. On the left I've got
+
+00:14:23.120 --> 00:14:25.910
+a half adder. So in the exercises I've
+
+00:14:25.920 --> 00:14:27.509
+given you for this. That's the one of
+
+00:14:27.519 --> 00:14:29.030
+the first things you have to do is to
+
+00:14:29.040 --> 00:14:31.430
+design a half adder. Um you have you
+
+00:14:31.440 --> 00:14:33.269
+have an entity declaration for it. We've
+
+00:14:33.279 --> 00:14:35.110
+got two input ports. So if we look over
+
+00:14:35.120 --> 00:14:37.829
+here we you can see I've declared two
+
+00:14:37.839 --> 00:14:39.350
+I've got declared my port declaration
+
+00:14:39.360 --> 00:14:41.590
+for half adder. Two input signals A and
+
+00:14:41.600 --> 00:14:45.189
+B both standard logic. And we have an uh
+
+00:14:45.199 --> 00:14:46.949
+two output signals which I've called sum
+
+00:14:46.959 --> 00:14:49.829
+and carry which we've declared as out
+
+00:14:49.839 --> 00:14:52.629
+output mode and again standard logic.
+
+00:14:52.639 --> 00:14:54.629
+Here we have a D-type flip-flop. We've
+
+00:14:54.639 --> 00:14:56.949
+got uh let's see four signals coming in
+
+00:14:56.959 --> 00:14:58.870
+because it's got reset and set as well
+
+00:14:58.880 --> 00:15:02.629
+as the clock and d which is the input.
+
+00:15:02.639 --> 00:15:04.389
+Um I've mixed case here which is
+
+00:15:04.399 --> 00:15:06.790
+probably not best practice but anyway
+
+00:15:06.800 --> 00:15:09.910
+and then the output of this is Q and QR.
+
+00:15:09.920 --> 00:15:12.230
+Right? So that's our entity how we write
+
+00:15:12.240 --> 00:15:15.590
+our our entity specifications.
+
+00:15:15.600 --> 00:15:17.350
+Here's a more complicated one. Here for
+
+00:15:17.360 --> 00:15:20.230
+example is an ALU an algorithm an
+
+00:15:20.240 --> 00:15:24.710
+arithmetic logic unit. Uh it has input
+
+00:15:24.720 --> 00:15:27.829
+to A and B. So these are essentially two
+
+00:15:27.839 --> 00:15:29.430
+values that are coming in that we might
+
+00:15:29.440 --> 00:15:31.430
+want to add or subtract or whatever. So
+
+00:15:31.440 --> 00:15:33.590
+they're both 32 bits long. You can see
+
+00:15:33.600 --> 00:15:37.990
+standard logic vector 31 down to zero.
+
+00:15:38.000 --> 00:15:39.750
+Now just to notice you'll notice that
+
+00:15:39.760 --> 00:15:42.710
+I'm always using the the
+
+00:15:42.720 --> 00:15:45.509
+in vectors. I'm always using uh the
+
+00:15:45.519 --> 00:15:47.430
+order of bits matters and we're writing
+
+00:15:47.440 --> 00:15:49.509
+them such that the least significant bit
+
+00:15:49.519 --> 00:15:51.990
+is to the right which is the same as how
+
+00:15:52.000 --> 00:15:53.990
+you would think of writing these. This
+
+00:15:54.000 --> 00:15:57.269
+is convention. Um you can do zero up to
+
+00:15:57.279 --> 00:15:59.990
+if you but please in general almost
+
+00:16:00.000 --> 00:16:03.189
+everybody uses this convention and you
+
+00:16:03.199 --> 00:16:04.710
+must be you should be have to be
+
+00:16:04.720 --> 00:16:06.870
+consistent in your designs and I would
+
+00:16:06.880 --> 00:16:09.110
+say just stick to using this convention
+
+00:16:09.120 --> 00:16:11.829
+in all of your designs. In a few cases
+
+00:16:11.839 --> 00:16:15.110
+you will come across uh particular um
+
+00:16:15.120 --> 00:16:16.629
+bits of hardware particularly older
+
+00:16:16.639 --> 00:16:18.389
+hardware which which does have things in
+
+00:16:18.399 --> 00:16:20.550
+the opposite order in which case you
+
+00:16:20.560 --> 00:16:22.069
+have to you then take account of that
+
+00:16:22.079 --> 00:16:24.069
+when you interface to them. But in our
+
+00:16:24.079 --> 00:16:25.910
+designs, we're always going to be doing
+
+00:16:25.920 --> 00:16:27.670
+our order of bits so that the least
+
+00:16:27.680 --> 00:16:29.670
+significant bit is at the right. So we
+
+00:16:29.680 --> 00:16:33.509
+do 31 down to zero is 32 bits. Uh we've
+
+00:16:33.519 --> 00:16:35.269
+got an output value which is our
+
+00:16:35.279 --> 00:16:38.310
+resultant value C which is uh again 32
+
+00:16:38.320 --> 00:16:40.230
+bits. We've got an operand which I've
+
+00:16:40.240 --> 00:16:43.749
+defined as six bits uh long. So we can
+
+00:16:43.759 --> 00:16:46.629
+have up to 32 operations in this ALU.
+
+00:16:46.639 --> 00:16:50.150
+And we've got some flag outputs uh zero
+
+00:16:50.160 --> 00:16:54.230
+and and negative
+
+00:16:54.240 --> 00:16:57.430
+kind of classic example for an ALU. So
+
+00:16:57.440 --> 00:17:00.629
+as I say when VHDL or an EHDL sorry in
+
+00:17:00.639 --> 00:17:02.949
+VHDL or Verilog but we have architectural
+
+00:17:02.959 --> 00:17:04.390
+models and we're going to start with
+
+00:17:04.400 --> 00:17:07.429
+data flow. The data flow model specifies
+
+00:17:07.439 --> 00:17:09.750
+a circuit as a concurrent representation
+
+00:17:09.760 --> 00:17:12.309
+of the flow of data through the circuit.
+
+00:17:12.319 --> 00:17:14.710
+So it's just specifying a flow of cir of
+
+00:17:14.720 --> 00:17:17.029
+data. It's basically combinational logic
+
+00:17:17.039 --> 00:17:18.710
+and that's what we're going to look at
+
+00:17:18.720 --> 00:17:22.106
+um now using their entities. So
+
+00:17:22.116 --> 00:17:23.429
+describing data flow we
+
+00:17:23.439 --> 00:17:25.909
+use the architecture construct.
+
+00:17:25.919 --> 00:17:28.789
+So architecture is we have uh we have
+
+00:17:28.799 --> 00:17:30.470
+our entity specification and then we
+
+00:17:30.480 --> 00:17:33.190
+have our architecture specification.
+
+00:17:33.200 --> 00:17:36.630
+In this uh introductory course uh and in
+
+00:17:36.640 --> 00:17:38.630
+the exercises we put them both in the
+
+00:17:38.640 --> 00:17:40.710
+same file. The architecture has to come
+
+00:17:40.720 --> 00:17:42.470
+after the entity because of course you
+
+00:17:42.480 --> 00:17:45.669
+have to read read the entity first.
+
+00:17:45.679 --> 00:17:48.470
+um you could be across multiple files if
+
+00:17:48.480 --> 00:17:49.909
+you've got multiple architectures if
+
+00:17:49.919 --> 00:17:51.430
+you're doing a more complex design. So
+
+00:17:51.440 --> 00:17:53.430
+we have architecture we give it an
+
+00:17:53.440 --> 00:17:55.669
+architecture name that should be descri
+
+00:17:55.679 --> 00:17:58.150
+descriptive. So here I've got an example
+
+00:17:58.160 --> 00:17:59.590
+I've called it data flow because it's a
+
+00:17:59.600 --> 00:18:01.830
+data flow type architecture of half
+
+00:18:01.840 --> 00:18:04.710
+adder right so it's unique in in so we
+
+00:18:04.720 --> 00:18:06.710
+get a we so it's unique because it's a
+
+00:18:06.720 --> 00:18:08.630
+data flow architecture of that half
+
+00:18:08.640 --> 00:18:10.789
+adder and you can see at the end we do
+
+00:18:10.799 --> 00:18:13.350
+end architecture and what it is the
+
+00:18:13.360 --> 00:18:15.669
+architecture name we then have
+
+00:18:15.679 --> 00:18:17.430
+immediately after that some declarations
+
+00:18:17.440 --> 00:18:19.029
+that we might want to produce so this
+
+00:18:19.039 --> 00:18:22.070
+might be internal signals might also be
+
+00:18:22.080 --> 00:18:24.390
+constants and things like that we place
+
+00:18:24.400 --> 00:18:27.190
+declarations in Here uh you might also
+
+00:18:27.200 --> 00:18:29.510
+uh specify what other components you're
+
+00:18:29.520 --> 00:18:31.830
+going to use in this declarations bit.
+
+00:18:31.840 --> 00:18:33.990
+We then have begin which is the
+
+00:18:34.000 --> 00:18:36.150
+beginning of our implementation and then
+
+00:18:36.160 --> 00:18:37.750
+we place our description of our
+
+00:18:37.760 --> 00:18:39.350
+behavior.
+
+00:18:39.360 --> 00:18:42.150
+So um here we have our half adder entity
+
+00:18:42.160 --> 00:18:44.070
+with our A and B input ports and our sum
+
+00:18:44.080 --> 00:18:46.310
+and carry output ports. We've done a
+
+00:18:46.320 --> 00:18:48.070
+data flow uh where we have no
+
+00:18:48.080 --> 00:18:49.830
+declarations and we have concurrent
+
+00:18:49.840 --> 00:18:52.070
+statements. So all of these assignments
+
+00:18:52.080 --> 00:18:54.549
+these are signal assignments. Sum is a
+
+00:18:54.559 --> 00:18:57.909
+XOR b uh and I've done carry as a and
+
+00:18:57.919 --> 00:18:59.190
+b. I've kind of given you the answer to
+
+00:18:59.200 --> 00:19:01.350
+the first exercise here in this video.
+
+00:19:01.360 --> 00:19:02.870
+And these are concurrent. They happen
+
+00:19:02.880 --> 00:19:05.029
+simultaneously. There is no there is no
+
+00:19:05.039 --> 00:19:07.990
+order in this. Right? So this is not it
+
+00:19:08.000 --> 00:19:09.510
+does the first one and then the second.
+
+00:19:09.520 --> 00:19:12.070
+They are concurrent and you need to bear
+
+00:19:12.080 --> 00:19:14.549
+that in mind. They're basically just
+
+00:19:14.559 --> 00:19:18.549
+wiring up logic if you want.
+
+00:19:18.559 --> 00:19:20.870
+Um so the signals assignment operator is
+
+00:19:20.880 --> 00:19:23.990
+this less than or equal. um they are all
+
+00:19:24.000 --> 00:19:26.070
+they are concurrent um either in
+
+00:19:26.080 --> 00:19:27.990
+processes or or in the data flow in the
+
+00:19:28.000 --> 00:19:29.669
+architecture and this is very different
+
+00:19:29.679 --> 00:19:32.230
+to what you're used to in programming.
+
+00:19:32.240 --> 00:19:34.470
+Uh really specifying a relationship
+
+00:19:34.480 --> 00:19:37.270
+between signals um the signal on the
+
+00:19:37.280 --> 00:19:40.390
+left hand side is a signal is a is is uh
+
+00:19:40.400 --> 00:19:42.390
+dependent on the signals on the right.
+
+00:19:42.400 --> 00:19:43.669
+That's what we're telling the system.
+
+00:19:43.679 --> 00:19:46.789
+We're describing it. Um so here example
+
+00:19:46.799 --> 00:19:48.230
+we've got a more complex logic
+
+00:19:48.240 --> 00:19:50.150
+expression and we can write that as
+
+00:19:50.160 --> 00:19:51.669
+shown down here. You'll see I've put
+
+00:19:51.679 --> 00:19:53.909
+lots of brackets in to make it clear of
+
+00:19:53.919 --> 00:19:55.990
+the precedence order.
+
+00:19:56.000 --> 00:19:59.669
+Or assuming A1 and A2 have been declared
+
+00:19:59.679 --> 00:20:01.909
+earlier as signals in our declaration
+
+00:20:01.919 --> 00:20:03.430
+part of our architecture, we could break
+
+00:20:03.440 --> 00:20:05.350
+it down.
+
+00:20:05.360 --> 00:20:07.510
+This only works in data flow, right?
+
+00:20:07.520 --> 00:20:09.190
+Because all of these assignments are
+
+00:20:09.200 --> 00:20:12.230
+happening uh simultaneously and all the
+
+00:20:12.240 --> 00:20:14.710
+time, right? It's just a relationship.
+
+00:20:14.720 --> 00:20:16.789
+Just be aware if you were to do this in
+
+00:20:16.799 --> 00:20:19.990
+a process it wouldn't work as you expect
+
+00:20:20.000 --> 00:20:21.830
+because in a process signals are only
+
+00:20:21.840 --> 00:20:25.110
+updated effectively when you come to the
+
+00:20:25.120 --> 00:20:27.270
+textual end of the process. We'll cover
+
+00:20:27.280 --> 00:20:28.870
+that later in the course. So at the
+
+00:20:28.880 --> 00:20:30.230
+moment I'm only looking at what happens
+
+00:20:30.240 --> 00:20:32.070
+in data flow. This is perfectly okay in
+
+00:20:32.080 --> 00:20:36.149
+data flow. Um so what happens is if if
+
+00:20:36.159 --> 00:20:38.149
+any of the signals A1 depends on it'll
+
+00:20:38.159 --> 00:20:40.149
+change and corres and therefore of
+
+00:20:40.159 --> 00:20:43.190
+course F3 will change and so on. uh and
+
+00:20:43.200 --> 00:20:46.390
+it's all happening in parallel.
+
+00:20:46.400 --> 00:20:49.510
+So in Ken looking at concurrent uh
+
+00:20:49.520 --> 00:20:51.110
+signal assignment we can have a when
+
+00:20:51.120 --> 00:20:53.270
+statement which allows us to do to for
+
+00:20:53.280 --> 00:20:55.270
+example design a multiplexer. So this is
+
+00:20:55.280 --> 00:20:58.390
+our condition a conditional expression.
+
+00:20:58.400 --> 00:21:00.870
+Uh we have we have a when statement uh
+
+00:21:00.880 --> 00:21:03.270
+so we can do an a value a signal is
+
+00:21:03.280 --> 00:21:06.549
+assigned a value when a condition is met
+
+00:21:06.559 --> 00:21:08.310
+and and of course you can have multiple
+
+00:21:08.320 --> 00:21:11.190
+when clauses for different possible
+
+00:21:11.200 --> 00:21:13.190
+values. So we have a condition which
+
+00:21:13.200 --> 00:21:15.510
+would be a function of another signal
+
+00:21:15.520 --> 00:21:17.990
+and for example
+
+00:21:18.000 --> 00:21:19.430
+um and then at the end we can have an
+
+00:21:19.440 --> 00:21:21.990
+else and then a default value if none of
+
+00:21:22.000 --> 00:21:25.110
+the conditions are met. Um so conditions
+
+00:21:25.120 --> 00:21:28.310
+are evaluated sequentially one after the
+
+00:21:28.320 --> 00:21:29.830
+other.
+
+00:21:29.840 --> 00:21:32.390
+This is this is in terms of of how the
+
+00:21:32.400 --> 00:21:35.909
+logic's generated. This is right
+
+00:21:35.919 --> 00:21:40.180
+um only one assignment is ever applied.
+
+00:21:40.190 --> 00:21:41.830
+So again here I've got a
+
+00:21:41.840 --> 00:21:44.310
+multiplexer um my what do I call it my
+
+00:21:44.320 --> 00:21:46.950
+4-to-1 multiplexer. It has an input select
+
+00:21:46.960 --> 00:21:49.510
+signal. It has an output signal and then
+
+00:21:49.520 --> 00:21:51.510
+we have four input signals and we select
+
+00:21:51.520 --> 00:21:53.990
+which one depending on the value of
+
+00:21:54.000 --> 00:21:56.789
+select. So how would we represent that?
+
+00:21:56.799 --> 00:21:58.789
+We've got our four input uh signals
+
+00:21:58.799 --> 00:22:01.029
+which are just uh standard logic. Our
+
+00:22:01.039 --> 00:22:03.669
+select well we need two bits. So it's
+
+00:22:03.679 --> 00:22:05.350
+it's basically a vector of one down to
+
+00:22:05.360 --> 00:22:07.430
+zero because we have four values and we
+
+00:22:07.440 --> 00:22:10.390
+have an output. And here is uh an
+
+00:22:10.400 --> 00:22:12.310
+example of how you'd do this using data
+
+00:22:12.320 --> 00:22:14.789
+flow using a when statement. So zed is
+
+00:22:14.799 --> 00:22:19.190
+d3 if select is 1 one. It's d2 if select
+
+00:22:19.200 --> 00:22:25.270
+is 1 0. It's uh 01 if select is zero. Um
+
+00:22:25.280 --> 00:22:27.990
+sorry it's d1 when select 01 and so on.
+
+00:22:28.000 --> 00:22:29.990
+And then it says else zero. That
+
+00:22:30.000 --> 00:22:31.190
+shouldn't be necessary because there are
+
+00:22:31.200 --> 00:22:32.950
+only four possible values but I've put
+
+00:22:32.960 --> 00:22:36.070
+it in anyway. I often will put in a
+
+00:22:36.080 --> 00:22:38.549
+default value
+
+00:22:38.559 --> 00:22:39.909
+um just in case because if you forget
+
+00:22:39.919 --> 00:22:43.060
+it, it's quite a bad mistake. Um
+
+00:22:46.080 --> 00:22:49.110
+so uh an alternative uh syntax you can
+
+00:22:49.120 --> 00:22:51.990
+use for signal assignment is with
+
+00:22:52.000 --> 00:22:53.590
+select.
+
+00:22:53.600 --> 00:22:55.830
+Um so this is an alternative approach
+
+00:22:55.840 --> 00:22:58.070
+for the same multiplexer.
+
+00:22:58.080 --> 00:23:00.310
+Uh we've got a with statement. We have
+
+00:23:00.320 --> 00:23:03.430
+a an expression which is uh what we're
+
+00:23:03.440 --> 00:23:05.190
+going to choose. So that's the input in
+
+00:23:05.200 --> 00:23:07.750
+this case select. So when the select
+
+00:23:07.760 --> 00:23:09.510
+value
+
+00:23:09.520 --> 00:23:12.789
+uh right and then what we do is we do an
+
+00:23:12.799 --> 00:23:14.789
+assignment. So we said the target is
+
+00:23:14.799 --> 00:23:17.110
+equal to whatever the expression is when
+
+00:23:17.120 --> 00:23:19.270
+and we can give one or more choices to
+
+00:23:19.280 --> 00:23:21.590
+the right hand side and then we do the
+
+00:23:21.600 --> 00:23:24.149
+next uh we have a comma and then we do
+
+00:23:24.159 --> 00:23:26.230
+the next assignment. So in this case zed
+
+00:23:26.240 --> 00:23:30.390
+is assigned D1 when sorry uh select is
+
+00:23:30.400 --> 00:23:32.870
+one one right. So on the on the right
+
+00:23:32.880 --> 00:23:35.510
+hand side of this we're basically
+
+00:23:35.520 --> 00:23:38.549
+selecting based on sel. So it's one one
+
+00:23:38.559 --> 00:23:41.510
+it's assigned D3 1 0 it's assigned D2 and so
+
+00:23:41.520 --> 00:23:44.230
+on. This is exactly the same logically
+
+00:23:44.240 --> 00:23:49.510
+as the previous um when statement.
+
+00:23:49.520 --> 00:23:51.029
+There are some advantages to this in
+
+00:23:51.039 --> 00:23:52.630
+terms of default values and things like
+
+00:23:52.640 --> 00:23:54.870
+that. So you choose whichever one best
+
+00:23:54.880 --> 00:23:56.950
+suits whatever you're trying to do. But
+
+00:23:56.960 --> 00:23:59.830
+this is this case it's exactly the same.
+
+00:23:59.840 --> 00:24:02.549
+Um so we can use that
+
+00:24:02.559 --> 00:24:04.310
+essentially to implement a truth table
+
+00:24:04.320 --> 00:24:06.950
+very easily. So we can do so here we
+
+00:24:06.960 --> 00:24:09.909
+have a truth table on the left. Um so
+
+00:24:09.919 --> 00:24:12.470
+I've got our function f3 is as is an
+
+00:24:12.480 --> 00:24:15.350
+output. It depends on three inputs. Um
+
+00:24:15.360 --> 00:24:16.710
+I'm not I haven't written the entity
+
+00:24:16.720 --> 00:24:18.310
+declaration for this because it just
+
+00:24:18.320 --> 00:24:20.390
+take too much space. Uh we could of
+
+00:24:20.400 --> 00:24:22.149
+course work out the logic for that and
+
+00:24:22.159 --> 00:24:24.390
+we could write a logic statement. Right?
+
+00:24:24.400 --> 00:24:26.950
+So we can either write the logic by
+
+00:24:26.960 --> 00:24:28.950
+going down the truth table and and
+
+00:24:28.960 --> 00:24:31.110
+working out perhaps using Karnaugh maps or
+
+00:24:31.120 --> 00:24:33.909
+whatever to minimize the logic. Um
+
+00:24:33.919 --> 00:24:36.230
+alternatively
+
+00:24:36.240 --> 00:24:39.590
+uh we could design a uh use the with
+
+00:24:39.600 --> 00:24:42.070
+statement to implement the truth table.
+
+00:24:42.080 --> 00:24:43.590
+Um there are two different approaches
+
+00:24:43.600 --> 00:24:46.870
+that can give the same result. uh if I
+
+00:24:46.880 --> 00:24:49.029
+often will use if I'm doing my
+
+00:24:49.039 --> 00:24:50.870
+implementation I might use one when I'm
+
+00:24:50.880 --> 00:24:52.710
+doing the test bench I might do it from
+
+00:24:52.720 --> 00:24:54.789
+the truth table let's say and we'll do
+
+00:24:54.799 --> 00:24:57.669
+that in the examples I give you having a
+
+00:24:57.679 --> 00:25:00.149
+different approach it it means that
+
+00:25:00.159 --> 00:25:01.909
+you're not you're less likely to just
+
+00:25:01.919 --> 00:25:04.310
+have the same errors in both so here
+
+00:25:04.320 --> 00:25:06.710
+what I've done right so the input's
+
+00:25:06.720 --> 00:25:09.590
+really three bits LM and M so what I've
+
+00:25:09.600 --> 00:25:12.630
+done is I've declared a signal of three
+
+00:25:12.640 --> 00:25:16.149
+bits and I've basically declared that f
+
+00:25:16.159 --> 00:25:19.590
+uh sorry t-c temporary signal is just
+
+00:25:19.600 --> 00:25:21.190
+all of those three together. That means
+
+00:25:21.200 --> 00:25:23.590
+I can test all three bits at once rather
+
+00:25:23.600 --> 00:25:25.669
+than than thinking about test testing
+
+00:25:25.679 --> 00:25:27.750
+each bit individually.
+
+00:25:27.760 --> 00:25:29.350
+And if we go down this truth table,
+
+00:25:29.360 --> 00:25:31.750
+you'll see it's got one for three
+
+00:25:31.760 --> 00:25:34.149
+different values and it's got uh zero
+
+00:25:34.159 --> 00:25:35.830
+for the other. So this is really easy to
+
+00:25:35.840 --> 00:25:37.350
+write using the when statement. Truth
+
+00:25:37.360 --> 00:25:38.390
+tables are really easy to write using
+
+00:25:38.400 --> 00:25:41.430
+the when statement. So we assign it one
+
+00:25:41.440 --> 00:25:44.149
+um when and we just write in the list of
+
+00:25:44.159 --> 00:25:46.630
+or values separated by this or operator.
+
+00:25:46.640 --> 00:25:49.510
+So when 0 0 1 1 0 or 11 one those are
+
+00:25:49.520 --> 00:25:51.990
+the three that were one uh zero
+
+00:25:52.000 --> 00:25:53.669
+otherwise and we've implemented our
+
+00:25:53.679 --> 00:25:55.669
+truth table.
+
+00:25:55.679 --> 00:25:58.870
+Um
+
+00:25:58.880 --> 00:25:59.430
+so
+
+00:25:59.440 --> 00:26:01.909
+uh just to say a little bit uh about uh
+
+00:26:01.919 --> 00:26:03.669
+when we do simulations. So this is our
+
+00:26:03.679 --> 00:26:06.710
+half adder. when we run our simulations
+
+00:26:06.720 --> 00:26:10.230
+um we we basically can look at how the
+
+00:26:10.240 --> 00:26:12.789
+and we use test benches in the exercises
+
+00:26:12.799 --> 00:26:14.149
+we can look at how the signals are
+
+00:26:14.159 --> 00:26:16.070
+varying in time so I've just drawn here
+
+00:26:16.080 --> 00:26:18.950
+the output from a simulation this was
+
+00:26:18.960 --> 00:26:22.549
+was using uh done using um not was not
+
+00:26:22.559 --> 00:26:24.630
+done using x it was done using a free
+
+00:26:24.640 --> 00:26:26.630
+simulator but that's just to show the
+
+00:26:26.640 --> 00:26:28.230
+kind of trace that we would expect to
+
+00:26:28.240 --> 00:26:31.510
+get the test bench unit sets the a and b
+
+00:26:31.520 --> 00:26:34.710
+inputs over time and then the simulator
+
+00:26:34.720 --> 00:26:37.029
+will determine from this description
+
+00:26:37.039 --> 00:26:41.190
+what the outputs are going to be. Um so
+
+00:26:41.200 --> 00:26:43.110
+next type we need to think about are
+
+00:26:43.120 --> 00:26:45.029
+array types and this is obviously very
+
+00:26:45.039 --> 00:26:47.190
+useful. We want a vector of things an
+
+00:26:47.200 --> 00:26:49.909
+array of things. It can be a vector or
+
+00:26:49.919 --> 00:26:51.510
+you can go multi-dimension and we're not
+
+00:26:51.520 --> 00:26:54.149
+going to at this introductory course of
+
+00:26:54.159 --> 00:26:57.430
+of a set of values of the same base type
+
+00:26:57.440 --> 00:26:59.350
+and you can do that for any type. So we
+
+00:26:59.360 --> 00:27:02.149
+type we do a type the name of it is
+
+00:27:02.159 --> 00:27:05.590
+array we specify the range of the array
+
+00:27:05.600 --> 00:27:07.830
+and then of a data type a previous
+
+00:27:07.840 --> 00:27:09.510
+declared data type could be an internal
+
+00:27:09.520 --> 00:27:11.510
+one or it could be some other more
+
+00:27:11.520 --> 00:27:12.950
+complex type that you've previously
+
+00:27:12.960 --> 00:27:15.350
+declared. So for example here I've
+
+00:27:15.360 --> 00:27:18.470
+declared a byte is an array of seven
+
+00:27:18.480 --> 00:27:22.310
+down to zero of bits eight bits. I've
+
+00:27:22.320 --> 00:27:25.110
+declared a word is 31 down to zero of
+
+00:27:25.120 --> 00:27:28.070
+bit. So it's a 32-bit word. And then
+
+00:27:28.080 --> 00:27:32.230
+I've declared type memory is an array.
+
+00:27:32.240 --> 00:27:36.630
+Uh it's 0 to 4,095. So it's um 12 bit
+
+00:27:36.640 --> 00:27:39.190
+addresses. Uh so this is just an array
+
+00:27:39.200 --> 00:27:42.470
+of words, right?
+
+00:27:42.480 --> 00:27:46.310
+Um so that right so this
+
+00:27:46.320 --> 00:27:48.950
+is uh off one of the previous types. So
+
+00:27:48.960 --> 00:27:50.630
+we've declared a new type and then of
+
+00:27:50.640 --> 00:27:52.390
+course we can declare an object to be of
+
+00:27:52.400 --> 00:27:54.549
+this type. So now we've declared the
+
+00:27:54.559 --> 00:27:56.549
+types that we're going to use with names
+
+00:27:56.559 --> 00:27:58.389
+and then we can declare our signals off
+
+00:27:58.399 --> 00:28:00.870
+those types. So here signal program
+
+00:28:00.880 --> 00:28:04.549
+counter is a word and we can declare uh
+
+00:28:04.559 --> 00:28:05.909
+in this case I've written it in
+
+00:28:05.919 --> 00:28:09.029
+hexadecimal so x and then in quotes all
+
+00:28:09.039 --> 00:28:11.510
+zeros uh just to see if you want to type
+
+00:28:11.520 --> 00:28:13.990
+all the all the bits
+
+00:28:14.000 --> 00:28:16.549
+and then I've declared a variable d
+
+00:28:16.559 --> 00:28:19.029
+memory which is of this memory type. So,
+
+00:28:19.039 --> 00:28:22.389
+it's basically going to be an array of 0
+
+00:28:22.399 --> 00:28:26.310
+to 4,095 of these words.
+
+00:28:26.320 --> 00:28:29.190
+Um, and the FPGAs we're using, it does
+
+00:28:29.200 --> 00:28:30.630
+actually have block memory. You can
+
+00:28:30.640 --> 00:28:33.430
+implement uh RAM or ROM using the
+
+00:28:33.440 --> 00:28:36.764
+inbuilt block memory.
+
+00:28:37.679 --> 00:28:39.909
+Um, another type that we're going to use
+
+00:28:39.919 --> 00:28:42.389
+quite a lot of in this course uh later
+
+00:28:42.399 --> 00:28:44.389
+on um for state machines is what's
+
+00:28:44.399 --> 00:28:47.190
+called an enumerated type. And this is
+
+00:28:47.200 --> 00:28:49.990
+so we declare type we give it some name
+
+00:28:50.000 --> 00:28:51.909
+type
+
+00:28:51.919 --> 00:28:54.230
+instruction opcode instruct opcode is so this would be an example
+
+00:28:54.240 --> 00:28:56.470
+where we're assign declaring what
+
+00:28:56.480 --> 00:28:58.549
+operations we want and we can give them
+
+00:28:58.559 --> 00:29:01.750
+useful names not just binary numbers. Um
+
+00:29:01.760 --> 00:29:04.070
+so it declares it's got this set of 1 2
+
+00:29:04.080 --> 00:29:06.389
+3 4 5 six seven operators that we can
+
+00:29:06.399 --> 00:29:08.470
+use and we've declared a type and then
+
+00:29:08.480 --> 00:29:11.830
+we can use that as a in a signal.
+
+00:29:11.840 --> 00:29:15.190
+Um the second example here I've declared
+
+00:29:15.200 --> 00:29:17.510
+state type. We do this a lot. We we use
+
+00:29:17.520 --> 00:29:19.430
+this in our state machines. We give
+
+00:29:19.440 --> 00:29:21.350
+names to each of our states. They should
+
+00:29:21.360 --> 00:29:22.789
+match what you've done in your if you've
+
+00:29:22.799 --> 00:29:24.310
+drawn a diagram. We'll come to state
+
+00:29:24.320 --> 00:29:27.110
+machines later. You give them names. We
+
+00:29:27.120 --> 00:29:29.590
+write that the state type is and it's a
+
+00:29:29.600 --> 00:29:31.669
+list of all the possible names values it
+
+00:29:31.679 --> 00:29:33.750
+can take. And then we need to declare
+
+00:29:33.760 --> 00:29:35.590
+our signals to be of that type. our
+
+00:29:35.600 --> 00:29:38.070
+signal um in a state machine we have the
+
+00:29:38.080 --> 00:29:39.990
+current state and then we have a next
+
+00:29:40.000 --> 00:29:42.310
+state value that the current state will
+
+00:29:42.320 --> 00:29:43.750
+become on the next clock edge. So we
+
+00:29:43.760 --> 00:29:46.070
+have two two signals we declare it as a
+
+00:29:46.080 --> 00:29:47.990
+state type and we can initialize a
+
+00:29:48.000 --> 00:29:50.710
+value. So what's going to happen here is
+
+00:29:50.720 --> 00:29:52.230
+that the synthesis tools will
+
+00:29:52.240 --> 00:29:54.310
+automatically allocate binary types to
+
+00:29:54.320 --> 00:29:56.630
+these. It has some algorithms for doing
+
+00:29:56.640 --> 00:30:00.789
+that and it is possible um to uh you
+
+00:30:00.799 --> 00:30:02.630
+know to declare your to assign your own
+
+00:30:02.640 --> 00:30:04.950
+types to them and it is possible also to
+
+00:30:04.960 --> 00:30:06.630
+control the algorithm that the synthesis
+
+00:30:06.640 --> 00:30:08.549
+tool use uses. It's beyond what I'm
+
+00:30:08.559 --> 00:30:11.110
+going to cover here. I have written um
+
+00:30:11.120 --> 00:30:13.430
+in the comments of my state machine in
+
+00:30:13.440 --> 00:30:15.669
+the example uh material that goes along
+
+00:30:15.679 --> 00:30:18.950
+with this in the in the workbook uh for
+
+00:30:18.960 --> 00:30:21.110
+the state machine um I have actually
+
+00:30:21.120 --> 00:30:23.190
+written in some some examples of how you
+
+00:30:23.200 --> 00:30:26.310
+might want to do that.
+
+00:30:26.320 --> 00:30:27.909
+So the next thing we need to cover is
+
+00:30:27.919 --> 00:30:30.070
+the use of packages and libraries mainly
+
+00:30:30.080 --> 00:30:31.909
+because we're actually going to be using
+
+00:30:31.919 --> 00:30:34.870
+IEEE types. The libraries contain design
+
+00:30:34.880 --> 00:30:36.950
+units that have been already compiled.
+
+00:30:36.960 --> 00:30:39.029
+Um they can they can contain type new
+
+00:30:39.039 --> 00:30:41.590
+type definitions, functions, procedures
+
+00:30:41.600 --> 00:30:44.470
+that are shared. Um we
+
+00:30:44.480 --> 00:30:46.310
+have some user we can declare our own
+
+00:30:46.320 --> 00:30:48.070
+packages but we're not doing it for this
+
+00:30:48.080 --> 00:30:50.630
+course and there are system packages uh
+
+00:30:50.640 --> 00:30:53.006
+that that are there that we have to use.
+
+00:30:53.016 --> 00:30:55.110
+So the first thing is we need to
+
+00:30:55.120 --> 00:30:56.950
+use a library statement which identifies
+
+00:30:56.960 --> 00:30:59.510
+which library we're going to access. So
+
+00:30:59.520 --> 00:31:00.950
+the most common ones of these we're
+
+00:31:00.960 --> 00:31:03.110
+going to use are the IEEE library. So
+
+00:31:03.120 --> 00:31:05.990
+you'll see I've written use IEEE and
+
+00:31:06.000 --> 00:31:09.350
+then we use uh we use the use clause to
+
+00:31:09.360 --> 00:31:11.990
+declare which packages or design units
+
+00:31:12.000 --> 00:31:13.750
+from that library we're going to include
+
+00:31:13.760 --> 00:31:16.230
+in our current design. Commonly use the
+
+00:31:16.240 --> 00:31:19.029
+IEEE um
+
+00:31:19.039 --> 00:31:22.230
+1164 value system. Um this declares
+
+00:31:22.240 --> 00:31:23.830
+things like standard logic and standard
+
+00:31:23.840 --> 00:31:27.269
+logic vector which map very well onto
+
+00:31:27.279 --> 00:31:33.110
+hardware. Um so uh library IEEE
+
+00:31:33.120 --> 00:31:36.149
+standard logic 1164 all that gives us
+
+00:31:36.159 --> 00:31:38.389
+all those basic standard logic and then
+
+00:31:38.399 --> 00:31:40.549
+if we're going to use numeric types um
+
+00:31:40.559 --> 00:31:42.710
+instead of using integers we might we
+
+00:31:42.720 --> 00:31:44.230
+can use signed and unsigned. I'll cover
+
+00:31:44.240 --> 00:31:47.190
+this later. uh we uh in the course in
+
+00:31:47.200 --> 00:31:49.350
+another video we use IEEE numeric
+
+00:31:49.360 --> 00:31:53.669
+standard all almost all of the designs I
+
+00:31:53.679 --> 00:31:56.549
+have will have uh will have this in it
+
+00:31:56.559 --> 00:31:58.310
+not all of them need we don't always use
+
+00:31:58.320 --> 00:31:59.509
+numbers so we don't always need the
+
+00:31:59.519 --> 00:32:01.909
+numeric uh package so on subsequent
+
+00:32:01.919 --> 00:32:03.990
+slides I'm going to leave these out they
+
+00:32:04.000 --> 00:32:06.789
+occur at the top of a unit a design unit
+
+00:32:06.799 --> 00:32:08.470
+where you're going to use them going to
+
+00:32:08.480 --> 00:32:10.549
+use it out just for the sake of conciseness
+
+00:32:10.559 --> 00:32:12.310
+it takes too much space on the screen
+
+00:32:12.320 --> 00:32:15.509
+assume they're there if needed
+
+00:32:15.519 --> 00:32:19.430
+So IEEE types they model electrical
+
+00:32:19.440 --> 00:32:21.430
+signal behaviors better than bit in. So
+
+00:32:21.440 --> 00:32:26.230
+a bit in VHDL is just a one or a zero
+
+00:32:26.240 --> 00:32:28.230
+and and so obviously we can use that to
+
+00:32:28.240 --> 00:32:30.710
+represent a bit.
+
+00:32:30.720 --> 00:32:32.789
+Um but obviously those correspond to
+
+00:32:32.799 --> 00:32:35.590
+voltages. However, if there are other
+
+00:32:35.600 --> 00:32:38.389
+possibilities in hardware to one or zero
+
+00:32:38.399 --> 00:32:41.430
+um we could have a signal that may may
+
+00:32:41.440 --> 00:32:44.950
+actually be disconnected.
+
+00:32:44.960 --> 00:32:48.230
+Um uh so what so it's or it might be set
+
+00:32:48.240 --> 00:32:50.230
+to high impedance, right? Which is
+
+00:32:50.240 --> 00:32:52.389
+neither a zero or a one. So we need a
+
+00:32:52.399 --> 00:32:53.909
+way of representing those and that's
+
+00:32:53.919 --> 00:32:56.149
+what these this is the list of possible
+
+00:32:56.159 --> 00:32:59.509
+values that a standard logic can take.
+
+00:32:59.519 --> 00:33:02.070
+It obviously can a zero or a one. it can
+
+00:33:02.080 --> 00:33:03.669
+be uninitialized.
+
+00:33:03.679 --> 00:33:05.190
+Um, so at the start if you don't
+
+00:33:05.200 --> 00:33:06.789
+initialize it, that's what they will be
+
+00:33:06.799 --> 00:33:08.470
+set to. And you'll see that in
+
+00:33:08.480 --> 00:33:09.990
+simulation. It will actually show you
+
+00:33:10.000 --> 00:33:12.070
+that it's uninitialized. In hardware,
+
+00:33:12.080 --> 00:33:14.149
+it's always going to actually be set to
+
+00:33:14.159 --> 00:33:16.710
+a value. In an FPGA, it's almost always
+
+00:33:16.720 --> 00:33:18.870
+initialized to zero, even if you don't
+
+00:33:18.880 --> 00:33:21.669
+initialize it. U, we can have forcing.
+
+00:33:21.679 --> 00:33:23.590
+So depending on the impedances, we might
+
+00:33:23.600 --> 00:33:25.269
+have for if we have multiple signals
+
+00:33:25.279 --> 00:33:26.870
+coming together that are driven at the
+
+00:33:26.880 --> 00:33:28.630
+same time. We might have one of them
+
+00:33:28.640 --> 00:33:32.710
+that's forcing high and and right um and
+
+00:33:32.720 --> 00:33:34.789
+we'll drive. So we can have high
+
+00:33:34.799 --> 00:33:37.509
+impedance um which we might use when
+
+00:33:37.519 --> 00:33:39.509
+we're using a tri-state bus, right?
+
+00:33:39.519 --> 00:33:43.269
+Where you want to turn off some outputs.
+
+00:33:43.279 --> 00:33:46.070
+So that's why we use the standard logic.
+
+00:33:46.080 --> 00:33:47.669
+It better represents what we do in
+
+00:33:47.679 --> 00:33:49.590
+hardware than just a zero or a one to
+
+00:33:49.600 --> 00:33:52.789
+represent bit values.
+
+00:33:52.799 --> 00:33:54.230
+uh if the signal is concurrent different
+
+00:33:54.240 --> 00:33:56.070
+to to both zero and one we have to work
+
+00:33:56.080 --> 00:33:57.590
+out what value it's going to have and
+
+00:33:57.600 --> 00:33:58.789
+there are rules for I'm not going to go
+
+00:33:58.799 --> 00:34:01.350
+through all the rules IEEE library
+
+00:34:01.360 --> 00:34:04.070
+defines the rules for these
+
+00:34:04.080 --> 00:34:06.070
+um as I say and we may
+
+00:34:06.080 --> 00:34:08.629
+have high impedance and and different
+
+00:34:08.639 --> 00:34:10.950
+signal strength. So when we're declaring
+
+00:34:10.960 --> 00:34:13.030
+these signals just to be clear if we
+
+00:34:13.040 --> 00:34:15.109
+want to assign a value to standard logic
+
+00:34:15.119 --> 00:34:18.389
+we we put these in quotes. So instead of
+
+00:34:18.399 --> 00:34:20.710
+assigning a value initializing our
+
+00:34:20.720 --> 00:34:24.069
+signal here to a one integer, it's
+
+00:34:24.079 --> 00:34:26.230
+assigned to quote one to character one.
+
+00:34:26.240 --> 00:34:29.109
+So these are essentially uh put inside
+
+00:34:29.119 --> 00:34:30.310
+single quotes as if they were
+
+00:34:30.320 --> 00:34:32.310
+characters. If we want to assign a
+
+00:34:32.320 --> 00:34:35.190
+vector um right and down here I've got a
+
+00:34:35.200 --> 00:34:36.869
+signal assignment to a vector. We use
+
+00:34:36.879 --> 00:34:39.430
+double quotes and a list of these. Okay,
+
+00:34:39.440 --> 00:34:41.349
+so these take uh there's basically
+
+00:34:41.359 --> 00:34:43.109
+character values that represent the
+
+00:34:43.119 --> 00:34:44.710
+signal different signals that we have
+
+00:34:44.720 --> 00:34:47.430
+with standard logic vector. So I I'm
+
+00:34:47.440 --> 00:34:49.990
+going to say in all hardware designs
+
+00:34:50.000 --> 00:34:54.389
+right use these um as as a general
+
+00:34:54.399 --> 00:34:56.950
+principle.
+
+00:34:56.960 --> 00:34:59.510
+Uh next thing I just want to mention is
+
+00:34:59.520 --> 00:35:02.390
+as well as our VHDL we have we also have
+
+00:35:02.400 --> 00:35:04.630
+associated with synthesizable designs a
+
+00:35:04.640 --> 00:35:06.870
+constraints file and a constraint is
+
+00:35:06.880 --> 00:35:09.109
+just a rule that specifies a placement
+
+00:35:09.119 --> 00:35:10.950
+or a timing constriction on the
+
+00:35:10.960 --> 00:35:12.630
+implementation.
+
+00:35:12.640 --> 00:35:14.950
+So our VHDL design is quite abstract. at
+
+00:35:14.960 --> 00:35:16.310
+some point we have to map it to
+
+00:35:16.320 --> 00:35:17.910
+hardware.
+
+00:35:17.920 --> 00:35:21.349
+They're not VHDL. Uh it's a syntax. Um
+
+00:35:21.359 --> 00:35:24.630
+in the case of uh uh it's it they may
+
+00:35:24.640 --> 00:35:26.069
+differ between different vendors how
+
+00:35:26.079 --> 00:35:27.750
+this is done but a lot of them use a
+
+00:35:27.760 --> 00:35:29.670
+very similar syntax using a language
+
+00:35:29.680 --> 00:35:33.349
+called Tcl a very old uh um kind of
+
+00:35:33.359 --> 00:35:34.790
+language suitable for this and that's
+
+00:35:34.800 --> 00:35:38.150
+what Xilinx, sorry, it's AMD Vivado now um
+
+00:35:38.160 --> 00:35:40.150
+what do these specify in our case they
+
+00:35:40.160 --> 00:35:43.190
+specify what pins the signals are
+
+00:35:43.200 --> 00:35:45.510
+connected to. So for example, if you
+
+00:35:45.520 --> 00:35:47.990
+have an input to your device, it will
+
+00:35:48.000 --> 00:35:49.910
+specify which switch goes to that input
+
+00:35:49.920 --> 00:35:52.470
+or button or it might specify which
+
+00:35:52.480 --> 00:35:55.750
+output signal goes which output named
+
+00:35:55.760 --> 00:35:57.990
+signal goes to a specific pin or a
+
+00:35:58.000 --> 00:36:00.710
+specific LED. So we certainly use it for
+
+00:36:00.720 --> 00:36:03.510
+that and as I said pin assignments are
+
+00:36:03.520 --> 00:36:05.829
+the most common. You can also do timing
+
+00:36:05.839 --> 00:36:07.750
+constraints. That's beyond this course.
+
+00:36:07.760 --> 00:36:09.510
+They set boundaries on the propagation
+
+00:36:09.520 --> 00:36:11.829
+time from one logic element to another
+
+00:36:11.839 --> 00:36:13.910
+or from an input changing to an output
+
+00:36:13.920 --> 00:36:16.390
+changing. Uh the most common timing
+
+00:36:16.400 --> 00:36:18.710
+constraint which we do use is the clock
+
+00:36:18.720 --> 00:36:20.470
+constraint that specifies the clock
+
+00:36:20.480 --> 00:36:22.550
+frequency. Um the clock frequenc the
+
+00:36:22.560 --> 00:36:24.550
+clock is an external input to a digital
+
+00:36:24.560 --> 00:36:27.670
+circuit for our boards. It's in the
+
+00:36:27.680 --> 00:36:29.750
+default the standard constraints file
+
+00:36:29.760 --> 00:36:31.990
+the one I given in the template and it's
+
+00:36:32.000 --> 00:36:34.150
+100 MHz and you just uncomment that if
+
+00:36:34.160 --> 00:36:35.190
+you're going to use a clock in your
+
+00:36:35.200 --> 00:36:36.470
+circuit and we'll have you'll have a
+
+00:36:36.480 --> 00:36:38.790
+clock at 100 MHz for VHD for the
+
+00:36:38.800 --> 00:36:42.470
+synthesis tools to use. Um basically so
+
+00:36:42.480 --> 00:36:44.390
+it knows how long there are between
+
+00:36:44.400 --> 00:36:46.710
+clock pulses. So this is an example of
+
+00:36:46.720 --> 00:36:49.670
+such a file uh for the Basys 3 board.
+
+00:36:49.680 --> 00:36:50.870
+You'll see most of this has been
+
+00:36:50.880 --> 00:36:52.630
+commented out because we're right you
+
+00:36:52.640 --> 00:36:54.790
+you uncomment the ones you want. You
+
+00:36:54.800 --> 00:36:57.910
+often modify it so that the when it says
+
+00:36:57.920 --> 00:36:59.670
+um you have to modify it so it connects
+
+00:36:59.680 --> 00:37:02.550
+to the right signal in your VHDL. Uh the
+
+00:37:02.560 --> 00:37:04.710
+top three are just because of the logic
+
+00:37:04.720 --> 00:37:07.030
+type in the device. These two lines here
+
+00:37:07.040 --> 00:37:09.430
+are the clock. If you uncomment this uh
+
+00:37:09.440 --> 00:37:10.630
+and then you might have to change if you
+
+00:37:10.640 --> 00:37:12.870
+if your signal clock is called CLK
+
+00:37:12.880 --> 00:37:14.950
+that's is fine. Otherwise, rename it to
+
+00:37:14.960 --> 00:37:16.790
+whatever you So, you have a whole list
+
+00:37:16.800 --> 00:37:18.710
+of things here that correspond to all of
+
+00:37:18.720 --> 00:37:20.470
+the pins that go to the hardware on the
+
+00:37:20.480 --> 00:37:23.190
+device. So, that's it for this video.
+
+00:37:23.200 --> 00:37:24.870
+Very quickly, we've covered all of the
+
+00:37:24.880 --> 00:37:27.829
+basic things you need in VHDL.
+
+00:37:27.839 --> 00:37:30.310
+Clearly, you go and look these up um in
+
+00:37:30.320 --> 00:37:31.910
+more detail. Don't need to cover them in
+
+00:37:31.920 --> 00:37:34.390
+a video. It's just book work. We've got
+
+00:37:34.400 --> 00:37:36.390
+identifiers, data types, and operators.
+
+00:37:36.400 --> 00:37:39.190
+Signals that we're going to use. Uh I've
+
+00:37:39.200 --> 00:37:40.710
+mentioned we also have constants that
+
+00:37:40.720 --> 00:37:42.150
+we're going to use for constant values
+
+00:37:42.160 --> 00:37:44.950
+that can't change. Very useful. U
+
+00:37:44.960 --> 00:37:46.710
+variables I've mentioned but I'm just
+
+00:37:46.720 --> 00:37:48.150
+going to suggest for at the beginner
+
+00:37:48.160 --> 00:37:49.750
+level don't use them. They'll can be
+
+00:37:49.760 --> 00:37:51.030
+confusing when you use them in
+
+00:37:51.040 --> 00:37:53.030
+processes.
+
+00:37:53.040 --> 00:37:55.030
+Key thing is this entity architecture
+
+00:37:55.040 --> 00:37:57.270
+construct to rep basic building block of
+
+00:37:57.280 --> 00:37:59.829
+our VHDL designs. I've done a simple
+
+00:37:59.839 --> 00:38:02.150
+design example and you do that in the
+
+00:38:02.160 --> 00:38:03.589
+exercises I give with this course. You
+
+00:38:03.599 --> 00:38:05.349
+go through and do that using the tools
+
+00:38:05.359 --> 00:38:08.069
+available. You simulate it. you you
+
+00:38:08.079 --> 00:38:09.589
+check it's right you simulate it you
+
+00:38:09.599 --> 00:38:11.190
+synthesize it and you implement it on
+
+00:38:11.200 --> 00:38:13.349
+hardware the full adder
+
+00:38:13.359 --> 00:38:14.950
+uh we've talked about using libraries
+
+00:38:14.960 --> 00:38:17.190
+and packages in particular and a key
+
+00:38:17.200 --> 00:38:19.670
+thing is using IEEE types which we use
+
+00:38:19.680 --> 00:38:21.349
+when we're designing synthesizable
+
+00:38:21.359 --> 00:38:23.750
+designs for hardware and that's it for
+
+00:38:23.760 --> 00:38:25.750
+this video
+
+00:38:25.760 --> 00:38:27.910
+these videos are supported by
+
+00:38:27.920 --> 00:38:30.069
+Ardenoak Consulting limited a UK- based
+
+00:38:30.079 --> 00:38:31.270
+management training and business
+
+00:38:31.280 --> 00:38:33.829
+coaching firm it provides specialist
+
+00:38:33.839 --> 00:38:35.190
+communication and management skills
+
+00:38:35.200 --> 00:38:36.630
+training for the manufacturing and
+
+00:38:36.640 --> 00:38:40.079
+engineering sectors.
+

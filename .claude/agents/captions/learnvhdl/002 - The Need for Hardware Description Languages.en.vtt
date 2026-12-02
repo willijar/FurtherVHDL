@@ -1,0 +1,1492 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:04.440 --> 00:00:06.630
+Hello again. Um and in this video, I
+
+00:00:06.640 --> 00:00:08.870
+just want to introduce you to hard the
+
+00:00:08.880 --> 00:00:10.470
+hardware description languages and why
+
+00:00:10.480 --> 00:00:11.870
+we need them.
+
+00:00:11.880 --> 00:00:14.710
+Um so an overview, I'm going to cover um
+
+00:00:14.720 --> 00:00:16.910
+first just some basic sequential versus
+
+00:00:16.920 --> 00:00:18.830
+combinational logic as we are going to
+
+00:00:18.840 --> 00:00:21.150
+be using sequential logic designs later.
+
+00:00:21.160 --> 00:00:22.870
+I'm going to talk about why we need to
+
+00:00:22.880 --> 00:00:25.910
+consider hierarchical system design um
+
+00:00:25.920 --> 00:00:28.470
+to make that the design problem
+
+00:00:28.480 --> 00:00:30.470
+manageable. We're going to talk about
+
+00:00:30.480 --> 00:00:32.630
+hardware description languages, HDLs,
+
+00:00:32.640 --> 00:00:35.190
+and and why they help with that. Uh
+
+00:00:35.200 --> 00:00:36.550
+different abstraction levels that we're
+
+00:00:36.560 --> 00:00:38.230
+going to use, the register transfer
+
+00:00:38.240 --> 00:00:39.910
+language, and then the design workflow,
+
+00:00:39.920 --> 00:00:41.430
+how we use a hardware description
+
+00:00:41.440 --> 00:00:42.750
+language.
+
+00:00:42.760 --> 00:00:45.470
+Um and the flow of how we do things. So,
+
+00:00:45.480 --> 00:00:46.750
+first of all, I just want to make the
+
+00:00:46.760 --> 00:00:48.590
+point that that when I say combinational
+
+00:00:48.600 --> 00:00:49.630
+logic,
+
+00:00:49.640 --> 00:00:51.910
+I mean logic where the output is simply
+
+00:00:51.920 --> 00:00:54.350
+a function of the current inputs.
+
+00:00:54.360 --> 00:00:56.270
+So, um you can write it as shown on the
+
+00:00:56.280 --> 00:00:57.990
+left here. We've got inputs, logic
+
+00:00:58.000 --> 00:01:00.030
+circuit outputs, and the outputs just
+
+00:01:00.040 --> 00:01:01.630
+the Boolean function of the inputs.
+
+00:01:01.640 --> 00:01:03.030
+That's it.
+
+00:01:03.040 --> 00:01:05.670
+Sequential logic um I've drawn here. You
+
+00:01:05.680 --> 00:01:07.590
+can see that we've got some of the
+
+00:01:07.600 --> 00:01:09.270
+current outputs are fed back to the
+
+00:01:09.280 --> 00:01:10.310
+input.
+
+00:01:10.320 --> 00:01:11.950
+So, a sequential logic circuit has
+
+00:01:11.960 --> 00:01:12.990
+memory.
+
+00:01:13.000 --> 00:01:14.830
+Uh they have they're the building blocks
+
+00:01:14.840 --> 00:01:16.870
+of digital circuits where the output
+
+00:01:16.880 --> 00:01:18.710
+must depend on the past history, not
+
+00:01:18.720 --> 00:01:20.950
+just the current inputs.
+
+00:01:20.960 --> 00:01:22.230
+Obviously, there are lots of circuits
+
+00:01:22.240 --> 00:01:24.670
+use that, but of course, microprocessors
+
+00:01:24.680 --> 00:01:26.350
+are are in fact are built up of lots of
+
+00:01:26.360 --> 00:01:27.590
+these, and you can actually could
+
+00:01:27.600 --> 00:01:28.830
+consider
+
+00:01:28.840 --> 00:01:30.790
+uh a microprocessor to be a
+
+00:01:30.800 --> 00:01:33.870
+re-programmable um sequential logic
+
+00:01:33.880 --> 00:01:35.310
+synchro- synchronous sequential logic
+
+00:01:35.320 --> 00:01:37.270
+circuit.
+
+00:01:37.280 --> 00:01:39.030
+So, modern chips have a very high
+
+00:01:39.040 --> 00:01:41.230
+density of have very high We have a very
+
+00:01:41.240 --> 00:01:42.910
+high chip density, and they're very
+
+00:01:42.920 --> 00:01:45.070
+complex. We need to use abstraction
+
+00:01:45.080 --> 00:01:47.590
+levels to describe the system.
+
+00:01:47.600 --> 00:01:49.110
+The aim is that we don't look at the
+
+00:01:49.120 --> 00:01:51.190
+whole thing at once. We break it down in
+
+00:01:51.200 --> 00:01:52.550
+and so that we only have to look at a
+
+00:01:52.560 --> 00:01:54.430
+certain bit at a time, and the amount of
+
+00:01:54.440 --> 00:01:56.950
+data we have to look at is manageable.
+
+00:01:56.960 --> 00:01:58.470
+So, we use a simplified model of the
+
+00:01:58.480 --> 00:02:00.270
+system and and only show selected
+
+00:02:00.280 --> 00:02:01.710
+features that were
+
+00:02:01.720 --> 00:02:03.710
+um at any one time. And of course, we
+
+00:02:03.720 --> 00:02:05.270
+can then work down to lower levels,
+
+00:02:05.280 --> 00:02:07.070
+which are more complex, but more
+
+00:02:07.080 --> 00:02:10.430
+accurate and closer to reality.
+
+00:02:10.440 --> 00:02:13.390
+In terms of the hierarchy of design, um
+
+00:02:13.400 --> 00:02:15.230
+obviously, we can start with a circuit
+
+00:02:15.240 --> 00:02:18.310
+level and gates are made up of basically
+
+00:02:18.320 --> 00:02:21.230
+CMOS um transistors. So, we could
+
+00:02:21.240 --> 00:02:22.910
+consider the circuit level. That's the
+
+00:02:22.920 --> 00:02:24.750
+lowest level that we would consider as
+
+00:02:24.760 --> 00:02:26.430
+electronic engineers unless you're a
+
+00:02:26.440 --> 00:02:28.510
+physicist and want to look lower.
+
+00:02:28.520 --> 00:02:29.331
+Um
+
+00:02:29.360 --> 00:02:31.030
+logic level, and this is how you might
+
+00:02:31.040 --> 00:02:32.750
+have designed circuits so far. You've
+
+00:02:32.760 --> 00:02:34.550
+drawn a circuit using logic gates. Here,
+
+00:02:34.560 --> 00:02:37.430
+I've got an SR uh latch. And so, what
+
+00:02:37.440 --> 00:02:39.350
+we have got is we've got the we These
+
+00:02:39.360 --> 00:02:41.470
+are made up of circuits. Each of these
+
+00:02:41.480 --> 00:02:43.390
+uh gates is made up of circuits, in this
+
+00:02:43.400 --> 00:02:44.510
+case um
+
+00:02:44.520 --> 00:02:46.030
+OR gates,
+
+00:02:46.040 --> 00:02:48.830
+um put together make a circuit in logic.
+
+00:02:48.840 --> 00:02:50.710
+So, that's the logic level, and that's
+
+00:02:50.720 --> 00:02:52.590
+how you might have done it before.
+
+00:02:52.600 --> 00:02:53.566
+Um
+
+00:02:54.560 --> 00:02:55.870
+The next level up is what's called a
+
+00:02:55.880 --> 00:02:58.190
+register transfer level, and this is now
+
+00:02:58.200 --> 00:03:00.150
+where we use sequ- um
+
+00:03:00.160 --> 00:03:01.509
+circuits with memory, sequential
+
+00:03:01.519 --> 00:03:03.710
+circuits. So, here the idea is we have
+
+00:03:03.720 --> 00:03:06.270
+components. We have registers, which
+
+00:03:06.280 --> 00:03:08.110
+store values. They're clocked. These are
+
+00:03:08.120 --> 00:03:09.590
+clocked circ- sequentially clocked
+
+00:03:09.600 --> 00:03:10.670
+circuits.
+
+00:03:10.680 --> 00:03:12.670
+And the information is is passed through
+
+00:03:12.680 --> 00:03:14.830
+into some multi- multiplexers, perhaps
+
+00:03:14.840 --> 00:03:16.150
+through some combinational circuits,
+
+00:03:16.160 --> 00:03:17.710
+onto the next stage, which then has
+
+00:03:17.720 --> 00:03:19.110
+another set of registers that does the
+
+00:03:19.120 --> 00:03:21.390
+next function, and so on.
+
+00:03:21.400 --> 00:03:22.870
+So, in terms of what we're going to be
+
+00:03:22.880 --> 00:03:24.190
+doing in this course, we're certainly
+
+00:03:24.200 --> 00:03:25.590
+going to be looking at combinational
+
+00:03:25.600 --> 00:03:29.030
+logic circuits and RTL level circuits.
+
+00:03:29.040 --> 00:03:30.750
+Um and then finally, a system level is
+
+00:03:30.760 --> 00:03:34.790
+where we take complex units such as uh
+
+00:03:34.800 --> 00:03:37.190
+DMA controllers, microprocessors, RAM,
+
+00:03:37.200 --> 00:03:39.590
+ROM, IO ports as shown here, connected
+
+00:03:39.600 --> 00:03:41.949
+together a bus at a system.
+
+00:03:41.959 --> 00:03:43.670
+So, we're going to do some of top-level
+
+00:03:43.680 --> 00:03:45.509
+design, uh but very much simpler
+
+00:03:45.519 --> 00:03:47.430
+circuits than this. Largely going to be
+
+00:03:47.440 --> 00:03:50.350
+focused on RTL level circuits and the
+
+00:03:50.360 --> 00:03:52.110
+logic level, um which is
+
+00:03:52.120 --> 00:03:53.550
+most of the work that we would do in a
+
+00:03:53.560 --> 00:03:55.830
+hardware description language.
+
+00:03:55.840 --> 00:03:58.070
+Why do we need them? Advances in
+
+00:03:58.080 --> 00:03:59.750
+semiconductors and packaging make the
+
+00:03:59.760 --> 00:04:02.070
+circuits more complex, and the cost of
+
+00:04:02.080 --> 00:04:04.430
+design and maintenance has gone up. Um,
+
+00:04:04.440 --> 00:04:06.710
+we need to be able to do simulation, and
+
+00:04:06.720 --> 00:04:08.750
+hardware description languages enable us
+
+00:04:08.760 --> 00:04:10.470
+to do that, to verify behavior and
+
+00:04:10.480 --> 00:04:12.430
+evaluate performance before we obviously
+
+00:04:12.440 --> 00:04:14.430
+implement the circuits. So, it's
+
+00:04:14.440 --> 00:04:17.670
+necessary to do that. Um, it it also,
+
+00:04:17.680 --> 00:04:19.430
+with more complex designs, it becomes
+
+00:04:19.440 --> 00:04:21.030
+difficult to share subsystems, and
+
+00:04:21.040 --> 00:04:22.670
+hardware description languages,
+
+00:04:22.680 --> 00:04:25.150
+particularly VHDL, makes it very good to
+
+00:04:25.160 --> 00:04:27.909
+do modular designs that we can share.
+
+00:04:27.919 --> 00:04:29.030
+Uh, we need a standardized
+
+00:04:29.040 --> 00:04:31.470
+representation of the circuits, and VHDL
+
+00:04:31.480 --> 00:04:34.030
+is a very long-standing standard. And
+
+00:04:34.040 --> 00:04:35.990
+this very much improves interoperability
+
+00:04:36.000 --> 00:04:39.230
+between different components, design use
+
+00:04:39.240 --> 00:04:42.110
+use reuse, and third-party support.
+
+00:04:42.120 --> 00:04:44.230
+We're not going to be using third-party
+
+00:04:44.240 --> 00:04:46.190
+I intellectual property IP packages in
+
+00:04:46.200 --> 00:04:48.510
+this module, uh, but they are available,
+
+00:04:48.520 --> 00:04:49.390
+uh,
+
+00:04:49.400 --> 00:04:51.270
+of course.
+
+00:04:51.280 --> 00:04:52.750
+So, in terms of how we go about
+
+00:04:52.760 --> 00:04:54.470
+designing a complex system, we could
+
+00:04:54.480 --> 00:04:56.350
+start at the top. Top-down is where the
+
+00:04:56.360 --> 00:04:57.870
+system is hierarchically divided into a
+
+00:04:57.880 --> 00:04:59.990
+set of subsystems, which are like, so
+
+00:05:00.000 --> 00:05:01.750
+you start at the top level, just come up
+
+00:05:01.760 --> 00:05:03.470
+with subsystems, and then look at those
+
+00:05:03.480 --> 00:05:05.390
+in turn, uh, and then of course each of
+
+00:05:05.400 --> 00:05:07.590
+those is easier to implement. Or we can
+
+00:05:07.600 --> 00:05:09.590
+do bottom-up, where the designer starts
+
+00:05:09.600 --> 00:05:11.470
+from basic components, and proceeds to
+
+00:05:11.480 --> 00:05:12.990
+put them together to build a complete
+
+00:05:13.000 --> 00:05:15.670
+subsystem. And so, usually we're doing a
+
+00:05:15.680 --> 00:05:17.710
+combination of both. We certainly start
+
+00:05:17.720 --> 00:05:19.950
+from a top-level design, but we also
+
+00:05:19.960 --> 00:05:21.790
+might think about some common components
+
+00:05:21.800 --> 00:05:24.150
+that we'll use lots of, you know, we we
+
+00:05:24.160 --> 00:05:25.710
+might use very often from a in a
+
+00:05:25.720 --> 00:05:26.950
+bottom-up approach. We need some
+
+00:05:26.960 --> 00:05:28.390
+sub-units that we're going to use over
+
+00:05:28.400 --> 00:05:29.950
+and over again, and we might consider
+
+00:05:29.960 --> 00:05:33.590
+those in a bottom-up approach.
+
+00:05:33.600 --> 00:05:35.990
+So, just to compare, uh, traditional
+
+00:05:36.000 --> 00:05:37.510
+programming procedural programming
+
+00:05:37.520 --> 00:05:39.390
+languages versus hardware description
+
+00:05:39.400 --> 00:05:40.790
+languages,
+
+00:05:40.800 --> 00:05:42.470
+procedural languages describe how
+
+00:05:42.480 --> 00:05:44.310
+something is done.
+
+00:05:44.320 --> 00:05:46.910
+So, they describe, uh, a sequence of
+
+00:05:46.920 --> 00:05:49.190
+steps of computation or data
+
+00:05:49.200 --> 00:05:51.790
+manipulation. For example, matrix
+
+00:05:51.800 --> 00:05:53.110
+multiplication or sorting. So, they
+
+00:05:53.120 --> 00:05:56.110
+describe an algorithm. Okay? And that's
+
+00:05:56.120 --> 00:05:57.590
+probably what you've done so far if
+
+00:05:57.600 --> 00:05:59.630
+you've used Python or C or any other
+
+00:05:59.640 --> 00:06:01.550
+programming languages. Hardware
+
+00:06:01.560 --> 00:06:03.350
+description languages allow us to
+
+00:06:03.360 --> 00:06:05.150
+describe the system from different
+
+00:06:05.160 --> 00:06:07.630
+points of view.
+
+00:06:07.640 --> 00:06:09.790
+They allow us to describe a behavior of
+
+00:06:09.800 --> 00:06:13.670
+a system. So, what does it do?
+
+00:06:13.680 --> 00:06:16.230
+Um how do the outputs respond to inputs?
+
+00:06:16.240 --> 00:06:19.110
+Not quite the same as how we describe
+
+00:06:19.120 --> 00:06:21.204
+what we want it to do in the language.
+
+00:06:22.240 --> 00:06:24.550
+We also can describe the structure. So,
+
+00:06:24.560 --> 00:06:25.950
+what is it composed of? What are the
+
+00:06:25.960 --> 00:06:27.670
+different sub units and how are they put
+
+00:06:27.680 --> 00:06:28.750
+together?
+
+00:06:28.760 --> 00:06:31.350
+How are they interconnected? And also we
+
+00:06:31.360 --> 00:06:33.790
+can in in hardware description language
+
+00:06:33.800 --> 00:06:35.790
+include how fast or the physical
+
+00:06:35.800 --> 00:06:37.350
+properties cuz we are using physical
+
+00:06:37.360 --> 00:06:39.710
+devices. We're not going to be working
+
+00:06:39.720 --> 00:06:41.470
+so much at that level in this beginner's
+
+00:06:41.480 --> 00:06:43.590
+course, but that capability is there
+
+00:06:43.600 --> 00:06:45.670
+with the synthesis tools.
+
+00:06:45.680 --> 00:06:47.270
+And the descriptions we use in hardware
+
+00:06:47.280 --> 00:06:49.790
+description languages can be used both
+
+00:06:49.800 --> 00:06:52.350
+for simulation. That is for verifying
+
+00:06:52.360 --> 00:06:55.430
+functionality and also for evaluating
+
+00:06:55.440 --> 00:06:57.030
+performance, how it will perform in the
+
+00:06:57.040 --> 00:06:59.030
+real device.
+
+00:06:59.040 --> 00:07:01.110
+And they they're also used for
+
+00:07:01.120 --> 00:07:02.790
+synthesis. That is for actually
+
+00:07:02.800 --> 00:07:05.230
+automatically generating a description
+
+00:07:05.240 --> 00:07:07.070
+at the hardware level. Working the whole
+
+00:07:07.080 --> 00:07:08.470
+way down to the hardware level which
+
+00:07:08.480 --> 00:07:10.329
+will implement the functionality.
+
+00:07:11.000 --> 00:07:12.430
+Um we're we're going to be using both
+
+00:07:12.440 --> 00:07:14.470
+simulation and synthesis. The core of
+
+00:07:14.480 --> 00:07:16.350
+this course though is to do designs that
+
+00:07:16.360 --> 00:07:18.470
+are synthesizable, that can be actually
+
+00:07:18.480 --> 00:07:22.070
+used to make real hardware.
+
+00:07:22.080 --> 00:07:23.230
+So, what are the different views of the
+
+00:07:23.240 --> 00:07:25.390
+system that we need to to look at? The
+
+00:07:25.400 --> 00:07:27.230
+first is a behavioral description and
+
+00:07:27.240 --> 00:07:29.909
+this describes functionality.
+
+00:07:29.919 --> 00:07:31.750
+So, we don't worry so much about the
+
+00:07:31.760 --> 00:07:34.430
+internal how it's doing it. We treat it
+
+00:07:34.440 --> 00:07:36.909
+as a black box. Box. We focus on a
+
+00:07:36.919 --> 00:07:39.070
+relationship between input and output
+
+00:07:39.080 --> 00:07:40.990
+signals.
+
+00:07:41.000 --> 00:07:42.670
+Um so, that's what we going to about a
+
+00:07:42.680 --> 00:07:43.870
+behavioral, that's what we I mean
+
+00:07:43.880 --> 00:07:45.190
+certainly going to be doing quite a lot
+
+00:07:45.200 --> 00:07:46.950
+of that. We also are going to be be
+
+00:07:46.960 --> 00:07:48.670
+doing strict structural descriptions in
+
+00:07:48.680 --> 00:07:50.390
+this course and we describe an internal
+
+00:07:50.400 --> 00:07:53.790
+implementation in terms of sub units
+
+00:07:53.800 --> 00:07:54.870
+entities
+
+00:07:54.960 --> 00:07:57.070
+as as they're called in VHDL.
+
+00:07:57.080 --> 00:07:58.990
+And their interconnection. Think of it
+
+00:07:59.000 --> 00:08:01.390
+as as a block diagram with the wiring,
+
+00:08:01.400 --> 00:08:03.590
+the set of wires, the netlist that
+
+00:08:03.600 --> 00:08:08.110
+connects them all together.
+
+00:08:08.120 --> 00:08:09.550
+Finally, the the third view of the
+
+00:08:09.560 --> 00:08:11.390
+system is the are are describing
+
+00:08:11.400 --> 00:08:13.150
+physical characteristics. We're not
+
+00:08:13.160 --> 00:08:14.630
+going to be looking so much of that
+
+00:08:14.640 --> 00:08:16.270
+except as far as
+
+00:08:16.280 --> 00:08:17.909
+the clock frequency.
+
+00:08:17.919 --> 00:08:19.510
+Um, but this allows you to add more
+
+00:08:19.520 --> 00:08:21.390
+information to a structural view such as
+
+00:08:21.400 --> 00:08:24.150
+component size, location, physical path.
+
+00:08:24.160 --> 00:08:25.350
+Almost all of that is going to be
+
+00:08:25.360 --> 00:08:26.950
+automated using the tool set we're
+
+00:08:26.960 --> 00:08:28.870
+using, but you can guide that
+
+00:08:28.880 --> 00:08:30.909
+automation. We're not doing that in this
+
+00:08:30.919 --> 00:08:33.110
+course. It's equivalent to say a layout
+
+00:08:33.120 --> 00:08:34.670
+of a PCB.
+
+00:08:34.680 --> 00:08:35.990
+And this obviously provides the most
+
+00:08:36.000 --> 00:08:37.550
+detailed information and the final
+
+00:08:37.560 --> 00:08:39.110
+specification
+
+00:08:39.120 --> 00:08:41.110
+either to program and a field
+
+00:08:41.120 --> 00:08:43.510
+programmable gate array or to tape out
+
+00:08:43.520 --> 00:08:47.070
+for a to get a circuit made.
+
+00:08:47.080 --> 00:08:48.750
+And this picture for
+
+00:08:48.760 --> 00:08:50.190
+here is quite a good one. And there's a
+
+00:08:50.200 --> 00:08:52.590
+citation below for it. It shows both
+
+00:08:52.600 --> 00:08:54.030
+we've got abstraction levels from
+
+00:08:54.040 --> 00:08:56.390
+behavioral through to structural through
+
+00:08:56.400 --> 00:08:57.990
+to physical.
+
+00:08:58.000 --> 00:08:59.430
+Um, and you can see each of those is
+
+00:08:59.440 --> 00:09:01.350
+broken up into So for behavioral we've
+
+00:09:01.360 --> 00:09:04.070
+got algorithms, register transfers I've
+
+00:09:04.080 --> 00:09:06.430
+mentioned. We've got Boolean expressions
+
+00:09:06.440 --> 00:09:08.790
+come under that and transfer functions.
+
+00:09:08.800 --> 00:09:10.910
+These are all things that you will have.
+
+00:09:10.920 --> 00:09:13.110
+Those then go across to the structural
+
+00:09:13.120 --> 00:09:14.510
+where we look at processors that
+
+00:09:14.520 --> 00:09:16.510
+implement algorithms, the registers for
+
+00:09:16.520 --> 00:09:18.230
+register transfers,
+
+00:09:18.240 --> 00:09:20.790
+gates and that we use to implement
+
+00:09:20.800 --> 00:09:23.030
+Boolean expressions. That then goes
+
+00:09:23.040 --> 00:09:24.710
+round to a physical level where we might
+
+00:09:24.720 --> 00:09:27.030
+implement the structure on
+
+00:09:27.040 --> 00:09:31.870
+cells within an FPGA or units or modules
+
+00:09:31.880 --> 00:09:32.790
+in
+
+00:09:32.800 --> 00:09:34.510
+which are
+
+00:09:34.520 --> 00:09:36.470
+could be cells or modules, specialized
+
+00:09:36.480 --> 00:09:39.670
+modules in an FPGA or or in an ASIC,
+
+00:09:39.680 --> 00:09:41.550
+then into the actual chips, and then of
+
+00:09:41.560 --> 00:09:43.430
+course we combine the chips together on
+
+00:09:43.440 --> 00:09:45.110
+the board. So, that's that's just how we
+
+00:09:45.120 --> 00:09:46.830
+think about it in terms of abstraction
+
+00:09:46.840 --> 00:09:48.830
+and the hierarchy.
+
+00:09:48.840 --> 00:09:51.030
+So, what's an um why do we use a
+
+00:09:51.040 --> 00:09:52.750
+register transfer language? Well,
+
+00:09:52.760 --> 00:09:54.350
+designing processors at the gate level,
+
+00:09:54.360 --> 00:09:56.070
+as I said, is very difficult. So, we use
+
+00:09:56.080 --> 00:09:57.870
+a higher level language, and that's what
+
+00:09:57.880 --> 00:10:00.590
+a register transfer language is.
+
+00:10:00.600 --> 00:10:02.910
+Uh and we're going to use VHDL for that.
+
+00:10:02.920 --> 00:10:04.310
+So, it's a language for describing
+
+00:10:04.320 --> 00:10:05.510
+behavior of computers and digital
+
+00:10:05.520 --> 00:10:08.590
+processors in terms of stepwise register
+
+00:10:08.600 --> 00:10:09.801
+contents.
+
+00:10:10.680 --> 00:10:12.990
+I should say many hardware description
+
+00:10:13.000 --> 00:10:15.230
+languages are around, uh exist. I've
+
+00:10:15.240 --> 00:10:16.510
+given a list here. I'm not going to go
+
+00:10:16.520 --> 00:10:18.590
+through the whole list.
+
+00:10:18.600 --> 00:10:20.590
+VHDL and Verilog are the hardware
+
+00:10:20.600 --> 00:10:22.750
+description language that use register
+
+00:10:22.760 --> 00:10:24.870
+transfer notation, and they are probably
+
+00:10:24.880 --> 00:10:28.510
+the most widely generally used by uh
+
+00:10:28.520 --> 00:10:30.310
+But, these other ones are used in in
+
+00:10:30.320 --> 00:10:33.870
+specialist cases.
+
+00:10:33.880 --> 00:10:35.350
+So, I just want to talk I'm I'm only
+
+00:10:35.360 --> 00:10:37.030
+going to discuss the differences between
+
+00:10:37.040 --> 00:10:40.510
+these two, between VHDL and Verilog.
+
+00:10:40.520 --> 00:10:42.430
+VHDL, as I mentioned in a previous
+
+00:10:42.440 --> 00:10:44.430
+video, is strongly typed, and it's
+
+00:10:44.440 --> 00:10:46.550
+easier to get correct.
+
+00:10:46.560 --> 00:10:47.470
+Um
+
+00:10:47.480 --> 00:10:49.430
+Verilog isn't so strongly typed, and
+
+00:10:49.440 --> 00:10:51.110
+that means that that you can get if you
+
+00:10:51.120 --> 00:10:53.230
+get things wrong in terms of say the
+
+00:10:53.240 --> 00:10:54.990
+width of a register,
+
+00:10:55.000 --> 00:10:56.630
+you might not find out until later in
+
+00:10:56.640 --> 00:10:58.670
+the design. With VHDL, you have to be
+
+00:10:58.680 --> 00:11:00.950
+very specific about a lot of things. It
+
+00:11:00.960 --> 00:11:02.630
+dominates the aerospace and defense
+
+00:11:02.640 --> 00:11:04.310
+industries and safety-critical
+
+00:11:04.320 --> 00:11:06.070
+applications because you can more more
+
+00:11:06.080 --> 00:11:08.110
+easily guarantee it's correct.
+
+00:11:08.120 --> 00:11:10.710
+It's easier to understand um and more
+
+00:11:10.720 --> 00:11:13.190
+natural to use, in my opinion, but it's
+
+00:11:13.200 --> 00:11:15.030
+very verbose. Uh
+
+00:11:15.040 --> 00:11:17.430
+you have to declare everything. Verilog
+
+00:11:17.440 --> 00:11:19.110
+is uh it says finding increasing use.
+
+00:11:19.120 --> 00:11:20.070
+It's
+
+00:11:20.080 --> 00:11:23.590
+widely used in Asia and America. VHDL's
+
+00:11:23.600 --> 00:11:26.030
+probably more widely used in Europe, but
+
+00:11:26.040 --> 00:11:27.590
+in the commercial world I'd say Verilog
+
+00:11:27.600 --> 00:11:29.630
+in general is more widely used. It's
+
+00:11:29.640 --> 00:11:31.870
+weakly typed. That's a disadvantage in
+
+00:11:31.880 --> 00:11:34.310
+terms of guaranteeing correctness.
+
+00:11:34.320 --> 00:11:35.950
+It's much simpler to learn, which is one
+
+00:11:35.960 --> 00:11:38.030
+of the attractions of it because it has
+
+00:11:38.040 --> 00:11:40.710
+a C-like syntax. So, it's considered I
+
+00:11:40.720 --> 00:11:41.910
+should say it's considered easy to
+
+00:11:41.920 --> 00:11:43.990
+learn. I don't think it is.
+
+00:11:44.000 --> 00:11:45.590
+It is succinct.
+
+00:11:45.600 --> 00:11:48.070
+Um and I should say that SystemVerilog
+
+00:11:48.080 --> 00:11:50.310
+is sort of the the the big daddy of
+
+00:11:50.320 --> 00:11:53.230
+Verilog, if you want. It's It's built up
+
+00:11:53.240 --> 00:11:55.190
+on top of it, if you want. It's widely
+
+00:11:55.200 --> 00:11:57.190
+used in test and verification. So, even
+
+00:11:57.200 --> 00:11:59.830
+if you do your design in VHDL, it is
+
+00:11:59.840 --> 00:12:01.710
+likely that the verification processes
+
+00:12:01.720 --> 00:12:05.750
+will use SystemVerilog or UVM.
+
+00:12:05.760 --> 00:12:07.670
+There are other program flow-based
+
+00:12:07.680 --> 00:12:09.750
+languages which can also
+
+00:12:09.760 --> 00:12:12.630
+be used to design hardware or use FPGAs.
+
+00:12:12.640 --> 00:12:15.350
+SystemC and C++ have additional
+
+00:12:15.360 --> 00:12:17.550
+hardware-based language elements.
+
+00:12:17.560 --> 00:12:18.110
+Um
+
+00:12:18.120 --> 00:12:19.150
+so,
+
+00:12:19.160 --> 00:12:19.710
+uh
+
+00:12:19.720 --> 00:12:21.110
+that are in there. So, and you can have
+
+00:12:21.120 --> 00:12:22.590
+C to Z spine design for So, they're
+
+00:12:22.600 --> 00:12:24.270
+aiming to look a bit more like C, like a
+
+00:12:24.280 --> 00:12:26.698
+programming language to design it.
+
+00:12:27.040 --> 00:12:28.830
+Um I don't think it's very natural to
+
+00:12:28.840 --> 00:12:30.030
+use those, and I think it can be
+
+00:12:30.040 --> 00:12:32.110
+misleading. MATLAB and LabVIEW are, of
+
+00:12:32.120 --> 00:12:34.550
+course, specialized languages which use
+
+00:12:34.560 --> 00:12:37.310
+extensions, particularly to use field programmable
+
+00:12:37.320 --> 00:12:39.829
+gate arrays as accelerators.
+
+00:12:39.839 --> 00:12:41.750
+Um either in terms of instrumentation
+
+00:12:41.760 --> 00:12:44.790
+for processing signals, or perhaps for
+
+00:12:44.800 --> 00:12:46.990
+implementing particular algorithms, such
+
+00:12:47.000 --> 00:12:49.550
+as AI models, very efficiently.
+
+00:12:49.560 --> 00:12:51.590
+So, you will find these tools can also
+
+00:12:51.600 --> 00:12:52.243
+be
+
+00:12:52.400 --> 00:12:55.950
+generate and synthesize to hardware.
+
+00:12:55.960 --> 00:12:57.270
+We're going to focus on VHDL for
+
+00:12:57.280 --> 00:12:59.190
+educational reasons.
+
+00:12:59.200 --> 00:13:00.590
+So, this is simple So, this is a
+
+00:13:00.600 --> 00:13:03.070
+simplified model of of the digital
+
+00:13:03.080 --> 00:13:04.950
+design methodology.
+
+00:13:04.960 --> 00:13:07.390
+We start with some requirements.
+
+00:13:07.400 --> 00:13:08.790
+Um so, we're going to be We're going to
+
+00:13:08.800 --> 00:13:11.110
+give you requirements in the exercises.
+
+00:13:11.120 --> 00:13:12.710
+You come up with a model for that, a
+
+00:13:12.720 --> 00:13:14.270
+register transfer model, if you want,
+
+00:13:14.280 --> 00:13:16.910
+how you're going to implement it.
+
+00:13:16.920 --> 00:13:17.789
+And
+
+00:13:18.080 --> 00:13:20.550
+um and you can simulate that and feed
+
+00:13:20.560 --> 00:13:22.829
+back and test. Right? So, you start with
+
+00:13:22.839 --> 00:13:25.350
+the RTL model. You write test benches to
+
+00:13:25.360 --> 00:13:26.990
+test the different sub-units and things
+
+00:13:27.000 --> 00:13:29.150
+inside that model and so you will you
+
+00:13:29.160 --> 00:13:31.150
+will you'll have a loop where you to do
+
+00:13:31.160 --> 00:13:32.430
+the testing.
+
+00:13:32.440 --> 00:13:34.030
+You can then set use the synthesis
+
+00:13:34.040 --> 00:13:35.470
+tools. The synthesis tools will take
+
+00:13:35.480 --> 00:13:38.630
+that model once you've verified it
+
+00:13:38.640 --> 00:13:41.430
+and it can produce a gate model
+
+00:13:41.440 --> 00:13:43.870
+and gate level model. Now, in principle,
+
+00:13:43.880 --> 00:13:45.950
+if you want, you can you can simulate
+
+00:13:45.960 --> 00:13:48.110
+that gate level model using a test bench
+
+00:13:48.120 --> 00:13:49.270
+as well.
+
+00:13:49.280 --> 00:13:50.750
+Uh that's not something we're covering
+
+00:13:50.760 --> 00:13:52.750
+in this course. That requires then that
+
+00:13:52.760 --> 00:13:54.390
+you look at constraints for timing and
+
+00:13:54.400 --> 00:13:56.630
+things like that. Um I should say that
+
+00:13:56.640 --> 00:13:58.910
+the gate level models are
+
+00:13:58.920 --> 00:14:01.750
+uh for the are are provided uh by AMD
+
+00:14:01.760 --> 00:14:03.710
+for Verilog and they're actually tend to
+
+00:14:03.720 --> 00:14:05.790
+be written in Sorry, they tend to be
+
+00:14:05.800 --> 00:14:06.790
+written
+
+00:14:06.800 --> 00:14:09.534
+in Verilog in for Vivado.
+
+00:14:10.680 --> 00:14:12.830
+And and then that gate level model is is
+
+00:14:12.840 --> 00:14:14.790
+then goes through a place and route and
+
+00:14:14.800 --> 00:14:16.270
+again you can do a timing model. So, you
+
+00:14:16.280 --> 00:14:17.790
+can actually simulate at three different
+
+00:14:17.800 --> 00:14:19.270
+levels. We're only going to simulate in
+
+00:14:19.280 --> 00:14:21.230
+terms of functionality
+
+00:14:21.240 --> 00:14:23.990
+um at at the top level of the RTL model.
+
+00:14:24.000 --> 00:14:25.790
+We're not going to in this course be
+
+00:14:25.800 --> 00:14:28.710
+looking at the gate level model
+
+00:14:28.720 --> 00:14:29.350
+uh
+
+00:14:29.360 --> 00:14:31.430
+or at the timing model um which you do
+
+00:14:31.440 --> 00:14:33.070
+after place and route. And of course,
+
+00:14:33.080 --> 00:14:34.510
+once you've done that, it can be sent
+
+00:14:34.520 --> 00:14:36.390
+off either to program them uh field
+
+00:14:36.400 --> 00:14:40.110
+programmable gate array or ASIC.
+
+00:14:40.120 --> 00:14:41.230
+So, techniques we're
+
+00:14:41.240 --> 00:14:42.350
+going to be used we're going to be using
+
+00:14:42.360 --> 00:14:44.150
+digital modeling techniques, algorithm
+
+00:14:44.160 --> 00:14:46.070
+descriptions, Boolean equations, and
+
+00:14:46.080 --> 00:14:47.710
+finite state machines. That's what we're
+
+00:14:47.720 --> 00:14:49.270
+going to do a lot of in this course.
+
+00:14:49.280 --> 00:14:51.310
+We're going to use asynchronous or well,
+
+00:14:51.320 --> 00:14:52.590
+in theory, you can use synchronous or
+
+00:14:52.600 --> 00:14:55.590
+asynchronous designs um because we we're
+
+00:14:55.600 --> 00:14:56.829
+we're actually only going to be using
+
+00:14:56.839 --> 00:14:58.550
+synchronous. I will mention asynchronous
+
+00:14:58.560 --> 00:15:01.030
+designs later in the course and why and
+
+00:15:01.040 --> 00:15:02.910
+also explain why we we don't generally
+
+00:15:02.920 --> 00:15:04.670
+want to use those and certainly you
+
+00:15:04.680 --> 00:15:06.710
+don't want to be using those on an FPGA.
+
+00:15:06.720 --> 00:15:08.430
+They're not It's not impossible, but
+
+00:15:08.440 --> 00:15:10.350
+they're not designed for it.
+
+00:15:10.360 --> 00:15:11.105
+Um
+
+00:15:11.640 --> 00:15:13.350
+There are various hardware technologies
+
+00:15:13.360 --> 00:15:14.630
+that that we might want to be aware of
+
+00:15:14.640 --> 00:15:16.590
+so we can decide define new primitive
+
+00:15:16.600 --> 00:15:19.110
+logic types, new primitive components,
+
+00:15:19.120 --> 00:15:20.870
+and we can also and again, this is
+
+00:15:20.880 --> 00:15:23.070
+beyond this course, but you can also bit
+
+00:15:23.080 --> 00:15:25.790
+put in technology independent attributes
+
+00:15:25.800 --> 00:15:27.430
+that will then get mapped as required
+
+00:15:27.440 --> 00:15:29.470
+onto the specific technology. We're
+
+00:15:29.480 --> 00:15:31.070
+certainly going to be using concurrent
+
+00:15:31.080 --> 00:15:33.070
+statements. So, we we are modeling
+
+00:15:33.080 --> 00:15:34.670
+simultaneously events occurring in
+
+00:15:34.680 --> 00:15:36.270
+hardware at the same time. That's very
+
+00:15:36.280 --> 00:15:38.790
+much part of why we're using VHDL.
+
+00:15:38.800 --> 00:15:39.990
+And we're also going to be looking at
+
+00:15:40.000 --> 00:15:42.190
+different data types and we're going to
+
+00:15:42.200 --> 00:15:44.070
+we're you can define new data types
+
+00:15:44.080 --> 00:15:46.430
+allowing high-level abstraction and
+
+00:15:46.440 --> 00:15:48.110
+simulation of new and new design
+
+00:15:48.120 --> 00:15:49.950
+techniques. So, we're going to use most
+
+00:15:49.960 --> 00:15:51.710
+of these.
+
+00:15:51.720 --> 00:15:53.230
+So, in summary,
+
+00:15:53.240 --> 00:15:54.670
+I've just mentioned, just so you're
+
+00:15:54.680 --> 00:15:56.150
+aware of what we mean by sequential
+
+00:15:56.160 --> 00:15:58.550
+logic, why we need hierarchical design
+
+00:15:58.560 --> 00:15:59.830
+and what the different levels of the
+
+00:15:59.840 --> 00:16:01.310
+hierarchy are,
+
+00:16:01.320 --> 00:16:02.710
+why we need a hardware description
+
+00:16:02.720 --> 00:16:04.710
+language and why and a little bit about
+
+00:16:04.720 --> 00:16:06.390
+why we're using VHDL, different
+
+00:16:06.400 --> 00:16:08.470
+abstraction levels and why we use a
+
+00:16:08.480 --> 00:16:10.790
+register transfer language,
+
+00:16:10.800 --> 00:16:12.750
+a summary of the design workflow, and
+
+00:16:12.760 --> 00:16:15.710
+I'll go through that in more detail um
+
+00:16:15.720 --> 00:16:17.350
+in the actual tools we're going to use,
+
+00:16:17.360 --> 00:16:18.710
+showing you how it works with the actual
+
+00:16:18.720 --> 00:16:20.630
+tools, and then some of the techniques
+
+00:16:20.640 --> 00:16:23.830
+we're going to be using in this course.
+
+00:16:23.840 --> 00:16:25.950
+These videos are supported by
+
+00:16:25.960 --> 00:16:28.190
+Ardenoak Consulting Limited, a UK-based
+
+00:16:28.200 --> 00:16:29.350
+management training and business
+
+00:16:29.360 --> 00:16:30.910
+coaching firm.
+
+00:16:30.920 --> 00:16:32.630
+It provides specialist communication and
+
+00:16:32.640 --> 00:16:33.750
+management skills training for the
+
+00:16:33.760 --> 00:16:37.880
+manufacturing and engineering sectors.
+

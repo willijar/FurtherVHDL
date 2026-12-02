@@ -1,0 +1,13 @@
+{
+        // See https://go.microsoft.com/fwlink/?LinkId=827846
+        // for the documentation about the extensions.json format
+        "recommendations": [
+                "puorc.awesome-vhdl",
+                "task.vscode-task",
+                "redhat.vscode-yaml",
+                "donjayamanne.githistory",
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "ms-python.isort",
+        ]
+}

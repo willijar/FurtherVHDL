@@ -1,0 +1,129 @@
+version: '3'
+# Taskfile for the Further VHDL radio clock practical
+# SPDX-FileCopyrightText: 2026 Dr. John A.R. Williams <j.a.r.williams@jarw.org.uk>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+includes:
+  VHDL:
+    taskfile: ./VHDLTasks.yml
+    vars:
+      #Set VIVADOPATH to installation directory for Vivado binaries e.g.
+      #VIVADOPATH: C:\AMDDesignTools\2026.1\Vivado\bin # Windows default - version 2026.1
+      #VIVADOPATH: /opt/Xilinx/Vivado/2023.1/bin       # Linux default - version 2023.1
+      VIVADOPATH: '{{if eq OS "windows"}}C:\AMDDesignTools\2026.1\Vivado\bin{{else}}/opt/Xilinx/Vivado/2023.1/bin{{end}}'
+
+      PARTNUMBER: xc7a35tcpg236-1 # BASYS 3 FPGA Part Number
+      DEPENDS: {ref: .DEPENDS}
+      REFERENCE: {ref: .REFERENCE}
+
+vars:
+  DEPENDS: # MAP of dependencies for simulations and bit files
+    map:
+      # Trace stages: key <uut>.cap, value = input trace first, then VHDL sources in dependency order.
+      # By default each stage reads the output trace of the previous one. To test a stage on its own with
+      # the reference data provided, change its input trace here (and change it back afterwards).
+      # reference input: rc_data.cap is regenerated from the raw oscilloscope trace only if out of date
+      rc_data.cap: trace_reader.dat util.vhd trace_reader.vhd rc_data_testbench.vhd
+      ip_filter.cap: rc_data.cap util.vhd ip_filter.vhd ip_filter_testbench.vhd
+      rc_sync.cap: ip_filter.cap util.vhd rc_sync.vhd rc_sync_testbench.vhd
+      rc_sample.cap: rc_sync.cap util.vhd rc_sample.vhd rc_sample_testbench.vhd
+      # dcf_symbols and dcf_decode are an optional extension (the DCF77 signal): the supplied dcf_symbols
+      # template compiles, so rc_symbols runs whether or not you have completed it
+      rc_symbols.cap: rc_sample.cap util.vhd msf_symbols.vhd dcf_symbols.vhd rc_symbols_testbench.vhd
+      msf_decode.cap: rc_symbols.cap util.vhd msf_decode.vhd msf_decode_testbench.vhd
+      dcf_decode.cap: rc_symbols.cap util.vhd dcf_decode.vhd dcf_decode_testbench.vhd   # optional
+      # top level simulation runs all units
+      top_level.cap: trace_reader.dat util.vhd trace_reader.vhd ip_filter.vhd rc_sync.vhd rc_sample.vhd msf_symbols.vhd msf_decode.vhd reset_logic.vhd top_level_testbench.vhd
+      # ordinary testbench (no trace files)
+      uptime_counter_testbench: util.vhd uptime_counter.vhd uptime_counter_testbench.vhd
+      # your own self-checking testbench for rc_sample (see the rc_sample chapter of the workbook)
+      rc_sample_unit_testbench: util.vhd rc_sample.vhd rc_sample_unit_testbench.vhd
+      # top level synthesis
+      rc_top_level.bit: util.vhd clk_prescaler.vhd display.vhd ip_filter.vhd rc_sync.vhd rc_sample.vhd msf_symbols.vhd msf_decode.vhd reset_logic.vhd rc_top_level.vhd
+  # supplied traces: kept by clean-all, and regenerated only when asked for by name (e.g. task --force rc_data.cap)
+  REFERENCE: rc_data.cap
+  PLOT: '{{if eq OS "windows"}}python{{else}}python3{{end}} plottrace'
+
+tasks:
+
+  default:
+    desc: Run every trace stage up to the MSF time decode
+    cmds:
+      - task: VHDL:trace:msf_decode
+
+  '*.cap':
+    desc: Run a stage's testbench on its input trace, e.g. task rc_sync.cap (earlier stages rerun if out of date)
+    vars:
+      uut: '{{index .MATCH 0}}'
+    cmds:
+      - task: VHDL:trace:{{.uut}}
+
+  '*.view':
+    desc: Run a stage if needed and plot its output trace, e.g. task rc_sync.view
+    vars:
+      uut: '{{index .MATCH 0 | trimSuffix "_testbench"}}'
+    cmds:
+      - task: VHDL:trace:{{.uut}}
+      - '{{.PLOT}} {{.uut}}.cap'
+
+  # Run a testbench and open the waveform viewer. These are listed one by one (a '*_testbench' wildcard would
+  # also match the VHDL:elaborate:<name>_testbench calls inside VHDLTasks.yml).
+  rc_data_testbench:
+    cmds:
+      - task: VHDL:trace:rc_data
+      - task: VHDL:waveform:rc_data_testbench
+
+  ip_filter_testbench:
+    cmds:
+      - task: VHDL:trace:ip_filter
+      - task: VHDL:waveform:ip_filter_testbench
+
+  rc_sync_testbench:
+    cmds:
+      - task: VHDL:trace:rc_sync
+      - task: VHDL:waveform:rc_sync_testbench
+
+  rc_sample_testbench:
+    cmds:
+      - task: VHDL:trace:rc_sample
+      - task: VHDL:waveform:rc_sample_testbench
+
+  rc_symbols_testbench:
+    cmds:
+      - task: VHDL:trace:rc_symbols
+      - task: VHDL:waveform:rc_symbols_testbench
+
+  msf_decode_testbench:
+    cmds:
+      - task: VHDL:trace:msf_decode
+      - task: VHDL:waveform:msf_decode_testbench
+
+  dcf_decode_testbench:
+    cmds:
+      - task: VHDL:trace:dcf_decode
+      - task: VHDL:waveform:dcf_decode_testbench
+
+  top_level_testbench:
+    cmds:
+      - task: VHDL:trace:top_level
+      - task: VHDL:waveform:top_level_testbench
+
+  uptime_counter_testbench:
+    cmds:
+      - task: VHDL:build:uptime_counter_testbench:true
+
+  rc_sample_unit_testbench:
+    desc: Run your own rc_sample testbench and open the waveform viewer
+    cmds:
+      - task: VHDL:build:rc_sample_unit_testbench:true
+
+  rc_top_level.bit:
+    desc: Synthesize the radio clock top level
+    cmds:
+      - task: VHDL:synthesize:rc_top_level
+
+  program_rc_top_level:
+    desc: Synthesize if needed and program the board
+    cmds:
+      - task: rc_top_level.bit
+      - task: VHDL:program:rc_top_level.bit

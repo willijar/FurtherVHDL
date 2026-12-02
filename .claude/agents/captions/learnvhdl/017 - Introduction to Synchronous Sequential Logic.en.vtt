@@ -1,0 +1,1069 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:02.480 --> 00:00:07.110
+So in uh previously uh I've discussed uh
+
+00:00:07.120 --> 00:00:10.310
+sequential logic um and in particular
+
+00:00:10.320 --> 00:00:12.310
+I've looked at what happens if we try to
+
+00:00:12.320 --> 00:00:15.509
+design asynchronous sequential logic and
+
+00:00:15.519 --> 00:00:18.710
+the timing problems that arise. In this
+
+00:00:18.720 --> 00:00:21.189
+uh video, part of my series and the
+
+00:00:21.199 --> 00:00:22.790
+introduction to digital design using
+
+00:00:22.800 --> 00:00:26.710
+VHDL, I'm going to look at the design of
+
+00:00:26.720 --> 00:00:28.470
+synchronous sequential logic and how
+
+00:00:28.480 --> 00:00:32.310
+we'd implement it in hardware.
+
+00:00:32.320 --> 00:00:34.389
+So essentially, so why do we need it?
+
+00:00:34.399 --> 00:00:35.670
+The timing problems that arise in
+
+00:00:35.680 --> 00:00:37.910
+asynchronous logic can be reduced by
+
+00:00:37.920 --> 00:00:39.750
+introducing some sort of synchronizing
+
+00:00:39.760 --> 00:00:42.790
+circuit which allows the logic to switch
+
+00:00:42.800 --> 00:00:45.430
+once only in a clock period. So by
+
+00:00:45.440 --> 00:00:47.110
+synchronous we mean we're using a clock
+
+00:00:47.120 --> 00:00:49.750
+to synchronize everything. These are
+
+00:00:49.760 --> 00:00:52.150
+known as clocked sequential circuits. And
+
+00:00:52.160 --> 00:00:53.910
+although they're not as fast as
+
+00:00:53.920 --> 00:00:56.630
+asynchronous circuits, clearly we now
+
+00:00:56.640 --> 00:00:58.150
+rather than have outputs change
+
+00:00:58.160 --> 00:01:00.869
+immediately or after a short gate delay,
+
+00:01:00.879 --> 00:01:02.630
+we now have to wait for the next clock
+
+00:01:02.640 --> 00:01:04.869
+edge. They're much easier to design and
+
+00:01:04.879 --> 00:01:06.630
+implement.
+
+00:01:06.640 --> 00:01:09.510
+So syn synchronous logic is a almost
+
+00:01:09.520 --> 00:01:13.350
+always a more appropriate solution for
+
+00:01:13.360 --> 00:01:16.870
+um and that includes in in almost well
+
+00:01:16.880 --> 00:01:19.030
+most or I would say almost all uh
+
+00:01:19.040 --> 00:01:21.350
+programmable systems.
+
+00:01:21.360 --> 00:01:24.710
+So the basic principle is for our
+
+00:01:24.720 --> 00:01:27.109
+synchronous sequential logic as before
+
+00:01:27.119 --> 00:01:29.670
+we have some external inputs potentially
+
+00:01:29.680 --> 00:01:31.510
+we have some com a combinational logic
+
+00:01:31.520 --> 00:01:34.710
+circuit and this provides what's called
+
+00:01:34.720 --> 00:01:36.870
+the next state excitation variable. So
+
+00:01:36.880 --> 00:01:38.469
+the output of this combinational logic
+
+00:01:38.479 --> 00:01:41.270
+is going to be the next state in our our
+
+00:01:41.280 --> 00:01:42.789
+logic.
+
+00:01:42.799 --> 00:01:45.270
+Now remember that we had these idealized
+
+00:01:45.280 --> 00:01:47.350
+circuit delays. And the idea the idea of
+
+00:01:47.360 --> 00:01:49.510
+synchronous is we add in a synchronizing
+
+00:01:49.520 --> 00:01:51.990
+signal so that the output state only
+
+00:01:52.000 --> 00:01:55.109
+changes once all of those uh next state
+
+00:01:55.119 --> 00:01:56.789
+values have settled all the glitches
+
+00:01:56.799 --> 00:01:58.709
+have finished or we've got there no
+
+00:01:58.719 --> 00:02:01.429
+hazards left. So we introduce that to
+
+00:02:01.439 --> 00:02:04.709
+control when the transitions occur. the
+
+00:02:04.719 --> 00:02:06.950
+current state's updated uh to the next
+
+00:02:06.960 --> 00:02:08.229
+state on the occurrence of the
+
+00:02:08.239 --> 00:02:11.270
+synchronizing signal and the new output
+
+00:02:11.280 --> 00:02:13.030
+only also becomes available in the
+
+00:02:13.040 --> 00:02:16.229
+occurrence of the signal.
+
+00:02:16.239 --> 00:02:18.070
+So what kind of element can we use for
+
+00:02:18.080 --> 00:02:19.670
+that? Well, basically we can use a
+
+00:02:19.680 --> 00:02:21.270
+flip-flop. Either an edge triggered
+
+00:02:21.280 --> 00:02:23.830
+D-type flip-flop or a JK flip-flop could
+
+00:02:23.840 --> 00:02:26.470
+be used both triggered on an edge.
+
+00:02:26.480 --> 00:02:27.990
+Synchronizing signal is therefore a
+
+00:02:28.000 --> 00:02:30.470
+periodic pulse train. So we have a clock
+
+00:02:30.480 --> 00:02:32.630
+sequence periodic pulse train which
+
+00:02:32.640 --> 00:02:35.670
+controls the uh which enables the inputs
+
+00:02:35.680 --> 00:02:37.990
+to some sort of memory element as I said
+
+00:02:38.000 --> 00:02:40.630
+D-type or JK type flip-flop usually
+
+00:02:40.640 --> 00:02:42.309
+it's a set of memory elements because we
+
+00:02:42.319 --> 00:02:45.750
+have one bit uh for each of the bits
+
+00:02:45.760 --> 00:02:49.910
+that that correspond to the next state.
+
+00:02:49.920 --> 00:02:52.470
+So how do we design such circuits? So we
+
+00:02:52.480 --> 00:02:54.550
+need to compose the dynamic behavior of
+
+00:02:54.560 --> 00:02:56.949
+the system as a sequence of states. Now
+
+00:02:56.959 --> 00:02:58.949
+how we do that I will cover in future
+
+00:02:58.959 --> 00:03:02.550
+videos. Um
+
+00:03:02.560 --> 00:03:04.229
+uh and and then we look at the
+
+00:03:04.239 --> 00:03:05.910
+synchronous transitions from one state
+
+00:03:05.920 --> 00:03:08.949
+to another. Uh we need to determine how
+
+00:03:08.959 --> 00:03:10.550
+to generate the next state from the
+
+00:03:10.560 --> 00:03:12.390
+current state given the full possible
+
+00:03:12.400 --> 00:03:14.470
+set of external inputs using
+
+00:03:14.480 --> 00:03:15.910
+combinational logic. So that we're going
+
+00:03:15.920 --> 00:03:20.550
+to focus on the design of the logic um
+
+00:03:20.560 --> 00:03:23.030
+in in this particular uh video. In the
+
+00:03:23.040 --> 00:03:24.710
+future one, we'll we'll then look at how
+
+00:03:24.720 --> 00:03:29.110
+we design a the set of states.
+
+00:03:29.120 --> 00:03:31.190
+So the combinational logic provides the
+
+00:03:31.200 --> 00:03:33.430
+next state value. It it obviously has an
+
+00:03:33.440 --> 00:03:35.910
+input which is feedback which is the
+
+00:03:35.920 --> 00:03:38.149
+current state, the output from the
+
+00:03:38.159 --> 00:03:40.470
+register from the flip-flops and the
+
+00:03:40.480 --> 00:03:42.692
+external inputs.
+
+00:03:46.159 --> 00:03:50.309
+Um so the clock edge the inputs are
+
+00:03:50.319 --> 00:03:52.470
+inputs are enabled and the values of the
+
+00:03:52.480 --> 00:03:54.309
+next state propagates to the output only
+
+00:03:54.319 --> 00:03:56.869
+in the clock edge uh and then the value
+
+00:03:56.879 --> 00:03:59.990
+of the current states fed back. If the
+
+00:04:00.000 --> 00:04:02.789
+clock period's chosen appropriately then
+
+00:04:02.799 --> 00:04:04.869
+of course all of the the outputs of the
+
+00:04:04.879 --> 00:04:06.869
+combinational logic will have settled and
+
+00:04:06.879 --> 00:04:09.830
+we will have uh a stable circuit. So the
+
+00:04:09.840 --> 00:04:12.070
+general principle this is basically my
+
+00:04:12.080 --> 00:04:15.509
+design procedure if you want. Uh we
+
+00:04:15.519 --> 00:04:17.990
+start by specifying the behavior using a
+
+00:04:18.000 --> 00:04:19.590
+state diagram or algorithmic state
+
+00:04:19.600 --> 00:04:22.629
+machine that's covered in future videos.
+
+00:04:22.639 --> 00:04:25.922
+Uh we then allocate state bits to that
+
+00:04:26.479 --> 00:04:28.310
+um and I will cover a little bit about
+
+00:04:28.320 --> 00:04:30.710
+that in the future videos. So what I'm
+
+00:04:30.720 --> 00:04:31.990
+going to assume for the moment that
+
+00:04:32.000 --> 00:04:33.749
+we've we've come up with our design
+
+00:04:33.759 --> 00:04:35.110
+we've allocate we've come up with a
+
+00:04:35.120 --> 00:04:36.629
+design for the number of states how many
+
+00:04:36.639 --> 00:04:38.950
+state bits we need for a particular uh
+
+00:04:38.960 --> 00:04:41.749
+problem and then we're then going to
+
+00:04:41.759 --> 00:04:44.629
+look at a characteristic table or uh of
+
+00:04:44.639 --> 00:04:47.030
+the state and transitions. So once we've
+
+00:04:47.040 --> 00:04:48.790
+got that we've got our state bits we've
+
+00:04:48.800 --> 00:04:51.110
+got our inputs we know what transitions
+
+00:04:51.120 --> 00:04:53.830
+we need we then have to decide whether
+
+00:04:53.840 --> 00:04:56.150
+we're going to use a D-type or JK type
+
+00:04:56.160 --> 00:04:59.110
+memory element.
+
+00:04:59.120 --> 00:05:01.110
+uh so specify the type of memory element
+
+00:05:01.120 --> 00:05:03.510
+and then from that we use either a
+
+00:05:03.520 --> 00:05:05.430
+characteristic table if we're doing
+
+00:05:05.440 --> 00:05:08.790
+D-type design or a JK excitation table if
+
+00:05:08.800 --> 00:05:11.189
+we're using JK flip-flops mostly I'm
+
+00:05:11.199 --> 00:05:12.469
+going to focus on using D-type
+
+00:05:12.479 --> 00:05:14.070
+flip-flops those are the elements that
+
+00:05:14.080 --> 00:05:16.150
+we have available in field programmable
+
+00:05:16.160 --> 00:05:19.189
+gate arrays the principles are very
+
+00:05:19.199 --> 00:05:22.150
+similar in any case so D-type we use a
+
+00:05:22.160 --> 00:05:24.150
+charact we use the uh characteristic
+
+00:05:24.160 --> 00:05:27.430
+table and JK type we use an excitation
+
+00:05:27.440 --> 00:05:30.230
+table. Uh just to say that that you
+
+00:05:30.240 --> 00:05:31.909
+might say, well, why am I mentioning JK
+
+00:05:31.919 --> 00:05:34.310
+flip-flops at all? There are JK
+
+00:05:34.320 --> 00:05:36.150
+flip-flops are a more general type of
+
+00:05:36.160 --> 00:05:38.070
+flip-flop and in certain types of
+
+00:05:38.080 --> 00:05:40.310
+designs, particularly counters, you'll
+
+00:05:40.320 --> 00:05:42.950
+find that you need much the combinational
+
+00:05:42.960 --> 00:05:45.350
+logic you need is much simpler if we
+
+00:05:45.360 --> 00:05:47.350
+use JK as I said particularly in counter
+
+00:05:47.360 --> 00:05:49.830
+type circuits. Once we've done that, we
+
+00:05:49.840 --> 00:05:51.909
+can we determine the logic and we can
+
+00:05:51.919 --> 00:05:55.110
+then implement the design.
+
+00:05:55.120 --> 00:05:57.270
+So D-type memory elements
+
+00:05:57.280 --> 00:05:58.230
+characteristic of an
+
+00:05:58.240 --> 00:06:00.550
+edge type is clearly that on a clock
+
+00:06:00.560 --> 00:06:04.790
+edge uh the Q becomes is set to the
+
+00:06:04.800 --> 00:06:06.550
+value of whatever the D is on the active
+
+00:06:06.560 --> 00:06:09.029
+edge of the clock signal. Uh just to say
+
+00:06:09.039 --> 00:06:10.550
+I'm almost always going to be considered
+
+00:06:10.560 --> 00:06:12.870
+a rising edge. That's the default that's
+
+00:06:12.880 --> 00:06:14.870
+the normal uh position that we would
+
+00:06:14.880 --> 00:06:17.270
+choose. And so the characteristic table
+
+00:06:17.280 --> 00:06:20.550
+of a sequential system is that the on
+
+00:06:20.560 --> 00:06:23.830
+the clock edge the next state uh outputs
+
+00:06:23.840 --> 00:06:25.270
+which are the output of the combinational
+
+00:06:25.280 --> 00:06:27.670
+logic are copied or mapped to the
+
+00:06:27.680 --> 00:06:30.469
+current state. So we can implement this
+
+00:06:30.479 --> 00:06:33.350
+basically that the out the inputs or the
+
+00:06:33.360 --> 00:06:35.909
+next state variables and the outputs of
+
+00:06:35.919 --> 00:06:37.990
+a d a flip-flop become the current state
+
+00:06:38.000 --> 00:06:40.150
+variables. So let's take a very simple
+
+00:06:40.160 --> 00:06:43.590
+example a two bit up counter. So this is
+
+00:06:43.600 --> 00:06:46.710
+a counter with no external inputs,
+
+00:06:46.720 --> 00:06:48.870
+right? So we have no external inputs.
+
+00:06:48.880 --> 00:06:50.710
+All we have is we've got the clock and
+
+00:06:50.720 --> 00:06:53.189
+we've got all we want is a counter. So
+
+00:06:53.199 --> 00:06:56.390
+current state uh which is the output 0 0
+
+00:06:56.400 --> 00:06:58.309
+on a clock edge. We want it to go up to
+
+00:06:58.319 --> 00:07:01.670
+01, right? Representing a one. From a 0
+
+00:07:01.680 --> 00:07:03.909
+one it goes to a one zero and it just
+
+00:07:03.919 --> 00:07:05.990
+counts up. So we've got two bits. We've
+
+00:07:06.000 --> 00:07:08.469
+got counts up up four. there's no
+
+00:07:08.479 --> 00:07:10.710
+external input except the clock just to
+
+00:07:10.720 --> 00:07:12.950
+say that generally I'll assume a clock
+
+00:07:12.960 --> 00:07:15.990
+um I won't always draw it in
+
+00:07:16.000 --> 00:07:18.710
+so we need to what we need to do from so
+
+00:07:18.720 --> 00:07:20.469
+this is the this is the characteristic
+
+00:07:20.479 --> 00:07:23.189
+table for a state machine representing a
+
+00:07:23.199 --> 00:07:25.589
+two bit up counter we need our two bits
+
+00:07:25.599 --> 00:07:27.990
+so we need two flip-flops we obviously
+
+00:07:28.000 --> 00:07:29.589
+have our external outputs these are
+
+00:07:29.599 --> 00:07:33.189
+actually the same as the current state
+
+00:07:33.199 --> 00:07:35.110
+um
+
+00:07:35.120 --> 00:07:37.110
+and we we we need to determine the
+
+00:07:37.120 --> 00:07:40.230
+combinational logic for both next state
+
+00:07:40.240 --> 00:07:43.670
+one and next state two uh zero right so
+
+00:07:43.680 --> 00:07:46.070
+essentially we need to work out what are
+
+00:07:46.080 --> 00:07:47.350
+those two clouds over there the
+
+00:07:47.360 --> 00:07:49.510
+combinational logic for for for the
+
+00:07:49.520 --> 00:07:52.469
+next state values um so obviously we
+
+00:07:52.479 --> 00:07:55.110
+require two flip-flops um and by
+
+00:07:55.120 --> 00:07:57.589
+inspection from this truth table we can
+
+00:07:57.599 --> 00:07:59.909
+determine that next state zero if we
+
+00:07:59.919 --> 00:08:01.909
+look at it is just the inverse of
+
+00:08:01.919 --> 00:08:04.230
+current state zero it obviously the
+
+00:08:04.240 --> 00:08:06.309
+least significant bit just alternates
+
+00:08:06.319 --> 00:08:08.309
+not surprisingly Okay. And we can
+
+00:08:08.319 --> 00:08:10.390
+determine that the next state one is
+
+00:08:10.400 --> 00:08:12.550
+current state one XORed with
+
+00:08:12.560 --> 00:08:15.189
+current state zero. So we can determine
+
+00:08:15.199 --> 00:08:16.950
+and I've just done this by inspection.
+
+00:08:16.960 --> 00:08:18.629
+Clearly you can use all sort you can use
+
+00:08:18.639 --> 00:08:20.790
+Karnaugh maps whatever techniques you think
+
+00:08:20.800 --> 00:08:23.589
+are appropriate for for the truth table
+
+00:08:23.599 --> 00:08:25.830
+to determine the logic. In this one I
+
+00:08:25.840 --> 00:08:27.510
+just did it by inspection. And here is
+
+00:08:27.520 --> 00:08:29.350
+our implementation of a two bit up
+
+00:08:29.360 --> 00:08:32.550
+counter. Right. So we've now got that
+
+00:08:32.560 --> 00:08:34.870
+next state zero you can see is a NOT gate
+
+00:08:34.880 --> 00:08:38.149
+and current state is uh sorry next state
+
+00:08:38.159 --> 00:08:41.829
+one is just an XOR uh gate. So very
+
+00:08:41.839 --> 00:08:45.269
+straightforward very simple example.
+
+00:08:45.279 --> 00:08:47.190
+What about an up down counter? So an up
+
+00:08:47.200 --> 00:08:49.110
+down counter now now we've introduced
+
+00:08:49.120 --> 00:08:53.110
+one external input and uh this obviously
+
+00:08:53.120 --> 00:08:54.870
+decide determines whether we're counting
+
+00:08:54.880 --> 00:08:57.829
+up or down. So now we have it. We've got
+
+00:08:57.839 --> 00:09:00.470
+uh if we start at 0 0 and the up input
+
+00:09:00.480 --> 00:09:03.910
+is one, we count up to 01. If it's zero,
+
+00:09:03.920 --> 00:09:05.829
+that basically says we're counting down.
+
+00:09:05.839 --> 00:09:08.150
+Counting down from 0 0, we would go back
+
+00:09:08.160 --> 00:09:11.269
+to 1 one. Right? So and we go through we
+
+00:09:11.279 --> 00:09:14.550
+now have eight possible combinations.
+
+00:09:14.560 --> 00:09:16.470
+Okay.
+
+00:09:16.480 --> 00:09:19.110
+Note that that the state the state value
+
+00:09:19.120 --> 00:09:21.430
+we have only needs two bits. So we still
+
+00:09:21.440 --> 00:09:23.350
+only need two flip-flops because that's
+
+00:09:23.360 --> 00:09:25.829
+the current state. But now we have the
+
+00:09:25.839 --> 00:09:27.990
+combinational logic is a function of the
+
+00:09:28.000 --> 00:09:32.070
+current state and an external input.
+
+00:09:32.080 --> 00:09:35.590
+Right? So as before we have to determine
+
+00:09:35.600 --> 00:09:38.949
+the logic for the next state the outputs
+
+00:09:38.959 --> 00:09:41.509
+uh of our flip-flops
+
+00:09:41.519 --> 00:09:45.030
+sorry the inputs to our flip-flops.
+
+00:09:45.040 --> 00:09:47.110
+And um I'm afraid I've done this by
+
+00:09:47.120 --> 00:09:50.230
+inspection again. Uh I've determined as
+
+00:09:50.240 --> 00:09:52.470
+before the least significant bit always
+
+00:09:52.480 --> 00:09:54.389
+just flips on the clock edge. And we now
+
+00:09:54.399 --> 00:09:58.230
+have that next state one includes the up
+
+00:09:58.240 --> 00:10:01.030
+input. So it's not and you can work this
+
+00:10:01.040 --> 00:10:02.710
+out for yourself by inspection or
+
+00:10:02.720 --> 00:10:05.030
+whatever technique you want. It's not
+
+00:10:05.040 --> 00:10:08.710
+and we XOR um up current state one
+
+00:10:08.720 --> 00:10:10.949
+and current state zero. So here is our
+
+00:10:10.959 --> 00:10:13.110
+circuit now. Right. So from the
+
+00:10:13.120 --> 00:10:15.509
+characteristic table
+
+00:10:15.519 --> 00:10:18.550
+uh we determine the logic we need for
+
+00:10:18.560 --> 00:10:21.990
+the next state values um the com for the
+
+00:10:22.000 --> 00:10:23.269
+combinational logic and then we
+
+00:10:23.279 --> 00:10:26.550
+implement those in our sequential logic
+
+00:10:26.560 --> 00:10:28.389
+design.
+
+00:10:28.399 --> 00:10:30.710
+uh we could now I'm going to take this
+
+00:10:30.720 --> 00:10:32.630
+one stage further let let's say we have
+
+00:10:32.640 --> 00:10:34.470
+a three bit in this case it's a gray
+
+00:10:34.480 --> 00:10:36.790
+code uh just to just if you haven't come
+
+00:10:36.800 --> 00:10:39.350
+across a gray code before so instead of
+
+00:10:39.360 --> 00:10:42.389
+counting in an arithmetic sequence uh a
+
+00:10:42.399 --> 00:10:44.710
+gray code only change it basically
+
+00:10:44.720 --> 00:10:47.190
+counts such that only one bit changes at
+
+00:10:47.200 --> 00:10:49.030
+a time so it's it's just a sequence
+
+00:10:49.040 --> 00:10:52.630
+where um only one bit in the uh data
+
+00:10:52.640 --> 00:10:55.910
+changes at a time um it's used in in
+
+00:10:55.920 --> 00:10:58.790
+many in many types of circuits. It has a
+
+00:10:58.800 --> 00:11:00.790
+number of advantages. Uh only one bit
+
+00:11:00.800 --> 00:11:03.350
+changing at a time can simplify uh
+
+00:11:03.360 --> 00:11:05.670
+dealing with glitches and things. Uh
+
+00:11:05.680 --> 00:11:08.470
+also uh if we only have one bit changing
+
+00:11:08.480 --> 00:11:10.790
+at a time in principle that actually
+
+00:11:10.800 --> 00:11:13.269
+requires less power as well. So gray
+
+00:11:13.279 --> 00:11:15.750
+gray bits encoding is is quite commonly
+
+00:11:15.760 --> 00:11:18.790
+used in digital circuits. So counting up
+
+00:11:18.800 --> 00:11:20.550
+you can see I've just done a counting
+
+00:11:20.560 --> 00:11:24.470
+up. So we from 0 01 we go to 011 and
+
+00:11:24.480 --> 00:11:27.110
+you'll see only one bits changed and and
+
+00:11:27.120 --> 00:11:28.870
+so on. Um I'm not going to go through
+
+00:11:28.880 --> 00:11:30.630
+how we determine that you know the right
+
+00:11:30.640 --> 00:11:33.030
+order. I just do it by inspection but
+
+00:11:33.040 --> 00:11:34.949
+we've got counting up and then of course
+
+00:11:34.959 --> 00:11:36.710
+we have to do the example for counting
+
+00:11:36.720 --> 00:11:40.630
+down. So we've got our uh input um
+
+00:11:40.640 --> 00:11:42.630
+counting down and then we combine the
+
+00:11:42.640 --> 00:11:45.190
+two. So this is I've just combined those
+
+00:11:45.200 --> 00:11:48.630
+two. So where we've got an input a
+
+00:11:48.640 --> 00:11:50.630
+combin uh which determines whether we're
+
+00:11:50.640 --> 00:11:53.030
+counting up or down. So this is our
+
+00:11:53.040 --> 00:11:55.190
+table right. So what have we got? We've
+
+00:11:55.200 --> 00:11:58.150
+now got 16 possibilities. Why? Because
+
+00:11:58.160 --> 00:12:00.230
+we've got an input bit and we've got
+
+00:12:00.240 --> 00:12:02.710
+because it's a threebit uh counter. We
+
+00:12:02.720 --> 00:12:05.509
+need three bits to represent the code.
+
+00:12:05.519 --> 00:12:07.190
+That's their current state. And the
+
+00:12:07.200 --> 00:12:09.990
+outputs are represented by three bits.
+
+00:12:10.000 --> 00:12:11.750
+So we've just combined those two two
+
+00:12:11.760 --> 00:12:13.829
+tables together. And we end up with this
+
+00:12:13.839 --> 00:12:16.069
+as a characteristic table for our
+
+00:12:16.079 --> 00:12:18.470
+sequential circuit.
+
+00:12:18.480 --> 00:12:21.750
+As before, now we've got three bits.
+
+00:12:21.760 --> 00:12:24.069
+We've got three flip-flops. We need to
+
+00:12:24.079 --> 00:12:26.069
+determine the three sets of
+
+00:12:26.079 --> 00:12:30.310
+combinational logic for our next state
+
+00:12:30.320 --> 00:12:32.550
+uh inputs to our flip-flops which are a
+
+00:12:32.560 --> 00:12:39.430
+function of uh up CS0, CS1, and CS2.
+
+00:12:39.440 --> 00:12:41.910
+Um I've taken this characteristic table
+
+00:12:41.920 --> 00:12:44.470
+and I've drawn the Karnaugh maps and we
+
+00:12:44.480 --> 00:12:45.910
+can use any technique you want. I've
+
+00:12:45.920 --> 00:12:48.230
+just draw I've done I I've used Karnaugh
+
+00:12:48.240 --> 00:12:49.750
+maps.
+
+00:12:49.760 --> 00:12:51.670
+Uh we require three bits hence three
+
+00:12:51.680 --> 00:12:53.670
+flip-flops using Karnaugh maps. I've
+
+00:12:53.680 --> 00:12:55.350
+written down you can see I've now
+
+00:12:55.360 --> 00:12:59.030
+determined what logic we need right and
+
+00:12:59.040 --> 00:13:01.269
+simplified it of course. So we've now
+
+00:13:01.279 --> 00:13:04.069
+got our three logic functions that we
+
+00:13:04.079 --> 00:13:06.470
+need for next state zero, next state
+
+00:13:06.480 --> 00:13:09.190
+which which next state one and next
+
+00:13:09.200 --> 00:13:11.750
+state two
+
+00:13:11.760 --> 00:13:15.030
+um from from this characteristic table.
+
+00:13:15.040 --> 00:13:16.790
+Okay, once we've got that, we can draw
+
+00:13:16.800 --> 00:13:18.069
+our circuit. So this is what our
+
+00:13:18.079 --> 00:13:19.430
+circuit's going to look like. We've got
+
+00:13:19.440 --> 00:13:21.110
+our three flip-flops. We've got our
+
+00:13:21.120 --> 00:13:24.310
+output gray uh gray coding. We've got an
+
+00:13:24.320 --> 00:13:26.470
+input over there on the left, the up
+
+00:13:26.480 --> 00:13:29.350
+control. We feed back the current state
+
+00:13:29.360 --> 00:13:31.509
+back to the inputs and we implement our
+
+00:13:31.519 --> 00:13:35.509
+three logic uh circuits uh from the al
+
+00:13:35.519 --> 00:13:37.110
+algebraic expressions we determined
+
+00:13:37.120 --> 00:13:39.190
+before.
+
+00:13:39.200 --> 00:13:43.750
+Um so that's in principle how we would
+
+00:13:43.760 --> 00:13:45.910
+implement and how we design sequential
+
+00:13:45.920 --> 00:13:49.030
+logics using logic gates. what
+
+00:13:49.040 --> 00:13:51.030
+I haven't covered and and I've covered
+
+00:13:51.040 --> 00:13:53.829
+two well basically counters either a
+
+00:13:53.839 --> 00:13:56.550
+binary counter or gray coding as simple
+
+00:13:56.560 --> 00:13:58.870
+examples clearly u we're more we're
+
+00:13:58.880 --> 00:14:00.389
+interested in more complex types of
+
+00:14:00.399 --> 00:14:02.310
+circuits and so in future videos I'll
+
+00:14:02.320 --> 00:14:05.829
+talk about um how we how we design the
+
+00:14:05.839 --> 00:14:08.710
+sequence of states that we need um so
+
+00:14:08.720 --> 00:14:10.470
+that's for some so in this video I've
+
+00:14:10.480 --> 00:14:13.430
+covered synchronous sequential logic the
+
+00:14:13.440 --> 00:14:16.629
+uh why we principles a little bit about
+
+00:14:16.639 --> 00:14:18.949
+uh the flip-flops that we use. I've only
+
+00:14:18.959 --> 00:14:21.829
+really covered D-type flip-flops um in
+
+00:14:21.839 --> 00:14:24.069
+this and then I've gone through the
+
+00:14:24.079 --> 00:14:27.269
+basic procedure that we use.
+
+00:14:27.279 --> 00:14:29.509
+These videos are supported by
+
+00:14:29.519 --> 00:14:31.670
+Ardenoak Consulting Limited, a UK- based
+
+00:14:31.680 --> 00:14:32.870
+management training and business
+
+00:14:32.880 --> 00:14:35.430
+coaching firm. It provides specialist
+
+00:14:35.440 --> 00:14:36.790
+communication and management skills
+
+00:14:36.800 --> 00:14:38.230
+training for the manufacturing and
+
+00:14:38.240 --> 00:14:41.680
+engineering sectors.
+
