@@ -31,14 +31,15 @@ vars:
       # template compiles, so rc_symbols runs whether or not you have completed it
       rc_symbols.cap: rc_sample.cap util.vhd msf_symbols.vhd dcf_symbols.vhd rc_symbols_testbench.vhd
       msf_decode.cap: rc_symbols.cap util.vhd msf_decode.vhd msf_decode_testbench.vhd
+      dcf_decode.cap: rc_symbols.cap util.vhd dcf_decode.vhd dcf_decode_testbench.vhd   # optional
       # top level simulation runs all units
       top_level.cap: trace_reader.dat util.vhd trace_reader.vhd ip_filter.vhd rc_sync.vhd rc_sample.vhd msf_symbols.vhd msf_decode.vhd reset_logic.vhd top_level_testbench.vhd
       # ordinary testbench (no trace files)
       uptime_counter_testbench: util.vhd uptime_counter.vhd uptime_counter_testbench.vhd
       # your own self-checking testbench for rc_sample (see the rc_sample chapter of the workbook)
       rc_sample_unit_testbench: util.vhd rc_sample.vhd rc_sample_unit_testbench.vhd
-      # optional DCF77 decoder: the testbench makes its own DCF77 minutes, because the captured data is MSF
-      dcf_decode_testbench: util.vhd dcf_decode.vhd dcf_decode_testbench.vhd
+      # optional DCF77 decoder: minutes with errors, which the captured signal lacks
+      dcf_decode_unit_testbench: util.vhd dcf_decode.vhd dcf_decode_unit_testbench.vhd
       # top level synthesis
       rc_top_level.bit: util.vhd clk_prescaler.vhd display.vhd ip_filter.vhd rc_sync.vhd rc_sample.vhd msf_symbols.vhd msf_decode.vhd reset_logic.vhd rc_top_level.vhd
   # supplied traces: kept by clean-all, and regenerated only when asked for by name (e.g. task --force rc_data.cap)
@@ -102,9 +103,14 @@ tasks:
       - task: VHDL:waveform:msf_decode_testbench
 
   dcf_decode_testbench:
-    desc: Run the self-checking dcf_decode testbench (optional DCF77 extension) and open the waveform viewer
     cmds:
-      - task: VHDL:build:dcf_decode_testbench:true
+      - task: VHDL:trace:dcf_decode
+      - task: VHDL:waveform:dcf_decode_testbench
+
+  dcf_decode_unit_testbench:
+    desc: Run the dcf_decode unit testbench (optional DCF77 extension) and open the waveform viewer
+    cmds:
+      - task: VHDL:build:dcf_decode_unit_testbench:true
 
   top_level_testbench:
     cmds:
