@@ -101,6 +101,52 @@ The lectures are designed to be watched alongside the workbook. Topics include:
 * Optionally, a [Basys 3 Artix-7 FPGA board](https://digilent.com/reference/programmable-logic/basys-3/start) and
   an MSF receiver module
 
+### Installing Python and matplotlib
+
+`task <stage>.view` plots a stage's trace with the `plottrace` script, which needs Python 3 and the matplotlib
+library.
+
+On Windows:
+
+1. Open a terminal (for example the terminal in Visual Studio Code) and type `python --version`. If it prints a
+   version number, Python is installed: go to step 3.
+2. If it is not found, or the Microsoft Store opens, install Python from
+   [python.org](https://www.python.org/downloads/windows/). In the installer, tick **Add python.exe to PATH**, then
+   close and reopen your terminal and Visual Studio Code.
+3. Install matplotlib:
+
+   ```powershell
+   python -m pip install matplotlib
+   ```
+
+   Use `python -m pip`, not plain `pip`: it installs matplotlib into the same Python that the Taskfile runs.
+
+On Linux, install matplotlib with your package manager, for example `sudo apt install python3-matplotlib` on
+Ubuntu or Debian.
+
+To check it works, run `task ip_filter.view`. A window should open with a plot of the trace.
+
+### Windows: if Vivado is blocked by Smart App Control
+
+On Windows 11, a simulation may stop with a message such as:
+
+```text
+'...\Vivado\bin\unwrapped\win64.o\xelab.exe' was blocked by your organization's Device Guard policy.
+```
+
+This comes from **Smart App Control**, a Windows 11 security feature, even on your own computer with no
+organization involved. Vivado's programs are not digitally signed, so Smart App Control blocks any it does not
+recognise. It cannot be told to allow a single program, so the only fix is to turn it off:
+
+1. Open **Windows Security** and go to **App & browser control**, then **Smart App Control settings**.
+2. Select **Off**.
+3. Run the task again.
+
+Microsoft Defender antivirus stays on when you do this. Windows may warn that Smart App Control cannot be turned
+back on without reinstalling Windows; read the warning before you agree.
+
+On a university or work computer that someone else manages, ask your IT support instead.
+
 ## Getting started
 
 1. Click **Use this template** on GitHub to make your own copy of this repository, then clone it, for example with

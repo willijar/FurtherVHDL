@@ -53,6 +53,8 @@ package util is
   subtype distance_sq is unsigned(2*byte'length-1 downto 0);
   function diff_sq(a, b  :       byte) return distance_sq;
   function mstime(t      :       time) return string;
+  -- cycles: how many clock cycles of frequency f last for time t, rounded to the nearest
+  function cycles(t      :       time; f : frequency) return natural;
 
   -- Pass/fail bookkeeping for the testbenches. Declare one with
   --   shared variable checks : checker;
@@ -106,6 +108,13 @@ package body util is
   function mstime(t : time) return string is
   begin
     return to_string(real(t / 1 ms), 3) & " ms";
+  end;
+
+  -- In real arithmetic: with integers, f / 1 kHz would truncate the 25.5 kHz simulation
+  -- clock to 25 (a 2% error), and t * f would overflow 32 bits at 100 MHz.
+  function cycles(t : time; f : frequency) return natural is
+  begin
+    return natural(real(t / 1 us) * real(f / 1 Hz) / 1.0e6);  -- natural(real) rounds
   end;
 
   type checker is protected body

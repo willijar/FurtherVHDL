@@ -60,6 +60,8 @@ tasks:
       basename: '{{trimSuffix (ext .filename) .filename}}'
     sources:
       - '{{.filename}}'
+      # every design file uses the util package, and a file analysed against an old util is obsolete
+      - util.vhd
     generates:
       - 'xsim.dir/work/{{.basename}}.vdb'
     method: checksum # per-file record; timestamp shares one record between all files of a wildcard task
@@ -254,6 +256,14 @@ tasks:
           report_datasheet -file {{.LOGDIR}}/{{.top}}_datasheet.rpt
           report_timing -file {{.LOGDIR}}/{{.top}}_timing.rpt
           report_timing_summary -file {{.LOGDIR}}/{{.top}}_timing_summary.rpt
+          #step 4a say in the terminal whether timing was met (worst setup and hold slack)
+          set wns [get_property SLACK [get_timing_paths -delay_type max]]
+          set whs [get_property SLACK [get_timing_paths -delay_type min]]
+          if {\$wns >= 0 && \$whs >= 0} {
+            puts [format {TIMING MET: WNS = %s ns, WHS = %s ns} \$wns \$whs]
+          } else {
+            puts [format {TIMING NOT MET: WNS = %s ns, WHS = %s ns. The failing paths are in {{.LOGDIR}}/{{.top}}_timing_summary.rpt} \$wns \$whs]
+          }
           #step 5 output bitstream
           set_property BITSTREAM.CONFIG.USERID {{.USERID}} [current_design]
           write_bitstream -force {{.top}}.bit
@@ -262,12 +272,12 @@ tasks:
     preconditions:
       - sh: test -f  "{{.top}}.xdc"
         msg: "Constraints file '{{.top}}.xdc' missing."
-    sources: 
-      - "{{.top}}.xdc"
-      - "{{.top}}.vhd"
-    generates:
-      - '{{.bitfile}}'
-    method: checksum # per-file record; timestamp shares one record between all files of a wildcard task
+    # up to date only if the bit file is newer than the constraints and every VHDL source,
+    # so a change to any component (not just the top level) resynthesises
+    status:
+      - 'test -f {{.bitfile}}'
+      - 'test {{.bitfile}} -nt {{.top}}.xdc'
+      - '{{range (splitArgs .sources)}}test {{$.bitfile}} -nt {{.}} && {{end}}true'
     cmds:
       - for: {var: sources}
         task: analyze:{{.ITEM}}
@@ -275,7 +285,7 @@ tasks:
       - cmd: echo "{{.tcl}}" > {{.TCL_TMP}}
         silent: true
       - task: vivado-run
-        vars: 
+        vars:
           exec: vivado
           args: "-mode batch -nojournal -quiet -tempDir {{.TMPDIR}} -log {{.LOGDIR}}/{{.top}}_synth.log -source {{.TCL_TMP}}"
 

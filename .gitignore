@@ -21,3 +21,7 @@ sim_result.txt
 .task/
 # reference traces fetched with task get-reference
 reference/
+# generated stage traces (task <stage>.cap); the supplied input traces stay tracked
+*.cap
+!rc_data.cap
+!uptime_counter.cap

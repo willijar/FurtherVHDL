@@ -109,13 +109,15 @@ list. Key points:
 
 - Synthesizable VHDL-2008 with `std_logic_1164`, `numeric_std` and `math_real` only. Never use `std_logic_arith`,
   `std_logic_unsigned` or `std_logic_signed`.
-- 2-space indent, lowercase `snake_case`, `ALL_CAPS` constants instead of magic numbers, `_i` for internal copies of
+- 2-space indent, lowercase `snake_case`, named constants instead of magic numbers, `_i` for internal copies of
   outputs, `_l` for active-low signals, never `_in`/`_out`.
 - One signal per line in named port maps.
 - Each signal is driven from one process only. Use a single clock with `rising_edge`, prefer synchronous resets, and use
   clock enables rather than derived clocks.
-- Combinational processes need complete sensitivity lists and must not infer latches. Clocked processes list only `clk`
-  (and the asynchronous reset).
+- Combinational processes use `process(all)` and must not infer latches. Clocked processes list only `clk` (plus the
+  reset, if it is asynchronous).
+- VHDL-2008 allows reading an `out` port, so doing so is not an error, but the course convention is still an `_i`
+  internal signal.
 - FSMs use three processes and cover every case (`when others`, `else`).
 
 ## Commands
@@ -129,7 +131,8 @@ show up as `assert`/`report` messages in the simulation output and in `log/<uut>
   to rerun it.
 - Run a stage and open the waveform viewer: `task <uut>_testbench`. Plot a trace: `task <uut>.view`. These open a
   GUI, so leave them to the student.
-- Synthesize: `task rc_top_level.bit`. Reports go in `log/`.
+- Synthesize: `task rc_top_level.bit`. Reports go in `log/`, and the task prints `TIMING MET` or `TIMING NOT MET`
+  with the worst setup slack (WNS) and hold slack (WHS).
 - Program the board: `task program_rc_top_level`. Only the student does this, with the board attached.
 - Each stage needs an entry in the `DEPENDS` map in `Taskfile.yml`: key `<uut>.cap`, input trace first, then the
   sources in dependency order. Ask the student to work out which files a target needs. Because each stage reads the
@@ -220,3 +223,20 @@ code review:
 - Don't paste the review. Use it to pick the most important issue and ask one question that leads the student to
   find it. Work through the rest one at a time, and point out a real strength too.
 - A passing testbench may still test too little. If the reviewer says so, ask what cases are not yet checked.
+
+## When timing is not met
+
+If synthesis prints `TIMING NOT MET`, guide the student through the reports rather than naming the fix. Ask, one at a
+time:
+
+- Which report shows the failing path? (`log/rc_top_level_timing_summary.rpt`: find `Slack (VIOLATED)`.)
+- Which component do the source and destination registers belong to? (The prefix, e.g. `symbol_unit/`, is the
+  instance name in `rc_top_level.vhd`.) Which signals in their VHDL do the register names come from?
+- How many logic levels are on the path, and how many are carry chains (`CARRY4`)? What in their VHDL makes a
+  carry chain: comparisons, additions?
+- Does that result really have to arrive in one clock cycle? How often does its input change?
+- If they add a register stage, what else has to be delayed to match, and which testbenches must be rerun?
+
+Point to the *Timing Closure and Pipelining* video. Don't suggest a multicycle constraint or a slower clock as the
+fix: the course teaches pipelining and restructuring. Hold slack (WHS) failures are rare in a single-clock design: if
+WHS is negative, ask whether they have made a clock from logic.

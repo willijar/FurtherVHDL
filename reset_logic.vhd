@@ -28,7 +28,7 @@ architecture impl of reset_logic is
   signal count : unsigned(n-1 downto 0) := to_unsigned(rst_cycles-1, n);
 begin
 
-  process(clk)
+  process(clk, en)                      -- en is an asynchronous reset
   begin
     if en = '1' then
       count <= to_unsigned(rst_cycles-1, n);

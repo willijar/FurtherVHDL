@@ -19,12 +19,13 @@ Check in this order:
 
 1. **Specification**: entity, port and generic names and types match the workbook exactly.
 2. **Synthesis and correctness**: inferred latches (combinational paths that don't assign every output), incomplete
-   sensitivity lists, signals driven from more than one process, derived clocks instead of clock enables, mixed or
+   sensitivity lists (the fix is `process(all)`, not a longer hand-written list), signals driven from more than one process, derived clocks instead of clock enables, mixed or
    falling clock edges, asynchronous logic where synchronous is expected, missing `when others`/`else`, FSMs not in
-   the three-process style.
+   the three-process style, long chains of comparisons or additions in one clock cycle that may fail timing at
+   100 MHz (check `log/rc_top_level_timing_summary.rpt` if it exists).
 3. **Libraries**: only `std_logic_1164`, `numeric_std`, `math_real`; flag `std_logic_arith`/`std_logic_unsigned`/
    `std_logic_signed`/`std_logic_textio`.
-4. **Style**: 2-space indent, no tabs, 120 columns, lowercase `snake_case`, `ALL_CAPS` constants (no magic numbers),
+4. **Style**: 2-space indent, no tabs, 120 columns, lowercase `snake_case`, named constants (no magic numbers),
    suffixes (`_clk`, `_l`, `_i`; never `_in`/`_out`), named port maps with one signal per line, SPDX header and
    module documentation.
 5. **Testbench quality**: does it check every case the exercise needs (all truth-table rows, roll-over, reset,

@@ -59,25 +59,27 @@ begin
   -- multiplexing process scan across anodes and digits
   mux_proc: process(clk)
   begin
-    if rising_edge(clk) and clk_en='1' then
-      if anodes_i(0) = '0' then
-        digit <= bcd(3 downto 0);
-        dp <= not dp_on(0);
-      elsif anodes_i(1) = '0' then
-        digit <= bcd(7 downto 4);
-        dp <= not dp_on(1);
-      elsif anodes_i(2) = '0' then
-        digit <= bcd(11 downto 8);
-        dp <= not dp_on(2);
-      elsif anodes_i(3) = '0' then
-        digit <= bcd(15 downto 12);
-        dp <= not dp_on(3);
-      else
-        anodes_i <= "1110"; 
-        digit <= "1000";
+    if rising_edge(clk) then
+      if clk_en = '1' then              -- clock enable, not a gated clock
+        anodes   <= anodes_i;
+        anodes_i <= anodes_i(2 downto 0) & anodes_i(3);  -- rotate to the next digit
+        if anodes_i(0) = '0' then
+          digit <= bcd(3 downto 0);
+          dp    <= not dp_on(0);
+        elsif anodes_i(1) = '0' then
+          digit <= bcd(7 downto 4);
+          dp    <= not dp_on(1);
+        elsif anodes_i(2) = '0' then
+          digit <= bcd(11 downto 8);
+          dp    <= not dp_on(2);
+        elsif anodes_i(3) = '0' then
+          digit <= bcd(15 downto 12);
+          dp    <= not dp_on(3);
+        else                            -- illegal state (no anode on): recover
+          anodes_i <= "1110";           -- overrides the rotate above
+          digit    <= "1000";
+        end if;
       end if;
-      anodes <= anodes_i;
-      anodes_i <= anodes_i(2 downto 0) & anodes_i(3);
     end if;
   end process;
   

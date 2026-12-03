@@ -37,7 +37,7 @@ The old `Makefile` (GHDL or XSIM) still works on Linux but is secondary to the T
 
 - Synthesisable VHDL-2008 using `ieee.std_logic_1164`, `ieee.numeric_std`, `ieee.math_real` only — never `std_logic_arith`, `std_logic_unsigned`, `std_logic_signed`, `std_logic_textio`.
 - 2-space indent, no tabs, max 120 columns, spaces around operators and after commas; one signal per line in port maps/assignments; explicit (named) port mappings.
-- Lowercase `snake_case` for entities, architectures, signals, types, functions; `ALL_CAPS` constants (no magic numbers). Suffixes: `_clk` clocks, `_addr` addresses, `_l` active-low, `_i` for internal copy of an output port; never `_in`/`_out`.
+- Lowercase `snake_case` for entities, architectures, signals, types, functions; named constants, not magic numbers. Suffixes: `_clk` clocks, `_addr` addresses, `_l` active-low, `_i` for internal copy of an output port; never `_in`/`_out`.
 - Each signal driven from exactly one process/concurrent assignment; single clock, single edge, `rising_edge()`; prefer synchronous resets and active-high signals.
 - FSMs: three processes, define outputs for every state, cover all cases (`else` / `when others`), prefer mutually exclusive conditions.
 - Files carry a header comment block with the student's name and collaborators (see `README.md`); document each module.

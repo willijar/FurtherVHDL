@@ -21,8 +21,8 @@ end;
 
 architecture impl of rc_sample is
   constant t_sample          : time     := 100 ms;  -- sample period
-  constant sample_cycles     : positive := ((t_sample/ 1 ms)*(clk_freq/1 kHz));  -- sample period in cycles
-  constant max_jitter_cycles : positive := ((max_jitter/ 1 ms)*(clk_freq/1 kHz));  -- jitter in cycles
+  constant sample_cycles     : positive := cycles(t_sample, clk_freq);    -- sample period in cycles
+  constant max_jitter_cycles : positive := cycles(max_jitter, clk_freq);  -- jitter in cycles
 
 begin
 --------------------------------------------------------------------------------

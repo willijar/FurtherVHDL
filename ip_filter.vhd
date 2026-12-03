@@ -27,7 +27,7 @@ entity ip_filter is
 end;
 
 architecture impl of ip_filter is
-  constant ip_delay_cycles : positive := ((ip_delay / 1 ms) * (clk_freq / 1 kHz));  -- ip_delay in clock cycles
+  constant ip_delay_cycles : positive := cycles(ip_delay, clk_freq);  -- ip_delay in clock cycles (see util.vhd)
 -- Use ASYNC_REG on all flip-flops that form the metastability reduction chain to 
 -- ensure they are grouped in the same SLICE/CLB for the shortest possible routing delay. 
 -- e.g. if your synchronising chain is called shift_reg
@@ -38,8 +38,9 @@ begin
 -- Recommend two processes
 -- One to implement the synchronisation shift register buffer 
 -- and another to implement the simple filtering by counting 0s and 1s
--- Remember you cannot read outputs so you will need to create an internal signal dro_i
--- to be read and connect the output dro to it
+-- VHDL-2008 lets you read an output port, but this course keeps the _i convention:
+-- if you need to read dro, create an internal signal dro_i, read that, and connect
+-- the output dro to it
 --------------------------------------------------------------------------------
 
   dro <= '0';

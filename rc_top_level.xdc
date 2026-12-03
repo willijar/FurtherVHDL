@@ -11,6 +11,11 @@ set_property IOSTANDARD LVCMOS33 [get_ports -regexp { .* }]
 ## Clock signal - not needed for unclocked logic
 set_property PACKAGE_PIN W5 [get_ports clk]							
 create_clock -add -name sys_clk_pin -period 10.0 -waveform {0 5} [get_ports clk]
+
+# The msf input and the reset button are asynchronous: both pass through synchronisers, so
+# no input delay applies. The LEDs and display are read by people, so no output delay applies.
+set_false_path -from [get_ports {msf btn_rst}]
+set_false_path -to [get_ports {led[*] seg[*] an[*] dp}]
  
 ## Switches
 # set_property PACKAGE_PIN V17 [get_ports {sw[0]}]					
