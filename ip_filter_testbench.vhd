@@ -259,7 +259,7 @@ begin
         diff                                         := (now-ri_fall)-(ip_pipe_len-1)*clk_period;
         diff_cycles                                  := real(diff /1 us)/real(clk_period / 1 us);
         checks.check((diff_cycles >= 0.0) and (diff_cycles <= 1.0),
-          "ro falling edge synchronisation delay is out by"&real'image(diff_cycles)& " cycles");
+          "ro falling edge synchronisation delay is out by "&real'image(diff_cycles)& " cycles");
       end if;
     end if;
 
@@ -270,15 +270,28 @@ begin
         max_jitter_stat <= diff;
       end if;
       checks.check((diff <= max_jitter),
-        "filtered output not within expected tolerence, out by " & mstime(diff));
+        "filtered output not within expected tolerance, out by " & mstime(diff));
     elsif falling_edge(msf_f) then
       diff := abs((now-r_fall)-ip_delay);
       if diff > max_jitter_stat then
         max_jitter_stat <= diff;
       end if;
       checks.check((diff <= max_jitter),
-        "filtered output not within expected tolerence, out by " & mstime(diff));
+        "filtered output not within expected tolerance, out by " & mstime(diff));
     end if;
+    -- every clean pulse, and every clean gap, longer than ip_delay must reach the filtered
+    -- output (so a filter whose output never changes fails), away from the drop-out and noise
+    if now < noise_period.start
+      and (now < dropout_period.start or now > dropout_period.stop + ip_delay + max_jitter) then
+      if falling_edge(msf_r) and now - r_rise > ip_delay + max_jitter and r_rise > 0 ns then
+        checks.check(msf_f = '1', "a " & mstime(now - r_rise) & " pulse ending at " & mstime(now)
+                     & " never appeared on the filtered output");
+      elsif rising_edge(msf_r) and now - r_fall > ip_delay + max_jitter and r_fall > 0 ns then
+        checks.check(msf_f = '0', "a " & mstime(now - r_fall) & " gap ending at " & mstime(now)
+                     & " never appeared on the filtered output");
+      end if;
+    end if;
+
     -- and record the rising and falling edge of driving signals
     if rising_edge(msf_r) then
       r_rise := now;

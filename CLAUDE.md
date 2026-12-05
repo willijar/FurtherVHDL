@@ -19,13 +19,13 @@ AMD Vivado (`xvhdl`/`xelab`/`xsim`/`vivado`) driven by [Task](https://taskfile.d
 - Run a stage and write its output trace: `task <uut>.cap` (e.g. `task rc_sync.cap`). Earlier stages are rerun first only if they are out of date; a stage that is up to date is skipped (`task --force <uut>.cap` reruns it).
 - Run a stage and open the waveform viewer: `task <uut>_testbench`
 - Run a stage and plot its trace with `plottrace` (Python, matplotlib): `task <uut>.view`
-- Syntax-check/analyze one file: `task VHDL:analyze:<file>.vhd`
+- Syntax-check/analyse one file: `task VHDL:analyze:<file>.vhd`
 - Synthesize: `task rc_top_level.bit` (reports in `log/`); program: `task program_rc_top_level`
 - Run every stage to the MSF decode: `task` (the default); clean: `task VHDL:clean-all` (also deletes the generated `.cap` traces)
 
 Each stage's testbench reads the `.cap` trace written by the previous stage (the first reads the reference `rc_data.cap`). The trace stages use `VHDL:trace:<uut>` in `VHDLTasks.yml`, which passes `test_in_filename`, `test_out_filename` and the per-student `seed` (computed in `VHDLTasks.yml` from the user name with Task template functions, the same on Windows and Linux) to the testbench as generics. There is no test framework beyond VHDL testbenches. Their checks use the `checker` protected type in `util.vhd` (`shared variable checks : checker;`, `checks.check(cond, msg)`, `checks.summary(name)`), so each testbench ends with a PASS or FAIL line; a testbench that checked nothing reports FAIL. The `rc_symbols`, `msf_decode` and `top_level` testbenches check against what was broadcast when `rc_data.cap` was captured (30 September 2015 from 19:50 BST), so their checks don't depend on the per-student noise seed. `rc_sample_unit_testbench.vhd` is a template the student completes as an exercise: help them write it, but don't write it for them. After each simulation `sim_result.txt` records the testbench name, which wakes the tutor's code-review hook.
 
-The old `Makefile` (GHDL or XSIM) still works on Linux but is secondary to the Taskfile. VS Code tasks in `.vscode/tasks.json` run Analyze / Simulate Stage / Plot Trace / Synthesize / Program on the currently open file.
+The old `Makefile` (GHDL or XSIM) still works on Linux but is secondary to the Taskfile. VS Code tasks in `.vscode/tasks.json` run Analyse / Simulate Stage / Plot Trace / Synthesise / Program on the currently open file.
 
 ## Build conventions (important when adding files)
 
@@ -33,7 +33,7 @@ The old `Makefile` (GHDL or XSIM) still works on Linux but is secondary to the T
 - Every target must be listed in the `DEPENDS` map in `Taskfile.yml`. A trace stage has key `<uut>.cap` and its value is the input trace first, then the sources in dependency order (`util.vhd` first). An ordinary testbench has key `<uut>_testbench`; a bitstream has key `<top>.bit`. A new testbench also needs a `<uut>_testbench` wrapper task in `Taskfile.yml` (copy an existing one; a `*_testbench` wildcard can't be used because it would also catch the `VHDL:elaborate:` calls).
 - To test one stage on known-good input instead of the previous stage's output: `task get-reference` fetches the public repository's `reference-traces` branch into the git-ignored `reference/` folder (never commit these traces), then `task <uut>.cap INPUT=reference/<previous>.cap` runs the stage on one. An `INPUT` override always reruns the stage. The traces are outputs only, not solutions, but let the student find their own bugs first.
 - All VHDL is compiled as VHDL-2008 into the `work` library (`xsim.dir/`).
-- Generated artifacts (`*.bit`, `*.wdb`, `*.wcfg`, `*.ghw`, generated `.cap` traces, `log/`, `tmp/`, `xsim.dir/`, `.task/`, `sim_result.txt`) should not be committed.
+- Generated artefacts (`*.bit`, `*.wdb`, `*.wcfg`, `*.ghw`, generated `.cap` traces, `log/`, `tmp/`, `xsim.dir/`, `.task/`, `sim_result.txt`) should not be committed.
 
 ## VHDL coding rules (from `.github/copilot-instructions.md`; code is assessed against these)
 

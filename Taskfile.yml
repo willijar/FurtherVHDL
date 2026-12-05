@@ -40,6 +40,8 @@ vars:
       rc_sample_unit_testbench: util.vhd rc_sample.vhd rc_sample_unit_testbench.vhd
       # optional DCF77 decoder: minutes with errors, which the captured signal lacks
       dcf_decode_unit_testbench: util.vhd dcf_decode.vhd dcf_decode_unit_testbench.vhd
+      # built-in self-test of a small adder (see the Built-In Self-Test chapter of the workbook)
+      bist_testbench: util.vhd adder_cut.vhd bist.vhd bist_testbench.vhd
       # top level synthesis
       rc_top_level.bit: util.vhd clk_prescaler.vhd display.vhd ip_filter.vhd rc_sync.vhd rc_sample.vhd msf_symbols.vhd msf_decode.vhd reset_logic.vhd rc_top_level.vhd
   # supplied traces: kept by clean-all, and regenerated only when asked for by name (e.g. task --force rc_data.cap)
@@ -112,6 +114,11 @@ tasks:
     cmds:
       - task: VHDL:build:dcf_decode_unit_testbench:true
 
+  bist_testbench:
+    desc: Run the built-in self-test testbench and open the waveform viewer
+    cmds:
+      - task: VHDL:build:bist_testbench:true
+
   top_level_testbench:
     cmds:
       - task: VHDL:trace:top_level
@@ -134,12 +141,12 @@ tasks:
       - task: VHDL:build:rc_sample_unit_testbench:true
 
   rc_top_level.bit:
-    desc: Synthesize the radio clock top level
+    desc: Synthesise the radio clock top level
     cmds:
       - task: VHDL:synthesize:rc_top_level
 
   program_rc_top_level:
-    desc: Synthesize if needed and program the board
+    desc: Synthesise if needed and program the board
     cmds:
       - task: rc_top_level.bit
       - task: VHDL:program:rc_top_level.bit

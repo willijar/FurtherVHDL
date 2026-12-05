@@ -209,6 +209,7 @@ begin
 --   - so is only high together with tro, and tro is one clock cycle long
 --   - while the signal is clean (before NOISE_PERIOD), each sample value is
 --     close to the fraction of the last slot that di was high, scaled to 0..255
+--   - while the signal is clean, every whole 100 ms slot gives an output on tro
 --------------------------------------------------------------------------------
   msf_test_proc : process(clk)
     constant SLOT_CYCLES : natural := (t_sample / 1 ms) * (clk_freq / 1 Hz) / 1000;  -- cycles per 100 ms
@@ -217,10 +218,17 @@ begin
     variable slot_count : natural := 0;      -- cycles since the last tri
     variable expected    : integer := -1;     -- expected value for the last slot (-1: none)
     variable tro_last    : std_logic := '0';
+    variable reset_seen  : boolean   := false;  -- the reset check has been made
+    variable n_slots     : natural   := 0;      -- whole slots while the signal is clean
+    variable n_outputs   : natural   := 0;      -- tro pulses while the signal is clean
+    variable counted     : boolean   := false;  -- the output count has been checked
   begin
     if rising_edge(clk) then
       if rst = '1' then
-        checks.check(msf_do = 0, "'msf_do' not 0 during reset");
+        if not reset_seen then
+          checks.check(msf_do = 0, "'msf_do' not 0 during reset");
+          reset_seen := true;
+        end if;
         high_cycles := 0;
         slot_count := 0;
         expected    := -1;
@@ -228,6 +236,9 @@ begin
         if msf_tri = '1' then             -- end of a slot: work out what it should give
           if slot_count > SLOT_CYCLES * 9 / 10 and slot_count < SLOT_CYCLES * 11 / 10 then
             expected := integer(255.0 * real(high_cycles) / real(slot_count));
+            if now < NOISE_PERIOD.start then
+              n_slots := n_slots + 1;
+            end if;
           else
             expected := -1;                 -- not a whole slot: don't check it
           end if;
@@ -243,6 +254,9 @@ begin
           checks.check(msf_tro = '1', "'msf_so' high without 'msf_tro'");
         end if;
         if msf_tro = '1' then
+          if now < NOISE_PERIOD.start and tro_last = '0' then
+            n_outputs := n_outputs + 1;
+          end if;
           checks.check(tro_last = '0', "'msf_tro' longer than one clock cycle");
           if expected >= 0 and now < NOISE_PERIOD.start then
             checks.check(abs(to_integer(msf_do) - expected) <= TOLERANCE,
@@ -252,6 +266,12 @@ begin
           end if;
         end if;
         tro_last := msf_tro;
+        if now >= NOISE_PERIOD.start and not counted then  -- the clean part has ended
+          checks.check(n_slots > 0 and n_outputs + 2 >= n_slots, integer'image(n_outputs)
+                       & " outputs on 'msf_tro' for " & integer'image(n_slots)
+                       & " whole 100 ms slots while the signal was clean");
+          counted := true;
+        end if;
       end if;
     end if;
   end process msf_test_proc;

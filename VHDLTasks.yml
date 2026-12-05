@@ -54,7 +54,7 @@ tasks:
         if: '{{and (.KEY | hasSuffix ".cap") (not (has .KEY (splitList " " (.REFERENCE | default ""))))}}'
 
   analyze:*:
-    desc: Analyze given VHDL file
+    desc: Analyse given VHDL file
     vars:
       filename: '{{index .MATCH 0}}'
       basename: '{{trimSuffix (ext .filename) .filename}}'
@@ -139,7 +139,7 @@ tasks:
           args: "-g -view {{.name}}.wcfg {{.name}}.wdb"
 
   build:*:*:
-    desc: Elaborate and run a simulation, analyzing dependend source files if needed. If second argument is true also view waveform
+    desc: Elaborate and run a simulation, analysing dependent source files if needed. If second argument is true also view waveform
     vars:
       top: '{{index .MATCH 0}}'
       view: '{{index .MATCH 1}}'
@@ -153,7 +153,7 @@ tasks:
         if: '{{eq .view "true"}}'
 
   build:*:
-    desc: Elaborate and run a simulation, analyzing dependend source files if needed.
+    desc: Elaborate and run a simulation, analysing dependent source files if needed.
     cmds:
       - task: "build:{{index .MATCH 0}}:false"
 
@@ -231,7 +231,7 @@ tasks:
     cmds: []
 
   synthesize:*:
-    desc: Synthesize a bit file from given top level entity name and list of VHDL sources
+    desc: Synthesise a bit file from given top level entity name and list of VHDL sources
     #Note - if you get Common 17-1293 error may need to ensure directory is not ReadOnly
     vars:
       top: '{{index .MATCH 0}}'
@@ -326,7 +326,7 @@ tasks:
           if: '{{.KEY | hasSuffix "_testbench"}}'
 
   synthesize-all:
-    desc: synthesize all bit files
+    desc: Synthesise all bit files
     cmds:
       - for: {var: DEPENDS}
         task: "synthesize:{{substr 0 (int (sub (len .KEY) 4)) .KEY}}"

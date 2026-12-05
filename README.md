@@ -28,14 +28,17 @@ The course is for students and independent learners who have completed LearnVHDL
 
 ## What you will learn
 
-By the end of the course you should be able to:
+By the end of the course you will be able to:
 
-* follow a structured design method, from specification to a hierarchy of tested blocks;
-* design reliable synchronous systems that handle asynchronous inputs, metastability, noise and jitter;
-* write self-checking, file-driven and randomised testbenches;
-* design, optimise, partition and link state machines, and check them for deadlock and illegal states;
-* use FPGA resources well, and read Vivado's utilisation and timing reports;
-* explain how digital hardware is tested after manufacture.
+1. **Plan** the design of a digital system from a written specification, partitioning it into a hierarchy of
+   controllers and datapaths with clearly defined interfaces.
+2. **Implement** synthesisable VHDL-2008 designs that work reliably with real asynchronous, noisy and jittery signals,
+   and that meet timing on an FPGA.
+3. **Check** a design against its specification by writing self-checking testbenches and interpreting test results
+   and synthesis reports to locate and correct faults, and use built-in self-test so that a manufactured circuit can
+   check itself.
+4. **Evaluate** alternative designs, such as hard or soft decisions, state encoding and partitioning, or combinational
+   and pipelined logic, against reliability, resource use and timing, and justify the choice made.
 
 ## The practical
 
@@ -52,6 +55,10 @@ stage reads the output trace of the stage before it:
 
 Everything can be completed in simulation. Running the finished receiver on a Basys 3 board is optional. The DCF77
 stages (`dcf_symbols`, `dcf_decode`) are an optional extension for the German time signal.
+
+A second, shorter practical adds **built-in self-test** to a small adder (`bist`): an LFSR pattern generator and a
+signature register that let a manufactured circuit test itself. Its testbench injects all 56 single stuck-at faults
+and measures your test's fault coverage.
 
 ## The video lectures
 
@@ -135,7 +142,7 @@ On Windows 11, a simulation may stop with a message such as:
 ```
 
 This comes from **Smart App Control**, a Windows 11 security feature, even on your own computer with no
-organization involved. Vivado's programs are not digitally signed, so Smart App Control blocks any it does not
+organisation involved. Vivado's programs are not digitally signed, so Smart App Control blocks any it does not
 recognise. It cannot be told to allow a single program, so the only fix is to turn it off:
 
 1. Open **Windows Security** and go to **App & browser control**, then **Smart App Control settings**.

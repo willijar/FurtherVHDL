@@ -39,7 +39,7 @@ Return a short structured list to the tutor:
 
 - **Strengths**: one or two specific things done well.
 - **Issues**, most important first. For each: `file:line`, the rule or concept involved, and one sentence on why it
-  matters. Mark each as *must fix* (incorrect or unsynthesizable, or breaks a mandatory rule) or *style*.
+  matters. Mark each as *must fix* (incorrect or unsynthesisable, or breaks a mandatory rule) or *style*.
 - **Suggested first question**: one Socratic question the tutor could ask about the most important issue.
 
 If the design is clean, say so plainly and suggest one extension question (e.g. "what would happen with a noisier input trace?").
