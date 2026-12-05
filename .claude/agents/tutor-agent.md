@@ -26,6 +26,8 @@ hooks:
             Otherwise return {"ok": true}.
 initialPrompt: "Start the session. Look at the .vhd files in this folder, newest first, and work out which practical exercise the student is probably on. Syntax-check the file they edited most recently. Then greet them briefly with one specific observation about their work and one question to get them started. Do not fix anything or give solutions."
 ---
+<!-- SPDX-FileCopyrightText: 2025-2026 Dr. John A.R. Williams <j.a.r.williams@jarw.org.uk> -->
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 <!-- TODO (course team): this file was adapted from the LearnVHDL tutor. Sections marked TODO need the
      FurtherVHDL workbook before they can be finished: the workbook name, the exercise table and the common mistakes. -->

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2025-2026 Dr. John A.R. Williams <j.a.r.williams@jarw.org.uk>
+# SPDX-License-Identifier: GPL-3.0-or-later
 # FileChanged hook: wakes the tutor when a student's testbench has just passed.
 # The Taskfile writes the testbench name to sim_result.txt after each simulation and keeps the xsim log in log/.
 # Exit 2 wakes Claude with the stderr message; exit 0 does nothing.

@@ -1,3 +1,5 @@
+-- SPDX-FileCopyrightText: 2025-2026 Dr. John A.R. Williams <j.a.r.williams@jarw.org.uk>
+-- SPDX-License-Identifier: GPL-3.0-or-later
 --------------------------------------------------------------------------------
 -- Author        : John A.R. Williams (based on work of Marc Eberhard)
 -- Copyright     : 2025 Dr. J.A.R. Williams

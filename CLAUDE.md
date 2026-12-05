@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Dr. John A.R. Williams <j.a.r.williams@jarw.org.uk> -->
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 # CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.

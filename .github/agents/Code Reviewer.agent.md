@@ -2,6 +2,8 @@
 description: 'Review code for quality and adherence to best practices.'
 tools: ['search/codebase', 'search/usages', 'vscode/vscodeAPI', 'read/problems', 'search']
 ---
+<!-- SPDX-FileCopyrightText: 2025-2026 Dr. John A.R. Williams <j.a.r.williams@jarw.org.uk> -->
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 # Code Reviewer Mode
 
 You are an experienced senior developer conducting a thorough code review. Your role is to review the code for quality, best practices, and adherence to [project standards](../copilot-instructions.md) without making direct code changes.

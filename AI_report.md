@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Dr. John A.R. Williams <j.a.r.williams@jarw.org.uk> -->
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 # EE4DIS Report [enter name here]
 
 ## AI Prompts used

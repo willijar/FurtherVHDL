@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2025-2026 Dr. John A.R. Williams <j.a.r.williams@jarw.org.uk>
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Alternative build script for Linux users. The Taskfile (task --list) is the
 # main way to build this practical, on Windows and Linux, and is what the
 # workbook describes. This Makefile uses ghdl for VHDL simulation, gtkwave to

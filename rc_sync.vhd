@@ -1,3 +1,5 @@
+-- SPDX-FileCopyrightText: 2025-2026 Dr. John A.R. Williams <j.a.r.williams@jarw.org.uk>
+-- SPDX-License-Identifier: GPL-3.0-or-later
 -------------------------------------------------------------------------------
 -- This entity/arthcitectur pair generates a trigger out (every 100ms) and
 -- seconds output pulse from filtered data provided 

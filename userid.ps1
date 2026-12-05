@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2025-2026 Dr. John A.R. Williams <j.a.r.williams@jarw.org.uk>
+# SPDX-License-Identifier: GPL-3.0-or-later
 $username = [System.Environment]::UserName
 $bytes = [System.Text.Encoding]::UTF8.GetBytes($username)
 $hasher = [System.Security.Cryptography.MD5]::Create()

@@ -1,3 +1,5 @@
+-- SPDX-FileCopyrightText: 2025-2026 Dr. John A.R. Williams <j.a.r.williams@jarw.org.uk>
+-- SPDX-License-Identifier: GPL-3.0-or-later
 -- Template to implement a clock prescaler
 -- Copyright 2017-2023 Aston University
 
