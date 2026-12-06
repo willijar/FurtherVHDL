@@ -204,6 +204,12 @@ exercise. In Visual Studio Code:
 
 Put your name at the top of each file you write, and note any help you had, from people or from AI tools.
 
+## Use of AI in writing this course
+
+This course was designed and written by Dr John A.R. Williams. Claude, an AI assistant made by Anthropic, was used to
+help improve the text, check technical accuracy and test the practical work. All content has been reviewed by the
+author, who remains responsible for it.
+
 ## Licence
 
 Copyright &copy; 2026 Dr John A.R. Williams.
