@@ -4,8 +4,11 @@
 
 A free, hands-on course in **structured digital systems design with VHDL**, following on from the
 *Learn VHDL and FPGA Design* course. You design, simulate and test a complete
-**radio clock receiver** that decodes the time from the MSF time signal, stage by stage, using AMD Vivado and the
-Digilent Basys 3 (AMD Artix-7) board.
+**radio clock receiver** that decodes the time from the MSF time signal, stage by stage, using AMD Vivado, with the
+Digilent Basys 3 (AMD Artix-7) as the course board.
+
+**No FPGA board is needed: every practical can be completed and checked in the free Vivado simulator, and the Basys 3
+board is optional.** See [Do I need an FPGA board?](#do-i-need-an-fpga-board)
 
 The course has three parts that work together:
 
@@ -98,13 +101,30 @@ The lectures are designed to be watched alongside the workbook. Topics include:
 * Design for Testability
 * Built-In Self-Test and Boundary Scan
 
+## Do I need an FPGA board?
+
+No. Every practical can be completed and checked without one. The designs you write are real designs that would work
+on the Basys 3 unchanged, but you only need the board for the optional parts of each practical headed *On the
+hardware*.
+
+| Without a board you can | With a Basys 3 you can also |
+|---|---|
+| Write every design and testbench, and check each stage of the receiver in the simulator against a genuine recording of the MSF and DCF77 signals, with added noise and a drop-out | Program the board and run your designs: the self-test on its LEDs, and the finished receiver |
+| Synthesise the complete receiver for the Basys 3's FPGA, and check from Vivado's reports that it meets timing at 100 MHz, has no latches and puts every signal on the right pin | With an MSF receiver module, within range of the transmitter, decode the live time, and meet interference that the recording does not have |
+
+Working without a board, you can still reach all four learning outcomes. Each practical in the workbook says which
+parts need the board.
+
 ## What you need
 
-* [AMD Vivado Design Suite](https://www.amd.com/en/products/software/adaptive-socs-and-fpgas/vivado.html)
+* [AMD Vivado Design Suite](https://www.amd.com/en/products/software/adaptive-socs-and-fpgas/vivado.html). The free
+  version is enough: it supports the Basys 3's Artix-7 FPGA (see
+  [AMD's licensing options](https://www.amd.com/en/products/software/adaptive-socs-and-fpgas/vivado/vivado-licensing-options.html)).
+  It is a large download, of tens of gigabytes.
 * [Microsoft Visual Studio Code](https://code.visualstudio.com/download)
 * [Task](https://taskfile.dev), which runs the build scripts
 * Python 3 with matplotlib, for plotting the receiver's traces
-* A recent Windows or Linux system supported by Vivado
+* A recent Windows or Linux system supported by Vivado. Vivado does not run on macOS.
 * Optionally, a [Basys 3 Artix-7 FPGA board](https://digilent.com/reference/programmable-logic/basys-3/start) and
   an MSF receiver module
 
@@ -175,6 +195,7 @@ Common commands, run from the repository folder:
 | `task rc_sync.cap INPUT=reference/ip_filter.cap` | Run a stage on a reference trace instead of your previous stage's output |
 | `task VHDL:analyze:ip_filter.vhd` | Check the syntax of one file |
 | `task rc_top_level.bit` | Synthesise the complete receiver (reports are written to `log/`) |
+| `task program_rc_top_level` | Program the Basys 3 board (optional: needs the board, and an MSF receiver module to decode the live signal) |
 | `task VHDL:clean-all` | Remove generated files |
 
 Each testbench adds noise to the captured signal using a random seed made from your user name, so your results are
@@ -193,6 +214,11 @@ gives hints in stages, but it will not write your solution.
 The tutor needs a paid Claude plan or a Claude Console account with API credit. None of the exercises depend on it.
 The workbook explains how to set it up and use it. Like any AI, it can be wrong, so check what it tells you against
 the workbook, the simulator and your own reasoning.
+
+If you do not have a paid Claude plan, you can still get feedback on your finished code from the **Code Reviewer**
+agent for [GitHub Copilot](https://code.visualstudio.com/docs/copilot/overview), which works with the free Copilot
+plan. Once your testbench passes, it checks your design and testbench against the course coding rules and explains
+what could be improved, without rewriting your code. The workbook explains how to use it.
 
 ## Saving your work
 

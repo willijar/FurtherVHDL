@@ -21,6 +21,7 @@
 ## Naming Conventions
 - Use lower case for entity names, architecture names, component names, interfaces, and type aliases
 - Use lower case for variables, functions, and methods
+- Write constants in upper case with underscores (`CLK_PERIOD`) instead of magic numbers, and generics and ports in lower case with underscores like signals (`n_1khz`).
 - Names should use underscore to separate words (e.g., my_signal_name)
 - Use <signal_name>_addr for addresses and <signal_name>_clk for clocks
 - Use <signal_name>_l for active-low signals
@@ -55,6 +56,6 @@
 - Ensure that similar functionalities follow the same design patterns and coding styles
 - Use consistent naming conventions for similar entities and variables
 
-## Assessment
-- Code will be assessed based on adherence to these guidelines, code quality, and overall maintainability
+## Review
+- Code is reviewed for adherence to these guidelines, code quality, and overall maintainability
 - Verify that code has not been copied from external sources without proper attribution

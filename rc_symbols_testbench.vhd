@@ -36,15 +36,15 @@ architecture impl of rc_symbols_testbench is
   -- MSF A bits for the minute starting at 19:50 + mins
   function msf_a(mins : natural) return std_logic_vector is
     variable a : std_logic_vector(0 to 59) := (others => '0');
-    constant m : natural := 50 + mins;
+    constant M : natural := 50 + mins;
   begin
     a(17 to 24) := "00010101";                                       -- year 15
     a(25 to 29) := "01001";                                          -- month 09
     a(30 to 35) := "110000";                                         -- day 30
     a(36 to 38) := "011";                                            -- Wednesday
     a(39 to 44) := "011001";                                         -- hour 19
-    a(45 to 47) := std_logic_vector(to_unsigned(m / 10, 3));         -- minute tens
-    a(48 to 51) := std_logic_vector(to_unsigned(m mod 10, 4));       -- minute units
+    a(45 to 47) := std_logic_vector(to_unsigned(M / 10, 3));         -- minute tens
+    a(48 to 51) := std_logic_vector(to_unsigned(M mod 10, 4));       -- minute units
     a(53 to 58) := "111111";                                         -- minute identifier
     return a;
   end function;
@@ -60,13 +60,44 @@ architecture impl of rc_symbols_testbench is
     b(58) := '1';                                                    -- British Summer Time
     return b;
   end function;
-  constant t_sample : time := 100 ms;
+
+  -- DCF77 bits for the minute starting at 20:50 + mins CEST, the frame after the minute gap at
+  -- about DCF_FIRST_GAP + 60 s * mins. Digits are BCD, least significant bit first; bits 1 to
+  -- 15 (weather and call bit) are not checked.
+  constant DCF_FIRST_GAP : time := 25 sec;
+  function dcf_bits(mins : natural) return std_logic_vector is
+    variable d : std_logic_vector(0 to 58) := (others => '0');
+    constant M : natural := 50 + mins;
+    function lsb_first(v : natural; n : positive) return std_logic_vector is
+      variable r : std_logic_vector(0 to n-1);
+    begin
+      for i in 0 to n-1 loop
+        r(i) := '1' when (v / 2**i) mod 2 = 1 else '0';
+      end loop;
+      return r;
+    end function;
+  begin
+    d(17 to 18) := "10";                                             -- CEST
+    d(20)       := '1';                                              -- start of time
+    d(21 to 24) := lsb_first(M mod 10, 4);                           -- minute units
+    d(25 to 27) := lsb_first(M / 10, 3);                             -- minute tens
+    d(28)       := xor d(21 to 27);                                  -- even parity: minute
+    d(29 to 34) := "000001";                                         -- hour 20
+    d(35)       := xor d(29 to 34);                                  -- even parity: hour
+    d(36 to 41) := "000011";                                         -- day 30
+    d(42 to 44) := "110";                                            -- Wednesday
+    d(45 to 49) := "10010";                                          -- month 09
+    d(50 to 57) := "10101000";                                       -- year 15
+    d(58)       := xor d(36 to 57);                                  -- even parity: date
+    return d;
+  end function;
+  constant T_SAMPLE : time := 100 ms;
 
   signal eod : std_logic := '0';
   signal clk : std_logic := '0';
   signal rst : std_logic := '0';
 
-  signal dcf_do  : byte      := byte_null;
+  signal dcf_do  : byte      := BYTE_NULL;
   signal dcf_tro : std_logic := '0';
   signal dcf_so  : std_logic := '0';
   signal dcf_wr  : std_logic := '0';
@@ -75,7 +106,7 @@ architecture impl of rc_symbols_testbench is
   signal dcf_bo  : std_logic := 'X';
   signal dcf_eo  : std_logic := 'X';
 
-  signal msf_do  : byte      := byte_null;
+  signal msf_do  : byte      := BYTE_NULL;
   signal msf_tro : std_logic := '0';
   signal msf_so  : std_logic := '0';
   signal msf_wr  : std_logic := '0';
@@ -120,13 +151,13 @@ begin
 -- clkgen: generate clock signal until eod
 --------------------------------------------------------------------------------
   clkgen : process
-    constant clk_period : time := (1 sec)/(clk_freq/1 Hz);
+    constant CLK_PERIOD : time := (1 sec)/(clk_freq/1 Hz);
   begin
     while eod = '0' loop
       clk <= '0';
-      wait for clk_period/2;
+      wait for CLK_PERIOD/2;
       clk <= '1';
-      wait for clk_period/2;
+      wait for CLK_PERIOD/2;
     end loop;
     wait;
   end process;
@@ -164,6 +195,7 @@ begin
         t := t + 10 sec;
       end if;
     end loop;
+    wait for 1 us;                      -- let the test processes make their final checks
     checks.summary("RC symbols testbench");
     wait;
   end process;
@@ -272,6 +304,9 @@ begin
         write(l, string'("MSF symbols: ") & integer'image(n_symbols) & " written, "
               & integer'image(n_flagged) & " flagged as errors");
         writeline(output, l);
+        checks.check(n_flagged * 10 <= n_symbols, integer'image(n_flagged) & " of "
+                     & integer'image(n_symbols) & " MSF symbols were flagged as errors (eo): more than"
+                     & " 10%, so most were never checked");
         n_symbols := 0;                   -- report once
       elsif rst = '0' and msf_wr = '1' then
         n_symbols := n_symbols + 1;
@@ -307,5 +342,60 @@ begin
       end if;
     end if;
   end process msf_test_proc;
+
+--------------------------------------------------------------------------------
+-- dcf_test_proc: check the DCF77 symbols against what was broadcast
+--   - symbols arrive once a second, and minute gaps 60 seconds apart
+--   - every symbol not flagged as an error (eo) has the bit that was broadcast
+--   - no more than 10% of the symbols are flagged
+--   (symbols during the drop-out, and for 2 s after it, are not checked)
+--------------------------------------------------------------------------------
+  dcf_test_proc : process(clk)
+    variable second    : integer := -1;  -- second of the minute (-1: before the first gap)
+    variable last_wr   : time    := 0 ns;
+    variable gap_t     : time    := 0 ns;  -- time of the last minute gap
+    variable d         : std_logic_vector(0 to 58);
+    variable n_symbols : natural := 0;
+    variable n_flagged : natural := 0;
+    variable l         : line;
+  begin
+    if rising_edge(clk) then
+      if eod = '1' and n_symbols > 0 then
+        write(l, string'("DCF symbols: ") & integer'image(n_symbols) & " written, "
+              & integer'image(n_flagged) & " flagged as errors");
+        writeline(output, l);
+        checks.check(n_flagged * 10 <= n_symbols, integer'image(n_flagged) & " of "
+                     & integer'image(n_symbols) & " DCF symbols were flagged as errors (eo): more than"
+                     & " 10%, so most were never checked");
+        n_symbols := 0;                   -- report once
+      elsif rst = '0' and dcf_wr = '1' and (now < DROPOUT_PERIOD.start or now > DROPOUT_PERIOD.stop + 2 sec) then
+        -- symbols are not checked while the signal is lost
+        n_symbols := n_symbols + 1;
+        if last_wr > 0 ns and now - last_wr < 1.5 sec then
+          checks.check(abs(now - last_wr - 1 sec) <= 2 * MAX_JITTER,
+                       "DCF symbols " & mstime(now - last_wr) & " apart at " & mstime(now));
+        end if;
+        if dcf_eo = '1' then
+          n_flagged := n_flagged + 1;
+        elsif dcf_mgo = '1' and now > DCF_FIRST_GAP - 5 sec then  -- minute gap: second 59
+          if second >= 0 then
+            checks.check(abs(now - gap_t - 60 sec) <= 2 * MAX_JITTER,
+                         "DCF minute gap " & mstime(now - gap_t) & " after the last one, at "
+                         & mstime(now));
+          end if;
+          second := 0;
+          gap_t  := now;
+          d      := dcf_bits((now - DCF_FIRST_GAP + 30 sec) / 60 sec);
+        elsif second >= 0 then
+          second := (now - gap_t + 500 ms) / 1 sec - 1;  -- bit number, even after a drop-out
+          if second = 0 or (second >= 16 and second <= 58) then
+            checks.check(dcf_bo = d(second), "DCF bit of second " & integer'image(second) & " is "
+                         & std_logic'image(dcf_bo) & " at " & mstime(now));
+          end if;
+        end if;
+        last_wr := now;
+      end if;
+    end if;
+  end process dcf_test_proc;
 
 end;

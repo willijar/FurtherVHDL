@@ -37,7 +37,7 @@ architecture impl of msf_decode_testbench is
   signal clk : std_logic := '0';
   signal rst : std_logic := '0';
 
-  signal dcf_do  : byte      := byte_null;
+  signal dcf_do  : byte      := BYTE_NULL;
   signal dcf_tro : std_logic := '0';
   signal dcf_so  : std_logic := '0';
   signal dcf_wr  : std_logic := '0';
@@ -46,7 +46,7 @@ architecture impl of msf_decode_testbench is
   signal dcf_eo  : std_logic := 'X';
   signal dcf_lvl : byte;
 
-  signal msf_do  : byte      := byte_null;
+  signal msf_do  : byte      := BYTE_NULL;
   signal msf_tro : std_logic := '0';
   signal msf_so  : std_logic := '0';
   signal msf_wr  : std_logic := '0';
@@ -86,13 +86,13 @@ begin
 -- clkgen: generate clock signal until eod
 --------------------------------------------------------------------------------
   clkgen : process
-    constant clk_period : time := (1 sec)/(clk_freq/1 Hz);
+    constant CLK_PERIOD : time := (1 sec)/(clk_freq/1 Hz);
   begin
     while eod = '0' loop
       clk <= '0';
-      wait for clk_period/2;
+      wait for CLK_PERIOD/2;
       clk <= '1';
-      wait for clk_period/2;
+      wait for CLK_PERIOD/2;
     end loop;
     wait;
   end process;

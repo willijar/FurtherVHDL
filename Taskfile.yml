@@ -38,6 +38,8 @@ vars:
       uptime_counter_testbench: util.vhd uptime_counter.vhd uptime_counter_testbench.vhd
       # your own self-checking testbench for rc_sample (see the rc_sample chapter of the workbook)
       rc_sample_unit_testbench: util.vhd rc_sample.vhd rc_sample_unit_testbench.vhd
+      # msf_decode on minutes with errors, which the captured signal lacks
+      msf_decode_unit_testbench: util.vhd msf_decode.vhd msf_decode_unit_testbench.vhd
       # optional DCF77 decoder: minutes with errors, which the captured signal lacks
       dcf_decode_unit_testbench: util.vhd dcf_decode.vhd dcf_decode_unit_testbench.vhd
       # built-in self-test of a small adder (see the Built-In Self-Test chapter of the workbook)
@@ -108,6 +110,11 @@ tasks:
     cmds:
       - task: VHDL:trace:dcf_decode
       - task: VHDL:waveform:dcf_decode_testbench
+
+  msf_decode_unit_testbench:
+    desc: Run the msf_decode unit testbench (minutes with errors and parity errors) and open the waveform viewer
+    cmds:
+      - task: VHDL:build:msf_decode_unit_testbench:true
 
   dcf_decode_unit_testbench:
     desc: Run the dcf_decode unit testbench (optional DCF77 extension) and open the waveform viewer

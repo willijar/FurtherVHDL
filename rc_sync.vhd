@@ -27,10 +27,10 @@ end;
 architecture impl of rc_sync is
   -- define constants: cycles(t, clk_freq) in util.vhd converts a time to a number of clock cycles
   -- determine max count required and define suitable counter type
-  constant max_unsync_cycles : positive := cycles(max_unsync_duration, clk_freq);  -- max unsync clk pulses
-  subtype counter is unsigned(n_bits(max_unsync_cycles)-1 downto 0);
-  constant tr_cycles         : positive := (clk_freq/ tr_freq);  -- how many clock pulses per tr
-  constant n_sync_cycles     : positive := ??;  -- sync period in cycles
+  constant MAX_UNSYNC_CYCLES : positive := cycles(max_unsync_duration, clk_freq);  -- max unsync clk pulses
+  subtype counter is unsigned(n_bits(MAX_UNSYNC_CYCLES)-1 downto 0);
+  constant TR_CYCLES         : positive := (clk_freq/ tr_freq);  -- how many clock pulses per tr
+  constant N_SYNC_CYCLES     : positive := ??;  -- sync period in cycles
   -- ...
 
   -- define counter registers and local signals here

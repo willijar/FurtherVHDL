@@ -29,7 +29,7 @@ entity ip_filter is
 end;
 
 architecture impl of ip_filter is
-  constant ip_delay_cycles : positive := cycles(ip_delay, clk_freq);  -- ip_delay in clock cycles (see util.vhd)
+  constant IP_DELAY_CYCLES : positive := cycles(ip_delay, clk_freq);  -- ip_delay in clock cycles (see util.vhd)
 -- Use ASYNC_REG on all flip-flops that form the metastability reduction chain to 
 -- ensure they are grouped in the same SLICE/CLB for the shortest possible routing delay. 
 -- e.g. if your synchronising chain is called shift_reg

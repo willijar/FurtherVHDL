@@ -20,7 +20,7 @@ AMD Vivado (`xvhdl`/`xelab`/`xsim`/`vivado`) driven by [Task](https://taskfile.d
 - Run a stage and open the waveform viewer: `task <uut>_testbench`
 - Run a stage and plot its trace with `plottrace` (Python, matplotlib): `task <uut>.view`
 - Syntax-check/analyse one file: `task VHDL:analyze:<file>.vhd`
-- Synthesize: `task rc_top_level.bit` (reports in `log/`); program: `task program_rc_top_level`
+- Synthesise: `task rc_top_level.bit` (reports in `log/`); program: `task program_rc_top_level`
 - Run every stage to the MSF decode: `task` (the default); clean: `task VHDL:clean-all` (also deletes the generated `.cap` traces)
 
 Each stage's testbench reads the `.cap` trace written by the previous stage (the first reads the reference `rc_data.cap`). The trace stages use `VHDL:trace:<uut>` in `VHDLTasks.yml`, which passes `test_in_filename`, `test_out_filename` and the per-student `seed` (computed in `VHDLTasks.yml` from the user name with Task template functions, the same on Windows and Linux) to the testbench as generics. There is no test framework beyond VHDL testbenches. Their checks use the `checker` protected type in `util.vhd` (`shared variable checks : checker;`, `checks.check(cond, msg)`, `checks.summary(name)`), so each testbench ends with a PASS or FAIL line; a testbench that checked nothing reports FAIL. The `rc_symbols`, `msf_decode` and `top_level` testbenches check against what was broadcast when `rc_data.cap` was captured (30 September 2015 from 19:50 BST), so their checks don't depend on the per-student noise seed. `rc_sample_unit_testbench.vhd` is a template the student completes as an exercise: help them write it, but don't write it for them. After each simulation `sim_result.txt` records the testbench name, which wakes the tutor's code-review hook.
@@ -35,11 +35,11 @@ The old `Makefile` (GHDL or XSIM) still works on Linux but is secondary to the T
 - All VHDL is compiled as VHDL-2008 into the `work` library (`xsim.dir/`).
 - Generated artefacts (`*.bit`, `*.wdb`, `*.wcfg`, `*.ghw`, generated `.cap` traces, `log/`, `tmp/`, `xsim.dir/`, `.task/`, `sim_result.txt`) should not be committed.
 
-## VHDL coding rules (from `.github/copilot-instructions.md`; code is assessed against these)
+## VHDL coding rules (from `.github/copilot-instructions.md`; the reviewer checks code against these)
 
 - Synthesisable VHDL-2008 using `ieee.std_logic_1164`, `ieee.numeric_std`, `ieee.math_real` only — never `std_logic_arith`, `std_logic_unsigned`, `std_logic_signed`, `std_logic_textio`.
 - 2-space indent, no tabs, max 120 columns, spaces around operators and after commas; one signal per line in port maps/assignments; explicit (named) port mappings.
-- Lowercase `snake_case` for entities, architectures, signals, types, functions; named constants, not magic numbers. Suffixes: `_clk` clocks, `_addr` addresses, `_l` active-low, `_i` for internal copy of an output port; never `_in`/`_out`.
+- Lowercase `snake_case` for entities, architectures, signals, types, functions. Write constants in upper case with underscores (`CLK_PERIOD`) instead of magic numbers, and generics and ports in lower case with underscores like signals (`n_1khz`). Suffixes: `_clk` clocks, `_addr` addresses, `_l` active-low, `_i` for internal copy of an output port; never `_in`/`_out`.
 - Each signal driven from exactly one process/concurrent assignment; single clock, single edge, `rising_edge()`; prefer synchronous resets and active-high signals.
 - FSMs: three processes, define outputs for every state, cover all cases (`else` / `when others`), prefer mutually exclusive conditions.
 - Files carry a header comment block with the student's name and collaborators (see `README.md`); document each module.

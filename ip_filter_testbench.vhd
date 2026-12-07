@@ -33,7 +33,7 @@ end;
 
 architecture impl of ip_filter_testbench is
   shared variable checks : checker;      -- counts the checks and failures
-  constant clk_period : time := (1 sec)/(clk_freq/1 Hz);
+  constant CLK_PERIOD : time := (1 sec)/(clk_freq/1 Hz);
 
   signal eod : std_logic := '0';        -- End of data signal from trace reader
   signal clk : std_logic := '0';        -- system clock
@@ -85,9 +85,9 @@ begin
   begin
     while eod = '0' loop
       clk <= '0';
-      wait for clk_period/2;
+      wait for CLK_PERIOD/2;
       clk <= '1';
-      wait for clk_period/2;
+      wait for CLK_PERIOD/2;
     end loop;
     wait;
   end process;
@@ -159,9 +159,9 @@ begin
   begin
     -- deterine noise mask
     uniform(seed1, seed2, rand_real);
-    wait for (0.2+0.6*rand_real)*clk_period;  -- offset noise from clk for illustrative purposes
+    wait for (0.2+0.6*rand_real)*CLK_PERIOD;  -- offset noise from clk for illustrative purposes
     while eod = '0' loop
-      wait for clk_period;              -- determine noise per clk period.
+      wait for CLK_PERIOD;              -- determine noise per clk period.
       dcf_n <= '0';
       msf_n <= '0';
       -- check if inside noise period
@@ -246,20 +246,37 @@ begin
     variable diff                             : time;
     variable diff_cycles                      : real;
 
+    -- x to two decimal places, e.g. -0.10
+    function fixed2(x : real) return string is
+      constant N : integer := integer(x * 100.0);
+      constant F : natural := abs(N) mod 100;
+      constant DIGITS : string := integer'image(abs(N) / 100) & "." & integer'image(F / 10)
+                                  & integer'image(F mod 10);
+    begin
+      if N < 0 then
+        return "-" & DIGITS;
+      end if;
+      return DIGITS;
+    end function;
+
   begin
     -- Check how long to rising and falling edge of output signals (up to noise generation when signal may change at clk freq)
     if now < noise_period.start then
       if rising_edge(msf_ro) then
-        diff                                         := (now-ri_rise)-(ip_pipe_len-1)*clk_period;
-        diff_cycles                                  := real(diff /1 us)/real(clk_period / 1 us);
+        diff                                         := (now-ri_rise)-(ip_pipe_len-1)*CLK_PERIOD;
+        diff_cycles                                  := real(diff /1 us)/real(CLK_PERIOD / 1 us);
         checks.check((diff_cycles >= 0.0) and (diff_cycles <= 1.0),
-          "ro rising edge synchronisation delay is out by "&real'image(diff_cycles)& " cycles");
+          "dro rising edge came " & fixed2(diff_cycles + real(ip_pipe_len - 1)) & " clock cycles after the"
+          & " dri edge, expected between " & integer'image(ip_pipe_len - 1) & " and "
+          & integer'image(ip_pipe_len) & " (ip_pipe_len = " & integer'image(ip_pipe_len) & ")");
       end if;
       if falling_edge(msf_ro) then
-        diff                                         := (now-ri_fall)-(ip_pipe_len-1)*clk_period;
-        diff_cycles                                  := real(diff /1 us)/real(clk_period / 1 us);
+        diff                                         := (now-ri_fall)-(ip_pipe_len-1)*CLK_PERIOD;
+        diff_cycles                                  := real(diff /1 us)/real(CLK_PERIOD / 1 us);
         checks.check((diff_cycles >= 0.0) and (diff_cycles <= 1.0),
-          "ro falling edge synchronisation delay is out by "&real'image(diff_cycles)& " cycles");
+          "dro falling edge came " & fixed2(diff_cycles + real(ip_pipe_len - 1)) & " clock cycles after the"
+          & " dri edge, expected between " & integer'image(ip_pipe_len - 1) & " and "
+          & integer'image(ip_pipe_len) & " (ip_pipe_len = " & integer'image(ip_pipe_len) & ")");
       end if;
     end if;
 

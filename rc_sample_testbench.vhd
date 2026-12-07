@@ -28,7 +28,7 @@ end;
 architecture impl of rc_sample_testbench is
   shared variable checks : checker;      -- counts the checks and failures
 
-  constant t_sample : time := 100 ms;
+  constant T_SAMPLE : time := 100 ms;
 
   signal eod : std_logic := '0';
   signal clk : std_logic := '0';
@@ -82,13 +82,13 @@ begin
 -- clkgen: generate clock signal until eod
 --------------------------------------------------------------------------------
   clkgen : process
-    constant clk_period : time := (1 sec)/(clk_freq/1 Hz);
+    constant CLK_PERIOD : time := (1 sec)/(clk_freq/1 Hz);
   begin
     while eod = '0' loop
       clk <= '0';
-      wait for clk_period/2;
+      wait for CLK_PERIOD/2;
       clk <= '1';
-      wait for clk_period/2;
+      wait for CLK_PERIOD/2;
     end loop;
     wait;
   end process;
@@ -212,7 +212,7 @@ begin
 --   - while the signal is clean, every whole 100 ms slot gives an output on tro
 --------------------------------------------------------------------------------
   msf_test_proc : process(clk)
-    constant SLOT_CYCLES : natural := (t_sample / 1 ms) * (clk_freq / 1 Hz) / 1000;  -- cycles per 100 ms
+    constant SLOT_CYCLES : natural := (T_SAMPLE / 1 ms) * (clk_freq / 1 Hz) / 1000;  -- cycles per 100 ms
     constant TOLERANCE   : natural := 16;     -- allowed difference in the 0..255 sample value
     variable high_cycles : natural := 0;      -- cycles that di was high in this slot
     variable slot_count : natural := 0;      -- cycles since the last tri
@@ -275,5 +275,52 @@ begin
       end if;
     end if;
   end process msf_test_proc;
+
+--------------------------------------------------------------------------------
+-- slot_test_proc: each output on 'msf_tro' belongs to the slot that the last 'msf_tri'
+-- ended, so
+--   - 'msf_so' must equal the 'msf_si' that came with that 'msf_tri'
+--   - a slot shorter or longer than 100 ms +/- max_jitter must give no output
+--     (slots within two clock cycles of either limit are not judged)
+--------------------------------------------------------------------------------
+  slot_test_proc : process(clk)
+    constant SLOT_CYCLES   : natural := (T_SAMPLE / 1 ms) * (clk_freq / 1 Hz) / 1000;  -- cycles per 100 ms
+    constant JITTER_CYCLES : natural := (max_jitter / 1 us) * (clk_freq / 1 Hz) / 1000000;
+    variable slot_count    : natural   := 0;      -- cycles since the last tri
+    variable slot_len      : natural   := 0;      -- length of the slot the last tri ended
+    variable outside       : boolean   := false;  -- that slot is outside the limits
+    variable si_at_tri     : std_logic := '0';    -- si that came with the last tri
+    variable output_seen   : boolean   := false;  -- an output has been given for that slot
+    variable started       : boolean   := false;  -- a tri has been seen since reset
+    variable tro_last      : std_logic := '0';
+  begin
+    if rising_edge(clk) then
+      if rst = '1' then
+        slot_count := 0;
+        started    := false;
+      else
+        if msf_tro = '1' and tro_last = '0' and started and not output_seen then
+          output_seen := true;
+          checks.check(msf_so = si_at_tri, "'msf_so' is " & std_logic'image(msf_so) & " but 'msf_si' was "
+                       & std_logic'image(si_at_tri) & " for its slot, at " & mstime(now)
+                       & ": 'so' must mark the slot that starts a second");
+          checks.check(not outside, "an output for a slot of " & integer'image(slot_len * 100 / SLOT_CYCLES)
+                       & " ms ending at about " & mstime(now) & ": only slots of 100 ms +/- max_jitter"
+                       & " should give an output");
+        end if;
+        if msf_tri = '1' then
+          slot_len    := slot_count;
+          outside     := slot_len + 2 < SLOT_CYCLES - JITTER_CYCLES or slot_len > SLOT_CYCLES + JITTER_CYCLES + 2;
+          si_at_tri   := msf_si;
+          output_seen := false;
+          started     := true;
+          slot_count  := 0;
+        else
+          slot_count := slot_count + 1;
+        end if;
+        tro_last := msf_tro;
+      end if;
+    end if;
+  end process slot_test_proc;
 
 end;

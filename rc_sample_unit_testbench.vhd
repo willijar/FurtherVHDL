@@ -24,8 +24,8 @@ end entity rc_sample_unit_testbench;
 architecture sim of rc_sample_unit_testbench is
   shared variable checks : checker;     -- counts the checks and failures (see util.vhd)
 
-  constant clk_period : time := (1 sec) / (clk_freq / 1 Hz);
-  constant t_sample   : time := 100 ms;  -- one sampling slot
+  constant CLK_PERIOD : time := (1 sec) / (clk_freq / 1 Hz);
+  constant T_SAMPLE   : time := 100 ms;  -- one sampling slot
 
   signal clk  : std_logic := '0';
   signal rst  : std_logic := '0';
@@ -54,9 +54,9 @@ begin
   begin
     while not done loop
       clk <= '0';
-      wait for clk_period / 2;
+      wait for CLK_PERIOD / 2;
       clk <= '1';
-      wait for clk_period / 2;
+      wait for CLK_PERIOD / 2;
     end loop;
     wait;
   end process clk_proc;
@@ -71,7 +71,7 @@ begin
     -- small tolerance: how exact can a scaled count be?
   begin
     rst <= '1';
-    wait for 3 * clk_period;
+    wait for 3 * CLK_PERIOD;
     wait until rising_edge(clk);
     rst <= '0';
 

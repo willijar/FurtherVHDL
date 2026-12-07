@@ -29,7 +29,7 @@ end entity dcf_decode_unit_testbench;
 architecture sim of dcf_decode_unit_testbench is
   shared variable checks : checker;     -- counts the checks and failures (see util.vhd)
 
-  constant clk_period : time := (1 sec) / (clk_freq / 1 Hz);
+  constant CLK_PERIOD : time := (1 sec) / (clk_freq / 1 Hz);
 
   -- a time and date as DCF77 sends it
   type dcf_time is record
@@ -133,9 +133,9 @@ begin
   begin
     while not done loop
       clk <= '0';
-      wait for clk_period / 2;
+      wait for CLK_PERIOD / 2;
       clk <= '1';
-      wait for clk_period / 2;
+      wait for CLK_PERIOD / 2;
     end loop;
     wait;
   end process clk_proc;
@@ -197,7 +197,7 @@ begin
     constant T7 : dcf_time := (year => 2026, month => 12, day => 31, weekday => 4, hour => 23, minute => 59, summer => false);
   begin
     rst <= '1';
-    wait for 3 * clk_period;
+    wait for 3 * CLK_PERIOD;
     wait until rising_edge(clk);
     rst <= '0';
 

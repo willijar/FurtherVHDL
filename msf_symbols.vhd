@@ -28,7 +28,7 @@ entity msf_symbols is
     si  : in std_logic;                 -- second in
 
     wr  : out std_logic := '0';         -- write out
-    lvl : out byte      := byte_null;   -- level out
+    lvl : out byte      := BYTE_NULL;   -- level out
     mmo : out std_logic := '0';         -- minute marker out
     bao : out std_logic := '0';         -- A bit out
     bbo : out std_logic := '0';         -- B bit out
@@ -50,7 +50,7 @@ begin
 --------------------------------------------------------------------------------
 
   wr  <= '0';                           -- write out
-  lvl <= byte_null;                     -- level out
+  lvl <= BYTE_NULL;                     -- level out
   mmo <= '0';                           -- minute marker out
   bao <= '0';                           -- A bit out
   bbo <= '0';                           -- B bit out

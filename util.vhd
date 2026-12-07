@@ -43,8 +43,8 @@ package util is
 
   subtype byte is unsigned(7 downto 0);
   type byte_vector is array (natural range <>) of byte;
-  constant byte_null : byte := "00000000";
-  constant byte_255  : byte := "11111111";
+  constant BYTE_NULL : byte := "00000000";
+  constant BYTE_255  : byte := "11111111";
 
   subtype bcd_digit is unsigned(3 downto 0);
   type bcd_digit_vector is array (natural range <>) of bcd_digit;

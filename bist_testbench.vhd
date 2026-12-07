@@ -153,8 +153,9 @@ begin
     end loop;
     checks.check(n_seen = 255, "the self-test applied " & integer'image(n_seen)
                  & " of the 255 non-zero patterns");
-    checks.check(pass = '1', "the fault-free adder failed its self-test: its signature is x"""
-                 & hex(signature) & """, so set golden to that");
+    checks.check(pass = '1', "the fault-free adder failed its self-test with signature x"""
+                 & hex(signature) & """: if golden is not x""" & hex(signature) & """, set it to that;"
+                 & " if it is, check the clock cycle in which pass compares the signature");
     golden_sig := signature;
 
     self_test(0);

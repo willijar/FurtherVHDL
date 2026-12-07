@@ -26,14 +26,14 @@ entity reset_logic is
 end;
 
 architecture impl of reset_logic is
-  constant n   : integer                := n_bits(rst_cycles);
-  signal count : unsigned(n-1 downto 0) := to_unsigned(rst_cycles-1, n);
+  constant N   : integer                := n_bits(rst_cycles);
+  signal count : unsigned(N-1 downto 0) := to_unsigned(rst_cycles-1, N);
 begin
 
   process(clk, en)                      -- en is an asynchronous reset
   begin
     if en = '1' then
-      count <= to_unsigned(rst_cycles-1, n);
+      count <= to_unsigned(rst_cycles-1, N);
       rst   <= '1';
     elsif rising_edge(clk) then
       if count = 0 then

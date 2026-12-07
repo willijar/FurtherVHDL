@@ -31,7 +31,7 @@ entity dcf_symbols is
     si  : in std_logic;                 -- second in
 
     wr  : out std_logic := '0';         -- write out
-    lvl : out byte      := byte_null;   -- level out
+    lvl : out byte      := BYTE_NULL;   -- level out
     mgo : out std_logic := '0';         -- minute gap out
     bo  : out std_logic := '0';         --  bit out
     eo  : out std_logic := '0');        -- error out
@@ -42,7 +42,7 @@ architecture euclidian of dcf_symbols is
 begin
 
   wr  <= '0';
-  lvl <= byte_null;
+  lvl <= BYTE_NULL;
   mgo <= '0';
   bo  <= '0';
   eo  <= '1';

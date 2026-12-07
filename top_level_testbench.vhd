@@ -37,7 +37,7 @@ architecture impl of top_level_testbench is
   -- first complete minute gives 19:50 at about FIRST_TIME, then one minute later
   -- for each 60 s of the capture.
   constant FIRST_TIME : time := 85 sec;
-  constant clk_period : time := (1 sec)/(clk_freq/1 Hz);
+  constant CLK_PERIOD : time := (1 sec)/(clk_freq/1 Hz);
 
   signal eod : std_logic := '0';
 
@@ -148,9 +148,9 @@ begin
   begin
     while eod = '0' loop
       clk <= '0';
-      wait for clk_period/2;
+      wait for CLK_PERIOD/2;
       clk <= '1';
-      wait for clk_period/2;
+      wait for CLK_PERIOD/2;
     end loop;
     wait;
   end process;
@@ -215,7 +215,7 @@ begin
   begin
     if eod = '1' then wait; end if;                   -- finished
     uniform(seed1, seed2, rand_real);
-    wait for clk_period/2+rand_real*noise_timescale;  -- 
+    wait for CLK_PERIOD/2+rand_real*noise_timescale;  -- 
     -- deterine noise mask
     dcf_n <= '0';
     msf_n <= '0';

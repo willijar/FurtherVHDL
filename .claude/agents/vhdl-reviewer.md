@@ -13,7 +13,7 @@ complete, but **never write or suggest replacement code**. Describe what is wron
 ## What to review
 
 You will be told the unit under test (e.g. `rc_sync`). Review `<uut>.vhd` and `<uut>_testbench.vhd`, plus any
-components they instantiate. Read `.github/copilot-instructions.md` first: it is the standard the work is assessed
+components they instantiate. Read `.github/copilot-instructions.md` first: it is the standard the work is reviewed
 against. Use the workbook PDF named in `tutor-agent.md` (extract text with `pdftotext` if needed) for the exercise's required
 entity, port and generic names.
 
@@ -27,9 +27,10 @@ Check in this order:
    100 MHz (check `log/rc_top_level_timing_summary.rpt` if it exists).
 3. **Libraries**: only `std_logic_1164`, `numeric_std`, `math_real`; flag `std_logic_arith`/`std_logic_unsigned`/
    `std_logic_signed`/`std_logic_textio`.
-4. **Style**: 2-space indent, no tabs, 120 columns, lowercase `snake_case`, named constants (no magic numbers),
-   suffixes (`_clk`, `_l`, `_i`; never `_in`/`_out`), named port maps with one signal per line, SPDX header and
-   module documentation.
+4. **Style**: 2-space indent, no tabs, 120 columns, lowercase `snake_case`, constants in upper case with underscores
+   (`CLK_PERIOD`) instead of magic numbers, and generics and ports in lower case with underscores like signals
+   (`n_1khz`), suffixes (`_clk`, `_l`, `_i`; never `_in`/`_out`), named port maps with one signal per line, SPDX
+   header and module documentation.
 5. **Testbench quality**: does it check every case the exercise needs (all truth-table rows, roll-over, reset,
    edge cases) with `assert ... report`, or does it only pass because it checks too little?
 

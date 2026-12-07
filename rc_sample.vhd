@@ -22,9 +22,9 @@ entity rc_sample is
 end;
 
 architecture impl of rc_sample is
-  constant t_sample          : time     := 100 ms;  -- sample period
-  constant sample_cycles     : positive := cycles(t_sample, clk_freq);    -- sample period in cycles
-  constant max_jitter_cycles : positive := cycles(max_jitter, clk_freq);  -- jitter in cycles
+  constant T_SAMPLE          : time     := 100 ms;  -- sample period
+  constant SAMPLE_CYCLES     : positive := cycles(T_SAMPLE, clk_freq);    -- sample period in cycles
+  constant MAX_JITTER_CYCLES : positive := cycles(max_jitter, clk_freq);  -- jitter in cycles
 
 begin
 --------------------------------------------------------------------------------
@@ -36,7 +36,7 @@ begin
 -- and output so,tri and do provided we are within sample period +/- allowed jitter
 --------------------------------------------------------------------------------
 
-  do  <= byte_null;
+  do  <= BYTE_NULL;
   tro <= '0';
   so  <= '0';
 end;

@@ -20,22 +20,22 @@ entity uptime_counter_testbench is
 end uptime_counter_testbench;
 
 architecture behav of uptime_counter_testbench is
-  constant clk_freq     : positive := 12500;  --Hz
-  constant gate_delay   : time     := 1 ns;
-  constant max_err_msgs : positive := 20;
-  constant width        : positive := 8;
+  constant CLK_FREQ     : positive := 12500;  --Hz
+  constant GATE_DELAY   : time     := 1 ns;
+  constant MAX_ERR_MSGS : positive := 20;
+  constant WIDTH        : positive := 8;
 
   signal eod     : std_logic                            := '0';
   signal clk     : std_logic                            := '0';
   signal rst     : std_logic                            := '0';
-  signal cnt     : std_logic_vector((width-1) downto 0) := (others => '0');
-  signal cnt_exp : std_logic_vector((width-1)downto 0)  := (others => '0');
+  signal cnt     : std_logic_vector((WIDTH-1) downto 0) := (others => '0');
+  signal cnt_exp : std_logic_vector((WIDTH-1)downto 0)  := (others => '0');
 begin
 
   uut : entity WORK.uptime_counter
     generic map (
-      gate_delay => gate_delay,
-      width      => width)
+      gate_delay => GATE_DELAY,
+      width      => WIDTH)
     port map (
       clk => clk,
       rst => rst,
@@ -45,13 +45,13 @@ begin
 -- clkgen: generate clock signal until eod
 --------------------------------------------------------------------------------
   clkgen : process
-    constant clk_period : time := 1000 ms/clk_freq;
+    constant CLK_PERIOD : time := 1000 ms/CLK_FREQ;
   begin
     while eod = '0' loop
       clk <= '0';
-      wait for clk_period/2;
+      wait for CLK_PERIOD/2;
       clk <= '1';
-      wait for clk_period/2;
+      wait for CLK_PERIOD/2;
     end loop;
     wait;
   end process;
@@ -76,7 +76,7 @@ begin
     file data_file     : text;
     variable data_line : line;
     variable rst_var   : std_logic;
-    variable cnt_var   : std_logic_vector((width-1)downto 0);
+    variable cnt_var   : std_logic_vector((WIDTH-1)downto 0);
     variable t_var     : time;
   begin
     file_open(data_file, "/home/willijar/Aston/teaching/modules/EE3DIS/practical/uptime_counter.dat", read_mode);
@@ -89,8 +89,8 @@ begin
       if t_var > now then
         wait for t_var - now;
       end if;
-      rst     <= transport rst_var after gate_delay;
-      cnt_exp <= transport cnt_var after gate_delay;
+      rst     <= transport rst_var after GATE_DELAY;
+      cnt_exp <= transport cnt_var after GATE_DELAY;
     end loop;
     file_close(data_file);
     eod <= '1';
@@ -127,7 +127,7 @@ begin
   check_errors : process
     variable errors : integer := 0;
   begin
-    while (eod = '0') and (errors < max_err_msgs) loop
+    while (eod = '0') and (errors < MAX_ERR_MSGS) loop
       wait on cnt_exp;
       if(cnt /= cnt_exp)then
         errors := errors+1;
@@ -137,10 +137,10 @@ begin
 
     if(errors = 1)then
       report "-- TEST FAILED (1 error) --" severity error;
-    elsif (errors > 1) and (errors < max_err_msgs) then
+    elsif (errors > 1) and (errors < MAX_ERR_MSGS) then
       report "-- TEST FAILED (" & integer'image(errors) & " errors) --" severity error;
     elsif (errors > 1) then
-      report "-- TEST FAILED (more than " & integer'image(max_err_msgs) & " errors --" severity error;
+      report "-- TEST FAILED (more than " & integer'image(MAX_ERR_MSGS) & " errors --" severity error;
     else
       report "-- TEST PASSED --" severity note;
     end if;

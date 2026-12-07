@@ -20,9 +20,9 @@ end clk_prescaler;
 
 architecture rtl of clk_prescaler is
   -- determine required register bit length pre-synthesis as constant
-  constant no_bits: integer:=integer(ceil(log2(real(n))));
+  constant NO_BITS: integer:=integer(ceil(log2(real(n))));
   -- counting up is more efficient than counting down in Vivado synthesis
-  signal count: unsigned(no_bits-1 downto 0) :=(others=>'0');
+  signal count: unsigned(NO_BITS-1 downto 0) :=(others=>'0');
 begin
   
   -- Clocked synchronous process sets clk_div to 1 for a single period
@@ -30,7 +30,7 @@ begin
   cp: process(clk)
   begin
     if(rising_edge(clk)) then
-      if (count=to_unsigned(n-1,no_bits)) then
+      if (count=to_unsigned(n-1,NO_BITS)) then
         clk_div<='1';
         count<=(others=>'0');
       else
