@@ -65,12 +65,18 @@ and measures your test's fault coverage.
 
 ## The video lectures
 
-The lectures are designed to be watched alongside the workbook. Topics include:
+The lectures are designed to be watched alongside the workbook, which says which videos to watch before each stage
+of the practical. There are 27 videos, in six parts:
+
+**Orientation**
+
+* Course Introduction
+* The Claude VHDL Tutor
+* Bridging from LearnVHDL
+* The Practical: a Radio Clock Receiver
 
 **Structured design**
 
-* Course Introduction
-* Ready for Further VHDL? A Checklist from LearnVHDL
 * Structured Design Methods
 * Packages, Procedures and Records
 * VHDL-2008 for Design
@@ -85,6 +91,7 @@ The lectures are designed to be watched alongside the workbook. Topics include:
 **FPGA technology**
 
 * FPGA Resources for System Design
+* Timing Closure and Pipelining
 
 **State machines at scale**
 
@@ -94,6 +101,14 @@ The lectures are designed to be watched alongside the workbook. Topics include:
 * State Reachability Exercises
 * Illegal States, Deadlock and Safe FSMs
 * Asynchronous FSMs
+
+**The practical, stage by stage**
+
+* Practical: the ip_filter Stage
+* Practical: the rc_sync Stage
+* Practical: the rc_sample Stage
+* Practical: the msf_symbols Stage
+* Practical: Putting It Together
 
 **Testing hardware**
 

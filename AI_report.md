@@ -1,6 +1,6 @@
 <!-- SPDX-FileCopyrightText: 2025-2026 Dr. John A.R. Williams <j.a.r.williams@jarw.org.uk> -->
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-# EE4DIS Report [enter name here]
+# AI Report: [enter your name here]
 
 ## AI Prompts used
 
@@ -16,4 +16,4 @@
 
 ## How does the AI solution compare with yours? Which is easiest to understand?
 
-## Did the AI implementation give you ideas on how to improve your implementation. If so what where they?
+## Did the AI implementation give you ideas on how to improve your implementation? If so, what were they?
