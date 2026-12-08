@@ -1,5 +1,7 @@
 # SPDX-FileCopyrightText: 2025-2026 Dr. John A.R. Williams <j.a.r.williams@jarw.org.uk>
 # SPDX-License-Identifier: GPL-3.0-or-later
+## The pin lines are from Digilent's Basys3_Master.xdc, Copyright (c) 2017 Digilent, under the MIT
+## licence (LICENSES/MIT.txt).
 ## This file is a general .xdc for the Basys3 rev B board
 ## To use it in a project:
 ## - uncomment the lines corresponding to used pins

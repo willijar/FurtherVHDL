@@ -263,3 +263,8 @@ text of the GNU General Public License.
 
 The workbook is licensed under the
 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).
+
+`Basys3_Master.xdc`, the Basys 3 master constraints file, is Copyright &copy; 2017 Digilent, from
+[Digilent's XDC repository](https://github.com/Digilent/digilent-xdc), and is used under the MIT License: see
+[LICENSES/MIT.txt](LICENSES/MIT.txt). The constraints files you make from it keep its pin lines under that
+licence.
