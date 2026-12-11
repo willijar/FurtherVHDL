@@ -1,0 +1,625 @@
+WEBVTT
+Kind: captions
+Language: en-GB
+
+00:00:00.640 --> 00:00:02.550
+So this video is really a checklist for
+
+00:00:02.560 --> 00:00:04.150
+you to see if you're ready for this
+
+00:00:04.160 --> 00:00:07.030
+course. So this the course builds upon
+
+00:00:07.040 --> 00:00:08.790
+what I covered previously. It assumes
+
+00:00:08.800 --> 00:00:10.629
+you have done my previous course, LearnVHDL.
+
+00:00:10.639 --> 00:00:12.950
+If you've finished that course,
+
+00:00:12.960 --> 00:00:14.709
+you can skim this video and just try the
+
+00:00:14.719 --> 00:00:17.029
+self-test at the end. If you're coming
+
+00:00:17.039 --> 00:00:18.790
+from another course, use the checklist
+
+00:00:18.800 --> 00:00:20.950
+to find your gaps and maybe use the
+
+00:00:20.960 --> 00:00:23.189
+LearnVHDL videos and the LearnVHDL
+
+00:00:23.199 --> 00:00:24.950
+workbook which are public so you can
+
+00:00:24.960 --> 00:00:28.790
+fill any gap before you start.
+
+00:00:28.800 --> 00:00:31.429
+Don't confuse uh that
+
+00:00:31.439 --> 00:00:34.709
+course's uh workbook uh with this one.
+
+00:00:34.719 --> 00:00:36.389
+Uh this one covers a radio clock
+
+00:00:36.399 --> 00:00:40.069
+practical and is much more advanced.
+
+00:00:40.079 --> 00:00:42.389
+So here we are. This is uh the next few
+
+00:00:42.399 --> 00:00:44.150
+slides are just a checklist on what you
+
+00:00:44.160 --> 00:00:45.910
+should already know before you start
+
+00:00:45.920 --> 00:00:48.869
+this course. Each item names a
+
+00:00:48.879 --> 00:00:51.830
+particular video or workbook item. And
+
+00:00:51.840 --> 00:00:53.430
+if the item's unfamiliar, watch that
+
+00:00:53.440 --> 00:00:56.229
+video before going on. Uh the last slide
+
+00:00:56.239 --> 00:00:58.150
+is just a bit of self-test. As I said,
+
+00:00:58.160 --> 00:01:00.709
+this course has its own workbook. Um
+
+00:01:00.719 --> 00:01:03.349
+later videos start with a "Recall from LearnVHDL"
+
+00:01:03.359 --> 00:01:05.429
+slide that points back to the same
+
+00:01:05.439 --> 00:01:07.590
+video. So here are the things that I
+
+00:01:07.600 --> 00:01:10.149
+checklist for you. You should be able to
+
+00:01:10.159 --> 00:01:12.870
+minimise some digital logic. Use
+
+00:01:12.880 --> 00:01:15.190
+decoders, multiplexers, and adders in
+
+00:01:15.200 --> 00:01:17.749
+your designs. And that's covered in uh a
+
+00:01:17.759 --> 00:01:19.990
+video on combinational logic. You should
+
+00:01:20.000 --> 00:01:21.990
+be able to explain latches, D-type
+
+00:01:22.000 --> 00:01:24.310
+flip-flops, and hazards. And these are
+
+00:01:24.320 --> 00:01:26.230
+covered in these two videos, sequential
+
+00:01:26.240 --> 00:01:29.070
+logic and synchronous sequential logic.
+
+00:01:29.080 --> 00:01:30.630
+You should be able to design a
+
+00:01:30.640 --> 00:01:31.830
+synchronous counter. You're going to be
+
+00:01:31.840 --> 00:01:34.149
+using those here, including a Gray code
+
+00:01:34.159 --> 00:01:36.390
+counter uh draw, right? And that's also
+
+00:01:36.400 --> 00:01:38.310
+covered in this this video, synchronous
+
+00:01:38.320 --> 00:01:40.230
+sequential logic. You should be able to
+
+00:01:40.240 --> 00:01:43.190
+draw Moore and Mealy models and design um Moore
+
+00:01:43.200 --> 00:01:44.710
+model state machines and Mealy model
+
+00:01:44.720 --> 00:01:46.230
+state machines and understand the
+
+00:01:46.240 --> 00:01:48.389
+differences between them. And you should
+
+00:01:48.399 --> 00:01:50.069
+be able to implement finite state
+
+00:01:50.079 --> 00:01:52.469
+machines from the state table uh and
+
+00:01:52.479 --> 00:01:54.149
+analyse its timing which is covered in
+
+00:01:54.159 --> 00:01:56.310
+in a number of videos implementation of
+
+00:01:56.320 --> 00:01:59.270
+sequence videos and timing analysis. And
+
+00:01:59.280 --> 00:02:01.109
+finally you should also be able to draw
+
+00:02:01.119 --> 00:02:03.109
+and read an algorithmic state machine
+
+00:02:03.119 --> 00:02:06.709
+chart covered in the video on that.
+
+00:02:06.719 --> 00:02:09.589
+Um so this basically uh the notation for
+
+00:02:09.599 --> 00:02:11.750
+the Moore, Mealy and ASM charts that I use
+
+00:02:11.760 --> 00:02:13.190
+here is the one I've taught in the
+
+00:02:13.200 --> 00:02:16.390
+previous course and the metastability
+
+00:02:16.400 --> 00:02:18.630
+video which I mention here starts from
+
+00:02:18.640 --> 00:02:21.030
+the D-type uh which I cover in this
+
+00:02:21.040 --> 00:02:23.510
+course starts from understanding the D-
+
+00:02:23.520 --> 00:02:25.830
+type flip-flop from this previous course
+
+00:02:25.840 --> 00:02:27.670
+in sequential...
+
+00:02:27.680 --> 00:02:30.229
+synchronous sequential logic.
+
+00:02:30.239 --> 00:02:32.309
+Um
+
+00:02:32.319 --> 00:02:34.229
+so in LearnVHDL when I covered sub
+
+00:02:34.239 --> 00:02:37.350
+subprograms it stopped at functions. So
+
+00:02:37.360 --> 00:02:40.550
+in this so so obviously um in this uh
+
+00:02:40.560 --> 00:02:42.630
+packages procedures records file input
+
+00:02:42.640 --> 00:02:46.070
+and output are taught in this course um
+
+00:02:46.080 --> 00:02:48.390
+as extension.
+
+00:02:48.400 --> 00:02:49.670
+Um so these are things you should be
+
+00:02:49.680 --> 00:02:51.750
+able to you should be able to by be able
+
+00:02:51.760 --> 00:02:53.350
+to write an entity and architecture with
+
+00:02:53.360 --> 00:02:55.030
+std_logic ports which is what you'd
+
+00:02:55.040 --> 00:02:57.270
+use for synthesisable designs. Use
+
+00:02:57.280 --> 00:02:58.869
+concurrent assignment when-else
+
+00:02:58.879 --> 00:03:01.270
+statements and with-select statements.
+
+00:03:01.280 --> 00:03:03.350
+Uh build a design hierarchy with named
+
+00:03:03.360 --> 00:03:05.750
+port maps using blocks using these
+
+00:03:05.760 --> 00:03:07.509
+entity blocks. So that's structured
+
+00:03:07.519 --> 00:03:10.229
+modelling from the previous course. Um
+
+00:03:10.239 --> 00:03:12.390
+write processes. Do process modelling in
+
+00:03:12.400 --> 00:03:16.229
+VHDL uh using if case and loops. Uh and
+
+00:03:16.239 --> 00:03:19.589
+model a D-type flip-flop. Uh use the numeric
+
+00:03:19.599 --> 00:03:21.270
+types covered in this video in the
+
+00:03:21.280 --> 00:03:22.630
+previous course. So that's signed and
+
+00:03:22.640 --> 00:03:24.309
+unsigned. Again, these are what you
+
+00:03:24.319 --> 00:03:28.869
+would use in synthesisable designs.
+
+00:03:28.879 --> 00:03:31.350
+um you should be able to use generics uh
+
+00:03:31.360 --> 00:03:33.589
+and generate and attributes such as
+
+00:03:33.599 --> 00:03:35.589
+range in your designs and you should be
+
+00:03:35.599 --> 00:03:38.309
+able to use subprograms as I said that
+
+00:03:38.319 --> 00:03:39.910
+it's a very beginning that's an
+
+00:03:39.920 --> 00:03:41.430
+introduction to it and we cover more in
+
+00:03:41.440 --> 00:03:43.509
+this course uh you should also
+
+00:03:43.519 --> 00:03:45.190
+understand common mistakes such as
+
+00:03:45.200 --> 00:03:47.190
+missing signals in the sensitivity list
+
+00:03:47.200 --> 00:03:48.630
+inferred latches are covered in
+
+00:03:48.640 --> 00:03:50.470
+previously which are covered in
+
+00:03:50.480 --> 00:03:53.589
+LearnVHDL's Common VHDL Mistakes. So new in
+
+00:03:53.599 --> 00:03:55.910
+this course packages procedures records
+
+00:03:55.920 --> 00:04:01.670
+and particular uh advances in VHDL-2008.
+
+00:04:01.680 --> 00:04:02.949
+Um
+
+00:04:02.959 --> 00:04:04.630
+so the introduction exercises in the
+
+00:04:04.640 --> 00:04:06.710
+LearnVHDL workbook that is the full
+
+00:04:06.720 --> 00:04:08.789
+adder and the prescaler take you
+
+00:04:08.799 --> 00:04:11.030
+through uh running and creating a testbench
+
+00:04:11.040 --> 00:04:14.309
+with Task.
+
+00:04:14.319 --> 00:04:17.749
+Um so uh that you've already covered uh
+
+00:04:17.759 --> 00:04:19.590
+in the previous course simulation how
+
+00:04:19.600 --> 00:04:20.870
+and should understand how the
+
+00:04:20.880 --> 00:04:23.110
+simulations work. You should be able to
+
+00:04:23.120 --> 00:04:24.870
+write a testbench with a clock process
+
+00:04:24.880 --> 00:04:27.270
+and a stimulus process. Check your
+
+00:04:27.280 --> 00:04:29.909
+results with assert and report uh and use
+
+00:04:29.919 --> 00:04:31.510
+wait for, wait on, and wait until. These
+
+00:04:31.520 --> 00:04:32.870
+are all covered in the previous course
+
+00:04:32.880 --> 00:04:34.950
+in VHDL for simulation. And you should
+
+00:04:34.960 --> 00:04:38.629
+be able to run a testbench
+
+00:04:38.639 --> 00:04:40.870
+uh and read its waveform in the Vivado
+
+00:04:40.880 --> 00:04:43.830
+simulator. Again, previously
+
+00:04:43.840 --> 00:04:45.830
+um testbench files are have a
+
+00:04:45.840 --> 00:04:46.950
+particular naming convention. That's
+
+00:04:46.960 --> 00:04:49.110
+just a naming convention I've used. uh
+
+00:04:49.120 --> 00:04:50.870
+and and you should be able to run one
+
+00:04:50.880 --> 00:04:53.909
+either from the task menu in VS Code or
+
+00:04:53.919 --> 00:04:56.950
+from the command line.
+
+00:04:56.960 --> 00:04:59.350
+Um the testbenches video in this course
+
+00:04:59.360 --> 00:05:01.590
+builds on the VHDL for simulation with
+
+00:05:01.600 --> 00:05:03.670
+self-checking and file-driven
+
+00:05:03.680 --> 00:05:05.350
+testbenches which is what we're going to be
+
+00:05:05.360 --> 00:05:07.029
+using here. So we can do much more
+
+00:05:07.039 --> 00:05:10.790
+advanced simulation testing.
+
+00:05:10.800 --> 00:05:12.790
+There are some coding conventions that I
+
+00:05:12.800 --> 00:05:14.710
+use here. These are best based on best
+
+00:05:14.720 --> 00:05:17.270
+practice. Uh we use lowercase names with
+
+00:05:17.280 --> 00:05:20.629
+underscores. We use rtl for, uh,
+
+00:05:20.639 --> 00:05:23.430
+architectures. We use _i
+
+00:05:23.440 --> 00:05:27.029
+as an internal copy of an output uh and
+
+00:05:27.039 --> 00:05:30.070
+_l to show active low signals. We use
+
+00:05:30.080 --> 00:05:33.350
+numeric_std uh library. Um and we
+
+00:05:33.360 --> 00:05:35.110
+the key thing is I am using a three
+
+00:05:35.120 --> 00:05:36.950
+process finite state machine template
+
+00:05:36.960 --> 00:05:38.629
+that I've taught before. There are good
+
+00:05:38.639 --> 00:05:40.310
+reasons. Building blocks you already
+
+00:05:40.320 --> 00:05:41.510
+have that you're going to use here are
+
+00:05:41.520 --> 00:05:45.029
+the clock prescaler debounce counter and
+
+00:05:45.039 --> 00:05:47.749
+seven-segment display driver.
+
+00:05:47.759 --> 00:05:49.670
+So the there's a style guidelines
+
+00:05:49.680 --> 00:05:53.350
+appendix um in the workbook uh and both
+
+00:05:53.360 --> 00:05:55.110
+workbooks and the stopwatch case study
+
+00:05:55.120 --> 00:05:57.189
+in the LearnVHDL handbook covers a lot
+
+00:05:57.199 --> 00:05:59.589
+of these.
+
+00:06:00.560 --> 00:06:02.150
+So you're going to be reusing some of
+
+00:06:02.160 --> 00:06:03.749
+the things that that you've that have
+
+00:06:03.759 --> 00:06:07.449
+been built in the previous course.
+
+00:06:07.759 --> 00:06:09.670
+So in terms of the tools the FPGA
+
+00:06:09.680 --> 00:06:12.070
+Resources for system design video in this
+
+00:06:12.080 --> 00:06:13.990
+course recaps some of this architecture
+
+00:06:14.000 --> 00:06:17.510
+in one slide but also adds on adds on
+
+00:06:17.520 --> 00:06:20.870
+DSP slices um block RAM and clocking
+
+00:06:20.880 --> 00:06:26.444
+resources which LearnVHDL didn't
+
+00:06:26.454 --> 00:06:27.909
+right so so we are going
+
+00:06:27.919 --> 00:06:29.510
+to go a bit further in terms of the
+
+00:06:29.520 --> 00:06:32.230
+resources available in FPGA
+
+00:06:32.240 --> 00:06:34.070
+um so what else so you need to be able
+
+00:06:34.080 --> 00:06:35.909
+to understand what's available in FPGA
+
+00:06:35.919 --> 00:06:38.950
+Today uh we're going to use these uh Task
+
+00:06:38.960 --> 00:06:41.029
+files with the Vivado simulator. That's
+
+00:06:41.039 --> 00:06:43.350
+basically using the tasks I've given you
+
+00:06:43.360 --> 00:06:45.350
+synthesise the design to a bit file. So
+
+00:06:45.360 --> 00:06:48.230
+we're going to use uh um AMD's
+
+00:06:48.240 --> 00:06:50.469
+synthesiser Vivado
+
+00:06:50.479 --> 00:06:53.670
+uh to simulate and also to synthesise
+
+00:06:53.680 --> 00:06:56.309
+map ports to pins using a constraint uh
+
+00:06:56.319 --> 00:06:57.670
+file if you're if you're using a
+
+00:06:57.680 --> 00:07:00.230
+hardware board. Um, we're going to
+
+00:07:00.240 --> 00:07:01.670
+you're going to be using Git and GitHub
+
+00:07:01.680 --> 00:07:03.749
+for your work probably and that's my
+
+00:07:03.759 --> 00:07:06.150
+recommendation and use the Claude VHDL
+
+00:07:06.160 --> 00:07:08.230
+tutor which as I mentioned is optional
+
+00:07:08.240 --> 00:07:09.350
+um but is also available
+
+00:07:09.360 --> 00:07:12.309
+in this course. So here's a quick self-
+
+00:07:12.319 --> 00:07:17.110
+test. Here is some VHDL
+
+00:07:17.120 --> 00:07:20.870
+um so and I want you to for yourself if
+
+00:07:20.880 --> 00:07:22.309
+you can see if you can answer these
+
+00:07:22.319 --> 00:07:25.189
+questions. Uh what hardware does
+
+00:07:25.199 --> 00:07:27.909
+reg_proc describe? So what is this process
+
+00:07:27.919 --> 00:07:29.510
+describing?
+
+00:07:29.520 --> 00:07:31.589
+Why is a counter declared unsigned
+
+00:07:31.599 --> 00:07:34.710
+rather than std_logic_vector?
+
+00:07:34.720 --> 00:07:38.710
+How do Moore and Mealy outputs differ?
+
+00:07:38.720 --> 00:07:41.110
+And how do you run uh counter_testbench
+
+00:07:41.120 --> 00:07:43.430
+and see its waveform?
+
+00:07:43.440 --> 00:07:46.309
+So if you don't know the answers to any
+
+00:07:46.319 --> 00:07:48.629
+of these, revisit the video that I've
+
+00:07:48.639 --> 00:07:52.309
+mentioned in the checklist. So
+
+00:07:52.319 --> 00:07:54.550
+these videos are supported by Ardenoak
+
+00:07:54.560 --> 00:07:56.710
+Consulting Limited, a UK-based
+
+00:07:56.720 --> 00:07:57.830
+management training and business
+
+00:07:57.840 --> 00:08:00.469
+coaching firm. It provides specialist
+
+00:08:00.479 --> 00:08:01.749
+communication and management skills
+
+00:08:01.759 --> 00:08:03.270
+training for the manufacturing and
+
+00:08:03.280 --> 00:08:06.720
+engineering sectors.
+

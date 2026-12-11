@@ -12,7 +12,7 @@ board is optional.** See [Do I need an FPGA board?](#do-i-need-an-fpga-board)
 
 The course has three parts that work together:
 
-* **Video lectures** on YouTube
+* **Video lectures** on YouTube: [watch the playlist](https://www.youtube.com/playlist?list=PLeHsPpw-EkPE)
 * **A practical workbook**, [Digital-Systems-Design-Exercises.pdf](Digital-Systems-Design-Exercises.pdf), which
   takes you through each stage of the receiver
 * **This repository**, which holds the exercise templates, testbenches, captured radio data, constraints files and
@@ -66,55 +66,36 @@ and measures your test's fault coverage.
 ## The video lectures
 
 The lectures are designed to be watched alongside the workbook, which says which videos to watch before each stage
-of the practical. There are 27 videos, in six parts:
+of the practical. There are 27 videos. Watch them in this order, the order of the
+[playlist](https://www.youtube.com/playlist?list=PLeHsPpw-EkPE): each comes just before the stage that needs it.
 
-**Orientation**
-
-* Course Introduction
-* The Claude VHDL Tutor
-* Bridging from LearnVHDL
-* The Practical: a Radio Clock Receiver
-
-**Structured design**
-
-* Structured Design Methods
-* Packages, Procedures and Records
-* VHDL-2008 for Design
-* Advanced Testbenches
-
-**Real-world signals**
-
-* Metastability
-* Clock-Domain Crossing
-* Synchronisation and Jitter
-
-**FPGA technology**
-
-* FPGA Resources for System Design
-* Timing Closure and Pipelining
-
-**State machines at scale**
-
-* FSM Optimisation
-* FSM Partitioning
-* Linked FSMs
-* State Reachability Exercises
-* Illegal States, Deadlock and Safe FSMs
-* Asynchronous FSMs
-
-**The practical, stage by stage**
-
-* Practical: the ip_filter Stage
-* Practical: the rc_sync Stage
-* Practical: the rc_sample Stage
-* Practical: the msf_symbols Stage
-* Practical: Putting It Together
-
-**Testing hardware**
-
-* Testing Digital Circuits
-* Design for Testability
-* Built-In Self-Test and Boundary Scan
+1. Course Introduction
+2. The Claude VHDL Tutor
+3. Bridging from LearnVHDL
+4. The Practical: a Radio Clock Receiver
+5. Structured Design Methods
+6. Packages, Procedures and Records
+7. VHDL-2008 for Design
+8. Advanced Testbenches
+9. Metastability
+10. Clock-Domain Crossing
+11. Practical: the ip_filter Stage
+12. Synchronisation and Jitter
+13. Practical: the rc_sync Stage
+14. FPGA Resources for System Design
+15. Timing Closure and Pipelining
+16. FSM Optimisation
+17. FSM Partitioning
+18. Linked FSMs
+19. State Reachability Exercises
+20. Practical: the rc_sample Stage
+21. Illegal States, Deadlock and Safe FSMs
+22. Practical: the msf_symbols Stage
+23. Practical: Putting It Together
+24. Testing Digital Circuits
+25. Design for Testability
+26. Built-In Self-Test and Boundary Scan (with the Built-In Self-Test practical)
+27. Asynchronous FSMs
 
 ## Do I need an FPGA board?
 
@@ -244,6 +225,30 @@ exercise. In Visual Studio Code:
 * Select the changed files you want to push (I suggest selecting all) and choose "Commit and Sync".
 
 Put your name at the top of each file you write, and note any help you had, from people or from AI tools.
+
+## Getting course updates
+
+The course is updated from time to time, for example with a corrected testbench or a new edition of the workbook.
+Your copy does not change by itself, but you can pull each update into it. First commit your own work, then open a
+terminal in your repository folder (**Terminal > New Terminal** in Visual Studio Code) and run:
+
+```sh
+git remote add course https://github.com/willijar/FurtherVHDL.git   # the first time only
+git pull --no-rebase course main
+```
+
+The **first** time, add `--allow-unrelated-histories` to the `git pull` command. Your copy was made with **Use this
+template**, so until then it shares no history with the course repository.
+
+If git reports a *conflict*, a file was changed both by you and by the update. The Source Control panel in Visual
+Studio Code lists these files and lets you choose, for each one, which version to keep:
+
+* the designs you wrote: keep your version (`git checkout --ours <file>`);
+* testbenches, data files, scripts and the workbook: take the course version (`git checkout --theirs <file>`);
+* `Taskfile.yml`: keep both changes, so that your own entries in the `DEPENDS` map stay.
+
+Then commit the merge. The first update is the one most likely to conflict, because git has no history to compare
+against; later ones usually merge without any help. The AI tutor can talk you through it.
 
 ## Use of AI in writing this course
 

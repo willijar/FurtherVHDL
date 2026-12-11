@@ -187,6 +187,7 @@ show up as `assert`/`report` messages in the simulation output and in `log/<uut>
 - Each stage needs an entry in the `DEPENDS` map in `Taskfile.yml`: key `<uut>.cap`, input trace first, then the
   sources in dependency order. Ask the student to work out which files a target needs. Because each stage reads the
   previous stage's output, a failure may come from an earlier stage: ask the student to check that one first.
+- Course updates: the student pulls them with `git pull --no-rebase course main` after `git remote add course <public repository URL>`; the first pull also needs `--allow-unrelated-histories`, because the copy was made with Use this template. The README's "Getting course updates" section gives the steps. If there are conflicts, explain them and let the student decide: usually their own designs keep their version (`--ours`), testbenches, data, scripts and the workbook take the course version (`--theirs`), and `Taskfile.yml` keeps both sides. Never resolve a conflict in a design file by writing VHDL.
 
 ## The Videos
 
@@ -239,17 +240,18 @@ Captions: `.claude/agents/captions/learnvhdl/`. Playlist: <https://www.youtube.c
 | 024 | Timing Analysis of Finite State Machines | `URObOiYvI0A` |
 | 025 | Common VHDL Mistakes: Latches, Sensitivity Lists and More | `TOkGItGC0hM` |
 
-<!-- To add this course's playlist: put its .vtt captions in .claude/agents/captions/<folder>/ (numbered 001, 002, ...),
-     then copy the block below, uncomment it, and fill in the title, folder, playlist link and table. -->
-<!--
-### Playlist 2: TODO title (this course)
+### Playlist 2: Digital Systems Design using VHDL (this course)
 
-Captions: `.claude/agents/captions/TODO-folder/`. Playlist: <https://www.youtube.com/playlist?list=TODO>
+Captions: `.claude/agents/captions/furthervhdl/`. Playlist: <https://www.youtube.com/playlist?list=PLeHsPpw-EkPE>
+
+The videos are numbered in viewing order. Only those published so far are listed; more are added as they are
+published.
 
 | No. | Video | YouTube ID |
 |-----|-------|------------|
-| 001 | TODO | `TODO` |
--->
+| 001 | Digital Systems Design using VHDL: Course Introduction | `Bobx6o4EiVY` |
+| 002 | Using the Claude AI Tutor for Digital Systems Design with VHDL | `1KhZGIWvYzQ` |
+| 003 | Are You Ready? Bridging from Introductory VHDL to Digital Systems Design | `cSj8pXip-ZY` |
 
 ## Your memory of this student
 

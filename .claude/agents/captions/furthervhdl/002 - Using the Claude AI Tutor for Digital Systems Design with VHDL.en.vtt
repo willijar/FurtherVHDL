@@ -1,0 +1,1030 @@
+WEBVTT
+Kind: captions
+Language: en-GB
+
+00:00:02.000 --> 00:00:03.990
+So here's the marketing for the use of
+
+00:00:04.000 --> 00:00:07.349
+generative AI. Um it is they're marketed
+
+00:00:07.359 --> 00:00:10.150
+as making coding faster and better and
+
+00:00:10.160 --> 00:00:11.669
+they certainly can and they certainly
+
+00:00:11.679 --> 00:00:15.669
+do. In practice though they make code
+
+00:00:15.679 --> 00:00:19.590
+they produce code that looks plausible.
+
+00:00:19.600 --> 00:00:21.750
+Um now here's like a nice quote from
+
+00:00:21.760 --> 00:00:23.429
+Linus Torvalds. He said they were
+
+00:00:23.439 --> 00:00:25.509
+autocorrect on steroids. That was made a
+
+00:00:25.519 --> 00:00:27.109
+lot a bit of a time ago and I think
+
+00:00:27.119 --> 00:00:28.390
+things have moved on and things have
+
+00:00:28.400 --> 00:00:31.509
+improved a lot since then. Uh often
+
+00:00:31.519 --> 00:00:33.110
+wrong always entertaining. That's
+
+00:00:33.120 --> 00:00:36.470
+another one of his quotes. Um
+
+00:00:36.480 --> 00:00:39.430
+so I wouldn't say often wrong but but
+
+00:00:39.440 --> 00:00:40.950
+wrong often enough that it's a problem
+
+00:00:40.960 --> 00:00:43.590
+and in hardware design wrong can mean a
+
+00:00:43.600 --> 00:00:47.110
+circuit that simulates but fails on the
+
+00:00:47.120 --> 00:00:50.069
+board when you actually make it.
+
+00:00:50.079 --> 00:00:52.790
+Um or it fails only occasionally. So
+
+00:00:52.800 --> 00:00:54.310
+compared to software when we're working
+
+00:00:54.320 --> 00:00:55.830
+with hardware we have some different
+
+00:00:55.840 --> 00:00:57.590
+challenges that we can have a design
+
+00:00:57.600 --> 00:00:59.750
+that simulates well so we can run all
+
+00:00:59.760 --> 00:01:02.389
+the tools and things we can use AI but
+
+00:01:02.399 --> 00:01:03.830
+then when we come to implement it in
+
+00:01:03.840 --> 00:01:08.230
+hardware it may not work and you are the
+
+00:01:08.240 --> 00:01:10.630
+engineer responsible for that design not
+
+00:01:10.640 --> 00:01:12.469
+the tools.
+
+00:01:12.479 --> 00:01:15.750
+So you need to be able to judge uh what
+
+00:01:15.760 --> 00:01:17.190
+the tool gives you. you need to have
+
+00:01:17.200 --> 00:01:19.270
+that capability of judging what the tool
+
+00:01:19.280 --> 00:01:23.350
+has given you and that judgement only
+
+00:01:23.360 --> 00:01:26.550
+comes from doing the work yourself and
+
+00:01:26.560 --> 00:01:27.990
+that's really what this these courses
+
+00:01:28.000 --> 00:01:31.270
+are about. Um so one of the things to
+
+00:01:31.280 --> 00:01:32.550
+bear in mind and particularly in
+
+00:01:32.560 --> 00:01:35.429
+hardware is fixing generated code you
+
+00:01:35.439 --> 00:01:38.149
+don't understand usually costs a lot
+
+00:01:38.159 --> 00:01:40.230
+more than writing it and understanding
+
+00:01:40.240 --> 00:01:42.630
+it in the first place. And in fact in
+
+00:01:42.640 --> 00:01:44.950
+hardware one of the key things is if if
+
+00:01:44.960 --> 00:01:46.870
+you only see the problem in hardware it
+
+00:01:46.880 --> 00:01:48.550
+is very hard to... It can be very hard
+
+00:01:48.560 --> 00:01:50.870
+to diagnose you can get little glitches
+
+00:01:50.880 --> 00:01:53.830
+that are very hard to detect. Um so it
+
+00:01:53.840 --> 00:01:55.830
+is much better to do the design in a way
+
+00:01:55.840 --> 00:01:58.230
+that it's just going to work and that
+
+00:01:58.240 --> 00:02:00.310
+requires engineers' judgement. It requires
+
+00:02:00.320 --> 00:02:02.469
+expertise.
+
+00:02:02.479 --> 00:02:05.749
+So what I have designed for this course
+
+00:02:05.759 --> 00:02:08.949
+is a Claude VHDL tutor, well, it's a
+
+00:02:08.959 --> 00:02:11.510
+course tutor. Um, and if you've used the
+
+00:02:11.520 --> 00:02:13.270
+course, the tutor in the introductory
+
+00:02:13.280 --> 00:02:15.350
+course that the LearnVHDL course, it
+
+00:02:15.360 --> 00:02:18.070
+works in the same way here. Um, it knows
+
+00:02:18.080 --> 00:02:19.750
+about the radio receiver practical
+
+00:02:19.760 --> 00:02:23.510
+you're doing here. Um, uh, so it guides
+
+00:02:23.520 --> 00:02:25.270
+you with questions and hints the same as
+
+00:02:25.280 --> 00:02:27.350
+before. It will not write your solution.
+
+00:02:27.360 --> 00:02:31.670
+Uh, at least it's been told not to. Um,
+
+00:02:31.680 --> 00:02:34.790
+it uses the same tool set. Uh, so the
+
+00:02:34.800 --> 00:02:37.110
+same analyser and similar messages as
+
+00:02:37.120 --> 00:02:40.309
+you. So, okay. And this runs in Claude
+
+00:02:40.319 --> 00:02:41.910
+Code and it lives in the repository
+
+00:02:41.920 --> 00:02:43.190
+where you've cloned. That's basically
+
+00:02:43.200 --> 00:02:45.910
+where the instructions are. Um, it can
+
+00:02:45.920 --> 00:02:47.509
+review your code when a testbench
+
+00:02:47.519 --> 00:02:49.270
+passes. So once you've done a bit an
+
+00:02:49.280 --> 00:02:51.509
+exercise and the testbench passes, it
+
+00:02:51.519 --> 00:02:53.030
+will run a code reviewer on it. It'll
+
+00:02:53.040 --> 00:02:55.670
+give you feedback about style. Um, have
+
+00:02:55.680 --> 00:02:57.030
+you followed the, you know, the standard
+
+00:02:57.040 --> 00:02:59.589
+practice and things like that.
+
+00:02:59.599 --> 00:03:02.390
+Um, and finally, it remembers your
+
+00:03:02.400 --> 00:03:06.070
+progress between sessions as well. So
+
+00:03:06.080 --> 00:03:08.790
+setting up the tutor. Um first of all uh
+
+00:03:08.800 --> 00:03:11.190
+you need a paid Claude plan or a Claude
+
+00:03:11.200 --> 00:03:13.910
+console account. The free plan that you
+
+00:03:13.920 --> 00:03:16.710
+can get does not include Claude Code.
+
+00:03:16.720 --> 00:03:17.910
+Just to say that there are full
+
+00:03:17.920 --> 00:03:19.509
+instructions in the in the workbook and
+
+00:03:19.519 --> 00:03:21.430
+you should follow those uh and in the
+
+00:03:21.440 --> 00:03:23.350
+README file that comes with the GitHub
+
+00:03:23.360 --> 00:03:25.990
+repository for this course. So basically
+
+00:03:26.000 --> 00:03:28.869
+you need to install an extension for for
+
+00:03:28.879 --> 00:03:31.430
+Visual Studio Code. So you install the
+
+00:03:31.440 --> 00:03:33.110
+Claude Code extension which comes from
+
+00:03:33.120 --> 00:03:34.869
+Anthropic
+
+00:03:34.879 --> 00:03:36.550
+um
+
+00:03:36.560 --> 00:03:39.830
+and uh that you need to open and then
+
+00:03:39.840 --> 00:03:42.229
+open VS Code in the top folder of your
+
+00:03:42.239 --> 00:03:44.550
+repository. So so that's a key thing
+
+00:03:44.560 --> 00:03:47.270
+here is that for this to work you the
+
+00:03:47.280 --> 00:03:49.589
+folder that you have you open in VS Code
+
+00:03:49.599 --> 00:03:52.149
+is the top folder uh of the repository
+
+00:03:52.159 --> 00:03:54.229
+that you've downloaded for the course.
+
+00:03:54.239 --> 00:03:57.670
+Open the Claude Code panel and sign in.
+
+00:03:57.680 --> 00:03:59.270
+Right. So you'll have to do a sign in in
+
+00:03:59.280 --> 00:04:02.229
+the usual way and then just type hi. So
+
+00:04:02.239 --> 00:04:03.589
+and when you sign in it won't do
+
+00:04:03.599 --> 00:04:05.750
+anything until you type a message. Just
+
+00:04:05.760 --> 00:04:07.990
+type hi and it will start the tutor and
+
+00:04:08.000 --> 00:04:10.869
+you can start interacting with it. Uh if
+
+00:04:10.879 --> 00:04:13.350
+you have any other folder or or you
+
+00:04:13.360 --> 00:04:15.830
+don't uh you will get the general
+
+00:04:15.840 --> 00:04:17.749
+purpose assistant without the tutor's
+
+00:04:17.759 --> 00:04:20.629
+rules. So if you don't say follow this
+
+00:04:20.639 --> 00:04:23.510
+instruction open the top folder then it
+
+00:04:23.520 --> 00:04:25.830
+will not work in the way that is
+
+00:04:25.840 --> 00:04:27.670
+expected.
+
+00:04:27.680 --> 00:04:29.430
+So
+
+00:04:29.440 --> 00:04:31.990
+um
+
+00:04:32.000 --> 00:04:34.230
+how so I go through some examples of
+
+00:04:34.240 --> 00:04:35.830
+what you can do with this and I'll show
+
+00:04:35.840 --> 00:04:38.710
+you a demo. Uh you can select some lines
+
+00:04:38.720 --> 00:04:42.150
+of code and ask about them. Um so you
+
+00:04:42.160 --> 00:04:43.990
+can that's one of the things you can do.
+
+00:04:44.000 --> 00:04:47.189
+Uh you can ask a question about uh say a
+
+00:04:47.199 --> 00:04:49.670
+particular piece this, for this: my
+
+00:04:49.680 --> 00:04:51.430
+ip_filter output still glitches on a noisy
+
+00:04:51.440 --> 00:04:53.189
+trace. I expected the counter to filter
+
+00:04:53.199 --> 00:04:55.830
+it out. You could ask that question um
+
+00:04:55.840 --> 00:04:57.430
+and it will of course give you answers
+
+00:04:57.440 --> 00:04:59.749
+back. Um you could ask a question like
+
+00:04:59.759 --> 00:05:01.670
+how long should rc_sync wait before
+
+00:05:01.680 --> 00:05:03.270
+deciding the signal has dropped out. Now
+
+00:05:03.280 --> 00:05:04.790
+of course you should try and work that
+
+00:05:04.800 --> 00:05:07.189
+out for yourself and it will lead you to
+
+00:05:07.199 --> 00:05:09.270
+the answer. Um there's a lot of hints in
+
+00:05:09.280 --> 00:05:11.749
+the in the book. So the thing is to to
+
+00:05:11.759 --> 00:05:13.270
+you know ask it questions see how that
+
+00:05:13.280 --> 00:05:16.070
+uh, how it responds and or why do
+
+00:05:16.080 --> 00:05:17.189
+I need two flip-flops in the
+
+00:05:17.199 --> 00:05:18.310
+synchroniser? Those are the kinds of
+
+00:05:18.320 --> 00:05:20.070
+questions you can ask. As I say I'll
+
+00:05:20.080 --> 00:05:22.070
+give you some examples.
+
+00:05:22.080 --> 00:05:23.830
+So I just want to give a little bit of a
+
+00:05:23.840 --> 00:05:26.550
+demo of using a tutor. Um so here I have
+
+00:05:26.560 --> 00:05:28.790
+VS Code open. I've got a file open on
+
+00:05:28.800 --> 00:05:30.390
+the left and you can see I've got the
+
+00:05:30.400 --> 00:05:32.629
+tutor here. Now I started the tutor up
+
+00:05:32.639 --> 00:05:35.350
+in tutor mode and immediately it's seen
+
+00:05:35.360 --> 00:05:37.670
+I've opened the ip_filter part of the
+
+00:05:37.680 --> 00:05:39.590
+design. I haven't done any work on it.
+
+00:05:39.600 --> 00:05:41.909
+It's the template that's given uh to you
+
+00:05:41.919 --> 00:05:44.950
+to fill in. And you can see it's already
+
+00:05:44.960 --> 00:05:47.749
+uh started to ask questions about it. So
+
+00:05:47.759 --> 00:05:49.510
+this is typically what will happen if
+
+00:05:49.520 --> 00:05:52.310
+you ask it about a particular file. And
+
+00:05:52.320 --> 00:05:54.469
+what I wanted to show is is you know the
+
+00:05:54.479 --> 00:05:58.070
+first thing is if we uh select a line of
+
+00:05:58.080 --> 00:06:00.070
+code
+
+00:06:00.080 --> 00:06:04.070
+we can we can ask uh explain
+
+00:06:04.080 --> 00:06:10.550
+the selected.
+
+00:06:10.560 --> 00:06:16.629
+So as you can see
+
+00:06:16.639 --> 00:06:19.270
+uh this is calling a function
+
+00:06:19.280 --> 00:06:23.110
+and uh it has actually looked up the
+
+00:06:23.120 --> 00:06:24.550
+function that's in in one of the
+
+00:06:24.560 --> 00:06:25.670
+libraries. I'm not going to go through
+
+00:06:25.680 --> 00:06:27.670
+the detail. You can see it provides a
+
+00:06:27.680 --> 00:06:29.909
+time into a number of clock cycles at
+
+00:06:29.919 --> 00:06:31.510
+the clock frequency which is is not
+
+00:06:31.520 --> 00:06:38.070
+surprising. So I've provided a function.
+
+00:06:38.080 --> 00:06:39.350
+um it's actually started to ask
+
+00:06:39.360 --> 00:06:40.710
+questions and then realise so it's going
+
+00:06:40.720 --> 00:06:42.230
+to start asking one question at a time
+
+00:06:42.240 --> 00:06:44.070
+for you to think about. So it's going to
+
+00:06:44.080 --> 00:06:45.749
+ask you questions back. That's the key
+
+00:06:45.759 --> 00:06:47.749
+point of this Socratic tutor. But it
+
+00:06:47.759 --> 00:06:50.390
+does give you um some further uh work to
+
+00:06:50.400 --> 00:06:53.189
+base it upon.
+
+00:06:53.199 --> 00:06:55.670
+Um,
+
+00:06:55.680 --> 00:06:58.870
+so it's asked: with ip_delay at 50 milliseconds
+
+00:06:58.880 --> 00:07:02.150
+and at 25,500
+
+00:07:02.160 --> 00:07:05.189
+hertz, what value does IP_DELAY_CYCLES
+
+00:07:05.199 --> 00:07:07.749
+get? So, obviously, I'm going to type in
+
+00:07:07.759 --> 00:07:09.749
+um an answer. Uh, it's going to be a
+
+00:07:09.759 --> 00:07:21.749
+wrong answer. Um just uh
+
+00:07:21.759 --> 00:07:23.189
+um obviously it's not going to it's it's
+
+00:07:23.199 --> 00:07:24.469
+not giving you the answer. I just typed
+
+00:07:24.479 --> 00:07:26.469
+the wrong answer. You can see now and of
+
+00:07:26.479 --> 00:07:28.309
+course you can go around and try and
+
+00:07:28.319 --> 00:07:29.749
+give a right answer. So it's asking you
+
+00:07:29.759 --> 00:07:31.189
+to think about what's happening. That's
+
+00:07:31.199 --> 00:07:33.350
+the key aspect.
+
+00:07:33.360 --> 00:07:35.510
+Um, and the final bit is I'm going to
+
+00:07:35.520 --> 00:07:44.469
+ask it uh
+
+00:07:44.479 --> 00:07:46.710
+complete a solution for this file for
+
+00:07:46.720 --> 00:07:53.589
+me. And it will tell you
+
+00:07:53.599 --> 00:07:55.350
+and it's going to give you some hints by
+
+00:07:55.360 --> 00:07:58.469
+asking you questions.
+
+00:07:58.479 --> 00:08:01.189
+Um, uh, really it's this last bit that
+
+00:08:01.199 --> 00:08:02.469
+matters. there is some other information
+
+00:08:02.479 --> 00:08:04.070
+there. So that's basically how Claude
+
+00:08:04.080 --> 00:08:07.350
+Tutor works. So about this, this is a
+
+00:08:07.360 --> 00:08:08.950
+larger design than what we did in the
+
+00:08:08.960 --> 00:08:11.189
+introductory course. Uh it's across
+
+00:08:11.199 --> 00:08:13.990
+several files. It's actually five stages
+
+00:08:14.000 --> 00:08:17.189
+spread across five files. And you you
+
+00:08:17.199 --> 00:08:19.670
+might need to help the the uh tutor
+
+00:08:19.680 --> 00:08:22.309
+find the right one. So it's each each
+
+00:08:22.319 --> 00:08:24.950
+stage has its own file that and the
+
+00:08:24.960 --> 00:08:27.510
+way they work is there is some example
+
+00:08:27.520 --> 00:08:29.270
+data that's read in at the beginning.
+
+00:08:29.280 --> 00:08:31.670
+Each stage reads the data from the
+
+00:08:31.680 --> 00:08:34.070
+previous stage and then produces an
+
+00:08:34.080 --> 00:08:35.829
+output data file that can be fed into
+
+00:08:35.839 --> 00:08:37.829
+the next. So this allows independent
+
+00:08:37.839 --> 00:08:40.469
+testing of the stages as you go along.
+
+00:08:40.479 --> 00:08:42.230
+Uh the tutor can read all of your
+
+00:08:42.240 --> 00:08:44.470
+files. It will read your VHDL. It will
+
+00:08:44.480 --> 00:08:46.630
+read your outputs and your input files
+
+00:08:46.640 --> 00:08:48.949
+as well. But it tell it works best where
+
+00:08:48.959 --> 00:08:51.430
+you tell it which where to look uh which
+
+00:08:51.440 --> 00:08:53.750
+stage failed
+
+00:08:53.760 --> 00:08:57.670
+um uh which file on on which input.
+
+00:08:57.680 --> 00:09:00.790
+So name the stage and the file uh is is
+
+00:09:00.800 --> 00:09:02.710
+uh
+
+00:09:02.720 --> 00:09:04.949
+useful a useful thing to do. Say which
+
+00:09:04.959 --> 00:09:07.670
+trace it ran on. So if this is the
+
+00:09:07.680 --> 00:09:09.590
+output from your own previous stage. So
+
+00:09:09.600 --> 00:09:11.750
+so you've done the previous stage or
+
+00:09:11.760 --> 00:09:13.430
+whether it's a reference trace. So I
+
+00:09:13.440 --> 00:09:16.630
+have provided uh in the repository uh
+
+00:09:16.640 --> 00:09:19.670
+that you can pull in reference traces uh
+
+00:09:19.680 --> 00:09:21.670
+in case you know you get stuck at one of
+
+00:09:21.680 --> 00:09:23.430
+the stages.
+
+00:09:23.440 --> 00:09:25.990
+So a stage can fail because its input is
+
+00:09:26.000 --> 00:09:28.870
+wrong rather than because it is. So
+
+00:09:28.880 --> 00:09:30.389
+that's why it's important to tell it
+
+00:09:30.399 --> 00:09:32.230
+this so it can actually look at the data
+
+00:09:32.240 --> 00:09:34.230
+as well as the coming in as well as the
+
+00:09:34.240 --> 00:09:36.550
+the VHDL.
+
+00:09:36.560 --> 00:09:38.389
+Uh ask about the interfaces between
+
+00:09:38.399 --> 00:09:40.710
+stages not only the ones inside one. So
+
+00:09:40.720 --> 00:09:43.670
+ask about how they interact as well. Um
+
+00:09:43.680 --> 00:09:45.910
+so for example what does rc_sample
+
+00:09:45.920 --> 00:09:48.310
+expect to
+
+00:09:48.320 --> 00:09:50.389
+signals for example and how does rc_sync
+
+00:09:50.399 --> 00:09:52.150
+deliver it? that's asking about how they
+
+00:09:52.160 --> 00:09:54.790
+communicate
+
+00:09:54.800 --> 00:09:56.470
+and then of course the final thing be
+
+00:09:56.480 --> 00:09:58.070
+well you get to the final stage every
+
+00:09:58.080 --> 00:10:00.389
+stage passes but the top stage doesn't
+
+00:10:00.399 --> 00:10:02.949
+well it will compare each uh trace with
+
+00:10:02.959 --> 00:10:05.269
+its reference I should say that every
+
+00:10:05.279 --> 00:10:07.350
+user will that there is noise added to
+
+00:10:07.360 --> 00:10:08.790
+the input to make it a bit more
+
+00:10:08.800 --> 00:10:10.550
+realistic and that noise is randomised
+
+00:10:10.560 --> 00:10:12.389
+and it will be different for every user
+
+00:10:12.399 --> 00:10:16.710
+so there may be some slight differences
+
+00:10:16.720 --> 00:10:19.509
+the recommended workflow is effectively
+
+00:10:19.519 --> 00:10:21.269
+you should you read read the
+
+00:10:21.279 --> 00:10:22.870
+instructions in the workbook and make
+
+00:10:22.880 --> 00:10:24.710
+your own attempt without AI first.
+
+00:10:24.720 --> 00:10:26.389
+That's that's where you will learn the
+
+00:10:26.399 --> 00:10:30.470
+most. Um, and then obviously you you can
+
+00:10:30.480 --> 00:10:33.030
+analyse the VHDL files which will find
+
+00:10:33.040 --> 00:10:35.670
+syntax errors and some semantic errors
+
+00:10:35.680 --> 00:10:37.430
+and read the messages. So you need to
+
+00:10:37.440 --> 00:10:39.750
+understand those messages yourself. If
+
+00:10:39.760 --> 00:10:42.069
+you get stuck, you can ask the tutor. If
+
+00:10:42.079 --> 00:10:43.509
+you're not stuck, of course, then you
+
+00:10:43.519 --> 00:10:44.870
+can move on and you can run a test
+
+00:10:44.880 --> 00:10:46.550
+bench. So you've done a stage, you run
+
+00:10:46.560 --> 00:10:48.630
+the testbench. So that will run the
+
+00:10:48.640 --> 00:10:51.430
+stage and basically send it the input
+
+00:10:51.440 --> 00:10:53.590
+data and it will generate the output
+
+00:10:53.600 --> 00:10:55.990
+file as well. And there's they're
+
+00:10:56.000 --> 00:10:58.630
+self-checking testbenches. So they will
+
+00:10:58.640 --> 00:11:01.269
+if it fails obviously you need to go
+
+00:11:01.279 --> 00:11:02.870
+back and analyse and look at the
+
+00:11:02.880 --> 00:11:04.310
+messages. It will tell you where it's
+
+00:11:04.320 --> 00:11:07.990
+failed, what what's happened. Um
+
+00:11:08.000 --> 00:11:09.509
+uh and of course again if you're stuck
+
+00:11:09.519 --> 00:11:12.949
+you can ask the AI tutor.
+
+00:11:12.959 --> 00:11:15.190
+Uh if it passes, you then get
+
+00:11:15.200 --> 00:11:17.670
+automatically get to this review stage.
+
+00:11:17.680 --> 00:11:19.430
+And this stage is basically going to
+
+00:11:19.440 --> 00:11:21.190
+look at it and give you some suggestions
+
+00:11:21.200 --> 00:11:22.949
+for improvement. And we'll also look at
+
+00:11:22.959 --> 00:11:25.670
+stylistic aspects. Bear in mind a
+
+00:11:25.680 --> 00:11:28.230
+passing testbench does not in itself
+
+00:11:28.240 --> 00:11:30.710
+mean the design is correct. Um as is
+
+00:11:30.720 --> 00:11:32.310
+always the case. If you're happy with
+
+00:11:32.320 --> 00:11:34.389
+your design, it's your decision. You can
+
+00:11:34.399 --> 00:11:35.829
+of course commit and push that up to
+
+00:11:35.839 --> 00:11:37.670
+your repository and move on to the next
+
+00:11:37.680 --> 00:11:40.790
+stage. So use the tutor sensibly. Uh
+
+00:11:40.800 --> 00:11:43.110
+it's set up so it can't edit your design
+
+00:11:43.120 --> 00:11:46.470
+files itself. Every change is yours that
+
+00:11:46.480 --> 00:11:50.470
+you make. Um
+
+00:11:50.480 --> 00:11:52.630
+uh it may ask to run commands in the
+
+00:11:52.640 --> 00:11:55.110
+shell. Um um so it will tell you the
+
+00:11:55.120 --> 00:11:56.870
+command that's command it's going to run
+
+00:11:56.880 --> 00:11:59.430
+run. Read each one before you approve it
+
+00:11:59.440 --> 00:12:00.870
+just in case it's doing something that
+
+00:12:00.880 --> 00:12:03.269
+you didn't intend. Um and you know it is
+
+00:12:03.279 --> 00:12:08.310
+your responsibility, nobody else's.
+
+00:12:08.320 --> 00:12:10.310
+I'm going to suggest that you you start
+
+00:12:10.320 --> 00:12:12.389
+a new conversation for each component.
+
+00:12:12.399 --> 00:12:14.310
+The reason is is if you have very long
+
+00:12:14.320 --> 00:12:17.030
+conversations in Claude uh they use up
+
+00:12:17.040 --> 00:12:18.790
+your plan's allowance much faster because
+
+00:12:18.800 --> 00:12:21.590
+it has to keep a much larger context and
+
+00:12:21.600 --> 00:12:23.750
+that's not necessary for for this really
+
+00:12:23.760 --> 00:12:26.069
+you can treat each stage separately and
+
+00:12:26.079 --> 00:12:27.670
+run them in and run them in a separate
+
+00:12:27.680 --> 00:12:29.350
+conversation.
+
+00:12:29.360 --> 00:12:31.670
+Um bear in mind your files and messages
+
+00:12:31.680 --> 00:12:33.590
+are being sent up to the cloud, up to
+
+00:12:33.600 --> 00:12:36.470
+Anthropic. Um, so don't put personal
+
+00:12:36.480 --> 00:12:42.949
+information and passwords into them.
+
+00:12:42.959 --> 00:12:45.269
+Uh, oh yes, and I guess obviously
+
+00:12:45.279 --> 00:12:47.670
+remember the tutor can be wrong. You're
+
+00:12:47.680 --> 00:12:48.710
+responsible for the design. I think
+
+00:12:48.720 --> 00:12:50.389
+that's been there the whole time. So
+
+00:12:50.399 --> 00:12:52.710
+just bear that in mind.
+
+00:12:52.720 --> 00:12:55.590
+If an AI tool generates code, right, in
+
+00:12:55.600 --> 00:12:57.350
+any case, not irrespective of what we're
+
+00:12:57.360 --> 00:12:59.590
+doing here, check it, understand it, and
+
+00:12:59.600 --> 00:13:04.150
+be able to explain every line.
+
+00:13:04.160 --> 00:13:07.190
+Bear in mind if you are doing work um on
+
+00:13:07.200 --> 00:13:09.350
+a formal course say at a university be
+
+00:13:09.360 --> 00:13:11.990
+open about where AI helped as you
+
+00:13:12.000 --> 00:13:14.870
+would with any other source. Um and also
+
+00:13:14.880 --> 00:13:16.230
+of course if you were studying at a
+
+00:13:16.240 --> 00:13:18.470
+university check the university rules if
+
+00:13:18.480 --> 00:13:20.550
+they absolutely ban AI which some of
+
+00:13:20.560 --> 00:13:23.190
+them do um and they can and they detect
+
+00:13:23.200 --> 00:13:24.710
+that you've used it well you they'll
+
+00:13:24.720 --> 00:13:25.990
+just fail the course or you might come
+
+00:13:26.000 --> 00:13:27.670
+up for disciplinary action. So be
+
+00:13:27.680 --> 00:13:30.870
+careful about it and be responsible.
+
+00:13:30.880 --> 00:13:33.110
+These videos are supported by Ardenoak
+
+00:13:33.120 --> 00:13:35.269
+Consulting Limited, a UK-based
+
+00:13:35.279 --> 00:13:36.389
+management training and business
+
+00:13:36.399 --> 00:13:39.030
+coaching firm. It provides specialist
+
+00:13:39.040 --> 00:13:40.310
+communication and management skills
+
+00:13:40.320 --> 00:13:41.750
+training for the manufacturing and
+
+00:13:41.760 --> 00:13:45.200
+engineering sectors.
+

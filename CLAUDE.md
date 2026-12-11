@@ -34,6 +34,7 @@ The old `Makefile` (GHDL or XSIM) still works on Linux but is secondary to the T
 - To test one stage on known-good input instead of the previous stage's output: `task get-reference` fetches the public repository's `reference-traces` branch into the git-ignored `reference/` folder (never commit these traces), then `task <uut>.cap INPUT=reference/<previous>.cap` runs the stage on one. An `INPUT` override always reruns the stage. The traces are outputs only, not solutions, but let the student find their own bugs first.
 - All VHDL is compiled as VHDL-2008 into the `work` library (`xsim.dir/`).
 - Generated artefacts (`*.bit`, `*.wdb`, `*.wcfg`, `*.ghw`, generated `.cap` traces, `log/`, `tmp/`, `xsim.dir/`, `.task/`, `sim_result.txt`) should not be committed.
+- Course updates: the student pulls them with `git pull --no-rebase course main` after `git remote add course <public repository URL>`; the first pull also needs `--allow-unrelated-histories`, because the copy was made with Use this template. The README's "Getting course updates" section gives the steps. If there are conflicts, explain them and let the student decide: usually their own designs keep their version (`--ours`), testbenches, data, scripts and the workbook take the course version (`--theirs`), and `Taskfile.yml` keeps both sides. Never resolve a conflict in a design file by writing VHDL.
 
 ## VHDL coding rules (from `.github/copilot-instructions.md`; the reviewer checks code against these)
 
