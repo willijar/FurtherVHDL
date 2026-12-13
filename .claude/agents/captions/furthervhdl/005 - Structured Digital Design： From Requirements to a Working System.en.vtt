@@ -2,996 +2,999 @@ WEBVTT
 Kind: captions
 Language: en-GB
 
-00:00:02.240 --> 00:00:05.269
+00:00:02.399 --> 00:00:05.430
 So just to recall from the LearnVHDL
 
-00:00:05.279 --> 00:00:06.869
+00:00:05.440 --> 00:00:07.030
 course, you've already seen something
 
-00:00:06.879 --> 00:00:09.350
+00:00:07.040 --> 00:00:09.509
 about top-down and bottom-up design and
 
-00:00:09.360 --> 00:00:11.110
+00:00:09.519 --> 00:00:11.270
 the flow from a register transfer
 
-00:00:11.120 --> 00:00:13.749
+00:00:11.280 --> 00:00:13.910
 language or RTL model to hardware. So
 
-00:00:13.759 --> 00:00:15.270
+00:00:13.920 --> 00:00:15.430
 that was in a video called
 
-00:00:15.280 --> 00:00:17.990
+00:00:15.440 --> 00:00:18.150
 Digital Hardware Design in that course.
 
-00:00:18.000 --> 00:00:20.390
+00:00:18.160 --> 00:00:20.550
 You've also seen in the stopwatch case
 
-00:00:20.400 --> 00:00:22.230
+00:00:20.560 --> 00:00:22.390
 study the practical that came with that
 
-00:00:22.240 --> 00:00:24.390
+00:00:22.400 --> 00:00:24.550
 both a controller and a timer and that's
 
-00:00:24.400 --> 00:00:25.990
+00:00:24.560 --> 00:00:26.150
 in the workbook that comes with the
 
-00:00:26.000 --> 00:00:29.189
+00:00:26.160 --> 00:00:29.349
 practical. Uh and of course there's a
 
-00:00:29.199 --> 00:00:31.750
+00:00:29.359 --> 00:00:31.910
 magic light bulb in in in that which is
 
-00:00:31.760 --> 00:00:34.229
+00:00:31.920 --> 00:00:34.389
 where the designer has the idea. This
 
-00:00:34.239 --> 00:00:36.229
+00:00:34.399 --> 00:00:36.389
 video is about that. It's about that
 
-00:00:36.239 --> 00:00:37.670
+00:00:36.399 --> 00:00:37.830
 step. How to get from a written
 
-00:00:37.680 --> 00:00:39.590
+00:00:37.840 --> 00:00:39.750
 requirement to a set of blocks small
 
-00:00:39.600 --> 00:00:41.590
+00:00:39.760 --> 00:00:41.750
 enough that you can easily design, test
 
-00:00:41.600 --> 00:00:44.150
-and understand one at a time. So we're
+00:00:41.760 --> 00:00:43.990
+and understand one at a time.
 
-00:00:44.160 --> 00:00:45.510
-going to look at a structured method
+00:00:44.000 --> 00:00:45.270
+So we're going to look at a structured
 
-00:00:45.520 --> 00:00:47.590
-from the requirements of what we need to
+00:00:45.280 --> 00:00:47.190
+method from the requirements of what we
 
-00:00:47.600 --> 00:00:49.670
-blocks you can build. A little bit about
+00:00:47.200 --> 00:00:49.510
+need to blocks you can build. A little
 
-00:00:49.680 --> 00:00:52.389
-controllers and datapaths, parallel and
+00:00:49.520 --> 00:00:51.750
+bit about controllers and datapaths,
 
-00:00:52.399 --> 00:00:55.110
-serial design um hierarchies and how the
+00:00:51.760 --> 00:00:53.910
+parallel and serial design um
 
-00:00:55.120 --> 00:00:56.950
-radio clock receiver was designed and
+00:00:53.920 --> 00:00:55.910
+hierarchies and how the radio clock
 
-00:00:56.960 --> 00:00:58.630
-its top level which we've already
+00:00:55.920 --> 00:00:58.069
+receiver was designed and its top level
 
-00:00:58.640 --> 00:01:00.470
-mentioned in in the previous video about
+00:00:58.079 --> 00:00:59.750
+which we've already mentioned in in the
 
-00:01:00.480 --> 00:01:03.830
-the practical.
+00:00:59.760 --> 00:01:03.990
+previous video about the practical.
 
-00:01:03.840 --> 00:01:05.990
+00:01:04.000 --> 00:01:06.230
 So this is kind of the top down design
 
-00:01:06.000 --> 00:01:08.390
+00:01:06.240 --> 00:01:08.550
 from the LearnVHDL digital design video
 
-00:01:08.400 --> 00:01:11.270
+00:01:08.560 --> 00:01:11.429
 made more concrete. So the key the key
 
-00:01:11.280 --> 00:01:12.870
+00:01:11.439 --> 00:01:13.030
 thing here is we start with some sort of
 
-00:01:12.880 --> 00:01:15.109
+00:01:13.040 --> 00:01:15.270
 requirements analysis
 
-00:01:15.119 --> 00:01:17.270
+00:01:15.280 --> 00:01:17.429
 uh and then the all right so what the
 
-00:01:17.280 --> 00:01:20.310
+00:01:17.439 --> 00:01:20.469
 system must do how well how reliably
 
-00:01:20.320 --> 00:01:22.230
+00:01:20.479 --> 00:01:22.390
 what happens if it goes wrong and you
 
-00:01:22.240 --> 00:01:24.870
+00:01:22.400 --> 00:01:25.030
 write that down and then we we look at
 
-00:01:24.880 --> 00:01:26.469
+00:01:25.040 --> 00:01:26.630
 partitioning so we look at how can we
 
-00:01:26.479 --> 00:01:28.870
+00:01:26.640 --> 00:01:29.030
 split that into blocks with very simple
 
-00:01:28.880 --> 00:01:31.830
-well-defined interfaces right so we have
+00:01:29.040 --> 00:01:31.910
+well-defined interfaces right so we
 
-00:01:31.840 --> 00:01:34.469
-to look at that and what they mean
+00:01:31.920 --> 00:01:34.630
+have to look at that and what they mean
 
-00:01:34.479 --> 00:01:36.550
+00:01:34.640 --> 00:01:36.710
 now you you have to start with those
 
-00:01:36.560 --> 00:01:38.469
+00:01:36.720 --> 00:01:38.630
 once they're fixed each block can be
 
-00:01:38.479 --> 00:01:40.149
+00:01:38.640 --> 00:01:40.310
 designed and tested separately That's
 
-00:01:40.159 --> 00:01:42.789
+00:01:40.320 --> 00:01:43.030
 the key idea here and even by different
 
-00:01:42.799 --> 00:01:44.390
+00:01:43.040 --> 00:01:44.550
 people obviously if you're working in a
 
-00:01:44.400 --> 00:01:46.310
+00:01:44.560 --> 00:01:46.469
 team if necessary.
 
-00:01:46.320 --> 00:01:48.950
-Now you've done the partitioning um you
+00:01:46.479 --> 00:01:47.830
+Now you've done the
 
-00:01:48.960 --> 00:01:50.630
-you then go to refinement. That's where
+00:01:47.840 --> 00:01:49.749
+partitioning um you you then go to
 
-00:01:50.640 --> 00:01:52.630
-you basically look at each block in turn
+00:01:49.759 --> 00:01:51.429
+refinement. That's where you basically
 
-00:01:52.640 --> 00:01:54.389
-and decide decide how you're going to do
+00:01:51.439 --> 00:01:53.590
+look at each block in turn and decide
 
-00:01:54.399 --> 00:01:55.990
-it. Usually that's a controller and a
+00:01:53.600 --> 00:01:54.789
+decide how you're going to do it.
 
-00:01:56.000 --> 00:01:57.830
-datapath. So it's easy to test and
+00:01:54.799 --> 00:01:56.389
+Usually that's a controller and a data
 
-00:01:57.840 --> 00:02:00.550
-design. The idea is then you implement
+00:01:56.399 --> 00:01:58.950
+path. So it's easy to test and design.
 
-00:02:00.560 --> 00:02:03.350
-and test each of those. Now quite
+00:01:58.960 --> 00:02:01.350
+The idea is then you implement and test
 
-00:02:03.360 --> 00:02:06.069
-possibly um and you do the testing a
+00:02:01.360 --> 00:02:03.190
+each of those. Now
 
-00:02:06.079 --> 00:02:08.309
-test it might be a test fails or a
+00:02:03.200 --> 00:02:05.190
+quite possibly um when you do the
 
-00:02:08.319 --> 00:02:10.229
-requirement was missed you have to loop
+00:02:05.200 --> 00:02:07.990
+testing a test it might be a test fails
 
-00:02:10.239 --> 00:02:11.910
-back that feedback loop is very
+00:02:08.000 --> 00:02:10.150
+or a requirement was missed you have to
 
-00:02:11.920 --> 00:02:13.990
+00:02:10.160 --> 00:02:12.070
+loop back that feedback loop is very
+
+00:02:12.080 --> 00:02:14.150
 important that that matters testing
 
-00:02:14.000 --> 00:02:15.990
+00:02:14.160 --> 00:02:16.150
 often shows where a block boundary was
 
-00:02:16.000 --> 00:02:17.750
+00:02:16.160 --> 00:02:17.910
 in the wrong place perhaps so you have
 
-00:02:17.760 --> 00:02:20.949
+00:02:17.920 --> 00:02:21.110
 to relook at your partitioning
 
-00:02:20.959 --> 00:02:23.190
+00:02:21.120 --> 00:02:23.350
 so so that you then have to go back redo
 
-00:02:23.200 --> 00:02:25.990
+00:02:23.360 --> 00:02:26.150
 it and refine and uh test each block on
 
-00:02:26.000 --> 00:02:27.670
+00:02:26.160 --> 00:02:27.830
 it. So test each block on its own and
 
-00:02:27.680 --> 00:02:29.110
+00:02:27.840 --> 00:02:29.270
 then put them together but you might
 
-00:02:29.120 --> 00:02:31.270
+00:02:29.280 --> 00:02:31.510
 have to feed back. So there is actually
 
-00:02:31.280 --> 00:02:33.270
+00:02:31.520 --> 00:02:33.430
 two feedback loops, one for each block
 
-00:02:33.280 --> 00:02:35.270
+00:02:33.440 --> 00:02:35.430
 where you test it, but there's also an
 
-00:02:35.280 --> 00:02:38.070
+00:02:35.440 --> 00:02:38.309
 overall refinement where you you feed
 
-00:02:38.080 --> 00:02:39.509
+00:02:38.319 --> 00:02:39.670
 back from the end to look at if
 
-00:02:39.519 --> 00:02:42.390
+00:02:39.680 --> 00:02:42.550
 something was missed.
 
-00:02:42.400 --> 00:02:43.670
+00:02:42.560 --> 00:02:43.830
 Requirements for the radio clock
 
-00:02:43.680 --> 00:02:45.750
+00:02:43.840 --> 00:02:45.910
 receiver. Uh well, what we need to know
 
-00:02:45.760 --> 00:02:46.869
+00:02:45.920 --> 00:02:47.030
 something about the signal we're
 
-00:02:46.879 --> 00:02:49.430
+00:02:47.040 --> 00:02:49.589
 receiving. So it's one pulse-coded symbol
 
-00:02:49.440 --> 00:02:51.509
+00:02:49.599 --> 00:02:51.670
 each second. Carrier is off for the first
 
-00:02:51.519 --> 00:02:53.589
+00:02:51.680 --> 00:02:53.750
 100 milliseconds of every second. Two
 
-00:02:53.599 --> 00:02:56.150
+00:02:53.760 --> 00:02:56.309
 data bits in the next 200 milliseconds,
 
-00:02:56.160 --> 00:02:59.030
+00:02:56.319 --> 00:02:59.190
 A and B, each 100 milliseconds long. We
 
-00:02:59.040 --> 00:03:00.710
+00:02:59.200 --> 00:03:00.869
 know something about the minute marker
 
-00:03:00.720 --> 00:03:02.390
+00:03:00.879 --> 00:03:02.550
 and the parity bits that are used to
 
-00:03:02.400 --> 00:03:04.630
-check the time as well. So those are the
+00:03:02.560 --> 00:03:04.070
+check the time as well.
 
-00:03:04.640 --> 00:03:06.149
-basic things that we know about the
+00:03:04.080 --> 00:03:05.750
+So those are the basic things that we
 
-00:03:06.159 --> 00:03:08.790
-signal. We know that the signal uh must
+00:03:05.760 --> 00:03:07.830
+know about the signal. We know that the
 
-00:03:08.800 --> 00:03:11.030
-accept an asynchronous noisy input from
+00:03:07.840 --> 00:03:10.149
+signal uh must accept an asynchronous
 
-00:03:11.040 --> 00:03:13.350
-a radio receiver. It must survive
+00:03:10.159 --> 00:03:12.790
+noisy input from a radio receiver. It
 
-00:03:13.360 --> 00:03:16.149
-dropouts and timing jitter. It must
+00:03:12.800 --> 00:03:15.830
+must survive dropouts and timing jitter.
 
-00:03:16.159 --> 00:03:18.550
-decode the date and time each minute and
+00:03:15.840 --> 00:03:17.990
+It must decode the date and time each
 
-00:03:18.560 --> 00:03:20.470
-it must show the time and whether it is
+00:03:18.000 --> 00:03:20.070
+minute and it must show the time and
 
-00:03:20.480 --> 00:03:22.790
-valid. So it gives some error back. So
+00:03:20.080 --> 00:03:21.830
+whether it is valid. So it gives some
 
-00:03:22.800 --> 00:03:24.390
-this last line is a requirement too
+00:03:21.840 --> 00:03:23.830
+error back. So this last line is a
 
-00:03:24.400 --> 00:03:27.430
-because every block is
+00:03:23.840 --> 00:03:25.910
+requirement too because every block
 
-00:03:27.440 --> 00:03:32.149
+00:03:25.920 --> 00:03:27.589
+is
+
+00:03:27.599 --> 00:03:32.309
 tested against recorded capture. Um
 
-00:03:32.159 --> 00:03:33.670
+00:03:32.319 --> 00:03:33.830
 and the whole receiver can be developed
 
-00:03:33.680 --> 00:03:35.750
+00:03:33.840 --> 00:03:35.910
 without a radio or board just to be be
 
-00:03:35.760 --> 00:03:37.270
+00:03:35.920 --> 00:03:37.509
 clear about that. So when we talk about
 
-00:03:37.280 --> 00:03:40.470
+00:03:37.519 --> 00:03:40.630
 a controller and a datapath,
 
-00:03:40.480 --> 00:03:42.390
+00:03:40.640 --> 00:03:42.550
 the datapath is what does the work. So
 
-00:03:42.400 --> 00:03:44.309
+00:03:42.560 --> 00:03:44.470
 that's usually made up of registers,
 
-00:03:44.319 --> 00:03:46.710
+00:03:44.480 --> 00:03:46.869
 counters, arithmetic units, things like
 
-00:03:46.720 --> 00:03:48.470
+00:03:46.879 --> 00:03:48.630
 that.
 
-00:03:48.480 --> 00:03:50.630
-Um and the controller is usually a
+00:03:48.640 --> 00:03:50.390
+Um and the controller is
 
-00:03:50.640 --> 00:03:52.789
-finite state machine that decodes when
+00:03:50.400 --> 00:03:51.990
+usually a finite state machine that
 
-00:03:52.799 --> 00:03:54.550
-it reads the status signals. So if you
+00:03:52.000 --> 00:03:54.070
+decodes when it reads the status
 
-00:03:54.560 --> 00:03:55.910
-look at both of them are driven off the
+00:03:54.080 --> 00:03:55.350
+signals. So if you look at both of them
 
-00:03:55.920 --> 00:03:57.670
-same clock. Both of them can see the
+00:03:55.360 --> 00:03:57.190
+are driven off the same clock. Both of
 
-00:03:57.680 --> 00:04:01.030
-inputs. Um so the controller provides
+00:03:57.200 --> 00:04:00.070
+them can see the inputs. Um so the
 
-00:04:01.040 --> 00:04:04.229
-control signals to the uh datapath to
+00:04:00.080 --> 00:04:02.710
+controller provides control signals to
 
-00:04:04.239 --> 00:04:06.149
-the digital signal processing system.
+00:04:02.720 --> 00:04:05.110
+the uh datapath to the digital signal
 
-00:04:06.159 --> 00:04:07.990
-The digital signal processing system on
+00:04:05.120 --> 00:04:07.190
+processing system. The digital signal
 
-00:04:08.000 --> 00:04:09.670
-the other hand can provide status
+00:04:07.200 --> 00:04:08.869
+processing system on the other hand can
 
-00:04:09.680 --> 00:04:13.990
-signals back to the controller.
+00:04:08.879 --> 00:04:10.789
+provide status signals back to the
 
-00:04:14.000 --> 00:04:15.830
-Um so control signals tell the datapath what
+00:04:10.799 --> 00:04:14.149
+controller.
 
-00:04:15.840 --> 00:04:18.469
-to do. Might be things like clear uh
+00:04:14.159 --> 00:04:15.910
+Um so control signals tell the datapath
 
-00:04:18.479 --> 00:04:21.590
-reset load or count things like that. So
+00:04:15.920 --> 00:04:17.590
+what to do next. Might be things like
 
-00:04:21.600 --> 00:04:23.350
-you'll have seen that kind of approach
+00:04:17.600 --> 00:04:21.110
+clear uh reset load or count things like
 
-00:04:23.360 --> 00:04:25.990
-in in the uh practical the stopwatch
+00:04:21.120 --> 00:04:22.870
+that. So you'll have seen that kind of
 
-00:04:26.000 --> 00:04:28.710
-practical uh from the previous course.
+00:04:22.880 --> 00:04:25.670
+approach in in the uh practical the
 
-00:04:28.720 --> 00:04:30.469
-Keeping the two things apart keeps the
+00:04:25.680 --> 00:04:27.990
+stopwatch practical uh from the previous
 
-00:04:30.479 --> 00:04:32.950
-finite state machine small uh and it
+00:04:28.000 --> 00:04:30.230
+course. Keeping the two things apart
 
-00:04:32.960 --> 00:04:35.189
-never has to hold a count in its states.
+00:04:30.240 --> 00:04:32.629
+keeps the finite state machine small uh
 
-00:04:35.199 --> 00:04:36.710
-Um so it keeps so it doesn't have an
+00:04:32.639 --> 00:04:34.790
+and it never has to hold a count in its
 
-00:04:36.720 --> 00:04:38.950
-awful lot of states. So the idea is you
+00:04:34.800 --> 00:04:36.629
+states. Um so it keeps so it doesn't
 
-00:04:38.960 --> 00:04:40.790
-can you can design and test each half
+00:04:36.639 --> 00:04:38.790
+have an awful lot of states. So the idea
 
-00:04:40.800 --> 00:04:43.189
-separately using and using the the
+00:04:38.800 --> 00:04:40.710
+is you can you can design and test each
 
-00:04:43.199 --> 00:04:45.670
-three-process finite state machine template um
+00:04:40.720 --> 00:04:43.110
+half separately using and using the
 
-00:04:45.680 --> 00:04:49.830
-that I gave previously that I recommend.
+00:04:43.120 --> 00:04:44.790
+three-process finite state machine
 
-00:04:49.840 --> 00:04:51.830
+00:04:44.800 --> 00:04:47.110
+template um that I gave previously that
+
+00:04:47.120 --> 00:04:49.990
+I recommend.
+
+00:04:50.000 --> 00:04:51.990
 So I said the example from before is the
 
-00:04:51.840 --> 00:04:54.790
+00:04:52.000 --> 00:04:54.950
 LearnVHDL, the stopwatch in that. So the
 
-00:04:54.800 --> 00:04:56.950
+00:04:54.960 --> 00:04:57.110
 inputs are buttons which go into the
 
-00:04:56.960 --> 00:04:59.830
+00:04:57.120 --> 00:04:59.990
 controller. The controller is basically
 
-00:04:59.840 --> 00:05:02.870
-sending signals to a timer unit, right?
+00:05:00.000 --> 00:05:03.030
+sending signals to a timer unit. Right?
 
-00:05:02.880 --> 00:05:04.790
+00:05:03.040 --> 00:05:04.950
 So so the stopwatch state machine is not
 
-00:05:04.800 --> 00:05:06.310
+00:05:04.960 --> 00:05:06.469
 doing the timing. It's controlling a
 
-00:05:06.320 --> 00:05:08.469
+00:05:06.479 --> 00:05:08.629
 timer based on how the buttons have been
 
-00:05:08.479 --> 00:05:10.150
+00:05:08.639 --> 00:05:10.310
 pressed and the and the sequence of them
 
-00:05:10.160 --> 00:05:13.029
+00:05:10.320 --> 00:05:13.189
 and so on. Uh the three control signals
 
-00:05:13.039 --> 00:05:15.749
+00:05:13.199 --> 00:05:15.909
 were actually reset, pause and and uh
 
-00:05:15.759 --> 00:05:19.590
+00:05:15.919 --> 00:05:19.749
 latch to to uh latch a time. Uh each so
 
-00:05:19.600 --> 00:05:21.510
+00:05:19.759 --> 00:05:21.670
 the stopwatch had its own testbench and
 
-00:05:21.520 --> 00:05:23.430
+00:05:21.680 --> 00:05:23.670
 the timer has its own testbench. So, so
 
-00:05:23.440 --> 00:05:25.189
+00:05:23.680 --> 00:05:25.350
 we could test them individually before
 
-00:05:25.199 --> 00:05:28.390
-we join them together. Uh and the radio
+00:05:25.360 --> 00:05:28.148
+we join them together. Um, and the
 
-00:05:28.400 --> 00:05:30.469
-clock stages follow the same kind of
+00:05:28.158 --> 00:05:29.350
+radio clock stages
 
-00:05:30.479 --> 00:05:32.550
-pattern as this. So, bear in mind in
+00:05:29.360 --> 00:05:31.590
+follow the same kind of pattern as this.
 
-00:05:32.560 --> 00:05:33.909
-this example, the timer knows nothing
+00:05:31.600 --> 00:05:33.350
+So, bear in mind in this example, the
 
-00:05:33.919 --> 00:05:36.469
-about buttons, right? It just counts,
+00:05:33.360 --> 00:05:35.350
+timer knows nothing about buttons,
 
-00:05:36.479 --> 00:05:38.950
-pauses, latches and clears uh and then
+00:05:35.360 --> 00:05:37.590
+right? It just counts, pauses, latches,
 
-00:05:38.960 --> 00:05:43.670
-outputs something to a display unit.
+00:05:37.600 --> 00:05:39.749
+and clears uh and then outputs something
 
-00:05:43.680 --> 00:05:45.909
+00:05:39.759 --> 00:05:43.830
+to a display unit.
+
+00:05:43.840 --> 00:05:46.070
 So, just about different ways of doing
 
-00:05:45.919 --> 00:05:48.950
+00:05:46.080 --> 00:05:49.110
 um uh doing uh design. So, we can have
 
-00:05:48.960 --> 00:05:52.070
+00:05:49.120 --> 00:05:52.230
 parallel design hierarchy. So here we
 
-00:05:52.080 --> 00:05:55.029
+00:05:52.240 --> 00:05:55.270
 have uh two units two controller-datapath
 
-00:05:55.039 --> 00:05:58.469
+00:05:55.280 --> 00:05:58.629
 pairs in this case it's two which
 
-00:05:58.479 --> 00:06:00.710
+00:05:58.639 --> 00:06:00.870
 can work at the same time and they're
 
-00:06:00.720 --> 00:06:03.029
-then under a shared controller um
+00:06:00.880 --> 00:06:02.864
+then under a shared controller
 
-00:06:03.039 --> 00:06:05.189
-control and synchronisation unit. So
+00:06:02.960 --> 00:06:05.350
+um control and synchronisation unit. So
 
-00:06:05.199 --> 00:06:06.790
+00:06:05.360 --> 00:06:06.950
 each pair can handle a different part of
 
-00:06:06.800 --> 00:06:09.029
+00:06:06.960 --> 00:06:09.270
 the job side by side in parallel and the
 
-00:06:09.039 --> 00:06:10.550
+00:06:09.280 --> 00:06:10.710
 control and synchronisation block
 
-00:06:10.560 --> 00:06:13.189
+00:06:10.720 --> 00:06:13.430
 coordinates them. Um so for an example
 
-00:06:13.199 --> 00:06:14.950
+00:06:13.440 --> 00:06:15.110
 of that would be a display driver
 
-00:06:14.960 --> 00:06:16.870
+00:06:15.120 --> 00:06:17.029
 running alongside a measurement unit.
 
-00:06:16.880 --> 00:06:19.029
-That's that's an example. Uh and in fact
+00:06:17.039 --> 00:06:19.430
+That's that's an example and in fact in
 
-00:06:19.039 --> 00:06:20.790
-in a subsequent course I'll be showing
+00:06:19.440 --> 00:06:21.350
+a subsequent course I'll be showing that
 
-00:06:20.800 --> 00:06:22.950
-that in designing a microprocessor where
+00:06:21.360 --> 00:06:23.270
+in designing a microprocessor where the
 
-00:06:22.960 --> 00:06:25.029
-the display runs in parallel with the
+00:06:23.280 --> 00:06:25.189
+display runs in parallel with the
 
-00:06:25.039 --> 00:06:27.350
-microprocessor. The interfaces to the
+00:06:25.199 --> 00:06:27.189
+microprocessor. The interfaces
 
-00:06:27.360 --> 00:06:29.749
-shared controller are where most
+00:06:27.199 --> 00:06:29.430
+to the shared controller are where most
 
-00:06:29.759 --> 00:06:33.830
-errors appear in this kind of design.
+00:06:29.440 --> 00:06:31.270
+errors appear in this kind of
 
-00:06:33.840 --> 00:06:35.670
-In a serial one, you'll see here that
+00:06:31.280 --> 00:06:33.990
+design
 
-00:06:35.680 --> 00:06:39.270
+00:06:34.000 --> 00:06:35.830
+in a serial one. You'll see here that
+
+00:06:35.840 --> 00:06:39.430
 the output of one data uh controller and
 
-00:06:39.280 --> 00:06:41.909
+00:06:39.440 --> 00:06:42.070
 uh datapath is then fed into the other.
 
-00:06:41.919 --> 00:06:43.270
+00:06:42.080 --> 00:06:43.430
 So they're in sequence. The output of
 
-00:06:43.280 --> 00:06:45.270
+00:06:43.440 --> 00:06:45.430
 one stage becomes the input of the next.
 
-00:06:45.280 --> 00:06:47.350
+00:06:45.440 --> 00:06:47.510
 So each stage only has to understand the
 
-00:06:47.360 --> 00:06:49.830
+00:06:47.520 --> 00:06:49.990
 format produced by the one before. Now
 
-00:06:49.840 --> 00:06:51.510
+00:06:50.000 --> 00:06:51.670
 that's how we designed the radio clock
 
-00:06:51.520 --> 00:06:53.510
+00:06:51.680 --> 00:06:53.670
 receiver and it makes it possible to
 
-00:06:53.520 --> 00:06:56.230
+00:06:53.680 --> 00:06:56.390
 test each stage individually uh on its
 
-00:06:56.240 --> 00:06:59.430
+00:06:56.400 --> 00:06:59.589
 own. Uh and with the with the radio we
 
-00:06:59.440 --> 00:07:01.270
+00:06:59.599 --> 00:07:01.430
 don't actually really need a separate
 
-00:07:01.280 --> 00:07:03.589
+00:07:01.440 --> 00:07:03.749
 control and synchronisation.
 
-00:07:03.599 --> 00:07:06.070
+00:07:03.759 --> 00:07:06.230
 Um
 
-00:07:06.080 --> 00:07:08.469
+00:07:06.240 --> 00:07:08.629
 so in partitioning this uh the way I've
 
-00:07:08.479 --> 00:07:10.150
+00:07:08.639 --> 00:07:10.309
 partitioned it anyway we have each of
 
-00:07:10.160 --> 00:07:12.629
+00:07:10.319 --> 00:07:12.790
 the rows here correspond to a partition.
 
-00:07:12.639 --> 00:07:14.469
+00:07:12.800 --> 00:07:14.629
 So the first requirement is we have to
 
-00:07:14.479 --> 00:07:17.029
+00:07:14.639 --> 00:07:17.270
 accept an asynchronous noisy input. So
 
-00:07:17.039 --> 00:07:18.870
+00:07:17.280 --> 00:07:19.029
 we have a block for that called
 
-00:07:18.880 --> 00:07:22.469
+00:07:19.039 --> 00:07:22.629
 ip_filter that does that one job. Uh we
 
-00:07:22.479 --> 00:07:24.629
+00:07:22.639 --> 00:07:24.790
 have to find the start of each second
 
-00:07:24.639 --> 00:07:26.870
+00:07:24.800 --> 00:07:27.029
 and each 100 millisecond slot. So we
 
-00:07:26.880 --> 00:07:29.189
-have a second unit rc_sync which takes
+00:07:27.039 --> 00:07:29.350
+have a second unit, rc_sync, which takes
 
-00:07:29.199 --> 00:07:31.510
+00:07:29.360 --> 00:07:31.670
 part of that requirement which follows
 
-00:07:31.520 --> 00:07:33.670
+00:07:31.680 --> 00:07:33.830
 on. Third bit is we have to measure the
 
-00:07:33.680 --> 00:07:36.230
+00:07:33.840 --> 00:07:36.390
 signal in each slot uh within the jitter
 
-00:07:36.240 --> 00:07:37.670
+00:07:36.400 --> 00:07:37.830
 requirements. So there is going to be
 
-00:07:37.680 --> 00:07:40.390
+00:07:37.840 --> 00:07:40.550
 jitter. So we have rc_sample that does
 
-00:07:40.400 --> 00:07:42.950
+00:07:40.560 --> 00:07:43.110
 that. uh we then have to decode which
 
-00:07:42.960 --> 00:07:45.350
+00:07:43.120 --> 00:07:45.510
 what the symbols mean. Um so what we
 
-00:07:45.360 --> 00:07:48.469
+00:07:45.520 --> 00:07:48.629
 decide which of the possible symbols um
 
-00:07:48.479 --> 00:07:49.909
+00:07:48.639 --> 00:07:50.070
 so if you just think about it there are
 
-00:07:49.919 --> 00:07:54.710
+00:07:50.080 --> 00:07:54.869
 10 100 millisecond slots in a second. Um
 
-00:07:54.720 --> 00:07:56.710
+00:07:54.879 --> 00:07:56.869
 we actually only use the first three and
 
-00:07:56.720 --> 00:07:58.150
+00:07:56.879 --> 00:07:58.309
 and in fact there's a limited number of
 
-00:07:58.160 --> 00:08:00.550
+00:07:58.319 --> 00:08:00.710
 possible combinations of bits. So we
 
-00:08:00.560 --> 00:08:02.230
+00:08:00.720 --> 00:08:02.390
 don't use all two to the power of 10
 
-00:08:02.240 --> 00:08:04.790
+00:08:02.400 --> 00:08:04.950
 combinations do we? So um and so we we
 
-00:08:04.800 --> 00:08:07.029
+00:08:04.960 --> 00:08:07.189
 we we in fact there's from what I
 
-00:08:07.039 --> 00:08:08.390
+00:08:07.199 --> 00:08:08.550
 remember there's six but anyway it's in
 
-00:08:08.400 --> 00:08:10.710
+00:08:08.560 --> 00:08:10.869
 the in the workbook. So that's what that
 
-00:08:10.720 --> 00:08:12.309
+00:08:10.879 --> 00:08:12.469
 unit does and then the final bit
 
-00:08:12.319 --> 00:08:14.150
+00:08:12.479 --> 00:08:14.309
 basically takes the output of that and
 
-00:08:14.160 --> 00:08:15.990
+00:08:14.319 --> 00:08:16.230
 assembles the minute uh does parity
 
-00:08:16.000 --> 00:08:17.589
+00:08:16.240 --> 00:08:17.749
 checking because there are bits that
 
-00:08:17.599 --> 00:08:19.670
+00:08:17.759 --> 00:08:19.830
 correspond to error checking in it and
 
-00:08:19.680 --> 00:08:21.350
+00:08:19.840 --> 00:08:21.510
 it will output the time and an error
 
-00:08:21.360 --> 00:08:23.909
+00:08:21.520 --> 00:08:24.070
 status. Um so it's a serial hierarchy.
 
-00:08:23.919 --> 00:08:25.670
+00:08:24.080 --> 00:08:25.830
 Each block's output is the next block's
 
-00:08:25.680 --> 00:08:27.670
+00:08:25.840 --> 00:08:27.830
 input which makes it nice from the point
 
-00:08:27.680 --> 00:08:29.830
+00:08:27.840 --> 00:08:29.990
 of view of testing. Each block is
 
-00:08:29.840 --> 00:08:31.990
+00:08:30.000 --> 00:08:32.149
 refined into its own controller and data
 
-00:08:32.000 --> 00:08:34.389
+00:08:32.159 --> 00:08:34.550
 path and each has a testbench which
 
-00:08:34.399 --> 00:08:36.070
+00:08:34.560 --> 00:08:36.230
 will read the which basically the idea
 
-00:08:36.080 --> 00:08:38.870
+00:08:36.240 --> 00:08:39.029
 is it reads the output from a data file.
 
-00:08:38.880 --> 00:08:40.550
+00:08:39.039 --> 00:08:40.709
 So, so you don't have to keep running
 
-00:08:40.560 --> 00:08:42.870
+00:08:40.719 --> 00:08:43.029
 all the stages uh previous stages. You
 
-00:08:42.880 --> 00:08:45.509
+00:08:43.039 --> 00:08:45.670
 just take the output uh .cap file from
 
-00:08:45.519 --> 00:08:47.350
+00:08:45.680 --> 00:08:47.590
 it. Um makes it a bit more efficient to
 
-00:08:47.360 --> 00:08:49.509
+00:08:47.600 --> 00:08:49.670
 test.
 
-00:08:49.519 --> 00:08:52.070
+00:08:49.680 --> 00:08:52.310
 Um so this is the block diagram I showed
 
-00:08:52.080 --> 00:08:54.310
+00:08:52.320 --> 00:08:54.470
 uh before that the partitioning
 
-00:08:54.320 --> 00:08:57.269
+00:08:54.480 --> 00:08:57.430
 produced. Um the DCF77 stages, as I
 
-00:08:57.279 --> 00:08:58.870
+00:08:57.440 --> 00:08:59.030
 said, are an optional
 
-00:08:58.880 --> 00:09:00.230
+00:08:59.040 --> 00:09:00.389
 extension. The main practical builds the
 
-00:09:00.240 --> 00:09:01.829
+00:09:00.399 --> 00:09:01.990
 MSF chain. They're very similar. The
 
-00:09:01.839 --> 00:09:03.350
+00:09:02.000 --> 00:09:03.509
 first three stages are identical in
 
-00:09:03.360 --> 00:09:05.590
+00:09:03.519 --> 00:09:05.750
 fact. Uh the blue names under the MSF
 
-00:09:05.600 --> 00:09:07.590
+00:09:05.760 --> 00:09:07.750
 stages are the capture files that each
 
-00:09:07.600 --> 00:09:09.670
+00:09:07.760 --> 00:09:09.829
 stage reads. So we start with
 
-00:09:09.680 --> 00:09:12.230
-rc_data.cap is the the basic data I've given
+00:09:09.839 --> 00:09:12.389
+rc_data.cap is the basic data I've given
 
-00:09:12.240 --> 00:09:13.990
+00:09:12.399 --> 00:09:14.150
 you.
 
-00:09:14.000 --> 00:09:17.110
+00:09:14.160 --> 00:09:17.269
 Um uh the testbench takes that and adds
 
-00:09:17.120 --> 00:09:19.269
+00:09:17.279 --> 00:09:19.430
 in noise and adds dropouts. So you can
 
-00:09:19.279 --> 00:09:21.430
+00:09:19.440 --> 00:09:21.590
 test it in that way. And at the end of
 
-00:09:21.440 --> 00:09:24.470
+00:09:21.600 --> 00:09:24.630
 it you get this output msf_decode.cap at
 
-00:09:24.480 --> 00:09:27.990
+00:09:24.640 --> 00:09:28.150
 the end of the chain the decoding times.
 
-00:09:28.000 --> 00:09:34.470
+00:09:28.160 --> 00:09:34.630
 At the top level uh here's the uh
 
-00:09:34.480 --> 00:09:37.590
+00:09:34.640 --> 00:09:37.750
 uh different units. uh you'll see that
 
-00:09:37.600 --> 00:09:39.430
+00:09:37.760 --> 00:09:39.590
 at the top level design which brings all
 
-00:09:39.440 --> 00:09:42.070
+00:09:39.600 --> 00:09:42.230
 of these together we only have instances
 
-00:09:42.080 --> 00:09:45.110
+00:09:42.240 --> 00:09:45.269
 and wires right uh there is no logic of
 
-00:09:45.120 --> 00:09:47.990
+00:09:45.279 --> 00:09:48.150
 its own at the top level of this so so
 
-00:09:48.000 --> 00:09:49.430
+00:09:48.160 --> 00:09:49.590
 we can follow through the chain we've
 
-00:09:49.440 --> 00:09:54.230
+00:09:49.600 --> 00:09:54.389
 got uh ip_filter um it we uh it takes
 
-00:09:54.240 --> 00:09:57.110
+00:09:54.399 --> 00:09:57.269
 the system clock it we have some
 
-00:09:57.120 --> 00:09:59.269
+00:09:57.279 --> 00:09:59.430
 parameters we give it uh which which are
 
-00:09:59.279 --> 00:10:00.949
+00:09:59.440 --> 00:10:01.110
 covered in the coursework you'll see
 
-00:10:00.959 --> 00:10:03.509
+00:10:01.120 --> 00:10:03.750
 it's got a reset signal
 
-00:10:03.519 --> 00:10:06.230
+00:10:03.760 --> 00:10:05.829
 um and what this will do is it outputs
 
-00:10:06.240 --> 00:10:08.949
-uh a signal called msf_r uh using
+00:10:05.839 --> 00:10:09.110
+uh a signal called msf_r, uh, using
 
-00:10:08.959 --> 00:10:11.269
+00:10:09.120 --> 00:10:11.430
 synchronisation pulses. msf_symbols and
 
-00:10:11.279 --> 00:10:15.750
-msf_decode follow that. So um by the way
+00:10:11.440 --> 00:10:15.042
+msf_decode follow that. So um
 
-00:10:15.760 --> 00:10:17.190
-follow all of these. So you can see how
+00:10:15.052 --> 00:10:16.389
+by the way follow all of
 
-00:10:17.200 --> 00:10:18.710
-we we do all of these together. We wire
+00:10:16.399 --> 00:10:17.910
+these. So you can see how we we do all
 
-00:10:18.720 --> 00:10:21.990
-them all together at the top level.
+00:10:17.920 --> 00:10:19.190
+of these together. We wire them all
 
-00:10:22.000 --> 00:10:25.110
+00:10:19.200 --> 00:10:22.150
+together at the top level.
+
+00:10:22.160 --> 00:10:25.269
 At the end of the uh at the end the hour and
 
-00:10:25.120 --> 00:10:27.269
+00:10:25.279 --> 00:10:27.430
 minute digits go onto a display on the
 
-00:10:27.279 --> 00:10:29.190
+00:10:27.440 --> 00:10:29.350
 hardware. So I've shown that here we
 
-00:10:29.200 --> 00:10:30.949
+00:10:29.360 --> 00:10:31.110
 have a display and we can actually
 
-00:10:30.959 --> 00:10:33.190
+00:10:31.120 --> 00:10:33.350
 connect that since it's BCD and we're
 
-00:10:33.200 --> 00:10:35.670
+00:10:33.360 --> 00:10:35.829
 using uh hex, you know, a seven-segment
 
-00:10:35.680 --> 00:10:40.550
+00:10:35.839 --> 00:10:40.710
 display we can display it in that way.
 
-00:10:40.560 --> 00:10:42.310
+00:10:40.720 --> 00:10:42.470
 Uh by the way the port lines here were
 
-00:10:42.320 --> 00:10:44.470
+00:10:42.480 --> 00:10:44.630
 written in one line just to fit on the
 
-00:10:44.480 --> 00:10:48.150
+00:10:44.640 --> 00:10:48.310
 slide. That's not my recommended style.
 
-00:10:48.160 --> 00:10:50.150
+00:10:48.320 --> 00:10:50.310
 Um
 
-00:10:50.160 --> 00:10:52.710
+00:10:50.320 --> 00:10:52.870
 uh the file itself has one port per line
 
-00:10:52.720 --> 00:10:54.949
+00:10:52.880 --> 00:10:55.110
 because that's my recommendation.
 
-00:10:54.959 --> 00:10:56.470
+00:10:55.120 --> 00:10:56.630
 uh
 
-00:10:56.480 --> 00:11:00.550
+00:10:56.640 --> 00:11:00.710
 uh and the reset logic uh which will be
 
-00:11:00.560 --> 00:11:02.069
-covered in a clock domain crossing
+00:11:00.720 --> 00:11:02.550
+covered in a clock domain crossing video
 
-00:11:02.079 --> 00:11:03.590
-video, we'll talk about that later,
+00:11:02.560 --> 00:11:04.310
+we'll talk about that later generates
 
-00:11:03.600 --> 00:11:07.190
-generates reset and the display reuses
+00:11:04.320 --> 00:11:07.910
+reset and the display reuses uh a clock
 
-00:11:07.200 --> 00:11:09.269
-uh a clock prescaler that was covered
+00:11:07.920 --> 00:11:10.069
+prescaler that was covered in my
 
-00:11:09.279 --> 00:11:11.910
-in my previous course LearnVHDL and the
+00:11:10.079 --> 00:11:12.389
+previous course, LearnVHDL, and the seven
 
-00:11:11.920 --> 00:11:13.910
-seven-segment uh driver they both
+00:11:12.399 --> 00:11:14.389
+segment uh driver they both actually
 
-00:11:13.920 --> 00:11:15.509
-actually come from the previous course
+00:11:14.399 --> 00:11:16.069
+come from the previous course and are
 
-00:11:15.519 --> 00:11:18.389
-and are used in this as well.
+00:11:16.079 --> 00:11:18.470
+used in this as well
 
-00:11:18.399 --> 00:11:22.790
-So no so no tools are needed uh for this
+00:11:18.480 --> 00:11:22.949
+so no so no tools are needed uh for this
 
-00:11:22.800 --> 00:11:24.230
-exercise. The idea is that I want you
+00:11:22.959 --> 00:11:24.550
+exercise the idea is that I want you to
 
-00:11:24.240 --> 00:11:27.509
-to sketch on paper. Um so the idea is to
+00:11:24.560 --> 00:11:27.110
+sketch on paper. Um, so the
 
-00:11:27.519 --> 00:11:29.430
-think for yourself. Uh have a go at
+00:11:27.120 --> 00:11:29.030
+idea is to think for yourself. Uh, have
 
-00:11:29.440 --> 00:11:31.190
-doing some of some requirements
+00:11:29.040 --> 00:11:31.350
+a go at doing some of some requirements,
 
-00:11:31.200 --> 00:11:32.870
-partitioning refinement then implement
+00:11:31.360 --> 00:11:33.110
+partitioning, refinement, then implement
 
-00:11:32.880 --> 00:11:35.430
-and test. Uh try and think about each
+00:11:33.120 --> 00:11:35.590
+and test. Uh, try and think about each
 
-00:11:35.440 --> 00:11:37.590
+00:11:35.600 --> 00:11:37.750
 block into a controller and a datapath
 
-00:11:37.600 --> 00:11:41.990
-on your own. Um keep the sketch for
+00:11:37.760 --> 00:11:40.870
+on your own. Um,
 
-00:11:42.000 --> 00:11:43.190
-rc_sync because you'll need it in the
+00:11:40.880 --> 00:11:42.630
+keep the sketch for rc_sync because
 
-00:11:43.200 --> 00:11:44.949
-practical. So that's the one that I'm
+00:11:42.640 --> 00:11:44.310
+you'll need it in the practical. So
 
-00:11:44.959 --> 00:11:48.389
-I'm asking you uh and and also look at
+00:11:44.320 --> 00:11:46.310
+that's the one that I'm I'm asking you.
 
-00:11:48.399 --> 00:11:50.470
-the rc_sync stage video as well. You'll
+00:11:46.320 --> 00:11:49.509
+Uh, and and also look at the rc_sync
 
-00:11:50.480 --> 00:11:52.389
-need it then. The receiver's a serial hierarchy
+00:11:49.519 --> 00:11:50.949
+stage video as well. You'll need it.
 
-00:11:52.399 --> 00:11:54.230
-of five stages as I said tested on its
+00:11:50.959 --> 00:11:52.949
+Then the receiver's a serial hierarchy of five
 
-00:11:54.240 --> 00:11:55.750
-own and the top level only connects
+00:11:52.959 --> 00:11:54.550
+stages. as I said, test it on its own
 
-00:11:55.760 --> 00:11:59.190
-them. So to to try this out um you can
+00:11:54.560 --> 00:11:56.710
+and the top level only connects them. So
 
-00:11:59.200 --> 00:12:01.030
-open rc_top_level and trace the
+00:11:56.720 --> 00:11:59.910
+to to try this out, um you can open
 
-00:12:01.040 --> 00:12:03.350
-signal. So just open the file. So I want
+00:11:59.920 --> 00:12:02.150
+rc_top_level and trace the signal. So
 
-00:12:03.360 --> 00:12:05.269
-you to open the file and just trace
+00:12:02.160 --> 00:12:03.829
+just open the file. So I want you to
 
-00:12:05.279 --> 00:12:06.870
-through what all the signals are doing,
+00:12:03.839 --> 00:12:05.750
+open the file and just trace through
 
-00:12:06.880 --> 00:12:08.310
-how they're connected. See if it
+00:12:05.760 --> 00:12:07.190
+what all the signals are doing, how
 
-00:12:08.320 --> 00:12:10.150
-corresponds to the diagram or how it
+00:12:07.200 --> 00:12:08.949
+they're connected. See if it corresponds
 
-00:12:10.160 --> 00:12:13.030
-corresponds to the diagram I give you.
+00:12:08.959 --> 00:12:10.870
+to the diagram or how it corresponds to
 
-00:12:13.040 --> 00:12:15.030
-Uh so another thing that that you can do
+00:12:10.880 --> 00:12:14.230
+the diagram I give you. Um so another
 
-00:12:15.040 --> 00:12:17.350
-now is just for rc_sync list what
+00:12:14.240 --> 00:12:16.069
+thing that that you can do now is just
 
-00:12:17.360 --> 00:12:18.710
-belongs to the controller and what
+00:12:16.079 --> 00:12:18.069
+for rc_sync list what belongs to the
 
-00:12:18.720 --> 00:12:22.069
-belongs to the datapath in it uh and
+00:12:18.079 --> 00:12:19.750
+controller and what belongs to the data
 
-00:12:22.079 --> 00:12:23.590
-which signals are status signals and
+00:12:19.760 --> 00:12:22.949
+path in it. uh and which signals are
 
-00:12:23.600 --> 00:12:25.110
-which are control signals. So that's
+00:12:22.959 --> 00:12:24.550
+status signals and which are control
 
-00:12:25.120 --> 00:12:26.550
-what I'd like you to do. Just just have
+00:12:24.560 --> 00:12:25.990
+signals. So that's what I'd like you to
 
-00:12:26.560 --> 00:12:31.509
-a look at uh uh those on your own.
+00:12:26.000 --> 00:12:29.269
+do. Just just have a look at uh uh those
 
-00:12:31.519 --> 00:12:33.670
-These videos are supported by Ardenoak
-
-00:12:33.680 --> 00:12:35.829
-Consulting Limited, a UK-based
-
-00:12:35.839 --> 00:12:37.030
-management training and business
-
-00:12:37.040 --> 00:12:39.590
-coaching firm. It provides specialist
-
-00:12:39.600 --> 00:12:40.949
-communication and management skills
-
-00:12:40.959 --> 00:12:42.389
-training for the manufacturing and
-
-00:12:42.399 --> 00:12:45.959
-engineering sectors.
+00:12:29.279 --> 00:12:32.480
+on your own.
 

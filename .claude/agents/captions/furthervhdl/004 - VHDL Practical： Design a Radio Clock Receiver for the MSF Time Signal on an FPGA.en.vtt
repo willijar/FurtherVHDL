@@ -2,1131 +2,1092 @@ WEBVTT
 Kind: captions
 Language: en-GB
 
-00:00:01.680 --> 00:00:04.309
+00:00:00.960 --> 00:00:03.590
 So the practical exercises run through
 
-00:00:04.319 --> 00:00:06.710
+00:00:03.600 --> 00:00:05.990
 this whole course and in the practical
 
-00:00:06.720 --> 00:00:08.390
+00:00:06.000 --> 00:00:07.749
 you'll design a receiver that decodes
 
-00:00:08.400 --> 00:00:11.589
+00:00:07.759 --> 00:00:10.870
 the time from a real radio time signal.
 
-00:00:11.599 --> 00:00:13.990
+00:00:10.880 --> 00:00:13.350
 This video introduces the signal and the
 
-00:00:14.000 --> 00:00:16.310
+00:00:13.360 --> 00:00:15.669
 receiver and shows you how to test each
 
-00:00:16.320 --> 00:00:18.870
+00:00:15.679 --> 00:00:18.230
 part. Every stage can be completed in
 
-00:00:18.880 --> 00:00:21.750
+00:00:18.240 --> 00:00:21.109
 the Vivado simulator. Um again it's and
 
-00:00:21.760 --> 00:00:23.590
+00:00:21.119 --> 00:00:22.870
 it's this is all against a recording of
 
-00:00:23.600 --> 00:00:25.750
-a real signal. You don't need any
+00:00:22.880 --> 00:00:25.029
+a real signal. So you don't need any
 
-00:00:25.760 --> 00:00:28.230
-hardware although if you do have
+00:00:25.039 --> 00:00:27.509
+hardware. Although if you do have
 
-00:00:28.240 --> 00:00:30.230
-hardware it will synthesise and you can
+00:00:27.519 --> 00:00:29.589
+hardware, it will synthesise and you can
 
-00:00:30.240 --> 00:00:32.630
+00:00:29.599 --> 00:00:31.990
 test it in hardware as well. Uh the
 
-00:00:32.640 --> 00:00:34.790
+00:00:32.000 --> 00:00:34.150
 theory videos that follow each prepare
 
-00:00:34.800 --> 00:00:36.870
+00:00:34.160 --> 00:00:36.229
 you for one or two stages of the
 
-00:00:36.880 --> 00:00:38.790
+00:00:36.239 --> 00:00:38.150
 receiver. So the videos I'm doing will
 
-00:00:38.800 --> 00:00:41.510
+00:00:38.160 --> 00:00:40.869
 prepare you for the various stages. So
 
-00:00:41.520 --> 00:00:44.150
+00:00:40.879 --> 00:00:43.430
 you've already seen a course road map um
 
-00:00:44.160 --> 00:00:45.750
-and where the practical fits from the
+00:00:43.440 --> 00:00:44.869
+and and where the practical fits from
 
-00:00:45.760 --> 00:00:48.549
-course introduction and in the previous
+00:00:44.879 --> 00:00:47.430
+the course introduction and in the
 
-00:00:48.559 --> 00:00:50.150
-course the introductory course I've
+00:00:47.440 --> 00:00:49.190
+previous course the introductory course
 
-00:00:50.160 --> 00:00:52.950
-given LearnVHDL you'll have come across
+00:00:49.200 --> 00:00:51.910
+I've given, LearnVHDL, you'll have come
 
-00:00:52.960 --> 00:00:55.750
-using Task, the Taskfile, for running
+00:00:51.920 --> 00:00:54.790
+across using Task, the Taskfile, for
 
-00:00:55.760 --> 00:00:57.750
-tasks, the Vivado simulator, and
+00:00:54.800 --> 00:00:57.110
+running tasks, the Vivado simulator, and
 
-00:00:57.760 --> 00:01:00.150
+00:00:57.120 --> 00:00:59.430
 self-checking uh testbenches
 
-00:01:00.160 --> 00:01:02.310
+00:00:59.440 --> 00:01:01.670
 and we're using those here. So in this
 
-00:01:02.320 --> 00:01:03.590
+00:01:01.680 --> 00:01:02.869
 video we're going to look at the two the
 
-00:01:03.600 --> 00:01:05.750
+00:01:02.879 --> 00:01:05.030
 two types of time signals and why they
 
-00:01:05.760 --> 00:01:07.590
+00:01:05.040 --> 00:01:06.950
 are hard to receive and we're going to
 
-00:01:07.600 --> 00:01:09.750
+00:01:06.960 --> 00:01:09.030
 look at the receiver stage by stage
 
-00:01:09.760 --> 00:01:11.990
+00:01:09.040 --> 00:01:11.350
 testing it against and how we test every
 
-00:01:12.000 --> 00:01:13.910
+00:01:11.360 --> 00:01:13.190
 stage in simulation against captured
 
-00:01:13.920 --> 00:01:15.990
+00:01:13.200 --> 00:01:15.350
 radio data.
 
-00:01:16.000 --> 00:01:17.910
+00:01:15.360 --> 00:01:17.190
 So this is the Anthorn radio station in
 
-00:01:17.920 --> 00:01:21.270
+00:01:17.200 --> 00:01:20.630
 Cumbria. Um it broadcasts the UK's time
 
-00:01:21.280 --> 00:01:23.910
+00:01:20.640 --> 00:01:23.270
 signal MSF for the National Physical
 
-00:01:23.920 --> 00:01:26.310
+00:01:23.280 --> 00:01:25.590
 Laboratory.
 
-00:01:26.320 --> 00:01:29.109
+00:01:25.600 --> 00:01:28.469
 Um it used to be uh we had the
 
-00:01:29.119 --> 00:01:30.550
+00:01:28.479 --> 00:01:29.910
 transmitter was in Rugby and we called
 
-00:01:30.560 --> 00:01:32.789
+00:01:29.920 --> 00:01:32.069
 we called it the Rugby clock. If I use
 
-00:01:32.799 --> 00:01:34.469
+00:01:32.079 --> 00:01:33.830
 that I really really this is the thing
 
-00:01:34.479 --> 00:01:37.190
-that replaced it. Um so these tall masts
+00:01:33.840 --> 00:01:36.550
+that replaced it. Um these tall masts
 
-00:01:37.200 --> 00:01:38.950
+00:01:36.560 --> 00:01:38.230
 actually carry a very low fre they're
 
-00:01:38.960 --> 00:01:40.630
+00:01:38.240 --> 00:01:39.990
 very low frequency antennas for naval
 
-00:01:40.640 --> 00:01:42.149
+00:01:40.000 --> 00:01:41.510
 communications
 
-00:01:42.159 --> 00:01:45.429
+00:01:41.520 --> 00:01:44.710
 and MSF is transmitted at 60 kHz uh
 
-00:01:45.439 --> 00:01:47.510
+00:01:44.720 --> 00:01:46.870
 frequency radio frequency and it shares
 
-00:01:47.520 --> 00:01:50.310
+00:01:46.880 --> 00:01:49.670
 the same site. Uh the carrier of this is
 
-00:01:50.320 --> 00:01:52.710
-derived from atomic clocks. So it's very
+00:01:49.680 --> 00:01:52.069
+derived from atomic clocks so it's very
 
-00:01:52.720 --> 00:01:54.310
+00:01:52.079 --> 00:01:53.670
 accurate to a few parts in a million
 
-00:01:54.320 --> 00:01:56.630
+00:01:53.680 --> 00:01:55.990
 million. And the idea is a very cheap
 
-00:01:56.640 --> 00:01:58.469
+00:01:56.000 --> 00:01:57.749
 receiver anywhere in the UK could pick
 
-00:01:58.479 --> 00:02:00.870
+00:01:57.759 --> 00:02:00.230
 this signal up and so radio-controlled
 
-00:02:00.880 --> 00:02:02.950
+00:02:00.240 --> 00:02:02.310
 clocks of various types and watches can
 
-00:02:02.960 --> 00:02:06.789
+00:02:02.320 --> 00:02:06.069
 set themselves from it.
 
-00:02:06.799 --> 00:02:09.990
+00:02:06.079 --> 00:02:09.350
 Now GPS in many cases uh has replaced
 
-00:02:10.000 --> 00:02:12.550
+00:02:09.360 --> 00:02:11.910
 radio time signals from for most uses in
 
-00:02:12.560 --> 00:02:15.670
+00:02:11.920 --> 00:02:14.949
 fact um but they are still used in
 
-00:02:15.680 --> 00:02:18.229
-clocks and some clocks and watches and
+00:02:14.959 --> 00:02:17.190
+clocks and watch, in clocks and watches
 
-00:02:18.239 --> 00:02:20.630
-one of the reasons is that a longwave uh
+00:02:17.200 --> 00:02:18.949
+and one of the reasons is that a
 
-00:02:20.640 --> 00:02:23.750
-receiver like this works in in a wider
+00:02:18.959 --> 00:02:21.990
+longwave uh receiver like this works in
 
-00:02:23.760 --> 00:02:25.670
-range of environments. It works indoors
+00:02:22.000 --> 00:02:23.990
+in a wider range of environments. It
 
-00:02:25.680 --> 00:02:27.750
-and it doesn't need to see the sky,
+00:02:24.000 --> 00:02:26.150
+works indoors and it doesn't need to see
 
-00:02:27.760 --> 00:02:29.910
-doesn't need to see satellites. And
+00:02:26.160 --> 00:02:29.030
+the sky, doesn't need to see satellites.
 
-00:02:29.920 --> 00:02:31.830
-these clocks can run at very much lower
+00:02:29.040 --> 00:02:30.869
+And these clocks can run at very much
 
-00:02:31.840 --> 00:02:33.670
-power than GPS. They can run for years
+00:02:30.879 --> 00:02:32.790
+lower power than GPS. They can run for
 
-00:02:33.680 --> 00:02:36.550
-from a battery.
+00:02:32.800 --> 00:02:35.910
+years from a battery.
 
-00:02:36.560 --> 00:02:38.470
-Um in the UK you can receive both the
+00:02:35.920 --> 00:02:37.750
+Um, in the UK you can receive both the
 
-00:02:38.480 --> 00:02:42.390
+00:02:37.760 --> 00:02:41.750
 MSF signal uh which is uh transmitted um
 
-00:02:42.400 --> 00:02:44.630
+00:02:41.760 --> 00:02:43.910
 from Anthorn but also you can receive
 
-00:02:44.640 --> 00:02:47.830
+00:02:43.920 --> 00:02:47.190
 the German DCF77 signal. It's similar
 
-00:02:47.840 --> 00:02:50.470
-but and and in the course we actually
+00:02:47.200 --> 00:02:49.750
+but and in the course we actually
 
-00:02:50.480 --> 00:02:52.949
-mention both. Uh they both encode the
+00:02:49.760 --> 00:02:52.309
+mention both. uh they both encode the
 
-00:02:52.959 --> 00:02:54.550
+00:02:52.319 --> 00:02:53.910
 they encode the time differently and
 
-00:02:54.560 --> 00:02:55.509
+00:02:53.920 --> 00:02:54.790
 they're at slightly different
 
-00:02:55.519 --> 00:02:57.589
+00:02:54.800 --> 00:02:56.949
 frequencies. So each needs its own
 
-00:02:57.599 --> 00:03:00.070
+00:02:56.959 --> 00:02:59.430
 symbol detector and decoder but the
 
-00:03:00.080 --> 00:03:01.750
+00:02:59.440 --> 00:03:01.030
 early stages of the receiver are in fact
 
-00:03:01.760 --> 00:03:03.270
+00:03:01.040 --> 00:03:02.630
 the same for both. The principles are
 
-00:03:03.280 --> 00:03:05.357
+00:03:02.640 --> 00:03:05.990
 the same.
 
-00:03:06.560 --> 00:03:09.430
-So, you will be building an MSF receiver
+00:03:06.000 --> 00:03:08.710
+So you will be building an MSF receiver
 
-00:03:09.440 --> 00:03:12.390
-uh because I'm based in the UK, but as I
+00:03:08.720 --> 00:03:11.750
+uh because I'm based in the UK. But as I
 
-00:03:12.400 --> 00:03:14.070
-said, if you if you actually build one
+00:03:11.760 --> 00:03:13.430
+said if you if you actually build one of
 
-00:03:14.080 --> 00:03:15.670
-of these radio receivers, you can also
+00:03:13.440 --> 00:03:15.030
+these radio receivers you can also
 
-00:03:15.680 --> 00:03:18.229
+00:03:15.040 --> 00:03:17.589
 decode the DCF77 and that's an optional
 
-00:03:18.239 --> 00:03:21.030
+00:03:17.599 --> 00:03:20.390
 extension.
 
-00:03:21.040 --> 00:03:24.869
-Um, so this is the format uh that uh MSF
+00:03:20.400 --> 00:03:24.229
+Um so this is the format uh that uh MSF
 
-00:03:24.879 --> 00:03:27.350
+00:03:24.239 --> 00:03:26.710
 use. We've got a carrier at 60 kHz and
 
-00:03:27.360 --> 00:03:30.789
-that is locked to an atomic clock.
+00:03:26.720 --> 00:03:30.070
+that is locked to an atomic clock
 
-00:03:30.799 --> 00:03:33.030
-And the idea is MSF it switches its
+00:03:30.080 --> 00:03:32.390
+and the idea is MSF it switches its
 
-00:03:33.040 --> 00:03:35.190
+00:03:32.400 --> 00:03:34.550
 carrier off at the start of every
 
-00:03:35.200 --> 00:03:38.107
-second. Right? So um the symbol
+00:03:34.560 --> 00:03:37.990
+second. Right? So um the symbol period
 
-00:03:38.117 --> 00:03:39.350
-period is essentially a
+00:03:38.000 --> 00:03:39.990
+is essentially a second uh and it switch
 
-00:03:39.360 --> 00:03:41.430
-second uh and it switch the carrier off.
+00:03:40.000 --> 00:03:41.750
+the carrier off. How long it stays off
 
-00:03:41.440 --> 00:03:44.470
-How long it stays off encodes two bits.
+00:03:41.760 --> 00:03:45.430
+encodes two bits an A bit which is in
 
-00:03:44.480 --> 00:03:47.430
-An A bit which is in this the second 100
+00:03:45.440 --> 00:03:48.470
+this the second 100 milliseconds. Right?
 
-00:03:47.440 --> 00:03:50.552
-milliseconds. Right? So it's um
+00:03:48.480 --> 00:03:51.589
+So it's um and then the B bit which is
 
-00:03:50.562 --> 00:03:52.149
-and then the B bit which
+00:03:51.599 --> 00:03:53.990
+in the third 100 milliseconds
 
-00:03:52.159 --> 00:03:54.949
-is in the third 100 milliseconds. Right?
+00:03:54.000 --> 00:03:55.430
+right so basically it switches the
 
-00:03:54.959 --> 00:03:56.630
-So basically it switches the carrier off
+00:03:55.440 --> 00:03:58.070
+carrier off and then for 100 milliseconds
 
-00:03:56.640 --> 00:03:59.589
-and then for 100 milliseconds and right as
+00:03:58.080 --> 00:04:00.229
+and right as shown on the on the left
 
-00:03:59.599 --> 00:04:01.910
-shown on the on the left here and then
+00:04:00.239 --> 00:04:02.550
+here and then you can either have or
 
-00:04:01.920 --> 00:04:04.070
-you can either have or sorry the car
+00:04:02.560 --> 00:04:04.869
+sorry the car carrier is always on and
 
-00:04:04.080 --> 00:04:05.990
-carrier is always on and shown in the
+00:04:04.879 --> 00:04:06.309
+shown in the left and then you've got
 
-00:04:06.000 --> 00:04:07.990
-left and then you've got the two bits
+00:04:06.319 --> 00:04:08.789
+the two bits the A bits carry the time
 
-00:04:08.000 --> 00:04:10.390
-the A bits carry the time and date in a
+00:04:08.799 --> 00:04:10.949
+and date in a binary coded decimal
 
-00:04:10.400 --> 00:04:12.710
-binary coded decimal format and the B
+00:04:10.959 --> 00:04:13.509
+format and the B bits carry parity and some
 
-00:04:12.720 --> 00:04:15.270
-bits carry parity and some other flags that
+00:04:13.519 --> 00:04:17.830
+other flags that are used as well.
 
-00:04:15.280 --> 00:04:18.469
-are used as well.
+00:04:17.840 --> 00:04:23.110
+Um so the start of a minute is is uh
 
-00:04:18.479 --> 00:04:21.349
-Um so the start of a
+00:04:23.120 --> 00:04:25.670
+basically the carrier is off at the at
 
-00:04:21.359 --> 00:04:25.430
-minute is is uh basically the carrier is
+00:04:25.680 --> 00:04:27.590
+the start for 500 milliseconds at the
 
-00:04:25.440 --> 00:04:27.270
-off at the at the start for 500
+00:04:27.600 --> 00:04:29.110
+start of a first second of a minute. So
 
-00:04:27.280 --> 00:04:28.870
-milliseconds at the start of a first
+00:04:29.120 --> 00:04:31.510
+that gives you the minute uh and the
 
-00:04:28.880 --> 00:04:30.390
-second of a minute. So that gives you
+00:04:31.520 --> 00:04:33.830
+bits sent over a minute give you the
 
-00:04:30.400 --> 00:04:33.430
-the minute uh and the bits sent over a
+00:04:33.840 --> 00:04:36.629
+whole date and time of the next minute.
 
-00:04:33.440 --> 00:04:36.230
-minute give you the whole date and time
+00:04:36.639 --> 00:04:39.030
+So you now in the receiver that I've
 
-00:04:36.240 --> 00:04:38.469
-of the next minute. So you basically
+00:04:39.040 --> 00:04:41.110
+used here the receiver module inverts
 
-00:04:38.479 --> 00:04:40.390
-receive all this data and then when when
+00:04:41.120 --> 00:04:44.070
+the signal. So in the practical uh data
 
-00:04:40.400 --> 00:04:43.270
-you've got the um minute uh signal that
+00:04:44.080 --> 00:04:45.670
+that we're decoding a one means a
 
-00:04:43.280 --> 00:04:45.830
-is when it's off for 500 milliseconds.
+00:04:45.680 --> 00:04:48.390
+carrier is off. Uh, and the deta the
 
-00:04:45.840 --> 00:04:48.070
-Now in the receiver that I've used here,
+00:04:48.400 --> 00:04:50.310
+details, by the way, the details of the
 
-00:04:48.080 --> 00:04:50.550
-the receiver module inverts the signal.
+00:04:50.320 --> 00:04:52.550
+format of this you'll find on the NPL
 
-00:04:50.560 --> 00:04:52.870
-So in the practical uh data that we're
+00:04:52.560 --> 00:04:56.790
+page in Wikipedia.
 
-00:04:52.880 --> 00:04:54.710
-decoding, a one means the carrier is
-
-00:04:54.720 --> 00:04:57.670
-off. Uh and the deta the details, by the
-
-00:04:57.680 --> 00:04:59.510
-way, the details of the format of this
-
-00:04:59.520 --> 00:05:01.430
-you'll find on the NPL page in
-
-00:05:01.440 --> 00:05:05.189
-Wikipedia.
-
-00:05:05.199 --> 00:05:08.150
+00:04:56.800 --> 00:04:59.749
 The DCF has a different carrier 77.5
 
-00:05:08.160 --> 00:05:11.270
-kHz. Uh it also it sends one bit per
+00:04:59.759 --> 00:05:02.870
+kHz. Uh, it also it sends one bit per
 
-00:05:11.280 --> 00:05:13.909
+00:05:02.880 --> 00:05:05.510
 second rather than two. Um, and a short
 
-00:05:13.919 --> 00:05:15.830
+00:05:05.520 --> 00:05:07.430
 pulse for a zero and a long one for a
 
-00:05:15.840 --> 00:05:17.590
+00:05:07.440 --> 00:05:09.189
 one.
 
-00:05:17.600 --> 00:05:19.990
+00:05:09.199 --> 00:05:11.590
 And then for instead of a long pulse, it
 
-00:05:20.000 --> 00:05:21.830
+00:05:11.600 --> 00:05:13.430
 marks the minute with a missing pulse in
 
-00:05:21.840 --> 00:05:24.950
+00:05:13.440 --> 00:05:16.550
 second 59, which makes it harder to keep
 
-00:05:24.960 --> 00:05:26.550
+00:05:16.560 --> 00:05:18.070
 in step with. It's actually a harder
 
-00:05:26.560 --> 00:05:28.790
+00:05:18.080 --> 00:05:20.310
 signal to decode because for that second
 
-00:05:28.800 --> 00:05:30.768
-there is nothing to lock onto.
+00:05:20.320 --> 00:05:23.350
+there is nothing to lock on to. It sends
 
-00:05:30.778 --> 00:05:32.710
-It sends German time,
+00:05:23.360 --> 00:05:25.350
+German time, which is always 1 hour
 
-00:05:32.720 --> 00:05:35.510
-which is always 1 hour ahead of uh UK
+00:05:25.360 --> 00:05:30.230
+ahead of uh UK time.
 
-00:05:35.520 --> 00:05:38.710
-time.
-
-00:05:38.720 --> 00:05:40.790
+00:05:30.240 --> 00:05:32.390
 Um, as I said, we don't need this to do
 
-00:05:40.800 --> 00:05:42.310
+00:05:32.400 --> 00:05:33.909
 the course. This is part of really an
 
-00:05:42.320 --> 00:05:43.430
+00:05:33.919 --> 00:05:35.029
 extension if you want to look at
 
-00:05:43.440 --> 00:05:44.950
+00:05:35.039 --> 00:05:36.550
 decoding this as well. It is somewhat
 
-00:05:44.960 --> 00:05:49.270
+00:05:36.560 --> 00:05:40.870
 harder. Why is this hard?
 
-00:05:49.280 --> 00:05:51.350
+00:05:40.880 --> 00:05:42.950
 Well, the signal has nothing to do with
 
-00:05:51.360 --> 00:05:53.430
-the FPGA's clock. This is an real world
+00:05:42.960 --> 00:05:45.029
+the FPGA's clock. This is a real-world
 
-00:05:53.440 --> 00:05:55.029
+00:05:45.039 --> 00:05:46.629
 signal coming in. It's asynchronous.
 
-00:05:55.039 --> 00:05:57.270
+00:05:46.639 --> 00:05:48.870
 It's not locked to the clock. Um, now,
 
-00:05:57.280 --> 00:05:58.870
+00:05:48.880 --> 00:05:50.390
 of course, if the signal were clean, you
 
-00:05:58.880 --> 00:06:00.870
+00:05:50.400 --> 00:05:52.469
 could just time every pulse and with a
 
-00:06:00.880 --> 00:06:03.430
+00:05:52.479 --> 00:05:55.029
 counter and be done. Real reception
 
-00:06:03.440 --> 00:06:05.029
-isn't like that, right?
+00:05:55.039 --> 00:05:57.590
+isn't like that, right? We've got noise.
 
-00:06:05.039 --> 00:06:07.189
-We've got noise. We've got spikes. We've
+00:05:57.600 --> 00:05:59.430
+We've got spikes. We've got dropouts
 
-00:06:07.199 --> 00:06:09.029
-got dropouts from interference in the
+00:05:59.440 --> 00:06:01.189
+from interference in the signal that's
 
-00:06:09.039 --> 00:06:11.430
-signal that's received.
+00:06:01.199 --> 00:06:02.870
+received.
 
-00:06:11.440 --> 00:06:13.430
-uh the input can change whenever it the
+00:06:02.880 --> 00:06:05.029
+Uh, the input can change whenever it the
 
-00:06:13.440 --> 00:06:15.029
+00:06:05.039 --> 00:06:06.629
 input can change whenever it likes. So
 
-00:06:15.039 --> 00:06:16.790
+00:06:06.639 --> 00:06:08.390
 it's not synchronised before any logic
 
-00:06:16.800 --> 00:06:18.150
+00:06:08.400 --> 00:06:09.749
 reads it. So we have to worry about the
 
-00:06:18.160 --> 00:06:20.309
+00:06:09.759 --> 00:06:11.830
 timing at the input and and where our
 
-00:06:20.319 --> 00:06:22.710
+00:06:11.840 --> 00:06:14.309
 clock transitions are. Um and the
 
-00:06:22.720 --> 00:06:25.189
+00:06:14.319 --> 00:06:16.790
 receiver's own filtering makes every
 
-00:06:25.199 --> 00:06:26.950
+00:06:16.800 --> 00:06:18.550
 edge wander. So with this noise when we
 
-00:06:26.960 --> 00:06:28.550
+00:06:18.560 --> 00:06:20.070
 do the filtering which is the first
 
-00:06:28.560 --> 00:06:30.710
+00:06:20.080 --> 00:06:22.309
 stage you'll find that the pulse edges
 
-00:06:30.720 --> 00:06:32.550
+00:06:22.319 --> 00:06:24.150
 and the seconds themselves can wander by
 
-00:06:32.560 --> 00:06:34.550
-milliseconds. Right? So the timings
+00:06:24.160 --> 00:06:26.150
+milliseconds. Right? So the timing
 
-00:06:34.560 --> 00:06:36.870
+00:06:26.160 --> 00:06:28.469
 timing of this is not pre precise. So
 
-00:06:36.880 --> 00:06:38.790
+00:06:28.479 --> 00:06:30.390
 the receiver has to deal with this. A
 
-00:06:38.800 --> 00:06:41.189
-good receiver copes with all of this and
+00:06:30.400 --> 00:06:32.550
+good receiver copes with all of this.
 
-00:06:41.199 --> 00:06:43.430
-just as importantly it also has to know
+00:06:32.560 --> 00:06:34.710
+And just as importantly, it also has to
 
-00:06:43.440 --> 00:06:46.150
-when it's received a minute correctly.
+00:06:34.720 --> 00:06:36.710
+know when it's received a minute
 
-00:06:46.160 --> 00:06:48.390
-So it never shows a wrong time. So
+00:06:36.720 --> 00:06:38.950
+correctly. So it never shows a wrong
 
-00:06:48.400 --> 00:06:50.070
-that's an important aspect. So we are
+00:06:38.960 --> 00:06:41.270
+time. So that's an important aspect. So
 
-00:06:50.080 --> 00:06:53.510
-designing robust uh digital uh digital
+00:06:41.280 --> 00:06:44.629
+we are designing robust uh digital uh
 
-00:06:53.520 --> 00:06:55.670
-processing here and it has to flag an
+00:06:44.639 --> 00:06:46.790
+digital processing here. And it has to
 
-00:06:55.680 --> 00:06:57.270
-error when something when it can't
+00:06:46.800 --> 00:06:48.710
+flag an error when something when it
 
-00:06:57.280 --> 00:06:59.189
-decode the time correctly. So that's
+00:06:48.720 --> 00:06:50.469
+can't decode the time correctly. So
 
-00:06:59.199 --> 00:07:01.990
-really why this is a harder problem.
+00:06:50.479 --> 00:06:51.990
+that's really why this is a harder
 
-00:07:02.000 --> 00:07:04.309
+00:06:52.000 --> 00:06:53.510
+problem.
+
+00:06:53.520 --> 00:06:55.909
 Um
 
-00:07:04.319 --> 00:07:05.990
-um by the way I've shown I've shown a
+00:06:55.919 --> 00:06:57.350
+um by the way, I've shown it I've shown
 
-00:07:06.000 --> 00:07:08.390
-stage here for both decoders
+00:06:57.360 --> 00:06:59.990
+a stage here for both decoders.
 
-00:07:08.400 --> 00:07:11.350
+00:07:00.000 --> 00:07:02.950
 um
 
-00:07:11.360 --> 00:07:14.790
-uh at um but we're only going to look at
+00:07:02.960 --> 00:07:06.230
+uh at at um but we're only going to look
 
-00:07:14.800 --> 00:07:16.710
-one of them in the actual thing. So the
+00:07:06.240 --> 00:07:08.070
+at one of them in the actual thing. So
 
-00:07:16.720 --> 00:07:19.909
-receiver is itself a chain. So five
+00:07:08.080 --> 00:07:11.510
+the receiver is itself a chain. So five
 
-00:07:19.919 --> 00:07:21.909
+00:07:11.520 --> 00:07:13.510
 stages and the idea is you'll implement
 
-00:07:21.919 --> 00:07:24.629
+00:07:13.520 --> 00:07:16.230
 a VHDL entity each in its own file each
 
-00:07:24.639 --> 00:07:27.270
+00:07:16.240 --> 00:07:18.870
 tested on its own for every stage. So
 
-00:07:27.280 --> 00:07:29.350
+00:07:18.880 --> 00:07:20.950
 the first of these is the ip_filter
 
-00:07:29.360 --> 00:07:31.830
-which is uh the left hand one uh and
+00:07:20.960 --> 00:07:23.430
+which is uh the left hand one. Uh and
 
-00:07:31.840 --> 00:07:34.230
+00:07:23.440 --> 00:07:25.830
 that basically synchronises the raw
 
-00:07:34.240 --> 00:07:36.309
+00:07:25.840 --> 00:07:27.909
 input and filters out short noise
 
-00:07:36.319 --> 00:07:38.550
+00:07:27.919 --> 00:07:30.150
 spikes. So this basically not this
 
-00:07:38.560 --> 00:07:40.710
+00:07:30.160 --> 00:07:32.230
 generates a signal which is synchronised
 
-00:07:40.720 --> 00:07:43.909
-with the FPGA clock and also will will
+00:07:32.240 --> 00:07:35.510
+with the FPGA clock and also we'll will
 
-00:07:43.919 --> 00:07:47.749
+00:07:35.520 --> 00:07:39.270
 do some filtering on the signal.
 
-00:07:47.759 --> 00:07:52.070
-The second uh rc_sync signal is used is
+00:07:39.280 --> 00:07:43.589
+The second uh rc_sync stage is used is
 
-00:07:52.080 --> 00:07:53.990
+00:07:43.599 --> 00:07:45.510
 used to find the start of each second
 
-00:07:54.000 --> 00:07:55.670
+00:07:45.520 --> 00:07:47.270
 and generates a trigger every 100
 
-00:07:55.680 --> 00:07:57.990
+00:07:47.280 --> 00:07:49.510
 milliseconds. So this basically is is
 
-00:07:58.000 --> 00:08:00.309
+00:07:49.520 --> 00:07:51.909
 the one that locks on to the seconds and
 
-00:08:00.319 --> 00:08:02.629
+00:07:51.919 --> 00:07:54.150
 enables you to synchronise on that when
 
-00:08:02.639 --> 00:08:05.270
-the start of a second is but also gives
+00:07:54.160 --> 00:07:56.869
+the start of a second is, but also gives
 
-00:08:05.280 --> 00:08:08.070
+00:07:56.879 --> 00:07:59.670
 um a trigger every 100 milliseconds that
 
-00:08:08.080 --> 00:08:09.909
+00:07:59.680 --> 00:08:01.510
 you can then use when you're decoding
 
-00:08:09.919 --> 00:08:13.510
+00:08:01.520 --> 00:08:05.029
 the bits in uh or the A and B uh bits
 
-00:08:13.520 --> 00:08:15.670
+00:08:05.039 --> 00:08:07.270
 inside the second.
 
-00:08:15.680 --> 00:08:17.990
+00:08:07.280 --> 00:08:09.589
 The third stage we need is rc_sample and
 
-00:08:18.000 --> 00:08:19.830
+00:08:09.599 --> 00:08:11.430
 that measures how much of each slot of
 
-00:08:19.840 --> 00:08:22.380
-the signal was high. Um so
+00:08:11.440 --> 00:08:14.790
+the signal was high. Um so it measures
 
-00:08:22.390 --> 00:08:23.749
-it measures how much of
+00:08:14.800 --> 00:08:17.189
+how much of each 100 milliseconds slot
 
-00:08:23.759 --> 00:08:26.230
-each 100 millisecond slot uh the signal
+00:08:17.199 --> 00:08:19.110
+uh the signal is high as a byte. So it
 
-00:08:26.240 --> 00:08:28.790
-is high as a byte. So it outputs a byte.
+00:08:19.120 --> 00:08:21.510
+outputs a byte. So the idea this doesn't
 
-00:08:28.800 --> 00:08:30.550
-So the idea this doesn't give a zero or
+00:08:21.520 --> 00:08:23.510
+give a zero hard zero or a one. The idea
 
-00:08:30.560 --> 00:08:32.230
-a hard zero or a one. The idea is you're
+00:08:23.520 --> 00:08:24.790
+is you're going to do soft decision
 
-00:08:32.240 --> 00:08:34.709
-going to do soft decision decoding. Um
+00:08:24.800 --> 00:08:29.189
+decoding. Um so so it has to output um a
 
-00:08:34.719 --> 00:08:38.149
-so so it has to output um a not just a
+00:08:29.199 --> 00:08:31.270
+not just a zero or a one but actually a
 
-00:08:38.159 --> 00:08:40.550
-0101 but actually a number between nought
+00:08:31.280 --> 00:08:34.389
+number between nought and 255 if you want a
 
-00:08:40.560 --> 00:08:46.550
-and 255 if you want a probability.
+00:08:34.399 --> 00:08:38.149
+probability.
 
-00:08:46.560 --> 00:08:49.030
+00:08:38.159 --> 00:08:40.630
 Um msf_symbols then decides which symbol
 
-00:08:49.040 --> 00:08:50.949
+00:08:40.640 --> 00:08:42.550
 was sent each second. So this decodes it
 
-00:08:50.959 --> 00:08:53.910
+00:08:42.560 --> 00:08:45.430
 down to what symbols were sent. Um so
 
-00:08:53.920 --> 00:08:56.550
+00:08:45.440 --> 00:08:48.150
 obviously in in a second uh we have a we
 
-00:08:56.560 --> 00:09:00.470
-have 10 slots 100 millisecond slots. um
+00:08:48.160 --> 00:08:52.070
+have 10 slots 100 millisecond slots. Um
 
-00:09:00.480 --> 00:09:04.710
+00:08:52.080 --> 00:08:56.310
 and it basically uh has will decode
 
-00:09:04.720 --> 00:09:06.949
+00:08:56.320 --> 00:08:58.470
 those and picks the closest. So the
 
-00:09:06.959 --> 00:09:08.710
+00:08:58.480 --> 00:09:00.310
 output from the previous stage is a
 
-00:09:08.720 --> 00:09:10.550
-number is not a 0 and a 1. It's a number
+00:09:00.320 --> 00:09:02.070
+number is not a 0 or 1. It's a number
 
-00:09:10.560 --> 00:09:13.750
+00:09:02.080 --> 00:09:05.350
 between 0 and 255. This then decodes
 
-00:09:13.760 --> 00:09:15.750
+00:09:05.360 --> 00:09:07.350
 which of the possible symbols because
 
-00:09:15.760 --> 00:09:17.190
+00:09:07.360 --> 00:09:08.790
 there are a limited number of possible
 
-00:09:17.200 --> 00:09:19.590
-symbols that can be transmitted
+00:09:08.800 --> 00:09:11.269
+symbols that can be transmitted.
 
-00:09:19.600 --> 00:09:22.230
-uh was the most probable one that was
+00:09:11.279 --> 00:09:13.670
+uh was was the most probable one that
 
-00:09:22.240 --> 00:09:25.509
-actually transmitted. And finally,
+00:09:13.680 --> 00:09:16.230
+was actually transmitted. And finally,
 
-00:09:25.519 --> 00:09:28.710
-msf_decode takes those bits and uh turns it
+00:09:16.240 --> 00:09:19.829
+msf_decode takes those bits and uh
 
-00:09:28.720 --> 00:09:30.710
-into a in a minute. So at the end of a
+00:09:19.839 --> 00:09:21.910
+turns it into a in a minute. So at the
 
-00:09:30.720 --> 00:09:32.550
-minute, you've received all the data. It
+00:09:21.920 --> 00:09:23.350
+end of a minute, you've received all the
 
-00:09:32.560 --> 00:09:35.110
-will decode it into a time and date. As
+00:09:23.360 --> 00:09:25.750
+data. It will decode it into a time and
 
-00:09:35.120 --> 00:09:38.710
-I said, the DCF77 path uses the same uh
+00:09:25.760 --> 00:09:28.870
+date. As I said, the DCF77 path uses the
 
-00:09:38.720 --> 00:09:40.630
-first three stages only the final stage
+00:09:28.880 --> 00:09:31.670
+same uh first three stages. Only the
 
-00:09:40.640 --> 00:09:43.990
-is tuned. So the the practical comes
+00:09:31.680 --> 00:09:34.870
+final stage is tuned. So the the
 
-00:09:44.000 --> 00:09:45.590
-with the recording of both signals if
+00:09:34.880 --> 00:09:36.389
+practical comes with the recording of
 
-00:09:45.600 --> 00:09:46.949
-you need them. The captured from real
+00:09:36.399 --> 00:09:38.150
+both signals if you need them. captured
 
-00:09:46.959 --> 00:09:48.710
-receivers so you know exactly what time
+00:09:38.160 --> 00:09:39.910
+from real receivers so you know exactly
 
-00:09:48.720 --> 00:09:51.509
-is broadcast. Now each testbench uh
+00:09:39.920 --> 00:09:41.990
+what time is broadcast. Now each test
 
-00:09:51.519 --> 00:09:53.750
-that you use. So the idea is that you
+00:09:42.000 --> 00:09:44.870
+bench uh that you use so the idea is
 
-00:09:53.760 --> 00:09:54.870
-have a testbench and it's actually
+00:09:44.880 --> 00:09:46.310
+that you have a testbench and it's
 
-00:09:54.880 --> 00:09:57.269
-going to add some random noise uh and a
+00:09:46.320 --> 00:09:48.389
+actually going to add some random noise
 
-00:09:57.279 --> 00:10:00.630
-dropout to it. So the initial test that
+00:09:48.399 --> 00:09:51.509
+uh and a drop out to it. So the initial
 
-00:10:00.640 --> 00:10:02.389
-you have the signal will will start
+00:09:51.519 --> 00:09:53.670
+test that you have the signal will will
 
-00:10:02.399 --> 00:10:06.230
-clean a recorded clean signal. Um but as
+00:09:53.680 --> 00:09:57.190
+start clean a recorded clean signal. Um
 
-00:10:06.240 --> 00:10:07.990
-you can see here later on it has a
+00:09:57.200 --> 00:09:59.430
+but as you can see here later on it has
 
-00:10:08.000 --> 00:10:09.670
-dropout and then there is some random
+00:09:59.440 --> 00:10:01.269
+a dropout and then there is some random
 
-00:10:09.680 --> 00:10:11.910
+00:10:01.279 --> 00:10:03.509
 noise added to test your receiver with
 
-00:10:11.920 --> 00:10:15.110
+00:10:03.519 --> 00:10:06.710
 some more realistic signal.
 
-00:10:15.120 --> 00:10:17.110
-Uh the random seed is in fact made of
+00:10:06.720 --> 00:10:08.790
+Uh the random seed is in fact made a few
 
-00:10:17.120 --> 00:10:19.030
-your username. So the results for you
+00:10:08.800 --> 00:10:10.790
+usernames. So the results for you are
 
-00:10:19.040 --> 00:10:20.550
-are repeatable but not the same as
+00:10:10.800 --> 00:10:12.550
+repeatable but not the same as anybody
 
-00:10:20.560 --> 00:10:22.790
-anybody else's necessarily. There's
+00:10:12.560 --> 00:10:15.670
+else's necessarily. There's actually 268
 
-00:10:22.800 --> 00:10:25.190
-actually 268 seconds recording of the
+00:10:15.680 --> 00:10:17.110
+seconds recording of the signals
 
-00:10:25.200 --> 00:10:28.550
-signals recorded in 2015. Um and in this
+00:10:17.120 --> 00:10:20.310
+recorded in 2015. Um and in this I've
 
-00:10:28.560 --> 00:10:32.790
-I've only shown the first 120.
+00:10:20.320 --> 00:10:24.389
+only shown the first 120.
 
-00:10:32.800 --> 00:10:35.190
+00:10:24.399 --> 00:10:26.710
 Uh each stage has a testbench and what
 
-00:10:35.200 --> 00:10:37.829
+00:10:26.720 --> 00:10:29.430
 it does is it reads the previous stages
 
-00:10:37.839 --> 00:10:39.590
+00:10:29.440 --> 00:10:31.190
 trace and writes its own. So the first
 
-00:10:39.600 --> 00:10:42.389
+00:10:31.200 --> 00:10:33.990
 stage, ip_filter, will will read
 
-00:10:42.399 --> 00:10:44.790
+00:10:34.000 --> 00:10:36.389
 the input data and when it processes it
 
-00:10:44.800 --> 00:10:48.470
+00:10:36.399 --> 00:10:40.069
 it outputs a file, .cap. um if you do
 
-00:10:48.480 --> 00:10:50.230
+00:10:40.079 --> 00:10:41.829
 and here is from the tasks if you do
 
-00:10:50.240 --> 00:10:53.350
+00:10:41.839 --> 00:10:44.949
 task ip_filter.cap it runs the ip_filter
 
-00:10:53.360 --> 00:10:55.990
+00:10:44.959 --> 00:10:47.590
 stage and the output is the of it is
 
-00:10:56.000 --> 00:10:59.509
-called ip_filter.cap. Okay. Um it
+00:10:47.600 --> 00:10:51.110
+called ip_filter.cap. Okay. And it
 
-00:10:59.519 --> 00:11:00.870
-will run the stage. It
+00:10:51.120 --> 00:10:53.110
+will run the stage. It also ends with a
 
-00:11:00.880 --> 00:11:03.269
-also ends with a PASS or FAIL and so it
+00:10:53.120 --> 00:10:55.670
+PASS or FAIL. And so it is a self there
 
-00:11:03.279 --> 00:11:05.350
-is a self there is a self-checking testbench
+00:10:55.680 --> 00:10:57.590
+is a self-checking testbench that will
 
-00:11:05.360 --> 00:11:07.269
-that will do a PASS or FAIL. If
+00:10:57.600 --> 00:10:59.430
+do a PASS or FAIL. If you want to view
 
-00:11:07.279 --> 00:11:09.670
-you want to view the output you do task
+00:10:59.440 --> 00:11:02.550
+the output, you do task ip_filter.view
 
-00:11:09.680 --> 00:11:11.750
-ip_filter.view that will plot the
+00:11:02.560 --> 00:11:05.590
+that will plot the trace. Um and if you
 
-00:11:11.760 --> 00:11:15.269
-trace. Um and if you do _testbench
+00:11:05.600 --> 00:11:07.990
+do _testbench that will will
 
-00:11:15.279 --> 00:11:17.110
-that will will also open the
+00:11:08.000 --> 00:11:09.990
+also open the waveform viewer. So you
 
-00:11:17.120 --> 00:11:20.550
-waveform viewer. So you can actually uh
+00:11:10.000 --> 00:11:13.269
+can actually uh v provide so you can
 
-00:11:20.560 --> 00:11:22.389
-v provide so you can look at how your
+00:11:13.279 --> 00:11:16.790
+look at how your circuit is running.
 
-00:11:22.399 --> 00:11:24.389
-circuit is running.
-
-00:11:24.399 --> 00:11:28.069
+00:11:16.800 --> 00:11:20.470
 Um just to say that if you make changes
 
-00:11:28.079 --> 00:11:29.829
+00:11:20.480 --> 00:11:22.310
 earlier stages are run automatically if
 
-00:11:29.839 --> 00:11:33.350
+00:11:22.320 --> 00:11:25.750
 they're out of date. Okay. As well so
 
-00:11:33.360 --> 00:11:35.269
-task will rerun earlier stages. If you
+00:11:25.760 --> 00:11:27.750
+task will rerun earlier stages if you
 
-00:11:35.279 --> 00:11:37.509
-modify things earlier it knows that and
+00:11:27.760 --> 00:11:29.990
+modify things earlier. It knows that and
 
-00:11:37.519 --> 00:11:40.949
+00:11:30.000 --> 00:11:33.350
 it will have to rerun that stage.
 
-00:11:40.959 --> 00:11:43.750
+00:11:33.360 --> 00:11:36.230
 Um so the idea is you can test a stage
 
-00:11:43.760 --> 00:11:45.750
+00:11:36.240 --> 00:11:38.150
 on its own and ideally you you you get
 
-00:11:45.760 --> 00:11:47.910
+00:11:38.160 --> 00:11:40.389
 each of them working in turn. If you get
 
-00:11:47.920 --> 00:11:49.430
+00:11:40.399 --> 00:11:41.829
 stuck and you want to move on to the
 
-00:11:49.440 --> 00:11:52.310
+00:11:41.839 --> 00:11:44.710
 next stage, there is a get-reference um
 
-00:11:52.320 --> 00:11:54.710
+00:11:44.720 --> 00:11:47.110
 and that will actually fetch a known
 
-00:11:54.720 --> 00:11:56.949
+00:11:47.120 --> 00:11:49.430
 good trace right which I have made
 
-00:11:56.959 --> 00:11:58.710
+00:11:49.440 --> 00:11:51.110
 available for every stage in case you
 
-00:11:58.720 --> 00:12:00.230
-get stuck and that's basically in
+00:11:51.120 --> 00:11:52.949
+get stuck and that's basically another
 
-00:12:00.240 --> 00:12:03.670
-another branch of the repository. Um so
+00:11:52.959 --> 00:11:56.630
+branch of the repository. Um so a bug in
 
-00:12:03.680 --> 00:12:05.190
-a bug in rc_sync could
+00:11:56.640 --> 00:11:58.710
+rc_sync could stop you testing rc_sample.
 
-00:12:05.200 --> 00:12:07.269
-stop you testing rc_sample. That's why
+00:11:58.720 --> 00:12:00.790
+That's why I've I've provided
 
-00:12:07.279 --> 00:12:09.350
-I've I've provided references gives a
+00:12:00.800 --> 00:12:04.630
+references: it gives a known-good stage. um to
 
-00:12:09.360 --> 00:12:13.190
-known-good stage. um to to use that you
+00:12:04.640 --> 00:12:07.350
+to use that you would then have to uh
 
-00:12:13.200 --> 00:12:15.990
-would then have to uh run with a
+00:12:07.360 --> 00:12:09.829
+run within a different input. So if you
 
-00:12:16.000 --> 00:12:17.829
-different input. So if you want to run
+00:12:09.839 --> 00:12:11.910
+want to run with a reference it's task rc_sample.cap
 
-00:12:17.839 --> 00:12:20.710
-with a reference it's task
+00:12:11.920 --> 00:12:14.790
+for example, and you
 
-00:12:20.720 --> 00:12:22.870
-rc_sample.cap for example and you specify
+00:12:14.800 --> 00:12:16.949
+specify INPUT= uh and where the
 
-00:12:22.880 --> 00:12:24.870
-INPUT= uh and where the reference
+00:12:16.959 --> 00:12:17.910
+reference traces; they're under a
 
-00:12:24.880 --> 00:12:27.590
-trace under a reference folder. Um so it
+00:12:17.920 --> 00:12:20.470
+reference folder. Um so it enables you
 
-00:12:27.600 --> 00:12:29.110
-enables you to keep going if you get
+00:12:20.480 --> 00:12:22.069
+to keep going if you get stuck but
 
-00:12:29.120 --> 00:12:30.949
-stuck but obviously you I would much
+00:12:22.079 --> 00:12:23.910
+obviously you I would much rather you
 
-00:12:30.959 --> 00:12:32.870
-rather you went back and uh got the
+00:12:23.920 --> 00:12:25.910
+went back and uh got the earlier stage
 
-00:12:32.880 --> 00:12:35.430
-earlier stage running
+00:12:25.920 --> 00:12:27.910
+running.
 
-00:12:35.440 --> 00:12:37.110
-hardware if you're going to it's not
+00:12:27.920 --> 00:12:29.509
+Hardware. If you're going to, it's not
 
-00:12:37.120 --> 00:12:38.230
-essential to have the hardware
+00:12:29.519 --> 00:12:30.710
+essential to have the hardware.
 
-00:12:38.240 --> 00:12:40.230
-everything can be done in simulation but
+00:12:30.720 --> 00:12:32.470
+Everything can be done in simulation,
 
-00:12:40.240 --> 00:12:42.150
-it's nice to be able to to show this in
+00:12:32.480 --> 00:12:34.310
+but it's nice to be able to to show this
 
-00:12:42.160 --> 00:12:45.030
-hardware uh uh you can synthesise the
+00:12:34.320 --> 00:12:37.269
+in hardware. Uh uh you can synthesise
 
-00:12:45.040 --> 00:12:46.790
-whole receiver for the Basys 3 board
+00:12:37.279 --> 00:12:38.870
+the whole receiver for the Basys 3
 
-00:12:46.800 --> 00:12:49.350
-that's what I've designed it for um and
+00:12:38.880 --> 00:12:41.190
+board. That's what I've designed it for.
 
-00:12:49.360 --> 00:12:51.030
-read its timing report so just to say
+00:12:41.200 --> 00:12:43.190
+Um and read its timing report. So, just
 
-00:12:51.040 --> 00:12:52.470
-that that you can go to the synthesis
+00:12:43.200 --> 00:12:44.470
+to say that that you can go to the
 
-00:12:52.480 --> 00:12:54.710
-stage uh that will give you a timing
+00:12:44.480 --> 00:12:46.790
+synthesis stage. Uh that will give you a
 
-00:12:54.720 --> 00:12:56.389
-report which you will need because there
+00:12:46.800 --> 00:12:48.389
+timing report, which you will need
 
-00:12:56.399 --> 00:12:57.990
-are some timing issues that you have to
+00:12:48.399 --> 00:12:49.829
+because there are some timing issues
 
-00:12:58.000 --> 00:13:00.103
-look at in this circuit. Um,
+00:12:49.839 --> 00:12:51.110
+that you have to look at in this
 
-00:13:00.113 --> 00:13:01.110
-so you have to think
+00:12:51.120 --> 00:12:53.670
+circuit. Um so, you have to think about
 
-00:13:01.120 --> 00:13:02.790
-about the timing on real hardware, not
+00:12:53.680 --> 00:12:55.430
+the timing on real hardware, not just
 
-00:13:02.800 --> 00:13:04.710
-just simulation. With a board,
+00:12:55.440 --> 00:12:57.750
+simulation. With a board, you need an
 
-00:13:04.720 --> 00:13:08.470
-you need an MSF receiver module um um or
+00:12:57.760 --> 00:13:01.430
+MSF receiver module um um or a signal
 
-00:13:08.480 --> 00:13:10.949
-a signal emulator uh which is connected
+00:13:01.440 --> 00:13:04.389
+emulator uh which is connected to Pmod B.
 
-00:13:10.959 --> 00:13:13.190
-to Pmod B. That's at least how I've
+00:13:04.399 --> 00:13:06.389
+That's at least how I've decided and
 
-00:13:13.200 --> 00:13:15.269
-decided and this is what I've I've shown
+00:13:06.399 --> 00:13:08.470
+this is what I've I've shown here. On
 
-00:13:15.279 --> 00:13:17.350
-here. On the left is is where it's been
+00:13:08.480 --> 00:13:09.990
+the left is is where it's been connected
 
-00:13:17.360 --> 00:13:18.790
-connected to a receiver. On the right,
+00:13:10.000 --> 00:13:11.670
+to a receiver. On the right, you can
 
-00:13:18.800 --> 00:13:20.389
-you can actually get a simulator for
+00:13:11.680 --> 00:13:13.190
+actually get a simulator for this as
 
-00:13:20.399 --> 00:13:23.350
-this as well. Um and the idea is you you
+00:13:13.200 --> 00:13:15.910
+well. Um and the idea is you you leave
 
-00:13:23.360 --> 00:13:24.870
-leave it running and the time should
+00:13:15.920 --> 00:13:17.590
+it running and the time should come up
 
-00:13:24.880 --> 00:13:26.629
-come up on the display of the Basys 3
+00:13:17.600 --> 00:13:19.509
+on the display of the Basys 3 board in
 
-00:13:26.639 --> 00:13:31.670
-board in in a couple of minutes. Um
+00:13:19.519 --> 00:13:24.069
+in a couple of minutes. Um,
 
-00:13:31.680 --> 00:13:33.670
+00:13:24.079 --> 00:13:26.150
 so in summary, we have a receiver for
 
-00:13:33.680 --> 00:13:36.069
+00:13:26.160 --> 00:13:28.470
 real noisy radio time signals built in
 
-00:13:36.079 --> 00:13:38.870
+00:13:28.480 --> 00:13:31.269
 five stages. Each stage can be tested in
 
-00:13:38.880 --> 00:13:41.190
+00:13:31.279 --> 00:13:33.670
 simulation against captured data. The
 
-00:13:41.200 --> 00:13:43.430
+00:13:33.680 --> 00:13:35.829
 board is optional, but synthesising for
 
-00:13:43.440 --> 00:13:45.509
+00:13:35.839 --> 00:13:37.910
 the board isn't really because you have
 
-00:13:45.519 --> 00:13:46.870
+00:13:37.920 --> 00:13:39.269
 to look at the timing in the real
 
-00:13:46.880 --> 00:13:48.949
+00:13:39.279 --> 00:13:41.350
 circuit. So you now know what you're
 
-00:13:48.959 --> 00:13:50.550
-building and how you will test it. uh
+00:13:41.360 --> 00:13:42.949
+building and how you will test it. Uh,
 
-00:13:50.560 --> 00:13:51.990
+00:13:42.959 --> 00:13:44.470
 you need to make your own copy of the
 
-00:13:52.000 --> 00:13:53.990
+00:13:44.480 --> 00:13:46.389
 practical repository which I've provided
 
-00:13:54.000 --> 00:13:56.470
-in GitHub. Uh that's a template. You use
+00:13:46.399 --> 00:13:48.790
+in GitHub. Uh, that's a template. You
 
-00:13:56.480 --> 00:13:58.069
-the template, clone it into Visual
+00:13:48.800 --> 00:13:50.550
+use the template clone into Visual
 
-00:13:58.079 --> 00:14:00.470
+00:13:50.560 --> 00:13:52.949
 Studio Code and set up Vivado, Task and
 
-00:14:00.480 --> 00:14:02.870
+00:13:52.959 --> 00:13:55.269
 Python as described in the workbook that
 
-00:14:02.880 --> 00:14:05.189
+00:13:55.279 --> 00:13:57.590
 comes with it in in the appendix. There
 
-00:14:05.199 --> 00:14:07.189
+00:13:57.600 --> 00:13:59.670
 is an uptime counter I've given there.
 
-00:14:07.199 --> 00:14:09.990
+00:13:59.680 --> 00:14:02.389
 That's just the design is supplied. So
 
-00:14:10.000 --> 00:14:11.590
+00:14:02.399 --> 00:14:03.990
 basically the idea is you can run that
 
-00:14:11.600 --> 00:14:13.030
+00:14:04.000 --> 00:14:05.430
 to make sure you've got all the tools
 
-00:14:13.040 --> 00:14:14.629
+00:14:05.440 --> 00:14:07.110
 running. Its testbench passes if your
 
-00:14:14.639 --> 00:14:17.350
+00:14:07.120 --> 00:14:09.829
 tools work. Um so that's the end of the
 
-00:14:17.360 --> 00:14:19.430
-introduction to the practical. Uh in the
+00:14:09.839 --> 00:14:12.069
+introduction to the practical. Uh next
 
-00:14:19.440 --> 00:14:20.470
-next video I'm going to look at
+00:14:12.079 --> 00:14:13.430
+video I'm going to look at structured
 
-00:14:20.480 --> 00:14:23.750
-structured design methods.
-
-00:14:23.760 --> 00:14:25.990
-These videos are supported by Ardenoak
-
-00:14:26.000 --> 00:14:28.150
-Consulting Limited, a UK-based
-
-00:14:28.160 --> 00:14:29.350
-management training and business
-
-00:14:29.360 --> 00:14:31.910
-coaching firm. It provides specialist
-
-00:14:31.920 --> 00:14:33.269
-communication and management skills
-
-00:14:33.279 --> 00:14:34.710
-training for the manufacturing and
-
-00:14:34.720 --> 00:14:38.160
-engineering sectors.
+00:14:13.440 --> 00:14:16.480
+design methods.
 

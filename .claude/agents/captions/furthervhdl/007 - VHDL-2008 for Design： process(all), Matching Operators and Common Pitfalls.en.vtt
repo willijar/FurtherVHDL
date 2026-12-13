@@ -1,0 +1,997 @@
+WEBVTT
+Kind: captions
+Language: en-GB
+
+00:00:01.839 --> 00:00:04.309
+So in the uh previous course, LearnVHDL,
+
+00:00:04.319 --> 00:00:05.590
+you've already seen the use of
+
+00:00:05.600 --> 00:00:07.590
+sensitivity lists and the latch and
+
+00:00:07.600 --> 00:00:09.270
+missing-signal mistakes. I've
+
+00:00:09.280 --> 00:00:11.190
+covered these in a couple of Common VHDL
+
+00:00:11.200 --> 00:00:13.669
+Mistakes video and in Process Modelling.
+
+00:00:13.679 --> 00:00:16.150
+I've provided you with uh a three-process
+
+00:00:16.160 --> 00:00:18.630
+finite state machine template in
+
+00:00:18.640 --> 00:00:21.429
+the stopwatch case study and I' I've
+
+00:00:21.439 --> 00:00:23.189
+talked about the use of internal copies
+
+00:00:23.199 --> 00:00:25.429
+of output ports using the underscore and
+
+00:00:25.439 --> 00:00:27.670
+labelling those by having an _i
+
+00:00:27.680 --> 00:00:29.429
+in style guidelines and these are my
+
+00:00:29.439 --> 00:00:31.429
+recommended style guidelines and I've
+
+00:00:31.439 --> 00:00:33.510
+also talked a little bit about IEEE
+
+00:00:33.520 --> 00:00:35.430
+numeric types.
+
+00:00:35.440 --> 00:00:36.790
+So that's just to recall that in this
+
+00:00:36.800 --> 00:00:38.229
+video I'm going to talk a little bit
+
+00:00:38.239 --> 00:00:41.750
+about some um changes that VHDL-2008
+
+00:00:41.760 --> 00:00:45.510
+brought in features if you want uh that
+
+00:00:45.520 --> 00:00:49.270
+u may that kind of um are at variation
+
+00:00:49.280 --> 00:00:51.190
+with that if you want and and may be
+
+00:00:51.200 --> 00:00:53.830
+useful.
+
+00:00:53.840 --> 00:00:55.670
+Um just to say that the practical tools
+
+00:00:55.680 --> 00:00:58.470
+already compile everything uh under VHDL-2008.
+
+00:00:58.480 --> 00:01:02.869
+Uh, the analysis task uh if for
+
+00:01:02.879 --> 00:01:05.429
+example if you use xvhdl that uses the
+
+00:01:05.439 --> 00:01:09.429
+2008 option so we are using 2008 in the
+
+00:01:09.439 --> 00:01:11.190
+practical in this so every feature in
+
+00:01:11.200 --> 00:01:12.630
+this video is supported by both the
+
+00:01:12.640 --> 00:01:15.190
+simulator and in synthesis there are
+
+00:01:15.200 --> 00:01:16.870
+some features occasionally that you'll
+
+00:01:16.880 --> 00:01:18.710
+find aren't supported in synthesis but
+
+00:01:18.720 --> 00:01:21.830
+these are supported in both
+
+00:01:21.840 --> 00:01:23.749
+so the first thing I wanted to mention
+
+00:01:23.759 --> 00:01:26.390
+is in the top I've got combinational
+
+00:01:26.400 --> 00:01:29.270
+logic function you can see it's and you
+
+00:01:29.280 --> 00:01:30.789
+can See, I've written a sensitivity
+
+00:01:30.799 --> 00:01:33.670
+list. I've left out C. I forgot the C.
+
+00:01:33.680 --> 00:01:35.270
+That's a common type of error you might
+
+00:01:35.280 --> 00:01:37.749
+have, a missing signal, which means if C
+
+00:01:37.759 --> 00:01:41.830
+changes, Y doesn't change. So, in two in
+
+00:01:41.840 --> 00:01:45.190
+VHDL-2008, they've now got a process(all)
+
+00:01:45.200 --> 00:01:48.550
+argument. Uh, and and the list basically
+
+00:01:48.560 --> 00:01:50.710
+it will list all of the signals that are
+
+00:01:50.720 --> 00:01:52.789
+read with inside in that signal. So,
+
+00:01:52.799 --> 00:01:54.310
+process(all)
+
+00:01:54.320 --> 00:01:56.469
+uh so the idea is you should use this
+
+00:01:56.479 --> 00:01:59.030
+for combinational processes.
+
+00:01:59.040 --> 00:02:01.429
+I suggest you stylistically do not use
+
+00:02:01.439 --> 00:02:03.429
+it for a clock pro clock processes
+
+00:02:03.439 --> 00:02:05.429
+because process(clk) states the intent.
+
+00:02:05.439 --> 00:02:06.870
+Remember, you want to make this code
+
+00:02:06.880 --> 00:02:08.949
+read readable
+
+00:02:08.959 --> 00:02:10.949
+uh more legible and it does not prevent
+
+00:02:10.959 --> 00:02:13.350
+latches, right? You still have to assign
+
+00:02:13.360 --> 00:02:15.350
+every output on every path if you don't
+
+00:02:15.360 --> 00:02:16.949
+want to have an inferred latch in your
+
+00:02:16.959 --> 00:02:18.550
+design.
+
+00:02:18.560 --> 00:02:20.470
+So, process(all) will work correctly with
+
+00:02:20.480 --> 00:02:23.030
+clock. But remember, it wakes on every
+
+00:02:23.040 --> 00:02:24.949
+input change. That's I guess another
+
+00:02:24.959 --> 00:02:26.550
+reason why you don't want to use it. If
+
+00:02:26.560 --> 00:02:28.630
+you're just if you just want things to
+
+00:02:28.640 --> 00:02:31.270
+change on the clock or in the clock and
+
+00:02:31.280 --> 00:02:34.390
+the reset, list those explicitly. Um so
+
+00:02:34.400 --> 00:02:36.229
+as I said my recommendation is only use
+
+00:02:36.239 --> 00:02:39.750
+process(all) in combinational logic.
+
+00:02:39.760 --> 00:02:43.110
+So if we look at our um
+
+00:02:43.120 --> 00:02:45.270
+FSM template for example that I've given
+
+00:02:45.280 --> 00:02:48.390
+you before the the SYNC_PROC process should
+
+00:02:48.400 --> 00:02:51.110
+have process(clk) um and obviously if
+
+00:02:51.120 --> 00:02:53.350
+you have an asynchronous reset um which
+
+00:02:53.360 --> 00:02:55.190
+I don't generally recommend but if you
+
+00:02:55.200 --> 00:02:56.550
+do you also need to list it in the
+
+00:02:56.560 --> 00:02:59.110
+sensitivity list and the output decoding
+
+00:02:59.120 --> 00:03:01.030
+and the next state decoding they're all
+
+00:03:01.040 --> 00:03:03.990
+combinational logic so process(all) is
+
+00:03:04.000 --> 00:03:06.309
+is the appropriate thing to use there
+
+00:03:06.319 --> 00:03:08.869
+under VHDL-2008 it won't work under
+
+00:03:08.879 --> 00:03:11.907
+previous versions
+
+00:03:25.040 --> 00:03:26.390
+um so the other thing
+
+00:03:26.400 --> 00:03:30.390
+that I I've said is that previously um
+
+00:03:30.400 --> 00:03:32.070
+is that you can't read you shouldn't
+
+00:03:32.080 --> 00:03:34.390
+read output ports inside uh
+
+00:03:34.400 --> 00:03:36.789
+implementation inside uh your
+
+00:03:36.799 --> 00:03:39.190
+architectures. Well, VHDL-2008 does let
+
+00:03:39.200 --> 00:03:40.949
+you do that. It allows you to read the
+
+00:03:40.959 --> 00:03:42.550
+value
+
+00:03:42.560 --> 00:03:44.002
+um of an output port. So,
+
+00:03:44.012 --> 00:03:46.550
+if we look at uh in VHDL-2008,
+
+00:03:46.560 --> 00:03:50.149
+we've got Q is an output port and
+
+00:03:50.159 --> 00:03:51.670
+you can see I've actually read it inside
+
+00:03:51.680 --> 00:03:53.350
+it. Now, what you'll find in this course
+
+00:03:53.360 --> 00:03:55.030
+convention and it's a convention which
+
+00:03:55.040 --> 00:03:57.910
+I've used for a long time is I have
+
+00:03:57.920 --> 00:04:01.270
+actually declared a separate signal
+
+00:04:01.280 --> 00:04:03.429
+uh of the same type as the output port.
+
+00:04:03.439 --> 00:04:05.190
+the port's connected to it and I've read
+
+00:04:05.200 --> 00:04:07.670
+that that's the alternative. Uh the
+
+00:04:07.680 --> 00:04:09.429
+reason is it works with every tool. It's
+
+00:04:09.439 --> 00:04:12.550
+not uh 2008-dependent. Uh and I've been
+
+00:04:12.560 --> 00:04:16.097
+doing this since before 2008. Uh
+
+00:04:17.519 --> 00:04:20.229
+and it shows very clearly which register
+
+00:04:20.239 --> 00:04:22.649
+the entity reads. Um so you
+
+00:04:22.659 --> 00:04:23.909
+can actually expect to
+
+00:04:23.919 --> 00:04:26.390
+see both styles. I think I still prefer
+
+00:04:26.400 --> 00:04:28.469
+this one. I still think it's easier and
+
+00:04:28.479 --> 00:04:30.469
+it's clear what what what the intention
+
+00:04:30.479 --> 00:04:34.710
+is.
+
+00:04:34.720 --> 00:04:36.950
+But don't be surprised these days if you
+
+00:04:36.960 --> 00:04:40.469
+you see the VHDL-2008 style.
+
+00:04:40.479 --> 00:04:42.469
+Another feature that we've got is what's
+
+00:04:42.479 --> 00:04:43.830
+called conditional and selected
+
+00:04:43.840 --> 00:04:47.350
+assignment in a process. So previously
+
+00:04:47.360 --> 00:04:51.110
+before VHDL-2008 the when statement
+
+00:04:51.120 --> 00:04:53.670
+when/else statement and the with/select
+
+00:04:53.680 --> 00:04:56.550
+statement were only allowed outside
+
+00:04:56.560 --> 00:04:58.070
+processes. So they they were only
+
+00:04:58.080 --> 00:05:00.469
+allowed uh in the body of an
+
+00:05:00.479 --> 00:05:03.350
+architecture.
+
+00:05:03.360 --> 00:05:04.469
+Um,
+
+00:05:04.479 --> 00:05:06.469
+however, in in VHDL-2008, they're
+
+00:05:06.479 --> 00:05:08.230
+allowed inside processes. So, they're
+
+00:05:08.240 --> 00:05:11.110
+basically an alternative to uh small,
+
+00:05:11.120 --> 00:05:13.110
+you know, to if statements just just
+
+00:05:13.120 --> 00:05:15.590
+down to what's easier to read. Uh, they
+
+00:05:15.600 --> 00:05:17.668
+obviously they imple um they
+
+00:05:17.678 --> 00:05:18.870
+work for variables too.
+
+00:05:18.880 --> 00:05:21.029
+So, here I've done it say for signals,
+
+00:05:21.039 --> 00:05:22.950
+but you can use these with variables as
+
+00:05:22.960 --> 00:05:24.230
+well. Now, because of course they're
+
+00:05:24.240 --> 00:05:26.183
+inside a process, we can have variables.
+
+00:05:26.880 --> 00:05:28.870
+Uh, use them when a whole if or case
+
+00:05:28.880 --> 00:05:32.070
+statement would only set one signal.
+
+00:05:32.080 --> 00:05:34.629
+um or when each branch does several
+
+00:05:34.639 --> 00:05:36.870
+things. They're kind of easier to read.
+
+00:05:36.880 --> 00:05:37.909
+So they're just easier to read
+
+00:05:37.919 --> 00:05:39.510
+alternatives to using the if statements
+
+00:05:39.520 --> 00:05:42.150
+that you had to do before. And the testbench
+
+00:05:42.160 --> 00:05:45.110
+uh in in fact the I did do this
+
+00:05:45.120 --> 00:05:47.029
+inside the testbench I shown in a
+
+00:05:47.039 --> 00:05:48.550
+previous video on packages,
+
+00:05:48.560 --> 00:05:50.870
+procedures and records. So there are a
+
+00:05:50.880 --> 00:05:52.790
+couple of new operators available
+
+00:05:52.800 --> 00:05:56.150
+in VHDL-2008. Um the
+
+00:05:56.160 --> 00:05:57.670
+these are basically called matching
+
+00:05:57.680 --> 00:05:59.749
+operators. So if we look at the top
+
+00:05:59.759 --> 00:06:03.270
+statement here right sel = "1-"
+
+00:06:03.280 --> 00:06:05.510
+now the dash is a don't care means don't
+
+00:06:05.520 --> 00:06:09.189
+care. Now in uh the
+
+00:06:09.199 --> 00:06:13.430
+equal operator only returns true if sel
+
+00:06:13.440 --> 00:06:15.670
+is has exactly the same value. So it's
+
+00:06:15.680 --> 00:06:18.584
+actually false for both "10" and "11".
+
+00:06:20.000 --> 00:06:22.150
+The the matching operator which is
+
+00:06:22.160 --> 00:06:24.469
+question mark equals
+
+00:06:24.479 --> 00:06:26.390
+uh basically uh treats the don't care
+
+00:06:26.400 --> 00:06:28.390
+as don't care. So it actually matches
+
+00:06:28.400 --> 00:06:31.350
+one. Now notice it matches standard
+
+00:06:31.360 --> 00:06:34.230
+logic one not a true value standard
+
+00:06:34.240 --> 00:06:36.790
+logic one for "10" and "11". So
+
+00:06:36.800 --> 00:06:38.469
+this is pro in many cases this is
+
+00:06:38.479 --> 00:06:41.189
+probably what you meant actually. Um so
+
+00:06:41.199 --> 00:06:42.950
+that's the the that operator. And then
+
+00:06:42.960 --> 00:06:44.390
+we also can have the same kind of
+
+00:06:44.400 --> 00:06:46.469
+operator for the case statement. Again
+
+00:06:46.479 --> 00:06:49.189
+previously it only did exact matches.
+
+00:06:49.199 --> 00:06:51.350
+Now we can do we can do we can have
+
+00:06:51.360 --> 00:06:54.469
+don't cares and and uh inside our case
+
+00:06:54.479 --> 00:06:57.510
+statement. So it's case question mark
+
+00:06:57.520 --> 00:07:01.430
+at the end you'll see um so in this case
+
+00:07:01.440 --> 00:07:03.350
+this is obviously some sort of priority
+
+00:07:03.360 --> 00:07:05.909
+encoding the first matches any any
+
+00:07:05.919 --> 00:07:08.070
+argument which starts with a one the
+
+00:07:08.080 --> 00:07:12.629
+second any argument any or a req uh signal
+
+00:07:12.639 --> 00:07:15.189
+that starts 01 this one any that starts
+
+00:07:15.199 --> 00:07:18.309
+two zeros and a one than the rest right
+
+00:07:18.319 --> 00:07:20.550
+so again very useful makes it much
+
+00:07:20.560 --> 00:07:22.790
+easier to write certain types of things
+
+00:07:22.800 --> 00:07:25.029
+notice that the the choice choices of
+
+00:07:25.039 --> 00:07:27.830
+the case uh this um matching case
+
+00:07:27.840 --> 00:07:29.589
+operator must not overlap. That would be
+
+00:07:29.599 --> 00:07:31.909
+an error and Vivado will report an error
+
+00:07:31.919 --> 00:07:33.830
+when it elaborates the design. If you do
+
+00:07:33.840 --> 00:07:35.589
+that there are also other matching
+
+00:07:35.599 --> 00:07:37.830
+operators that exist for not equals,
+
+00:07:37.840 --> 00:07:39.430
+less than equal, greater than and
+
+00:07:39.440 --> 00:07:41.189
+greater than equals as well. So these
+
+00:07:41.199 --> 00:07:42.550
+are these are the probably the two most
+
+00:07:42.560 --> 00:07:45.110
+useful examples. Um and so the the final
+
+00:07:45.120 --> 00:07:46.790
+thing I guess I want to mention and
+
+00:07:46.800 --> 00:07:49.110
+mention are uh the condition operator
+
+00:07:49.120 --> 00:07:52.870
+and the reduction operator. So in um
+
+00:07:52.880 --> 00:07:55.189
+previously uh if you want to do an a
+
+00:07:55.199 --> 00:07:58.145
+test in an if before VHDL-2008
+
+00:07:58.960 --> 00:08:01.350
+um an if statement required a boolean
+
+00:08:01.360 --> 00:08:03.749
+value right
+
+00:08:03.759 --> 00:08:07.029
+so uh if you do so you'll notice uh for
+
+00:08:07.039 --> 00:08:09.189
+example in this course I have when I
+
+00:08:09.199 --> 00:08:11.189
+test if an enabling value I test if
+
+00:08:11.199 --> 00:08:13.830
+enable equals uh standard logic it's a
+
+00:08:13.840 --> 00:08:15.990
+standard logic signal equals one I think
+
+00:08:16.000 --> 00:08:18.950
+it reads more clearly however uh this
+
+00:08:18.960 --> 00:08:21.189
+condition operator double question mark
+
+00:08:21.199 --> 00:08:24.869
+will convert a standard logic value into
+
+00:08:24.879 --> 00:08:27.830
+true or false. Now it's actually implied
+
+00:08:27.840 --> 00:08:29.430
+when you use an if statement. So I
+
+00:08:29.440 --> 00:08:30.790
+actually haven't written an if
+
+00:08:30.800 --> 00:08:33.269
+statements here if but what happens is
+
+00:08:33.279 --> 00:08:35.110
+effectively this double question mark
+
+00:08:35.120 --> 00:08:36.870
+this uh condition operator is
+
+00:08:36.880 --> 00:08:39.029
+automatically implied and converts that
+
+00:08:39.039 --> 00:08:42.469
+en standard logic. So you can now do if
+
+00:08:42.479 --> 00:08:44.790
+the second argument uh remember that
+
+00:08:44.800 --> 00:08:47.910
+this uh operator ?= returns
+
+00:08:47.920 --> 00:08:52.470
+a standard logic value and so again it
+
+00:08:52.480 --> 00:08:55.030
+then we here uh it's converted to a
+
+00:08:55.040 --> 00:08:56.949
+boolean automatically. So it actually
+
+00:08:56.959 --> 00:08:58.790
+makes it easier to write these kinds of
+
+00:08:58.800 --> 00:09:01.750
+statements.
+
+00:09:01.760 --> 00:09:03.670
+Um now the second thing I wanted to
+
+00:09:03.680 --> 00:09:06.150
+mention which is available in VHDL-2008
+
+00:09:06.160 --> 00:09:08.949
+are reduction operate uh operators and
+
+00:09:08.959 --> 00:09:10.949
+they basically combine every bit of a
+
+00:09:10.959 --> 00:09:13.350
+vector into one. So you can so for
+
+00:09:13.360 --> 00:09:16.630
+parity checking which I do inside the um
+
+00:09:16.640 --> 00:09:20.550
+msf_decode I use uh xor
+
+00:09:20.560 --> 00:09:22.790
+um so I I actually xor so xor of a
+
+00:09:22.800 --> 00:09:24.870
+data xors along a whole vector and you
+
+00:09:24.880 --> 00:09:26.710
+can do the same for ANDing all the bits of a
+
+00:09:26.720 --> 00:09:29.269
+vector or ORing and so on. So we can
+
+00:09:29.279 --> 00:09:30.710
+have what are called reduction operators
+
+00:09:30.720 --> 00:09:32.310
+and as I say I use this actually for
+
+00:09:32.320 --> 00:09:34.550
+parity checking for checking or or or
+
+00:09:34.560 --> 00:09:39.590
+odd parity bits.
+
+00:09:39.600 --> 00:09:41.350
+So just to be aware there are some
+
+00:09:41.360 --> 00:09:43.509
+pitfalls with standard logic vector
+
+00:09:43.519 --> 00:09:47.430
+arithmetic I wanted to mention.
+
+00:09:47.440 --> 00:09:51.269
+So in VHDL-2008 um standard logic
+
+00:09:51.279 --> 00:09:55.269
+vectors behave as unsigned values.
+
+00:09:55.279 --> 00:09:57.350
+I really don't recommend you do this. I
+
+00:09:57.360 --> 00:09:59.670
+really if you're going to do numeric and
+
+00:09:59.680 --> 00:10:01.750
+the reason is there are some pitfalls.
+
+00:10:01.760 --> 00:10:03.670
+So please do use signed and unsigned
+
+00:10:03.680 --> 00:10:04.949
+when you want to do numerical
+
+00:10:04.959 --> 00:10:08.491
+calculations. It's more explicit.
+
+00:10:08.501 --> 00:10:10.230
+So
+
+00:10:10.240 --> 00:10:12.470
+the first version at the top here will
+
+00:10:12.480 --> 00:10:14.870
+compile will be analysed without any
+
+00:10:14.880 --> 00:10:18.550
+warning. But you can see it's wrong.
+
+00:10:18.560 --> 00:10:20.230
+And it's wrong because they're two
+
+00:10:20.240 --> 00:10:22.230
+different lengths. And the comparison
+
+00:10:22.240 --> 00:10:24.389
+operator is comparing a standard logic
+
+00:10:24.399 --> 00:10:26.550
+vectors left to right by bits. It's not
+
+00:10:26.560 --> 00:10:30.470
+comparing them numerically.
+
+00:10:30.480 --> 00:10:32.389
+So this as you see in the second line if
+
+00:10:32.399 --> 00:10:33.910
+you want to compare them numerically you
+
+00:10:33.920 --> 00:10:37.910
+have to convert them to unsigned.
+
+00:10:37.920 --> 00:10:40.310
+So bear that in mind. Standard logic
+
+00:10:40.320 --> 00:10:42.389
+vector comparisons you can use numeric
+
+00:10:42.399 --> 00:10:46.069
+comparisons. Now treats them as unsigned
+
+00:10:46.079 --> 00:10:48.069
+but if the lengths are different you're
+
+00:10:48.079 --> 00:10:50.230
+going to get the wrong answer. In the
+
+00:10:50.240 --> 00:10:53.350
+second example, um,
+
+00:10:53.360 --> 00:10:55.350
+we've got two unsigned values that we're
+
+00:10:55.360 --> 00:10:58.630
+adding together. Uh, and, uh, you'll see
+
+00:10:58.640 --> 00:11:00.630
+that there's a carry bit, right? They
+
+00:11:00.640 --> 00:11:02.310
+don't fit.
+
+00:11:02.320 --> 00:11:03.750
+So, the answer you've got, the carry
+
+00:11:03.760 --> 00:11:05.590
+bits lost. You've actually got the wrong
+
+00:11:05.600 --> 00:11:07.829
+answer, right? So, because if you add F0
+
+00:11:07.839 --> 00:11:10.630
+and 20, clearly it's going to be uh
+
+00:11:10.640 --> 00:11:12.310
+more than eight bits long. Sorry, more
+
+00:11:12.320 --> 00:11:14.710
+than um 16 bits long. So
+
+00:11:14.720 --> 00:11:16.710
+in the second example, what you need to
+
+00:11:16.720 --> 00:11:19.509
+do is add in an extra bit uh before you
+
+00:11:19.519 --> 00:11:20.870
+do the addition. You'll have seen that
+
+00:11:20.880 --> 00:11:23.430
+in in one of the previous functions in
+
+00:11:23.440 --> 00:11:24.949
+the previous video. I've had to do that
+
+00:11:24.959 --> 00:11:27.910
+when I'm doing some multiplications.
+
+00:11:27.920 --> 00:11:30.069
+So always use numeric_std and do
+
+00:11:30.079 --> 00:11:31.269
+the conversions if you're going to do
+
+00:11:31.279 --> 00:11:33.110
+arithmetic
+
+00:11:33.120 --> 00:11:37.350
+uh type uh operations.
+
+00:11:37.360 --> 00:11:39.190
+So now I want you to have a summary of
+
+00:11:39.200 --> 00:11:40.550
+this. So I've covered process(all)
+
+00:11:40.560 --> 00:11:42.230
+which is useful for combinational logic
+
+00:11:42.240 --> 00:11:44.310
+but do use process(clk) for clocked
+
+00:11:44.320 --> 00:11:47.430
+ones because then it's not called or not
+
+00:11:47.440 --> 00:11:51.509
+um used uh when every signal changes.
+
+00:11:51.519 --> 00:11:53.990
+VHDL-2008 it can read output ports.
+
+00:11:54.000 --> 00:11:56.150
+We've got when/else and with/select can now
+
+00:11:56.160 --> 00:11:58.949
+be used inside processes. Uh we've got
+
+00:11:58.959 --> 00:12:00.389
+these different condition operators
+
+00:12:00.399 --> 00:12:01.808
+which are very useful and
+
+00:12:01.818 --> 00:12:03.910
+can we can treat um the
+
+00:12:03.920 --> 00:12:07.110
+dash in standard logic as a don't care.
+
+00:12:07.120 --> 00:12:10.230
+We've got xor and we've got we can go
+
+00:12:10.240 --> 00:12:13.110
+and other operators can um scan across a
+
+00:12:13.120 --> 00:12:15.509
+vector and I've just made the point you
+
+00:12:15.519 --> 00:12:17.269
+need to convert to unsigned or signed
+
+00:12:17.279 --> 00:12:20.470
+before comparing or adding
+
+00:12:20.480 --> 00:12:22.310
+uh numeric types you want to treat as
+
+00:12:22.320 --> 00:12:24.710
+numeric.
+
+00:12:24.720 --> 00:12:28.389
+Um so what I'm going to say is uh all
+
+00:12:28.399 --> 00:12:31.110
+three of the exercises in this uh that
+
+00:12:31.120 --> 00:12:32.710
+I've put at the end here are simulation
+
+00:12:32.720 --> 00:12:34.310
+only and they actually run in the Vivado
+
+00:12:34.320 --> 00:12:39.509
+simulator through task. Um so uh rewrite
+
+00:12:39.519 --> 00:12:41.430
+so the first one is to rewrite segment_proc
+
+00:12:41.440 --> 00:12:43.590
+in display with process(all) just
+
+00:12:43.600 --> 00:12:45.829
+to see that it works. Write a testbench.
+
+00:12:45.839 --> 00:12:48.150
+Um so you'll have to add your own
+
+00:12:48.160 --> 00:12:50.069
+testbench file and then add it to Taskfile.yml
+
+00:12:50.079 --> 00:12:52.150
+which is where where the task
+
+00:12:52.160 --> 00:12:53.590
+goes in. you'll have to do that yourself
+
+00:12:53.600 --> 00:12:56.389
+and then run uh task VHDL:build as in
+
+00:12:56.399 --> 00:12:58.138
+the instructions I've given you. So
+
+00:12:58.148 --> 00:13:00.150
+write a testbench that just
+
+00:13:00.160 --> 00:13:02.389
+shows you that that that what happens
+
+00:13:02.399 --> 00:13:04.470
+for these cases that I said don't give
+
+00:13:04.480 --> 00:13:08.069
+you the right answer.
+
+00:13:08.079 --> 00:13:13.030
+Um
+
+00:13:13.040 --> 00:13:15.430
+and then add the priority encoder that
+
+00:13:15.440 --> 00:13:17.190
+you've come across before and assert its
+
+00:13:17.200 --> 00:13:19.754
+output for for two different values. So
+
+00:13:19.764 --> 00:13:20.629
+have a go at this as
+
+00:13:20.639 --> 00:13:22.069
+well using the case statement. And so
+
+00:13:22.079 --> 00:13:24.069
+have a go at these things for yourself.
+
+00:13:24.079 --> 00:13:25.430
+In the next video, I'm going to cover
+
+00:13:25.440 --> 00:13:28.880
+more advanced testbenches.
+

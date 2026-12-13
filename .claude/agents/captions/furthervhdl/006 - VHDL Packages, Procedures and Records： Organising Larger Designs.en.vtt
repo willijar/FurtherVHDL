@@ -1,0 +1,1237 @@
+WEBVTT
+Kind: captions
+Language: en-GB
+
+00:00:00.640 --> 00:00:02.230
+Previously, if you've done the
+
+00:00:02.240 --> 00:00:03.990
+LearnVHDL course, you'll have already come
+
+00:00:04.000 --> 00:00:07.190
+across uh library and use clauses
+
+00:00:07.200 --> 00:00:09.750
+covered in Fundamentals of VHDL. You'll
+
+00:00:09.760 --> 00:00:11.509
+also have come across the declaration of
+
+00:00:11.519 --> 00:00:13.589
+physical types such as time which are
+
+00:00:13.599 --> 00:00:15.509
+used uh time particularly is used in
+
+00:00:15.519 --> 00:00:17.670
+simulation. You'll have come across the
+
+00:00:17.680 --> 00:00:19.269
+use of generics enable you to
+
+00:00:19.279 --> 00:00:23.029
+parameterise your entities uh um and and
+
+00:00:23.039 --> 00:00:24.950
+make them more general. And you'll also
+
+00:00:24.960 --> 00:00:26.790
+have call come across the use of
+
+00:00:26.800 --> 00:00:28.630
+functions in an architecture under
+
+00:00:28.640 --> 00:00:31.589
+Subprograms um that is covered. So in
+
+00:00:31.599 --> 00:00:32.950
+this video we're going to look beyond
+
+00:00:32.960 --> 00:00:35.830
+that in packages and package bodies how
+
+00:00:35.840 --> 00:00:38.229
+we would declare our own packages
+
+00:00:38.239 --> 00:00:40.310
+functions that can become either
+
+00:00:40.320 --> 00:00:42.790
+constants or hardware. Going to talk a
+
+00:00:42.800 --> 00:00:45.030
+little bit about procedures and then a
+
+00:00:45.040 --> 00:00:46.709
+little bit about records. So we're just
+
+00:00:46.719 --> 00:00:49.670
+extending the range of VHDL um that
+
+00:00:49.680 --> 00:00:51.750
+because we use this wider range uh in
+
+00:00:51.760 --> 00:00:54.229
+this course.
+
+00:00:54.239 --> 00:00:57.510
+Now every stage of the receiver you'll
+
+00:00:57.520 --> 00:01:01.590
+notice starts with use work.util.all. So
+
+00:01:01.600 --> 00:01:04.149
+util is the package that I have declare
+
+00:01:04.159 --> 00:01:06.070
+I have given for you that has a load of
+
+00:01:06.080 --> 00:01:07.910
+definitions that we use across the whole
+
+00:01:07.920 --> 00:01:09.510
+design. .all
+
+00:01:09.520 --> 00:01:10.950
+just means we're importing all of those
+
+00:01:10.960 --> 00:01:13.750
+definitions and work is the name of the
+
+00:01:13.760 --> 00:01:15.429
+current work library the default name
+
+00:01:15.439 --> 00:01:18.390
+you can't change it. Um, so we're going
+
+00:01:18.400 --> 00:01:20.390
+to be using this throughout this video.
+
+00:01:20.400 --> 00:01:22.469
+So I suggest while watching it, you open
+
+00:01:22.479 --> 00:01:25.590
+the util.vhd file that's provided uh in
+
+00:01:25.600 --> 00:01:28.310
+the repository um as we go through this
+
+00:01:28.320 --> 00:01:30.469
+video.
+
+00:01:30.479 --> 00:01:32.710
+So a package is made up of two parts.
+
+00:01:32.720 --> 00:01:34.789
+It's got the interface bit like the
+
+00:01:34.799 --> 00:01:37.830
+entity um definition and it's declared
+
+00:01:37.840 --> 00:01:40.310
+package a name is and then at the end of
+
+00:01:40.320 --> 00:01:42.469
+it it's got end and the name. Inside the
+
+00:01:42.479 --> 00:01:44.230
+package, you've got the declarations for
+
+00:01:44.240 --> 00:01:45.910
+that package, bits that have to be
+
+00:01:45.920 --> 00:01:47.990
+visible to the to the callers, the users
+
+00:01:48.000 --> 00:01:50.870
+of it. So that's types and subtypes that
+
+00:01:50.880 --> 00:01:53.510
+you might be declaring, constants, and
+
+00:01:53.520 --> 00:01:56.069
+you'll also have subprogram declarations
+
+00:01:56.079 --> 00:01:57.749
+that is function or procedure
+
+00:01:57.759 --> 00:01:59.990
+declarations.
+
+00:02:00.000 --> 00:02:01.670
+Um
+
+00:02:01.680 --> 00:02:04.469
+so when we do use work.util, it's
+
+00:02:04.479 --> 00:02:06.950
+pulling all of those declarations into
+
+00:02:06.960 --> 00:02:09.190
+the current unit um that or the current
+
+00:02:09.200 --> 00:02:10.869
+file.
+
+00:02:10.879 --> 00:02:13.110
+Um so you'll see this in all of the uh
+
+00:02:13.120 --> 00:02:15.750
+st this the um files that go with each
+
+00:02:15.760 --> 00:02:18.070
+stage. Now of course we also need an
+
+00:02:18.080 --> 00:02:20.309
+implementation of this. So a bit like
+
+00:02:20.319 --> 00:02:21.750
+the architecture that you go with an
+
+00:02:21.760 --> 00:02:23.510
+entity, it's called package body and
+
+00:02:23.520 --> 00:02:25.589
+you use the same name and inside this
+
+00:02:25.599 --> 00:02:28.229
+you actually define the subprogram the
+
+00:02:28.239 --> 00:02:30.710
+actual subprogram bodies and you might
+
+00:02:30.720 --> 00:02:32.869
+also have some private constants and and
+
+00:02:32.879 --> 00:02:34.869
+declarations as well that that are not
+
+00:02:34.879 --> 00:02:38.070
+visible to the outside.
+
+00:02:38.080 --> 00:02:40.150
+Thing is you can change a body without
+
+00:02:40.160 --> 00:02:42.790
+re-analysing the units that use it. Uh
+
+00:02:42.800 --> 00:02:45.509
+and if a package has no subprograms it
+
+00:02:45.519 --> 00:02:47.430
+doesn't need a body. That's the other
+
+00:02:47.440 --> 00:02:50.390
+thing to be aware of. So just to say a
+
+00:02:50.400 --> 00:02:52.229
+bit about subprograms, they can be
+
+00:02:52.239 --> 00:02:54.630
+declared not just in packages but also
+
+00:02:54.640 --> 00:02:56.150
+inside a process which we're going to
+
+00:02:56.160 --> 00:02:58.790
+cover in a minute inside the declaration
+
+00:02:58.800 --> 00:03:00.790
+part of a process or in the declaration
+
+00:03:00.800 --> 00:03:02.790
+part of an architecture.
+
+00:03:02.800 --> 00:03:04.869
+Uh the thing about using a package is
+
+00:03:04.879 --> 00:03:06.710
+when when more than one design needs to
+
+00:03:06.720 --> 00:03:08.309
+use the same function that's when we'd
+
+00:03:08.319 --> 00:03:11.430
+use a package. Uh basically you need to
+
+00:03:11.440 --> 00:03:14.309
+analyse the package first uh before you
+
+00:03:14.319 --> 00:03:18.149
+analyse the file that uses it. Um and in
+
+00:03:18.159 --> 00:03:20.710
+the Taskfile that I've given you uh you'll
+
+00:03:20.720 --> 00:03:23.030
+find that the util.vhd always comes
+
+00:03:23.040 --> 00:03:25.350
+first uh in the list. So it will it will
+
+00:03:25.360 --> 00:03:27.190
+do that for you automatically. So if you
+
+00:03:27.200 --> 00:03:29.509
+change it it will automatically uh
+
+00:03:29.519 --> 00:03:31.030
+reanalyse.
+
+00:03:31.040 --> 00:03:34.070
+So here is the util package declaration.
+
+00:03:34.080 --> 00:03:36.710
+I've compressed it and laid it out just
+
+00:03:36.720 --> 00:03:39.509
+to make it all fit on a slide
+
+00:03:39.519 --> 00:03:41.990
+and that's just to save space. Uh and
+
+00:03:42.000 --> 00:03:45.350
+some declarations have been left out.
+
+00:03:45.360 --> 00:03:47.190
+uh as I say have a so this is basically
+
+00:03:47.200 --> 00:03:49.190
+what's in that util you can see I've got
+
+00:03:49.200 --> 00:03:51.589
+some types declared I've declared a
+
+00:03:51.599 --> 00:03:53.509
+frequency type that we can then use
+
+00:03:53.519 --> 00:03:56.789
+rather than uh throughout with kHz and
+
+00:03:56.799 --> 00:03:59.270
+hertz defined as units I've declared a
+
+00:03:59.280 --> 00:04:01.429
+couple of frequencies the uh system
+
+00:04:01.439 --> 00:04:03.270
+clock frequency used in hardware and the
+
+00:04:03.280 --> 00:04:05.670
+simulation clock frequency some types
+
+00:04:05.680 --> 00:04:07.270
+and subprograms and there are some
+
+00:04:07.280 --> 00:04:08.550
+other things that I haven't put in this
+
+00:04:08.560 --> 00:04:11.509
+slide the key thing is we have the same
+
+00:04:11.519 --> 00:04:13.910
+source here serves both simulation and
+
+00:04:13.920 --> 00:04:17.030
+synthesis. And
+
+00:04:17.040 --> 00:04:19.349
+um
+
+00:04:19.359 --> 00:04:21.670
+so we have these two clock frequencies.
+
+00:04:21.680 --> 00:04:25.670
+So so just to say that 100 MHz is a very
+
+00:04:25.680 --> 00:04:27.270
+high frequency to simulate. So in
+
+00:04:27.280 --> 00:04:28.950
+simulation we actually use this lower
+
+00:04:28.960 --> 00:04:31.670
+clock frequency instead instead at 25.5
+
+00:04:31.680 --> 00:04:34.390
+kHz. Uh otherwise the simulations would
+
+00:04:34.400 --> 00:04:37.189
+take hours and the simulation waveform
+
+00:04:37.199 --> 00:04:39.350
+files would be uh would take up a huge
+
+00:04:39.360 --> 00:04:41.110
+amount of disk space. In fact you might
+
+00:04:41.120 --> 00:04:43.590
+run out of disk space.
+
+00:04:43.600 --> 00:04:46.710
+So the 25.5 kHz is used for simulations
+
+00:04:46.720 --> 00:04:48.469
+just to to make the simulation and the
+
+00:04:48.479 --> 00:04:51.030
+test benching quick.
+
+00:04:51.040 --> 00:04:53.749
+Um and the key thing about of course
+
+00:04:53.759 --> 00:04:55.270
+using the package is if we need to
+
+00:04:55.280 --> 00:04:56.950
+change a constant uh we wanted to change
+
+00:04:56.960 --> 00:04:58.710
+the clock frequency we can do it in one
+
+00:04:58.720 --> 00:05:02.070
+place uh in and every stage that follows
+
+00:05:02.080 --> 00:05:04.629
+will make use of that. So when this uh
+
+00:05:04.639 --> 00:05:07.270
+design no stage hard codes any cycle
+
+00:05:07.280 --> 00:05:11.029
+count right um every count uh still comes
+
+00:05:11.039 --> 00:05:14.150
+out uh as it basically will depend on
+
+00:05:14.160 --> 00:05:16.629
+these constants. So there are no hidden
+
+00:05:16.639 --> 00:05:19.510
+constants inside our design uh files.
+
+00:05:19.520 --> 00:05:21.110
+They're all in one place. All the
+
+00:05:21.120 --> 00:05:24.950
+constants are in one place.
+
+00:05:24.960 --> 00:05:26.390
+So I wanted to say a little bit here
+
+00:05:26.400 --> 00:05:29.670
+about uh
+
+00:05:29.680 --> 00:05:33.110
+functions and how they how they work.
+
+00:05:33.120 --> 00:05:36.230
+are in particular whether they uh so if
+
+00:05:36.240 --> 00:05:37.909
+we look at the top example let's take
+
+00:05:37.919 --> 00:05:40.150
+the top example function n_bits it takes
+
+00:05:40.160 --> 00:05:42.070
+a positive number and it returns a
+
+00:05:42.080 --> 00:05:43.990
+positive number
+
+00:05:44.000 --> 00:05:46.710
+now this is used in this uh signal tr_count.
+
+00:05:46.720 --> 00:05:49.749
+You'll see it basically n_bits is
+
+00:05:49.759 --> 00:05:53.029
+a function of a constant so if it's a
+
+00:05:53.039 --> 00:05:54.870
+function of a constant it's it actually
+
+00:05:54.880 --> 00:05:59.830
+is folded away at um elaboration time so
+
+00:05:59.840 --> 00:06:01.749
+what will happen is this function is
+
+00:06:01.759 --> 00:06:03.270
+evaluated
+
+00:06:03.280 --> 00:06:05.990
+uh and returns a new constant from this
+
+00:06:06.000 --> 00:06:07.990
+calculation at elaboration time and
+
+00:06:08.000 --> 00:06:09.830
+that's what's what's implemented in
+
+00:06:09.840 --> 00:06:11.590
+hardware. It doesn't the function itself
+
+00:06:11.600 --> 00:06:14.150
+doesn't appear and indeed so that means
+
+00:06:14.160 --> 00:06:15.909
+we can actually use the real type
+
+00:06:15.919 --> 00:06:17.749
+arithmetic. So remember we can't use
+
+00:06:17.759 --> 00:06:21.749
+real arithmetic in hardware. Um so you
+
+00:06:21.759 --> 00:06:23.270
+can see this can use real arithmetic
+
+00:06:23.280 --> 00:06:24.870
+because what actually happens is it's
+
+00:06:24.880 --> 00:06:27.110
+converting one constant into another
+
+00:06:27.120 --> 00:06:29.350
+number. In this case, the number of bits
+
+00:06:29.360 --> 00:06:32.790
+that you need to hold uh a counter up
+
+00:06:32.800 --> 00:06:38.390
+that will count up to the um x argument.
+
+00:06:38.400 --> 00:06:41.189
+And uh and so here we use it. We've got
+
+00:06:41.199 --> 00:06:43.830
+uh that number minus one down to zero.
+
+00:06:43.840 --> 00:06:45.830
+That gives us a number of bits um an
+
+00:06:45.840 --> 00:06:47.350
+unsigned type of the right number of
+
+00:06:47.360 --> 00:06:50.469
+bits. So that function does as I say we
+
+00:06:50.479 --> 00:06:52.390
+can use real parameters and it won't
+
+00:06:52.400 --> 00:06:53.670
+it's not going to be implemented in
+
+00:06:53.680 --> 00:06:56.230
+hardware. It it's folded away uh
+
+00:06:56.240 --> 00:06:59.029
+elaboration time. The second function um
+
+00:06:59.039 --> 00:07:01.430
+takes two signals and because it takes
+
+00:07:01.440 --> 00:07:03.510
+signals it is going to be it is
+
+00:07:03.520 --> 00:07:05.350
+basically a function which is is going
+
+00:07:05.360 --> 00:07:06.870
+to be implemented in hardware. It's
+
+00:07:06.880 --> 00:07:09.670
+going to appear as hardware
+
+00:07:09.680 --> 00:07:11.510
+and and it's basically looking at the
+
+00:07:11.520 --> 00:07:13.350
+distance squared. It's calculating the
+
+00:07:13.360 --> 00:07:16.469
+distance squared between two uh byte
+
+00:07:16.479 --> 00:07:18.469
+values. It's used in the soft decision
+
+00:07:18.479 --> 00:07:20.390
+decoding that comes later on in the
+
+00:07:20.400 --> 00:07:24.469
+coursework in the msf_symbols stage.
+
+00:07:24.479 --> 00:07:27.029
+uh and it will implement and you can see
+
+00:07:27.039 --> 00:07:29.749
+I've implement I'm implementing this as
+
+00:07:29.759 --> 00:07:32.469
+uh a distance squared. I've I've taken
+
+00:07:32.479 --> 00:07:36.550
+care of scaling the input bytes uh so
+
+00:07:36.560 --> 00:07:39.589
+they're long enough so that the answer
+
+00:07:39.599 --> 00:07:44.150
+uh is big enough um and then it does a
+
+00:07:44.160 --> 00:07:46.309
+it does a multiply and then it resizes
+
+00:07:46.319 --> 00:07:48.390
+it down to the right length which is a
+
+00:07:48.400 --> 00:07:49.990
+constant defined somewhere else. So this
+
+00:07:50.000 --> 00:07:52.230
+is implementing hardware. Note that n_bits
+
+00:07:52.240 --> 00:07:53.990
+of x is the number of bits for a
+
+00:07:54.000 --> 00:07:55.830
+counter that runs from nought to x minus
+
+00:07:55.840 --> 00:07:59.990
+one. Um so n_bits of eight is three.
+
+00:08:00.000 --> 00:08:02.390
+So you can't right so you can't hold
+
+00:08:02.400 --> 00:08:04.790
+eight. So remember it actually counts up
+
+00:08:04.800 --> 00:08:07.350
+to whatever this constant is minus one.
+
+00:08:07.360 --> 00:08:11.749
+I guess I guess that as well.
+
+00:08:11.759 --> 00:08:13.830
+Um just to say parameters and functions
+
+00:08:13.840 --> 00:08:15.589
+always have mode in and a function
+
+00:08:15.599 --> 00:08:17.670
+always returns one value and cannot have
+
+00:08:17.680 --> 00:08:19.350
+a wait inside it. That's a couple of
+
+00:08:19.360 --> 00:08:20.629
+other things I needed to say about
+
+00:08:20.639 --> 00:08:24.150
+functions. Procedures. Um, and this is an
+
+00:08:24.160 --> 00:08:26.390
+example again from the library. Uh, we
+
+00:08:26.400 --> 00:08:28.629
+we've we've declared a procedure
+
+00:08:28.639 --> 00:08:30.790
+hwrite. Now, you'll notice that the
+
+00:08:30.800 --> 00:08:33.110
+standard textio also has a procedure
+
+00:08:33.120 --> 00:08:37.670
+called hwrite. Um, however, this one has
+
+00:08:37.680 --> 00:08:39.509
+different arguments. So, you can have
+
+00:08:39.519 --> 00:08:40.949
+the same you can have multiple
+
+00:08:40.959 --> 00:08:43.110
+procedures and they're differentiated by
+
+00:08:43.120 --> 00:08:45.670
+their arguments. The compiler picks the
+
+00:08:45.680 --> 00:08:47.509
+version with the both the same parameter
+
+00:08:47.519 --> 00:08:50.949
+and result types. In this example, I
+
+00:08:50.959 --> 00:08:52.310
+wanted to write a function which can
+
+00:08:52.320 --> 00:08:55.190
+write out the vector of BCD digits
+
+00:08:55.200 --> 00:08:57.110
+correctly.
+
+00:08:57.120 --> 00:08:59.030
+So I' I've obviously used a loop to do
+
+00:08:59.040 --> 00:09:02.230
+that. Uh bear in mind uh obviously avoid
+
+00:09:02.240 --> 00:09:03.990
+overloading two versions with the same
+
+00:09:04.000 --> 00:09:06.470
+signature in terms of types and return
+
+00:09:06.480 --> 00:09:09.430
+value as uh the call then becomes
+
+00:09:09.440 --> 00:09:11.829
+ambiguous.
+
+00:09:11.839 --> 00:09:13.910
+uh as well mentioned a procedure can
+
+00:09:13.920 --> 00:09:16.230
+occur uh inside a process and here we
+
+00:09:16.240 --> 00:09:18.630
+have a procedure it's in a testbench
+
+00:09:18.640 --> 00:09:20.630
+process and you can see I've declared
+
+00:09:20.640 --> 00:09:22.389
+the procedure in the declaration part of
+
+00:09:22.399 --> 00:09:24.630
+the process now the key thing here in
+
+00:09:24.640 --> 00:09:27.590
+this procedure um it obviously takes uh
+
+00:09:27.600 --> 00:09:30.550
+it has an output signal which it changes
+
+00:09:30.560 --> 00:09:33.110
+you'll see it's got a wait until rising
+
+00:09:33.120 --> 00:09:35.910
+edge of clock it doesn't have clock in
+
+00:09:35.920 --> 00:09:37.509
+in its argument it doesn't need it
+
+00:09:37.519 --> 00:09:39.590
+because the process obviously it can see
+
+00:09:39.600 --> 00:09:41.670
+the it can see the clock the can read
+
+00:09:41.680 --> 00:09:43.910
+the clock already.
+
+00:09:43.920 --> 00:09:47.430
+Um, so that's so it doesn't need it. The
+
+00:09:47.440 --> 00:09:51.030
+other thing that's different here, um,
+
+00:09:51.040 --> 00:09:53.509
+is that you'll notice I've put a when
+
+00:09:53.519 --> 00:09:56.310
+statement inside my process. That's a
+
+00:09:56.320 --> 00:09:59.829
+VHDL-2008, uh, feature, which I'll cover
+
+00:09:59.839 --> 00:10:02.630
+those in a subsequent video. Uh the
+
+00:10:02.640 --> 00:10:05.190
+other thing to bear in mind is uh that a
+
+00:10:05.200 --> 00:10:06.870
+procedure with a wait and this one
+
+00:10:06.880 --> 00:10:08.710
+obviously because it's calling that proc
+
+00:10:08.720 --> 00:10:10.630
+sorry a procedure with a wait cannot
+
+00:10:10.640 --> 00:10:12.150
+be called from a function. Remember
+
+00:10:12.160 --> 00:10:13.990
+functions cannot have wait statements
+
+00:10:14.000 --> 00:10:16.310
+inside them. So you couldn't call a
+
+00:10:16.320 --> 00:10:17.670
+procedure with a wait inside a
+
+00:10:17.680 --> 00:10:19.269
+function or from a process that has a
+
+00:10:19.279 --> 00:10:20.550
+sensitivity list. The same as I
+
+00:10:20.560 --> 00:10:22.949
+mentioned before process either has
+
+00:10:22.959 --> 00:10:25.910
+sensitivity list or you have wait until
+
+00:10:25.920 --> 00:10:29.430
+statements within it.
+
+00:10:29.440 --> 00:10:31.030
+Um
+
+00:10:31.040 --> 00:10:33.430
+so this uh signal parameter lets the
+
+00:10:33.440 --> 00:10:36.150
+procedure drive uh where is it in this
+
+00:10:36.160 --> 00:10:38.310
+case it's actually driving the wr
+
+00:10:38.320 --> 00:10:42.630
+signal. Um
+
+00:10:42.640 --> 00:10:45.269
+so the next thing I I want to uh talk
+
+00:10:45.279 --> 00:10:48.389
+about is this idea of records. Um so you
+
+00:10:48.399 --> 00:10:51.590
+again this isn't in my util example. Um
+
+00:10:51.600 --> 00:10:53.670
+you'll see that I've declared a period
+
+00:10:53.680 --> 00:10:56.470
+record uh and the and this is basically
+
+00:10:56.480 --> 00:11:00.150
+to uh so I can declare
+
+00:11:00.160 --> 00:11:02.470
+uh to for simulation purposes I actually
+
+00:11:02.480 --> 00:11:04.470
+declare two periods one is where the
+
+00:11:04.480 --> 00:11:05.829
+dropout's going to be. So in the
+
+00:11:05.839 --> 00:11:07.750
+simulation data it simulates a drop out
+
+00:11:07.760 --> 00:11:12.150
+of signal uh and also uh uh a test
+
+00:11:12.160 --> 00:11:13.910
+period and what that's those are both
+
+00:11:13.920 --> 00:11:15.829
+made up of two times a start time and an
+
+00:11:15.839 --> 00:11:18.550
+end time. So we can declare a record the
+
+00:11:18.560 --> 00:11:21.030
+record that can be all mixed types
+
+00:11:21.040 --> 00:11:22.949
+inside it whatever you want that belong
+
+00:11:22.959 --> 00:11:25.829
+together. Uh a whole record can be
+
+00:11:25.839 --> 00:11:28.630
+assigned or compared in one go which is
+
+00:11:28.640 --> 00:11:30.470
+an advantage as well or you can look at
+
+00:11:30.480 --> 00:11:33.910
+a single field at a time.
+
+00:11:33.920 --> 00:11:35.590
+So before we've come across array
+
+00:11:35.600 --> 00:11:37.350
+aggregates and in an array of course all
+
+00:11:37.360 --> 00:11:39.509
+the elements have to be of the same type
+
+00:11:39.519 --> 00:11:41.829
+and are selected by an index. In a
+
+00:11:41.839 --> 00:11:43.350
+record the fields can be all of
+
+00:11:43.360 --> 00:11:44.949
+different types and they're selected by
+
+00:11:44.959 --> 00:11:48.230
+name. That's the difference. Um, and
+
+00:11:48.240 --> 00:11:50.310
+just to say we prefer named aggregates.
+
+00:11:50.320 --> 00:11:51.829
+They will work if a field is added or
+
+00:11:51.839 --> 00:11:56.790
+reordered. So when you're um uh using or
+
+00:11:56.800 --> 00:11:59.030
+or in this case the period do use the
+
+00:11:59.040 --> 00:12:01.829
+names of the record types that makes it
+
+00:12:01.839 --> 00:12:05.110
+much easier and uh rather than an index.
+
+00:12:05.120 --> 00:12:08.230
+Um and it makes it much easier uh to
+
+00:12:08.240 --> 00:12:10.150
+read and it makes much easier to change.
+
+00:12:10.160 --> 00:12:12.310
+If you change add something in here, you
+
+00:12:12.320 --> 00:12:14.790
+don't have to uh rechange um your
+
+00:12:14.800 --> 00:12:17.910
+subsequent code.
+
+00:12:17.920 --> 00:12:20.710
+Um so a record type can be used as I
+
+00:12:20.720 --> 00:12:23.269
+said as a port as well. Can be used as a
+
+00:12:23.279 --> 00:12:26.710
+port. Um so here we have a type MSF
+
+00:12:26.720 --> 00:12:28.710
+time. This is the time that we're
+
+00:12:28.720 --> 00:12:30.949
+decoding in in the in the example and
+
+00:12:30.959 --> 00:12:33.829
+it's made up of a it's a record of a
+
+00:12:33.839 --> 00:12:35.910
+year, a month, a day and so on. It's
+
+00:12:35.920 --> 00:12:40.550
+actually uh each of which is a BCD digit
+
+00:12:40.560 --> 00:12:43.030
+vector of two bytes. So each one of
+
+00:12:43.040 --> 00:12:45.829
+these is uh implemented as a two byte
+
+00:12:45.839 --> 00:12:48.790
+BCD vector. I've got a record which is
+
+00:12:48.800 --> 00:12:51.030
+then a sequence of this. So we've got
+
+00:12:51.040 --> 00:12:54.230
+nested uh type here.
+
+00:12:54.240 --> 00:12:55.910
+Um and then down here I've declared them
+
+00:12:55.920 --> 00:12:58.550
+all as zero. Uh I've compare I've
+
+00:12:58.560 --> 00:13:00.310
+declared a constant which is all of
+
+00:13:00.320 --> 00:13:03.190
+those set to zero. So you remember what
+
+00:13:03.200 --> 00:13:05.430
+that we've got a BCD
+
+00:13:05.440 --> 00:13:08.150
+vectors made of BCD digits. So the in in
+
+00:13:08.160 --> 00:13:10.069
+nested here all this to zero is setting
+
+00:13:10.079 --> 00:13:14.069
+the two BCD digits to zero. Then all of
+
+00:13:14.079 --> 00:13:16.550
+the B the digit vector the two there's
+
+00:13:16.560 --> 00:13:18.230
+two of them are set to zero and then
+
+00:13:18.240 --> 00:13:19.990
+we've got all of these arguments. So
+
+00:13:20.000 --> 00:13:21.590
+this is how we would set all of this to
+
+00:13:21.600 --> 00:13:24.949
+zero easily. Um so basically this is an
+
+00:13:24.959 --> 00:13:26.790
+easy way to combine all five separate
+
+00:13:26.800 --> 00:13:29.750
+BCD outputs in one place.
+
+00:13:29.760 --> 00:13:31.030
+This is what it would look like with a
+
+00:13:31.040 --> 00:13:32.629
+record. I should say I'm not actually I
+
+00:13:32.639 --> 00:13:33.910
+didn't actually I don't think I did it
+
+00:13:33.920 --> 00:13:37.110
+that way and you can read the fields in
+
+00:13:37.120 --> 00:13:40.710
+this case I've got um if we declare a
+
+00:13:40.720 --> 00:13:43.509
+t : out msf_time we could we can read
+
+00:13:43.519 --> 00:13:45.590
+and set the values as something like
+
+00:13:45.600 --> 00:13:49.030
+t.year, t.month and so on um so
+
+00:13:49.040 --> 00:13:51.590
+this is a and we can declare the port as
+
+00:13:51.600 --> 00:13:53.269
+I said here we can declare the record in
+
+00:13:53.279 --> 00:13:54.949
+a port it's a common way to keep top
+
+00:13:54.959 --> 00:13:59.590
+level port maps short
+
+00:13:59.600 --> 00:14:01.269
+bear in mind if we're going to do this
+
+00:14:01.279 --> 00:14:04.310
+the record type must be in a package
+
+00:14:04.320 --> 00:14:07.430
+because both the entity and the user
+
+00:14:07.440 --> 00:14:10.069
+that's the package or the implementation
+
+00:14:10.079 --> 00:14:11.670
+that's using it have to see it. So if
+
+00:14:11.680 --> 00:14:12.870
+you're going to use it as a port it's
+
+00:14:12.880 --> 00:14:14.069
+almost certainly going to have to be in
+
+00:14:14.079 --> 00:14:15.829
+a package.
+
+00:14:15.839 --> 00:14:17.430
+Uh you can also use records for
+
+00:14:17.440 --> 00:14:20.150
+registers. Um
+
+00:14:20.160 --> 00:14:21.750
+uh what happens in synthesis is it
+
+00:14:21.760 --> 00:14:23.829
+flattens the records into individual
+
+00:14:23.839 --> 00:14:27.189
+flip-flops as as you might expect
+
+00:14:27.199 --> 00:14:29.189
+and in in when you do look at the
+
+00:14:29.199 --> 00:14:31.509
+viewer. So when we use these and we look
+
+00:14:31.519 --> 00:14:33.829
+use the waveform viewer in Vivado a
+
+00:14:33.839 --> 00:14:36.629
+record appears as one signal but you can
+
+00:14:36.639 --> 00:14:38.949
+then expand it out. So again it can keep
+
+00:14:38.959 --> 00:14:41.110
+the waveform short and then you can
+
+00:14:41.120 --> 00:14:43.509
+expand out into the different levels as
+
+00:14:43.519 --> 00:14:45.670
+you need to. So in this example I've got
+
+00:14:45.680 --> 00:14:48.310
+the decoding registers uh I've declared
+
+00:14:48.320 --> 00:14:55.110
+them all of them inside a record. Um
+
+00:14:55.120 --> 00:14:57.269
+I obviously have initialized them in
+
+00:14:57.279 --> 00:15:02.710
+this case uh the role take zero
+
+00:15:02.720 --> 00:15:05.350
+uh uh and this is the reset value. I've
+
+00:15:05.360 --> 00:15:07.110
+declared it as a constant. Uh it's
+
+00:15:07.120 --> 00:15:08.870
+initialized to that and you can see that
+
+00:15:08.880 --> 00:15:10.790
+that when we have a reset it's set to
+
+00:15:10.800 --> 00:15:13.590
+that value. Uh and then when we have to
+
+00:15:13.600 --> 00:15:16.550
+implement increase the bit count we just
+
+00:15:16.560 --> 00:15:19.910
+increase the appropriate register.
+
+00:15:19.920 --> 00:15:22.550
+So this again um so if we wanted to add
+
+00:15:22.560 --> 00:15:25.030
+a register we basically edit the record
+
+00:15:25.040 --> 00:15:27.110
+and for example and the reset constant
+
+00:15:27.120 --> 00:15:29.590
+we would have to change as well and and
+
+00:15:29.600 --> 00:15:32.470
+this fits the SYNC_PROC of a three-process
+
+00:15:32.480 --> 00:15:35.750
+template quite well.
+
+00:15:35.760 --> 00:15:37.509
+So that's the end of this video. I've
+
+00:15:37.519 --> 00:15:39.030
+covered the package declaration, the
+
+00:15:39.040 --> 00:15:40.389
+interface of the package body and
+
+00:15:40.399 --> 00:15:43.350
+subprogram bodies. Um functions that
+
+00:15:43.360 --> 00:15:45.750
+are evaluated at at elaboration time or
+
+00:15:45.760 --> 00:15:48.470
+can become logic in hardware and
+
+00:15:48.480 --> 00:15:50.389
+procedures that can drive signals and
+
+00:15:50.399 --> 00:15:52.069
+can use wait as well if they're in a
+
+00:15:52.079 --> 00:15:54.310
+process and also records that group
+
+00:15:54.320 --> 00:15:57.189
+related data ports and registers by name
+
+00:15:57.199 --> 00:16:01.590
+um making it um much easier to read uh
+
+00:16:01.600 --> 00:16:04.949
+uh your your your design. So uh this
+
+00:16:04.959 --> 00:16:06.550
+this exercise I've asked you to do it
+
+00:16:06.560 --> 00:16:07.910
+only requires simulation. You don't
+
+00:16:07.920 --> 00:16:10.310
+require hardware. Open the file. Find
+
+00:16:10.320 --> 00:16:12.069
+where your current stage uses each
+
+00:16:12.079 --> 00:16:14.389
+subprogram if you're working on a stage. Um
+
+00:16:14.399 --> 00:16:15.990
+the other thing second thing I'd like
+
+00:16:16.000 --> 00:16:18.389
+you to do is write a function to_natural
+
+00:16:18.399 --> 00:16:20.389
+that takes a digit vector and returns a
+
+00:16:20.399 --> 00:16:22.870
+natural number. So have a go at that. uh
+
+00:16:22.880 --> 00:16:25.189
+create create your own um file to do
+
+00:16:25.199 --> 00:16:27.030
+that and then test it with a small testbench
+
+00:16:27.040 --> 00:16:30.230
+with assert for example uh
+
+00:16:30.240 --> 00:16:33.350
+to_natural uh and here I've uh done a BCD
+
+00:16:33.360 --> 00:16:36.069
+vector uh equals 42 that might be an
+
+00:16:36.079 --> 00:16:38.320
+example
+

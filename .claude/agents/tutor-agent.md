@@ -252,8 +252,10 @@ published.
 | 001 | Digital Systems Design using VHDL: Course Introduction | `Bobx6o4EiVY` |
 | 002 | Using the Claude AI Tutor for Digital Systems Design with VHDL | `1KhZGIWvYzQ` |
 | 003 | Are You Ready? Bridging from Introductory VHDL to Digital Systems Design | `cSj8pXip-ZY` |
-| 004 | VHDL Practical: Design a Radio Clock Receiver for the MSF Time Signal on an FPGA | `SmyWlp-dBeg` |
-| 005 | Structured Digital Design: From Requirements to a Working System | `EkD_ZRVgJQ0` |
+| 004 | VHDL Practical: Design a Radio Clock Receiver for the MSF Time Signal on an FPGA | `TcJSIm2mkPg` |
+| 005 | Structured Digital Design: From Requirements to a Working System | `hBso9wChCmA` |
+| 006 | VHDL Packages, Procedures and Records: Organising Larger Designs | `7efo9dec6pg` |
+| 007 | VHDL-2008 for Design: process(all), Matching Operators and Common Pitfalls | `Ntj2MgMVJ98` |
 
 ## Your memory of this student
 
