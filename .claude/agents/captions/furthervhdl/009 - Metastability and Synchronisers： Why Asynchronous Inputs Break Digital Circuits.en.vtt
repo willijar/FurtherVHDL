@@ -1,0 +1,907 @@
+WEBVTT
+Kind: captions
+Language: en-GB
+
+00:00:00.880 --> 00:00:03.909
+So just to recall from LearnVHDL, the
+
+00:00:03.919 --> 00:00:06.230
+previous course uh in the Sequential
+
+00:00:06.240 --> 00:00:08.070
+Logic video for that you came across the
+
+00:00:08.080 --> 00:00:11.350
+SR latch. Now with S and R both set to
+
+00:00:11.360 --> 00:00:14.950
+one both outputs are forced to zero and
+
+00:00:14.960 --> 00:00:17.269
+if S and R then fall back to zero at the
+
+00:00:17.279 --> 00:00:20.630
+same moment um each gate races the other
+
+00:00:20.640 --> 00:00:23.910
+to decide the final output state. when
+
+00:00:23.920 --> 00:00:25.990
+uh which one wins depends on the tiny
+
+00:00:26.000 --> 00:00:29.029
+differences in delay uh in the circuit
+
+00:00:29.039 --> 00:00:30.710
+and the latch can actually hover between
+
+00:00:30.720 --> 00:00:33.350
+nought and one for an unpredictable period
+
+00:00:33.360 --> 00:00:35.670
+before it settles and that's what's
+
+00:00:35.680 --> 00:00:37.750
+called metastability.
+
+00:00:37.760 --> 00:00:40.229
+Now an edge-triggered D-type flip-flop
+
+00:00:40.239 --> 00:00:43.430
+is built from latches and therefore it
+
+00:00:43.440 --> 00:00:45.750
+has the same weakness. The data input
+
+00:00:45.760 --> 00:00:48.869
+must be stable uh for the setup time
+
+00:00:48.879 --> 00:00:51.830
+before a clock edge and for the whole
+
+00:00:51.840 --> 00:00:53.590
+time after. So that's shown here and
+
+00:00:53.600 --> 00:00:56.869
+this this is a timing diagram for that.
+
+00:00:56.879 --> 00:00:59.510
+Uh so if D changes inside this timing
+
+00:00:59.520 --> 00:01:01.990
+window uh the internal latch can be
+
+00:01:02.000 --> 00:01:05.030
+caught halfway between two states uh and
+
+00:01:05.040 --> 00:01:07.590
+the output is can be metastable. It can
+
+00:01:07.600 --> 00:01:10.710
+be undefined what's going to happen. Now
+
+00:01:10.720 --> 00:01:12.789
+better circuit design can reduce that
+
+00:01:12.799 --> 00:01:15.190
+window can make it narrower but it can
+
+00:01:15.200 --> 00:01:17.990
+never be closed completely.
+
+00:01:18.000 --> 00:01:20.950
+Uh and so this video is really about
+
+00:01:20.960 --> 00:01:23.030
+that that problem. uh when you don't
+
+00:01:23.040 --> 00:01:24.789
+have control over the inputs and you
+
+00:01:24.799 --> 00:01:26.310
+don't have a control over their timing.
+
+00:01:26.320 --> 00:01:28.630
+So this can happen. Um so we're going to
+
+00:01:28.640 --> 00:01:30.710
+cover that and about how we deal with it
+
+00:01:30.720 --> 00:01:32.789
+and um some attributes that we can also
+
+00:01:32.799 --> 00:01:34.870
+use that improve performance for this.
+
+00:01:34.880 --> 00:01:36.550
+So why is it a problem? Why is
+
+00:01:36.560 --> 00:01:39.990
+metastability a problem? Well uh the
+
+00:01:40.000 --> 00:01:41.990
+worst part is that two gates that read
+
+00:01:42.000 --> 00:01:45.190
+the same metastable signal can disagree.
+
+00:01:45.200 --> 00:01:47.429
+One could see a zero and the other could
+
+00:01:47.439 --> 00:01:50.389
+see a one. Now in a finite state machine
+
+00:01:50.399 --> 00:01:51.990
+that means you could have two different
+
+00:01:52.000 --> 00:01:54.630
+branches being taken at at once and end
+
+00:01:54.640 --> 00:01:57.270
+up in an illegal state.
+
+00:01:57.280 --> 00:01:59.990
+Um so because it depends on the the
+
+00:02:00.000 --> 00:02:02.389
+exact timing this fault is actually
+
+00:02:02.399 --> 00:02:06.149
+quite rare and intermittent. Um so in
+
+00:02:06.159 --> 00:02:08.389
+simulation in the lab it can pass every
+
+00:02:08.399 --> 00:02:13.670
+test but still fail in the field. So um
+
+00:02:13.680 --> 00:02:15.430
+so as I said the point problem is we've
+
+00:02:15.440 --> 00:02:19.110
+got un unpredictable behaviour uh and can
+
+00:02:19.120 --> 00:02:21.670
+change on each occurrence very hard to
+
+00:02:21.680 --> 00:02:25.830
+diagnose uh in in hardware as well. So
+
+00:02:25.840 --> 00:02:27.750
+downstream digital logic that depends on
+
+00:02:27.760 --> 00:02:29.910
+it may misinterpret the signal that's
+
+00:02:29.920 --> 00:02:31.430
+really really the problem. So we need to
+
+00:02:31.440 --> 00:02:33.030
+deal with this metastability try and
+
+00:02:33.040 --> 00:02:35.270
+reduce it.
+
+00:02:35.280 --> 00:02:38.150
+So how do we prevent metastability? We
+
+00:02:38.160 --> 00:02:40.869
+can't stop an asynchronous input uh
+
+00:02:40.879 --> 00:02:43.030
+changing near a clock edge, right?
+
+00:02:43.040 --> 00:02:44.390
+Because we have no control over it. It's
+
+00:02:44.400 --> 00:02:47.110
+an external input. But we can give the
+
+00:02:47.120 --> 00:02:50.869
+flip-flop some time to recover.
+
+00:02:50.879 --> 00:02:53.750
+So the basic idea is that we use a chain
+
+00:02:53.760 --> 00:02:56.790
+of flip-flops uh driven by a clock. So
+
+00:02:56.800 --> 00:02:59.110
+if the first one goes metastable, the
+
+00:02:59.120 --> 00:03:01.509
+idea is that the second that it has time
+
+00:03:01.519 --> 00:03:04.630
+to settle inside the clock period uh
+
+00:03:04.640 --> 00:03:06.949
+before it reaches the second one. So
+
+00:03:06.959 --> 00:03:10.470
+which then samples it. Uh so the idea is
+
+00:03:10.480 --> 00:03:12.309
+that inside the clock period the
+
+00:03:12.319 --> 00:03:14.949
+metastability should be settled or
+
+00:03:14.959 --> 00:03:16.550
+almost certainly settled I think the
+
+00:03:16.560 --> 00:03:19.110
+term it can't guarantee it. Now the cost
+
+00:03:19.120 --> 00:03:21.110
+is of course we've now delayed it by a
+
+00:03:21.120 --> 00:03:23.910
+couple of clock cycles as shown here. Uh
+
+00:03:23.920 --> 00:03:25.910
+and this is in fact what you do in the
+
+00:03:25.920 --> 00:03:28.229
+input stage of the ip_filter for the
+
+00:03:28.239 --> 00:03:29.910
+practical work associated with this
+
+00:03:29.920 --> 00:03:32.869
+course. So basically where inputs come
+
+00:03:32.879 --> 00:03:34.630
+from a an asynchronous circuit, a
+
+00:03:34.640 --> 00:03:37.190
+circuit you can't control,
+
+00:03:37.200 --> 00:03:39.990
+uh you can use a synchroniser by adding
+
+00:03:40.000 --> 00:03:42.550
+in flip-flops like that. The other
+
+00:03:42.560 --> 00:03:44.390
+remedy is of course to try and reduce
+
+00:03:44.400 --> 00:03:46.229
+the setup and hold times. But as I
+
+00:03:46.239 --> 00:03:48.229
+mentioned, you can never reduce them to
+
+00:03:48.239 --> 00:03:49.990
+zero. So you can never remove this
+
+00:03:50.000 --> 00:03:52.390
+problem entirely. So as I said, this
+
+00:03:52.400 --> 00:03:54.470
+timing diagram shows how it behaves. You
+
+00:03:54.480 --> 00:03:58.309
+can see that uh DS uh here has some
+
+00:03:58.319 --> 00:04:00.470
+metastability and it has settled by the time
+
+00:04:00.480 --> 00:04:02.229
+of the next clock edge where we sample
+
+00:04:02.239 --> 00:04:05.750
+it by another flip-flop.
+
+00:04:05.760 --> 00:04:07.830
+Now you can there's a formula you can
+
+00:04:07.840 --> 00:04:09.910
+use. It's approximate really but it's
+
+00:04:09.920 --> 00:04:12.070
+it's a useful formula used in practice
+
+00:04:12.080 --> 00:04:14.949
+to calculate the mean time between
+
+00:04:14.959 --> 00:04:17.349
+failures. MTBF
+
+00:04:17.359 --> 00:04:19.110
+um tells you how often a synchroniser
+
+00:04:19.120 --> 00:04:22.310
+will let a metastable value through.
+
+00:04:22.320 --> 00:04:25.189
+Uh so it depends on the setup and hold
+
+00:04:25.199 --> 00:04:26.629
+time of the flip-flop, the setup time of
+
+00:04:26.639 --> 00:04:28.870
+the flip-flops, how quickly it can
+
+00:04:28.880 --> 00:04:30.950
+resolve a state. Um so these are
+
+00:04:30.960 --> 00:04:32.710
+parameters obviously of the actual
+
+00:04:32.720 --> 00:04:34.790
+circuit itself about how it behaves,
+
+00:04:34.800 --> 00:04:37.590
+clock frequency, how fast uh the data
+
+00:04:37.600 --> 00:04:40.390
+transition is and the metastability
+
+00:04:40.400 --> 00:04:42.310
+window relating to the flip-flop setup
+
+00:04:42.320 --> 00:04:44.710
+and hold time. Now the bottom line of
+
+00:04:44.720 --> 00:04:47.990
+this is uh that the that more clock
+
+00:04:48.000 --> 00:04:49.909
+edges and more input changes of course
+
+00:04:49.919 --> 00:04:52.469
+you have more chances of failure in the
+
+00:04:52.479 --> 00:04:54.550
+field.
+
+00:04:54.560 --> 00:04:55.909
+Um right so that's what the bottom
+
+00:04:55.919 --> 00:04:57.830
+line's saying is the faster your clock
+
+00:04:57.840 --> 00:04:59.430
+and the more transitions you have the
+
+00:04:59.440 --> 00:05:01.670
+more the more likely you're going to
+
+00:05:01.680 --> 00:05:03.990
+have a failure and in certain period of
+
+00:05:04.000 --> 00:05:05.749
+time. That's kind of obvious. Now the
+
+00:05:05.759 --> 00:05:08.150
+top line is what saves us. It grows
+
+00:05:08.160 --> 00:05:10.390
+exponentially with the time we allow for
+
+00:05:10.400 --> 00:05:11.909
+resolution.
+
+00:05:11.919 --> 00:05:14.230
+And remember, if we add I've talked
+
+00:05:14.240 --> 00:05:15.749
+about adding an extra flip-flop but if
+
+00:05:15.759 --> 00:05:17.029
+we can add more we can add extra
+
+00:05:17.039 --> 00:05:19.189
+flip-flops in a chain. So every extra
+
+00:05:19.199 --> 00:05:21.110
+flip-flop adds a whole clock period to
+
+00:05:21.120 --> 00:05:24.070
+to which is in the top part of this uh
+
+00:05:24.080 --> 00:05:25.830
+which multiplies the mean time between
+
+00:05:25.840 --> 00:05:27.830
+failure enormously.
+
+00:05:27.840 --> 00:05:29.590
+Of course a faster clock does the
+
+00:05:29.600 --> 00:05:31.350
+opposite. It gives more edges and
+
+00:05:31.360 --> 00:05:35.590
+there's less time to resolve.
+
+00:05:35.600 --> 00:05:37.749
+Um so this is actually data from quite a
+
+00:05:37.759 --> 00:05:39.670
+long time ago from an old series of uh
+
+00:05:39.680 --> 00:05:41.749
+logic gates. It was the only uh data I
+
+00:05:41.759 --> 00:05:43.510
+could actually find. They're from a
+
+00:05:43.520 --> 00:05:45.909
+Texas Instruments application note uh for
+
+00:05:45.919 --> 00:05:48.790
+two types of discrete logic. Um but
+
+00:05:48.800 --> 00:05:50.629
+really the idea is the pattern that
+
+00:05:50.639 --> 00:05:54.070
+shows here is is for uh holds for any
+
+00:05:54.080 --> 00:05:56.790
+technology really. So we've got as I say
+
+00:05:56.800 --> 00:05:59.189
+we've got uh the conditions on the left.
+
+00:05:59.199 --> 00:06:01.029
+So we've got different uh clock
+
+00:06:01.039 --> 00:06:03.189
+frequencies and different hold times are
+
+00:06:03.199 --> 00:06:06.070
+different. So the act so if we look at
+
+00:06:06.080 --> 00:06:08.629
+40 MHz right? So this wasn't very fast
+
+00:06:08.639 --> 00:06:11.749
+logic. uh the ACT family fails about
+
+00:06:11.759 --> 00:06:14.950
+every 92 days
+
+00:06:14.960 --> 00:06:16.870
+um which is you know quite quite a lot.
+
+00:06:16.880 --> 00:06:18.950
+Add a second stage to that just adding
+
+00:06:18.960 --> 00:06:22.230
+one extra stage and it changes up to 10
+
+00:06:22.240 --> 00:06:25.110
+to the power of 19 years. So it makes a huge
+
+00:06:25.120 --> 00:06:27.189
+difference. Probably not something we're
+
+00:06:27.199 --> 00:06:29.189
+going to worry about at that point. Now
+
+00:06:29.199 --> 00:06:32.390
+if we raise the clock up to 80 MHz and
+
+00:06:32.400 --> 00:06:35.110
+even the better family needs two stages
+
+00:06:35.120 --> 00:06:38.550
+to reach a few thousand years. So two
+
+00:06:38.560 --> 00:06:41.430
+flip-flops is usually the minimum is the
+
+00:06:41.440 --> 00:06:42.710
+usual minimum if you're doing a
+
+00:06:42.720 --> 00:06:44.950
+synchroniser. In safety critical
+
+00:06:44.960 --> 00:06:46.230
+designs, particularly at higher
+
+00:06:46.240 --> 00:06:51.430
+frequencies, you might well use three.
+
+00:06:51.440 --> 00:06:55.029
+So that's one aspect of how we deal with
+
+00:06:55.039 --> 00:06:57.029
+it using a synchroniser. I just want to
+
+00:06:57.039 --> 00:06:58.309
+say a little so I'm going to do a little
+
+00:06:58.319 --> 00:07:00.710
+bit of revision about attributes
+
+00:07:00.720 --> 00:07:02.870
+uh which which it's really revision from
+
+00:07:02.880 --> 00:07:06.230
+the previous uh course I did. So this is
+
+00:07:06.240 --> 00:07:07.909
+basically uh things that you use to
+
+00:07:07.919 --> 00:07:09.430
+determine some information about an
+
+00:07:09.440 --> 00:07:12.230
+object in VHDL. So you can for example
+
+00:07:12.240 --> 00:07:14.150
+the occurrence of an event, the elapse
+
+00:07:14.160 --> 00:07:16.150
+time since last event, previous values.
+
+00:07:16.160 --> 00:07:18.950
+Now VHDL has six classes of
+
+00:07:18.960 --> 00:07:20.469
+attributes. I'm just going to briefly go
+
+00:07:20.479 --> 00:07:22.469
+through them. Function attributes. They
+
+00:07:22.479 --> 00:07:24.150
+invoke a function that returns a value.
+
+00:07:24.160 --> 00:07:26.550
+So clk'event, uh, right, is is
+
+00:07:26.560 --> 00:07:29.110
+is one of those. A value attribute
+
+00:07:29.120 --> 00:07:31.589
+returns a constant value. So state'left
+
+00:07:31.599 --> 00:07:33.110
+would be the left hand when you declare
+
+00:07:33.120 --> 00:07:36.309
+a state type. left hand value of it. A
+
+00:07:36.319 --> 00:07:38.469
+signal determines information about a
+
+00:07:38.479 --> 00:07:42.150
+signal. So this is signal_name'stable.
+
+00:07:42.160 --> 00:07:44.950
+Um
+
+00:07:44.960 --> 00:07:47.589
+uh a range attributes deter return a
+
+00:07:47.599 --> 00:07:49.909
+range. So for example, this will if if
+
+00:07:49.919 --> 00:07:52.790
+type is a vector of some type name is a
+
+00:07:52.800 --> 00:07:55.510
+vector type this will return the range of
+
+00:07:55.520 --> 00:07:58.469
+uh uh indexes that it can have. And then
+
+00:07:58.479 --> 00:08:00.869
+type attributes. So support query on the
+
+00:08:00.879 --> 00:08:03.029
+type of uh of an object.
+
+00:08:03.039 --> 00:08:05.029
+uh if you've got a type you can ask
+
+00:08:05.039 --> 00:08:06.869
+again ask for a particular type of
+
+00:08:06.879 --> 00:08:08.390
+object you can ask for the left hand
+
+00:08:08.400 --> 00:08:11.350
+parameter as so as compared to signals
+
+00:08:11.360 --> 00:08:13.189
+you can also ask for the left hand
+
+00:08:13.199 --> 00:08:16.070
+parameter the left hand attribute of a a
+
+00:08:16.080 --> 00:08:19.029
+type finally there's user-defined and
+
+00:08:19.039 --> 00:08:21.189
+synthesis attributes which control the
+
+00:08:21.199 --> 00:08:22.950
+synthesised logic and these are
+
+00:08:22.960 --> 00:08:25.830
+synthesis tools specific and these are
+
+00:08:25.840 --> 00:08:27.589
+actually what I'm going to talk about uh
+
+00:08:27.599 --> 00:08:31.510
+here in terms of metastability
+
+00:08:31.520 --> 00:08:34.149
+so there are synthesis attributes that
+
+00:08:34.159 --> 00:08:35.750
+you can use for synchronisers that
+
+00:08:35.760 --> 00:08:37.670
+improve their performance in terms of
+
+00:08:37.680 --> 00:08:40.310
+implementation of hardware. Um so they
+
+00:08:40.320 --> 00:08:41.990
+reduce the chance of metastability. As I
+
+00:08:42.000 --> 00:08:44.149
+said we can never remove it. So the
+
+00:08:44.159 --> 00:08:46.870
+first of these is the IOB attribute. So this
+
+00:08:46.880 --> 00:08:48.389
+is how you declare the attribute. You
+
+00:08:48.399 --> 00:08:50.870
+have to say attribute IOB and declare
+
+00:08:50.880 --> 00:08:53.350
+that it is a string type which it is and
+
+00:08:53.360 --> 00:08:55.990
+then you set that attribute of whatever
+
+00:08:56.000 --> 00:08:59.030
+the signal is to true. So what if if
+
+00:08:59.040 --> 00:09:01.110
+that's the first flip-flop inside an
+
+00:09:01.120 --> 00:09:04.389
+input output block that basically IOB
+
+00:09:04.399 --> 00:09:06.949
+says set it next to the pin as close to
+
+00:09:06.959 --> 00:09:08.310
+the pin as possible so that the
+
+00:09:08.320 --> 00:09:09.990
+asynchronous signal reaches it by the
+
+00:09:10.000 --> 00:09:13.030
+shortest route and you'll find that in
+
+00:09:13.040 --> 00:09:16.070
+in rc_top_level uh that comes with the
+
+00:09:16.080 --> 00:09:18.150
+practical in this it does this for the
+
+00:09:18.160 --> 00:09:21.910
+MSF input that comes in so that's one
+
+00:09:21.920 --> 00:09:24.150
+thing that you can use it it which can
+
+00:09:24.160 --> 00:09:25.990
+help
+
+00:09:26.000 --> 00:09:28.230
+the second one you can use when you when
+
+00:09:28.240 --> 00:09:30.790
+you're doing your synchroniser chain and
+
+00:09:30.800 --> 00:09:32.790
+it's very useful to use ASYNC_REG.
+
+00:09:32.800 --> 00:09:35.190
+So it's another attribute. Um so again
+
+00:09:35.200 --> 00:09:37.430
+it's a string attribute as shown here
+
+00:09:37.440 --> 00:09:39.750
+and you can set the value of that and
+
+00:09:39.760 --> 00:09:42.870
+since I'm I'm I'm using a basically
+
+00:09:42.880 --> 00:09:45.030
+using a shift register
+
+00:09:45.040 --> 00:09:48.710
+u uh to to form the synchroniser uh with
+
+00:09:48.720 --> 00:09:51.910
+a certain pipe length. Um, and I can set
+
+00:09:51.920 --> 00:09:54.150
+the attribute of that, the ASYNC_REG
+
+00:09:54.160 --> 00:09:57.670
+attribute to true. Uh, and what
+
+00:09:57.680 --> 00:10:00.470
+that does is it actually tries to set
+
+00:10:00.480 --> 00:10:02.630
+the flip-flops as close together to each
+
+00:10:02.640 --> 00:10:04.310
+other as possible. Tries to allocate
+
+00:10:04.320 --> 00:10:07.110
+them onto the same slice or the same CLB
+
+00:10:07.120 --> 00:10:09.190
+for the shortest routing delay. And that
+
+00:10:09.200 --> 00:10:10.870
+will actually because that minimises one
+
+00:10:10.880 --> 00:10:12.790
+of the times that comes into our MTBF
+
+00:10:12.800 --> 00:10:16.470
+formula, it actually uh maximises the
+
+00:10:16.480 --> 00:10:19.590
+mean time between failure.
+
+00:10:19.600 --> 00:10:21.430
+So if you're doing a synchron if you're
+
+00:10:21.440 --> 00:10:23.509
+if you're having asynchronous inputs I
+
+00:10:23.519 --> 00:10:25.190
+recommend you you know this is the
+
+00:10:25.200 --> 00:10:26.630
+attribute you should be using on the
+
+00:10:26.640 --> 00:10:29.509
+input uh register flip-flop and then if
+
+00:10:29.519 --> 00:10:31.590
+you're doing a synchroniser chain um
+
+00:10:31.600 --> 00:10:33.670
+then this is uh as I said I' I've
+
+00:10:33.680 --> 00:10:36.230
+actually made this um of a variable
+
+00:10:36.240 --> 00:10:40.150
+length uh you can allocate uh for the
+
+00:10:40.160 --> 00:10:42.230
+synchroniser chain allocate the
+
+00:10:42.240 --> 00:10:45.590
+attribute ASYNC_REG to true um as I say
+
+00:10:45.600 --> 00:10:47.990
+and so I suggest you add that in your
+
+00:10:48.000 --> 00:10:49.750
+own ip_filter where you're having to
+
+00:10:49.760 --> 00:10:52.230
+do the synchronising.
+
+00:10:52.240 --> 00:10:54.710
+So just a summary metastability arises
+
+00:10:54.720 --> 00:10:56.230
+in synchronous circuit when we have an
+
+00:10:56.240 --> 00:10:58.630
+input that's unsynchronised or from a
+
+00:10:58.640 --> 00:11:00.790
+different clock domain as well. And the
+
+00:11:00.800 --> 00:11:02.550
+other possibility it will produce
+
+00:11:02.560 --> 00:11:05.509
+unwanted glitches. It will produce uh in
+
+00:11:05.519 --> 00:11:07.829
+in the circuit and may defi give
+
+00:11:07.839 --> 00:11:10.550
+undefined behaviour. uh a synchroniser
+
+00:11:10.560 --> 00:11:11.910
+circuit made up of a series of
+
+00:11:11.920 --> 00:11:14.630
+flip-flops, usually two, possibly three
+
+00:11:14.640 --> 00:11:16.550
+if it's safety critical, can greatly
+
+00:11:16.560 --> 00:11:19.509
+reduce the probability of those uh
+
+00:11:19.519 --> 00:11:21.430
+glitches and increase the mean time
+
+00:11:21.440 --> 00:11:23.750
+between failure. Can't can never be
+
+00:11:23.760 --> 00:11:25.670
+entirely eliminated, but once you're
+
+00:11:25.680 --> 00:11:27.269
+talking about sort of lifetime of the
+
+00:11:27.279 --> 00:11:29.110
+universe stuff, I don't think we care.
+
+00:11:29.120 --> 00:11:31.030
+Um as I say, in safety critical, you
+
+00:11:31.040 --> 00:11:32.710
+might need more than two. and then in
+
+00:11:32.720 --> 00:11:36.150
+VHDL uh but it's tool specific but I
+
+00:11:36.160 --> 00:11:37.590
+think this these these particular
+
+00:11:37.600 --> 00:11:39.509
+attributes are supported by a range of
+
+00:11:39.519 --> 00:11:41.670
+different vendors certainly supported in
+
+00:11:41.680 --> 00:11:45.190
+in Vivado, by Vivado uh you can use those
+
+00:11:45.200 --> 00:11:46.550
+for a synchroniser and they'll reduce
+
+00:11:46.560 --> 00:11:49.030
+the delays uh and increase the the
+
+00:11:49.040 --> 00:11:55.670
+mean time between uh failure.
+
+00:11:55.680 --> 00:11:57.350
+So in the next video we're going to
+
+00:11:57.360 --> 00:11:59.030
+look actually look at the case of clock
+
+00:11:59.040 --> 00:12:01.350
+domain crossing
+
+00:12:01.360 --> 00:12:03.110
+uh which is shows what a synchroniser
+
+00:12:03.120 --> 00:12:06.389
+can and can't carry as well um and how
+
+00:12:06.399 --> 00:12:09.360
+to synchronise a reset.
+

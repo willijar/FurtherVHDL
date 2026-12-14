@@ -1110,7 +1110,7 @@ the decoding registers uh I've declared
 them all of them inside a record. Um
 
 00:14:55.120 --> 00:14:57.269
-I obviously have initialized them in
+I obviously have initialised them in
 
 00:14:57.279 --> 00:15:02.710
 this case uh the role take zero
@@ -1122,7 +1122,7 @@ uh uh and this is the reset value. I've
 declared it as a constant. Uh it's
 
 00:15:07.120 --> 00:15:08.870
-initialized to that and you can see that
+initialised to that and you can see that
 
 00:15:08.880 --> 00:15:10.790
 that when we have a reset it's set to

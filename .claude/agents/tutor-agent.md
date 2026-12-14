@@ -256,6 +256,8 @@ published.
 | 005 | Structured Digital Design: From Requirements to a Working System | `hBso9wChCmA` |
 | 006 | VHDL Packages, Procedures and Records: Organising Larger Designs | `7efo9dec6pg` |
 | 007 | VHDL-2008 for Design: process(all), Matching Operators and Common Pitfalls | `Ntj2MgMVJ98` |
+| 008 | Advanced VHDL Testbenches: Self-Checking, Random Stimulus and File I/O with textio | `stdAIsPTD7E` |
+| 009 | Metastability and Synchronisers: Why Asynchronous Inputs Break Digital Circuits | `KMDevPu2IIs` |
 
 ## Your memory of this student
 

@@ -1,0 +1,1336 @@
+WEBVTT
+Kind: captions
+Language: en-GB
+
+00:00:00.560 --> 00:00:02.869
+So previously in LearnVHDL we wrote
+
+00:00:02.879 --> 00:00:05.510
+testbenches that drove a few inputs and
+
+00:00:05.520 --> 00:00:07.110
+you check the results by looking at
+
+00:00:07.120 --> 00:00:10.150
+waveforms typically. Now that doesn't
+
+00:00:10.160 --> 00:00:12.709
+scale um and for the example in the
+
+00:00:12.719 --> 00:00:14.230
+radio clock receiver used for the
+
+00:00:14.240 --> 00:00:15.589
+practical for this it runs for minutes
+
+00:00:15.599 --> 00:00:18.070
+of simulated time with millions of clock
+
+00:00:18.080 --> 00:00:20.710
+cycles. So this video is really about
+
+00:00:20.720 --> 00:00:22.630
+testbenches that do the more checking
+
+00:00:22.640 --> 00:00:25.269
+themselves that can use test data from
+
+00:00:25.279 --> 00:00:28.230
+files from from real data and can also
+
+00:00:28.240 --> 00:00:31.029
+generate their own random tests.
+
+00:00:31.039 --> 00:00:33.350
+Um just to say that every example uh can
+
+00:00:33.360 --> 00:00:35.190
+be run through the Vivado simulator through
+
+00:00:35.200 --> 00:00:37.990
+task. So as I say you've already seen
+
+00:00:38.000 --> 00:00:39.910
+testbench entities the idea of clock
+
+00:00:39.920 --> 00:00:41.510
+processes assert and wait you've
+
+00:00:41.520 --> 00:00:43.590
+already seen how to do uh procedures
+
+00:00:43.600 --> 00:00:45.750
+with signal parameters
+
+00:00:45.760 --> 00:00:47.590
+and in the previous video for this
+
+00:00:47.600 --> 00:00:49.750
+course and you've already seen uh had a
+
+00:00:49.760 --> 00:00:53.990
+look at uh the practical test uh or uh
+
+00:00:54.000 --> 00:00:56.869
+trace testbenches run with task stage
+
+00:00:56.879 --> 00:00:59.270
+name.cap. So in this video,
+
+00:00:59.280 --> 00:01:01.110
+self-checking testbenches that count
+
+00:01:01.120 --> 00:01:03.590
+errors, checking procedures, directed
+
+00:01:03.600 --> 00:01:05.750
+tests and random tests, reading and
+
+00:01:05.760 --> 00:01:09.030
+writing files um uh with standard uh
+
+00:01:09.040 --> 00:01:11.590
+textio and then checking timing. So
+
+00:01:11.600 --> 00:01:14.390
+remember testbench architecture uh the
+
+00:01:14.400 --> 00:01:17.190
+tester uh testbench itself has no input
+
+00:01:17.200 --> 00:01:19.510
+or output. It basically drives signals,
+
+00:01:19.520 --> 00:01:21.350
+produces signals that drive the unit
+
+00:01:21.360 --> 00:01:24.230
+under test and measures outputs from it,
+
+00:01:24.240 --> 00:01:25.990
+supplies every input, observes every
+
+00:01:26.000 --> 00:01:28.630
+output. Um I normally name the instance
+
+00:01:28.640 --> 00:01:31.109
+after the unit, uut for unit, sorry, the
+
+00:01:31.119 --> 00:01:33.190
+instance of the model is uut, as unit
+
+00:01:33.200 --> 00:01:36.149
+under test.
+
+00:01:36.159 --> 00:01:37.990
+Um
+
+00:01:38.000 --> 00:01:39.670
+and the key thing here is to keep the
+
+00:01:39.680 --> 00:01:42.710
+stimulus and the checking separate. Even
+
+00:01:42.720 --> 00:01:44.550
+when they share a process the stimulus
+
+00:01:44.560 --> 00:01:46.310
+says, the stimulus says what to do and
+
+00:01:46.320 --> 00:01:48.469
+the checker says what should have happened.
+
+00:01:48.479 --> 00:01:50.069
+The checker is where the real
+
+00:01:50.079 --> 00:01:53.749
+work of the testbench happens.
+
+00:01:53.759 --> 00:01:55.830
+So the idea here is at the end we get a
+
+00:01:55.840 --> 00:01:57.749
+PASS or FAIL summary and an out and an
+
+00:01:57.759 --> 00:02:01.749
+output trace that we can plot as well.
+
+00:02:01.759 --> 00:02:03.270
+So the first thing is I wanted to talk
+
+00:02:03.280 --> 00:02:06.310
+through u self-checking and the assert
+
+00:02:06.320 --> 00:02:09.190
+and report. Um so as I said a testbench that
+
+00:02:09.200 --> 00:02:10.949
+only produces waveforms need a person to
+
+00:02:10.959 --> 00:02:13.750
+check them. Uh we uh self-checking one
+
+00:02:13.760 --> 00:02:15.510
+prints a line for every failure and a
+
+00:02:15.520 --> 00:02:17.670
+summary at the end. So you can then
+
+00:02:17.680 --> 00:02:19.350
+rerun it after every change. Every time
+
+00:02:19.360 --> 00:02:22.550
+you change something you can rerun this.
+
+00:02:22.560 --> 00:02:25.830
+Um we can as I said we can use report
+
+00:02:25.840 --> 00:02:29.589
+and uh uh assert to check things. So
+
+00:02:29.599 --> 00:02:31.589
+assert something has happened and report
+
+00:02:31.599 --> 00:02:33.670
+with a message. We have different
+
+00:02:33.680 --> 00:02:35.509
+severity levels for different types of
+
+00:02:35.519 --> 00:02:37.830
+reports. A note is usually just about
+
+00:02:37.840 --> 00:02:40.309
+progress and a summary and that's the
+
+00:02:40.319 --> 00:02:42.550
+default. Uh actually the default can
+
+00:02:42.560 --> 00:02:44.309
+depend I think on um particular
+
+00:02:44.319 --> 00:02:46.710
+implementations. Warning is something
+
+00:02:46.720 --> 00:02:50.070
+unusual but not wrong. Error is a wrong
+
+00:02:50.080 --> 00:02:52.710
+result. But the simulation will carry on
+
+00:02:52.720 --> 00:02:55.750
+and that's a default for assert right so
+
+00:02:55.760 --> 00:02:59.190
+that um uh and then finally uh a failure
+
+00:02:59.200 --> 00:03:01.030
+is the test can't continue and the
+
+00:03:01.040 --> 00:03:04.229
+simulation stops. So the default uh when
+
+00:03:04.239 --> 00:03:06.390
+we do an assert and it fails is it will
+
+00:03:06.400 --> 00:03:08.070
+produce a message but it won't stop the
+
+00:03:08.080 --> 00:03:10.309
+simulation.
+
+00:03:10.319 --> 00:03:11.830
+Um,
+
+00:03:11.840 --> 00:03:13.990
+so, uh, in the example we've got here,
+
+00:03:14.000 --> 00:03:16.070
+you can see, as I say, we've got, uh, an
+
+00:03:16.080 --> 00:03:17.670
+assert at the top just checking that
+
+00:03:17.680 --> 00:03:19.430
+something is true and it reports with
+
+00:03:19.440 --> 00:03:22.309
+severity error. We don't, um, we don't
+
+00:03:22.319 --> 00:03:23.990
+need that severity error because that is
+
+00:03:24.000 --> 00:03:25.750
+the default.
+
+00:03:25.760 --> 00:03:27.910
+Down here, we've got uh, we're counting
+
+00:03:27.920 --> 00:03:29.990
+something and we're just reporting it.
+
+00:03:30.000 --> 00:03:33.270
+In this case, uh,
+
+00:03:33.280 --> 00:03:34.550
+we're actually reporting it with
+
+00:03:34.560 --> 00:03:36.789
+severity error because we've done a
+
+00:03:36.799 --> 00:03:38.229
+test. So, we've done a test and this
+
+00:03:38.239 --> 00:03:40.229
+will also come out as an error.
+
+00:03:40.239 --> 00:03:42.229
+Um so the key thing I've shown here is
+
+00:03:42.239 --> 00:03:44.149
+make the error uh say something
+
+00:03:44.159 --> 00:03:47.670
+meaningful. So uh it you know something
+
+00:03:47.680 --> 00:03:50.630
+like count is three expected two um as
+
+00:03:50.640 --> 00:03:53.350
+as this message might give you uh tells
+
+00:03:53.360 --> 00:03:55.430
+you far more than just test failed, right
+
+00:03:55.440 --> 00:03:56.869
+so the idea was to give you some
+
+00:03:56.879 --> 00:03:58.949
+information and then finally at the end
+
+00:03:58.959 --> 00:04:00.630
+this is kind of a message it's just
+
+00:04:00.640 --> 00:04:03.190
+reporting a note this is how many errors
+
+00:04:03.200 --> 00:04:06.229
+I had done using the test.
+
+00:04:06.239 --> 00:04:09.110
+to_string which I've used here for uh
+
+00:04:09.120 --> 00:04:12.070
+works in VHDL-2008. It's another VHDL-2008
+
+00:04:12.080 --> 00:04:14.309
+feature and it will work with
+
+00:04:14.319 --> 00:04:16.949
+integers and standard uh logic vector.
+
+00:04:16.959 --> 00:04:19.509
+Previous to that you had to use
+
+00:04:19.519 --> 00:04:23.830
+more complicated attribute functions.
+
+00:04:23.840 --> 00:04:26.469
+Um,
+
+00:04:26.479 --> 00:04:28.230
+so one of the other key things to think
+
+00:04:28.240 --> 00:04:29.990
+about in testbenches is is you need a
+
+00:04:30.000 --> 00:04:32.150
+clock that stops. So a clock process
+
+00:04:32.160 --> 00:04:33.830
+that runs forever of course keeps the
+
+00:04:33.840 --> 00:04:35.110
+simulation run forever and never
+
+00:04:35.120 --> 00:04:37.430
+finishes. So that's no use. So the idea
+
+00:04:37.440 --> 00:04:38.710
+is when you're when you're doing the
+
+00:04:38.720 --> 00:04:40.390
+clock that drives your circuit in the
+
+00:04:40.400 --> 00:04:43.590
+testbench. Uh we have here a done um
+
+00:04:43.600 --> 00:04:46.070
+signal which can then be used to tell it
+
+00:04:46.080 --> 00:04:47.909
+when you're finished. So the other
+
+00:04:47.919 --> 00:04:49.830
+processes um you don't have to guess
+
+00:04:49.840 --> 00:04:51.510
+what to simulate for. the test decides
+
+00:04:51.520 --> 00:04:54.150
+when it's finished itself and the other
+
+00:04:54.160 --> 00:04:56.150
+processes must all end in a plain wait
+
+00:04:56.160 --> 00:04:57.990
+as well. So only when all processes
+
+00:04:58.000 --> 00:05:00.150
+finish on wait does the uh test
+
+00:05:00.160 --> 00:05:04.390
+actually finish. So in this case uh the
+
+00:05:04.400 --> 00:05:07.909
+uh task runs the simulation with run all
+
+00:05:07.919 --> 00:05:10.070
+stops when there are no more events um
+
+00:05:10.080 --> 00:05:12.870
+is the key thing and and so the stimulus
+
+00:05:12.880 --> 00:05:15.510
+process will set done to true when it's
+
+00:05:15.520 --> 00:05:16.790
+finished. So when the stimulus process
+
+00:05:16.800 --> 00:05:19.749
+has finished, it will set done to true
+
+00:05:19.759 --> 00:05:22.230
+and that will then stop the clock. Uh
+
+00:05:22.240 --> 00:05:23.830
+and then the right so if you look at the
+
+00:05:23.840 --> 00:05:25.430
+practical testbenches that come with
+
+00:05:25.440 --> 00:05:26.950
+this course, they stop their clocks at
+
+00:05:26.960 --> 00:05:29.029
+the end of the trace. So they're reading
+
+00:05:29.039 --> 00:05:31.189
+some trace data comes in once it's
+
+00:05:31.199 --> 00:05:33.350
+finished reading it. It basically um has
+
+00:05:33.360 --> 00:05:35.110
+finished the stimulus and stops the
+
+00:05:35.120 --> 00:05:37.350
+clock. That's an example.
+
+00:05:37.360 --> 00:05:38.950
+So
+
+00:05:38.960 --> 00:05:40.230
+um I want to show a little bit about
+
+00:05:40.240 --> 00:05:43.110
+using check procedures.
+
+00:05:43.120 --> 00:05:44.710
+um declare these. You can declare these
+
+00:05:44.720 --> 00:05:46.870
+inside a process. And in this case,
+
+00:05:46.880 --> 00:05:50.310
+we've got a procedure uh uh we have a
+
+00:05:50.320 --> 00:05:51.510
+variable where we're going to count
+
+00:05:51.520 --> 00:05:52.550
+the number of errors. We've got a
+
+00:05:52.560 --> 00:05:54.790
+procedure. It has an input standard
+
+00:05:54.800 --> 00:05:57.189
+logic clock enable. You'll see it
+
+00:05:57.199 --> 00:05:59.029
+drives the actual clock enable. So this
+
+00:05:59.039 --> 00:06:01.189
+is actually used to check the decade
+
+00:06:01.199 --> 00:06:02.790
+counter.
+
+00:06:02.800 --> 00:06:07.590
+Um in uh the design I've given you the
+
+00:06:07.600 --> 00:06:10.230
+work the workbook I've g given you. So
+
+00:06:10.240 --> 00:06:12.230
+um the procedure drives that and updates
+
+00:06:12.240 --> 00:06:13.749
+the error variable. So what it does is
+
+00:06:13.759 --> 00:06:15.990
+it waits for rising edge of a clock. So
+
+00:06:16.000 --> 00:06:18.550
+it's clock driven. We then add another
+
+00:06:18.560 --> 00:06:20.469
+little wait that's basically to to
+
+00:06:20.479 --> 00:06:22.230
+make sure all the outputs of the counter
+
+00:06:22.240 --> 00:06:24.710
+have settled and then we check is the
+
+00:06:24.720 --> 00:06:27.749
+count we actually get right uh equal to
+
+00:06:27.759 --> 00:06:29.430
+the expected count. So this function
+
+00:06:29.440 --> 00:06:31.430
+takes a clock enable and an expected
+
+00:06:31.440 --> 00:06:34.390
+count. We check does the count equal
+
+00:06:34.400 --> 00:06:37.110
+what we expect. If it isn't then we
+
+00:06:37.120 --> 00:06:38.710
+increase the number of errors and we
+
+00:06:38.720 --> 00:06:41.350
+report um an error message that's
+
+00:06:41.360 --> 00:06:44.790
+appropriate and if right so now every
+
+00:06:44.800 --> 00:06:47.430
+test you do is one line and the tests
+
+00:06:47.440 --> 00:06:49.270
+themselves are much easier to read. So
+
+00:06:49.280 --> 00:06:51.350
+this is strongly recommended. So how do
+
+00:06:51.360 --> 00:06:53.670
+we use this here? I want to show uh
+
+00:06:53.680 --> 00:06:55.350
+first of all directed test. So if you
+
+00:06:55.360 --> 00:06:57.830
+look at the top here
+
+00:06:57.840 --> 00:07:01.110
+um we're counting uh 1 to 12. uh we've
+
+00:07:01.120 --> 00:07:02.870
+set clock enable, you can see in tick,
+
+00:07:02.880 --> 00:07:05.430
+we set clock enable to one and the
+
+00:07:05.440 --> 00:07:09.350
+expected value is i mod 10 right um
+
+00:07:09.360 --> 00:07:11.350
+right so that's what we expect directed
+
+00:07:11.360 --> 00:07:12.950
+count and with the reason we've counted
+
+00:07:12.960 --> 00:07:14.550
+beyond 10 is we want to look does it
+
+00:07:14.560 --> 00:07:17.670
+wrap round correctly so okay and then
+
+00:07:17.680 --> 00:07:19.510
+finally we've done a test where we've
+
+00:07:19.520 --> 00:07:23.270
+set the clock enable to um zero and of
+
+00:07:23.280 --> 00:07:24.629
+course it should have held the last
+
+00:07:24.639 --> 00:07:27.990
+value which is two from that one
+
+00:07:28.000 --> 00:07:30.790
+now directed tests like this are fine
+
+00:07:30.800 --> 00:07:33.430
+um where you have you have some expected
+
+00:07:33.440 --> 00:07:36.870
+results. However, random tests can can
+
+00:07:36.880 --> 00:07:38.950
+be very useful to find the ones that you
+
+00:07:38.960 --> 00:07:41.350
+didn't think of, right? So, a random
+
+00:07:41.360 --> 00:07:43.350
+test can't list the expected values in
+
+00:07:43.360 --> 00:07:45.830
+advance, right? Obviously, unlike this
+
+00:07:45.840 --> 00:07:47.670
+directed test, we know what we expect in
+
+00:07:47.680 --> 00:07:51.110
+advance. So, it needs a reference model.
+
+00:07:51.120 --> 00:07:54.469
+So, here we have a random test. Um we
+
+00:07:54.479 --> 00:07:57.749
+have uh we we initialise expected value.
+
+00:07:57.759 --> 00:07:58.950
+We're going to do it a thousand times.
+
+00:07:58.960 --> 00:08:01.749
+So we're going to do a thousand tests.
+
+00:08:01.759 --> 00:08:03.589
+We use random number generator. I'll
+
+00:08:03.599 --> 00:08:05.430
+talk about that a little later. And it's
+
+00:08:05.440 --> 00:08:07.830
+using math_real. uh and it's basically
+
+00:08:07.840 --> 00:08:10.230
+got a uh where the value r is between
+
+00:08:10.240 --> 00:08:12.869
+nought and one and we're basically going to
+
+00:08:12.879 --> 00:08:16.950
+say clock enable to uh one when r is less
+
+00:08:16.960 --> 00:08:19.270
+than 70% of the time else otherwise it's
+
+00:08:19.280 --> 00:08:20.950
+zero. So we're just randomly going to
+
+00:08:20.960 --> 00:08:23.270
+set the clock enable
+
+00:08:23.280 --> 00:08:26.150
+um and then if it's one expected goes up
+
+00:08:26.160 --> 00:08:28.869
+by one mod 10 right so this is the model
+
+00:08:28.879 --> 00:08:31.830
+that we've got right so this model is a
+
+00:08:31.840 --> 00:08:33.909
+model that we how we expect the decade
+
+00:08:33.919 --> 00:08:36.469
+counter to behave very important it has
+
+00:08:36.479 --> 00:08:38.230
+to be written differently from the
+
+00:08:38.240 --> 00:08:39.990
+design otherwise the same mistake would
+
+00:08:40.000 --> 00:08:41.190
+appear in both and you're not going to
+
+00:08:41.200 --> 00:08:44.389
+be testing anything
+
+00:08:44.399 --> 00:08:45.990
+um
+
+00:08:46.000 --> 00:08:47.750
+so we can do the thousand and then we do
+
+00:08:47.760 --> 00:08:49.829
+a test at the end so we've run this a
+
+00:08:49.839 --> 00:08:51.750
+thousand times. We then do a test at the
+
+00:08:51.760 --> 00:09:02.630
+end. Is it what we expected? Um
+
+00:09:02.640 --> 00:09:06.310
+so note in this case uh if we um when I
+
+00:09:06.320 --> 00:09:07.910
+broke the counter so it ignored clock
+
+00:09:07.920 --> 00:09:10.470
+enable uh the testbench reported count
+
+00:09:10.480 --> 00:09:12.230
+is three expected 2 straight away. In
+
+00:09:12.240 --> 00:09:14.150
+this case it won't report the error
+
+00:09:14.160 --> 00:09:15.750
+obviously until it's done a thousand a
+
+00:09:15.760 --> 00:09:18.470
+thousand runs. So just a little bit
+
+00:09:18.480 --> 00:09:20.710
+about the random number generation. It's
+
+00:09:20.720 --> 00:09:23.269
+a pseudo random generator of course. Um
+
+00:09:23.279 --> 00:09:25.190
+it's a entirely determined by its two
+
+00:09:25.200 --> 00:09:28.389
+seeds both of which must be positive.
+
+00:09:28.399 --> 00:09:30.150
+Um
+
+00:09:30.160 --> 00:09:31.590
+and this is what you want in a testbench.
+
+00:09:31.600 --> 00:09:34.150
+If a random test fails, rerun, so
+
+00:09:34.160 --> 00:09:36.389
+it's rerunning it gives exactly the same
+
+00:09:36.399 --> 00:09:39.190
+failure. Right? So you can debug it.
+
+00:09:39.200 --> 00:09:40.949
+Right? So so as I said it's pseudo
+
+00:09:40.959 --> 00:09:43.269
+random. The sequence is determined by
+
+00:09:43.279 --> 00:09:45.590
+the two seeds. In this practical we
+
+00:09:45.600 --> 00:09:47.829
+actually use the random generator to add
+
+00:09:47.839 --> 00:09:50.550
+noise to the uh reference radio signal
+
+00:09:50.560 --> 00:09:54.630
+radio clock signal for testing purposes.
+
+00:09:54.640 --> 00:09:57.110
+Um
+
+00:09:57.120 --> 00:09:59.030
+so when we use it so this we set the two
+
+00:09:59.040 --> 00:10:01.829
+seeds this uniform function updates both
+
+00:10:01.839 --> 00:10:03.350
+seeds
+
+00:10:03.360 --> 00:10:05.829
+um and sets the value and sets the value
+
+00:10:05.839 --> 00:10:09.269
+r, and then obviously we can then decide
+
+00:10:09.279 --> 00:10:10.870
+uh from r, which is a value a real
+
+00:10:10.880 --> 00:10:13.670
+number from nought to one we can um
+
+00:10:13.680 --> 00:10:15.670
+constrain that to a range that matters
+
+00:10:15.680 --> 00:10:19.110
+for example 70% that I used before or we
+
+00:10:19.120 --> 00:10:22.790
+could constrain it to an integer so uh
+
+00:10:22.800 --> 00:10:25.269
+the practical trace testbenches get the
+
+00:10:25.279 --> 00:10:27.509
+seed from task and that's actually
+
+00:10:27.519 --> 00:10:29.430
+generated from the username that means
+
+00:10:29.440 --> 00:10:32.230
+each user will get a different sequence
+
+00:10:32.240 --> 00:10:34.470
+of random numbers but when you're
+
+00:10:34.480 --> 00:10:36.069
+running the test yourself it's the same
+
+00:10:36.079 --> 00:10:37.990
+user you'll get the same sequence every
+
+00:10:38.000 --> 00:10:39.829
+time. So everyone tests against
+
+00:10:39.839 --> 00:10:41.350
+different noise but your own runs are
+
+00:10:41.360 --> 00:10:43.990
+always repeatable.
+
+00:10:44.000 --> 00:10:45.430
+So the next thing I wanted to mention
+
+00:10:45.440 --> 00:10:47.269
+here is the idea of reading a trace file
+
+00:10:47.279 --> 00:10:50.150
+with textio.
+
+00:10:50.160 --> 00:10:52.069
+So again this is a common way to test is
+
+00:10:52.079 --> 00:10:54.949
+you might have uh some input test data
+
+00:10:54.959 --> 00:10:58.069
+uh that uh already in this in this case
+
+00:10:58.079 --> 00:11:00.310
+it's actually from a real radio signal
+
+00:11:00.320 --> 00:11:02.790
+that's been measured
+
+00:11:02.800 --> 00:11:04.710
+and so the read this is the read data
+
+00:11:04.720 --> 00:11:07.750
+process in the practical's ip_filter testbench
+
+00:11:07.760 --> 00:11:10.949
+and it reads this rc_data.cap,
+
+00:11:10.959 --> 00:11:13.670
+which is a file that basically just
+
+00:11:13.680 --> 00:11:15.910
+holds two radio signals for the two type
+
+00:11:15.920 --> 00:11:19.190
+of radio signal we can test and a time.
+
+00:11:19.200 --> 00:11:21.190
+That's all it is. It's got every line.
+
+00:11:21.200 --> 00:11:23.910
+It's just got two two a zero, a one, and
+
+00:11:23.920 --> 00:11:26.870
+then a number uh in time and a time
+
+00:11:26.880 --> 00:11:30.389
+unit. And this function, right, is uh
+
+00:11:30.399 --> 00:11:33.030
+we've got is using we have a data file.
+
+00:11:33.040 --> 00:11:34.389
+That's what's going to be read. We read
+
+00:11:34.399 --> 00:11:36.630
+a line at a time. We have two variables
+
+00:11:36.640 --> 00:11:38.230
+that we have to set for the two radio
+
+00:11:38.240 --> 00:11:40.949
+signals MSF and DCF. And then we have a
+
+00:11:40.959 --> 00:11:43.990
+time variable as well. So open the file.
+
+00:11:44.000 --> 00:11:46.150
+Uh there is a header in this which which
+
+00:11:46.160 --> 00:11:47.829
+is just useful to make the files more
+
+00:11:47.839 --> 00:11:49.430
+readable. It says what the columns are.
+
+00:11:49.440 --> 00:11:50.550
+We don't need it because we know what
+
+00:11:50.560 --> 00:11:53.110
+the columns are. Uh we keep going until
+
+00:11:53.120 --> 00:11:55.030
+the file's not ended,
+
+00:11:55.040 --> 00:11:57.590
+looped. We read a line. We then read the
+
+00:11:57.600 --> 00:11:59.110
+data from the line. We have to read
+
+00:11:59.120 --> 00:12:02.949
+three parameters. this the the uh two um
+
+00:12:02.959 --> 00:12:05.750
+signals and then the time uh and then if
+
+00:12:05.760 --> 00:12:08.629
+the time is greater than now. t_var
+
+00:12:08.639 --> 00:12:10.470
+is basically keeping track of time as we
+
+00:12:10.480 --> 00:12:13.910
+go along. So, what this bit's doing is
+
+00:12:13.920 --> 00:12:17.590
+it reads and
+
+00:12:17.600 --> 00:12:19.910
+it will wait until the time of the
+
+00:12:19.920 --> 00:12:22.310
+simulation has caught up with whatever
+
+00:12:22.320 --> 00:12:24.230
+the time in this data file is. So wait
+
+00:12:24.240 --> 00:12:26.150
+until the event time. So essentially
+
+00:12:26.160 --> 00:12:28.470
+we're reading an event. We wait until
+
+00:12:28.480 --> 00:12:31.990
+the we basically set up a wait until
+
+00:12:32.000 --> 00:12:34.310
+that event time and then we set the
+
+00:12:34.320 --> 00:12:36.389
+values because we're now at that event
+
+00:12:36.399 --> 00:12:39.509
+time. we can set the stimulus value
+
+00:12:39.519 --> 00:12:40.949
+and so it drives the signal and of
+
+00:12:40.959 --> 00:12:43.110
+course uh when we've got end of file um
+
+00:12:43.120 --> 00:12:46.150
+it sets eod and that is used to stop uh
+
+00:12:46.160 --> 00:12:48.389
+the clock process in in in this as well
+
+00:12:48.399 --> 00:12:51.110
+as I mentioned before. So the next thing
+
+00:12:51.120 --> 00:12:52.870
+we want to do is we might want to write
+
+00:12:52.880 --> 00:12:54.870
+results out to a file. So it's a mirror
+
+00:12:54.880 --> 00:12:56.949
+image. We built up a a line with write.
+
+00:12:56.959 --> 00:12:59.110
+So we we build up a line one line at a
+
+00:12:59.120 --> 00:13:00.629
+time and then writeline sends
+
+00:13:00.639 --> 00:13:03.350
+them to the file. uh writing a line only
+
+00:13:03.360 --> 00:13:05.110
+when a signal changes is important
+
+00:13:05.120 --> 00:13:06.790
+because it otherwise the file could get
+
+00:13:06.800 --> 00:13:12.310
+very big. Um so what we have is um so
+
+00:13:12.320 --> 00:13:13.910
+even for minutes of simulated time the
+
+00:13:13.920 --> 00:13:15.829
+outputs are are reasonable otherwise I
+
+00:13:15.839 --> 00:13:17.829
+said a file would get huge. So every
+
+00:13:17.839 --> 00:13:19.509
+stage of this practical actually makes
+
+00:13:19.519 --> 00:13:21.829
+use of this it writes it outputs in this
+
+00:13:21.839 --> 00:13:24.230
+way so they can then be plotted and then
+
+00:13:24.240 --> 00:13:26.389
+used in subsequent testing of subsequent
+
+00:13:26.399 --> 00:13:28.629
+stage. So we can do task stage.view
+
+00:13:28.639 --> 00:13:31.110
+which plots this output file um using
+
+00:13:31.120 --> 00:13:33.670
+Python um and the next stage can read
+
+00:13:33.680 --> 00:13:35.670
+it. The file names come from generics
+
+00:13:35.680 --> 00:13:38.069
+that task sets. So as I said here's an
+
+00:13:38.079 --> 00:13:40.310
+example of the process. We have a data
+
+00:13:40.320 --> 00:13:43.509
+file and a data line. We open the file
+
+00:13:43.519 --> 00:13:45.590
+uh we write out a header line because as
+
+00:13:45.600 --> 00:13:47.590
+I said I like to have header lines makes
+
+00:13:47.600 --> 00:13:49.990
+it more useful to understand it. We so
+
+00:13:50.000 --> 00:13:51.910
+we write the data first and then we
+
+00:13:51.920 --> 00:13:53.590
+write the line and that's what happens
+
+00:13:53.600 --> 00:13:56.230
+in here. for a while eod is zero we keep
+
+00:13:56.240 --> 00:13:59.509
+going wait on the two the signals right
+
+00:13:59.519 --> 00:14:01.350
+so we one line per change so we're
+
+00:14:01.360 --> 00:14:03.509
+waiting for a signal to change and then
+
+00:14:03.519 --> 00:14:07.829
+we write uh into this data line uh
+
+00:14:07.839 --> 00:14:10.790
+variable we write in the uh signal a
+
+00:14:10.800 --> 00:14:13.990
+space and a time in whatever units um
+
+00:14:14.000 --> 00:14:16.230
+microseconds and then write the line out.
+
+00:14:16.240 --> 00:14:21.030
+So we write into the the uh line object
+
+00:14:21.040 --> 00:14:23.269
+which is called data line and then we
+
+00:14:23.279 --> 00:14:26.470
+write that line out uh to the file and
+
+00:14:26.480 --> 00:14:29.110
+we keep going until eod. eod is when the
+
+00:14:29.120 --> 00:14:30.790
+data has input data has finished and
+
+00:14:30.800 --> 00:14:34.069
+then we close the file and we're done.
+
+00:14:34.079 --> 00:14:36.470
+Um
+
+00:14:36.480 --> 00:14:38.389
+so some requirements that we have are
+
+00:14:38.399 --> 00:14:40.710
+actually about time and not just about
+
+00:14:40.720 --> 00:14:42.470
+the values of signals at a specific
+
+00:14:42.480 --> 00:14:44.790
+time. So for example we have a filter
+
+00:14:44.800 --> 00:14:47.350
+that should delay the signal by ip_delay
+
+00:14:47.360 --> 00:14:49.350
+give or take some jitter. So that's a
+
+00:14:49.360 --> 00:14:51.430
+test we want to do. We want to test you
+
+00:14:51.440 --> 00:14:52.790
+know how how much has the signal
+
+00:14:52.800 --> 00:14:55.350
+delayed. Uh so that uh and that's
+
+00:14:55.360 --> 00:14:56.550
+basically as described in the
+
+00:14:56.560 --> 00:14:59.990
+synchronisation and jitter video. So
+
+00:15:00.000 --> 00:15:02.230
+what we can do is we can store now in a
+
+00:15:02.240 --> 00:15:04.230
+variable. So here we've actually stored
+
+00:15:04.240 --> 00:15:06.710
+when msf_r, so the first three lines we
+
+00:15:06.720 --> 00:15:10.310
+actually store when the rise uh we have
+
+00:15:10.320 --> 00:15:12.629
+a rising edge of the input signal msf_r.
+
+00:15:12.639 --> 00:15:15.030
+So we've got rise the rising edge we
+
+00:15:15.040 --> 00:15:17.829
+then wait for the rising edge of the
+
+00:15:17.839 --> 00:15:20.230
+filtered signal. So this is the output
+
+00:15:20.240 --> 00:15:22.550
+signal. We calculate the difference
+
+00:15:22.560 --> 00:15:26.870
+between uh that and the input in time.
+
+00:15:26.880 --> 00:15:29.269
+Uh there's an ip_delay which is the
+
+00:15:29.279 --> 00:15:30.949
+amount of delay we're expecting as well.
+
+00:15:30.959 --> 00:15:32.310
+So we're doing a calculation. And this
+
+00:15:32.320 --> 00:15:35.670
+is the difference in time. And if that
+
+00:15:35.680 --> 00:15:38.310
+is it's an abs we've done absolute so
+
+00:15:38.320 --> 00:15:42.870
+it's positive. So if that is um
+
+00:15:42.880 --> 00:15:44.310
+difference is less than the maximum
+
+00:15:44.320 --> 00:15:47.670
+jitter then we've uh filtered the output
+
+00:15:47.680 --> 00:15:52.150
+and we've recorded uh the the um
+
+00:15:52.160 --> 00:15:54.310
+jitter.
+
+00:15:54.320 --> 00:15:57.030
+Uh so
+
+00:15:57.040 --> 00:15:59.430
+this uh checks on the every edge of a
+
+00:15:59.440 --> 00:16:01.670
+long trace. mstime by the way I should
+
+00:16:01.680 --> 00:16:03.350
+say here mstime is a function I've
+
+00:16:03.360 --> 00:16:05.590
+created in the util package that formats
+
+00:16:05.600 --> 00:16:08.310
+the time into milliseconds which is an
+
+00:16:08.320 --> 00:16:11.269
+appropriate time unit to use uh for this
+
+00:16:11.279 --> 00:16:16.150
+particular um practical. So in summary,
+
+00:16:16.160 --> 00:16:18.550
+uh make testbenches check themselves
+
+00:16:18.560 --> 00:16:20.150
+self-checking and count errors and
+
+00:16:20.160 --> 00:16:22.150
+print a summary makes them um easier to
+
+00:16:22.160 --> 00:16:24.949
+use.
+
+00:16:24.959 --> 00:16:26.870
+Uh when you've got individual test
+
+00:16:26.880 --> 00:16:29.110
+steps, write procedures for those. It
+
+00:16:29.120 --> 00:16:34.150
+makes it uh in inside the uh so uh uh
+
+00:16:34.160 --> 00:16:36.150
+and stop the clock when the test is done
+
+00:16:36.160 --> 00:16:38.150
+two recommendations makes the test
+
+00:16:38.160 --> 00:16:39.990
+much easier to use. Use directed test
+
+00:16:40.000 --> 00:16:41.670
+for the cases that you know and can
+
+00:16:41.680 --> 00:16:43.509
+predict. And then you can use random
+
+00:16:43.519 --> 00:16:45.749
+tests with a reference model which has
+
+00:16:45.759 --> 00:16:47.509
+to be different to the thing you're
+
+00:16:47.519 --> 00:16:49.350
+actually testing in terms of how it's
+
+00:16:49.360 --> 00:16:50.870
+written.
+
+00:16:50.880 --> 00:16:52.790
+Um and then of course finally we can
+
+00:16:52.800 --> 00:16:54.949
+read and write trace files, data files
+
+00:16:54.959 --> 00:16:57.030
+from our tests as well and we can check
+
+00:16:57.040 --> 00:16:59.030
+timing with now. So things for you to
+
+00:16:59.040 --> 00:17:00.710
+have a go at is to write a self-checking
+
+00:17:00.720 --> 00:17:02.949
+testbench; if you've done the previous
+
+00:17:02.959 --> 00:17:04.630
+course you could do it for the counter
+
+00:17:04.640 --> 00:17:06.470
+and write one with directed and random
+
+00:17:06.480 --> 00:17:08.230
+tests using a similar approach as I've
+
+00:17:08.240 --> 00:17:10.309
+described here. But the thing is to
+
+00:17:10.319 --> 00:17:12.470
+break the counter for example by ignoring
+
+00:17:12.480 --> 00:17:13.990
+clock enable and check that your testbench
+
+00:17:14.000 --> 00:17:15.669
+catches it. So that's a good thing
+
+00:17:15.679 --> 00:17:18.150
+to practice. Uh the other thing you can
+
+00:17:18.160 --> 00:17:20.390
+do with this particular testbench is of
+
+00:17:20.400 --> 00:17:23.909
+course it has a tc, a carry output if you
+
+00:17:23.919 --> 00:17:25.909
+want and check that it's one exactly
+
+00:17:25.919 --> 00:17:27.590
+when the count is nine. That's another
+
+00:17:27.600 --> 00:17:29.270
+check that you can put in. So these are
+
+00:17:29.280 --> 00:17:30.789
+things that you can do. So in the next
+
+00:17:30.799 --> 00:17:32.549
+video we're going to look at
+
+00:17:32.559 --> 00:17:35.520
+metastability.
+
