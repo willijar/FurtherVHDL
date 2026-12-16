@@ -258,6 +258,9 @@ published.
 | 007 | VHDL-2008 for Design: process(all), Matching Operators and Common Pitfalls | `Ntj2MgMVJ98` |
 | 008 | Advanced VHDL Testbenches: Self-Checking, Random Stimulus and File I/O with textio | `stdAIsPTD7E` |
 | 009 | Metastability and Synchronisers: Why Asynchronous Inputs Break Digital Circuits | `KMDevPu2IIs` |
+| 010 | Clock-Domain Crossing: Synchronising Bits, Pulses, Buses and Resets | `T_-bHzxizKg` |
+| 011 | VHDL Practical: Synchronising and Filtering a Noisy Radio Signal (ip_filter) | `NSSeXmmKANE` |
+| 012 | Clock Skew, Jitter and Timing Constraints: create_clock and the Timing Summary | `blHB1Lp2zZg` |
 
 ## Your memory of this student
 

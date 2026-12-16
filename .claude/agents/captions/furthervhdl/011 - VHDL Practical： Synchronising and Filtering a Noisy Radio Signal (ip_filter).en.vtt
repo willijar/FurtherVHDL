@@ -1,0 +1,913 @@
+WEBVTT
+Kind: captions
+Language: en-GB
+
+00:00:01.040 --> 00:00:02.790
+So in this video I just want to talk
+
+00:00:02.800 --> 00:00:05.269
+through the first stage of the receiver
+
+00:00:05.279 --> 00:00:07.430
+for the practical part of this course.
+
+00:00:07.440 --> 00:00:09.830
+It puts the uh last two videos that I've
+
+00:00:09.840 --> 00:00:12.230
+covered into practice. And so what we've
+
+00:00:12.240 --> 00:00:13.910
+got here is the radio signal. So we're
+
+00:00:13.920 --> 00:00:17.430
+do that comes in uh has it uh that we're
+
+00:00:17.440 --> 00:00:20.230
+detecting has no relation to the FPGA's
+
+00:00:20.240 --> 00:00:22.550
+clock. So it must be synchronised before
+
+00:00:22.560 --> 00:00:25.269
+any logic uh reads it exactly as I
+
+00:00:25.279 --> 00:00:26.950
+covered in the metastability video
+
+00:00:26.960 --> 00:00:28.550
+previously.
+
+00:00:28.560 --> 00:00:30.150
+Um, so we have to synchronise it and
+
+00:00:30.160 --> 00:00:31.509
+we're going to use some of the things
+
+00:00:31.519 --> 00:00:33.110
+we've covered in the metastability video.
+
+00:00:33.120 --> 00:00:36.709
+It's also noisy. Um, so
+
+00:00:36.719 --> 00:00:38.630
+what hap what this stage also does is it
+
+00:00:38.640 --> 00:00:41.270
+produces a second, filtered copy that later
+
+00:00:41.280 --> 00:00:43.110
+later stages can use to find the start
+
+00:00:43.120 --> 00:00:45.750
+of each second. This video is really
+
+00:00:45.760 --> 00:00:47.670
+explaining what ip_filter has to do and
+
+00:00:47.680 --> 00:00:49.910
+how it is tested. It is up to you to to
+
+00:00:49.920 --> 00:00:51.910
+how to design it. So we're going to
+
+00:00:51.920 --> 00:00:53.990
+cover uh that it has to synchronise that
+
+00:00:54.000 --> 00:00:56.069
+it has to filter out noise and how you
+
+00:00:56.079 --> 00:00:57.590
+might go about that. But you have to
+
+00:00:57.600 --> 00:00:59.430
+implement it. You have to go from the
+
+00:00:59.440 --> 00:01:01.750
+specification to a design yourself and
+
+00:01:01.760 --> 00:01:04.950
+then running and reading the testbench.
+
+00:01:04.960 --> 00:01:06.469
+So where it fits in the signal, it's the
+
+00:01:06.479 --> 00:01:08.469
+left hand side. We've got the noisy
+
+00:01:08.479 --> 00:01:10.789
+unsynchronised MSF signal coming in
+
+00:01:10.799 --> 00:01:12.070
+because we're going to look at the MSF
+
+00:01:12.080 --> 00:01:15.590
+signal. It has two outputs. dro is the
+
+00:01:15.600 --> 00:01:17.749
+raw signal. So it's basically just a
+
+00:01:17.759 --> 00:01:21.670
+synchronised copy of the input signal
+
+00:01:21.680 --> 00:01:24.070
+uh synchronised to the clock. and the rc_sample
+
+00:01:24.080 --> 00:01:26.070
+component here will then
+
+00:01:26.080 --> 00:01:29.350
+measure that
+
+00:01:29.360 --> 00:01:33.990
+dfo is a filtered copy with the noise
+
+00:01:34.000 --> 00:01:35.590
+removed that comes out of this as well.
+
+00:01:35.600 --> 00:01:37.990
+The second output and the rc_sync
+
+00:01:38.000 --> 00:01:40.310
+unit then uses that basically just to
+
+00:01:40.320 --> 00:01:44.149
+detect the start of each second.
+
+00:01:44.159 --> 00:01:46.469
+So what happens here is the testbench
+
+00:01:46.479 --> 00:01:49.109
+uh reads the recording uh of the radio
+
+00:01:49.119 --> 00:01:53.190
+signal, rc_data.cap, uh and uh will we'll
+
+00:01:53.200 --> 00:01:54.870
+take the output of your circuit and
+
+00:01:54.880 --> 00:01:57.749
+write it to the ip_filter.cap for later
+
+00:01:57.759 --> 00:01:59.350
+stages. So the testbench reads the
+
+00:01:59.360 --> 00:02:02.389
+input uh adds noise in a dropout to it,
+
+00:02:02.399 --> 00:02:05.270
+sends that as test data to ip_filter. It
+
+00:02:05.280 --> 00:02:07.670
+then takes the output uh signals from it
+
+00:02:07.680 --> 00:02:09.910
+and writes it to the ip_filter.cap that
+
+00:02:09.920 --> 00:02:13.110
+later stages can use.
+
+00:02:13.120 --> 00:02:15.190
+So this is the entity specification.
+
+00:02:15.200 --> 00:02:17.910
+I've given to you that in a template um
+
+00:02:17.920 --> 00:02:19.589
+so you must not change it. The reason
+
+00:02:19.599 --> 00:02:21.190
+I've given it to you is that's what the
+
+00:02:21.200 --> 00:02:23.190
+testbench is going to use. So it has to
+
+00:02:23.200 --> 00:02:25.990
+be identical. Uh and later stages depend
+
+00:02:26.000 --> 00:02:28.470
+on it. Uh we have some generics here. Uh
+
+00:02:28.480 --> 00:02:30.470
+and that really makes the the design
+
+00:02:30.480 --> 00:02:32.309
+reusable and enables you to change the
+
+00:02:32.319 --> 00:02:34.630
+parameters um depending on how you see
+
+00:02:34.640 --> 00:02:36.790
+how it performs. So it's got a clock
+
+00:02:36.800 --> 00:02:39.750
+frequency generic uh which can vary um
+
+00:02:39.760 --> 00:02:41.110
+bearing in mind that it's different
+
+00:02:41.120 --> 00:02:43.270
+between simulation and implementation
+
+00:02:43.280 --> 00:02:45.589
+and hardware.
+
+00:02:45.599 --> 00:02:46.949
+We have the length of the
+
+00:02:46.959 --> 00:02:49.509
+synchronisation buffer uh which I've uh
+
+00:02:49.519 --> 00:02:51.589
+by default is two. Remember I said you
+
+00:02:51.599 --> 00:02:52.869
+want at least two flip-flops in a
+
+00:02:52.879 --> 00:02:56.150
+synchroniser buffer.
+
+00:02:56.160 --> 00:02:59.430
+And it has the uh how how much averaging
+
+00:02:59.440 --> 00:03:02.309
+you want uh for noise filtering. So ip_delay
+
+00:03:02.319 --> 00:03:04.149
+is basically just the averaging
+
+00:03:04.159 --> 00:03:07.830
+time for the noise filtering.
+
+00:03:07.840 --> 00:03:09.270
+Uh what else do we have? We have the
+
+00:03:09.280 --> 00:03:11.350
+system clock coming in of course. Uh we
+
+00:03:11.360 --> 00:03:13.190
+have a synchronous reset. So I specified
+
+00:03:13.200 --> 00:03:15.270
+it as synchronous reset. We have the and
+
+00:03:15.280 --> 00:03:16.630
+then of course we have the raw data
+
+00:03:16.640 --> 00:03:19.509
+coming in the buffered raw data coming
+
+00:03:19.519 --> 00:03:22.070
+out. So the synchronised data coming out
+
+00:03:22.080 --> 00:03:23.910
+and the filtered data that comes out as
+
+00:03:23.920 --> 00:03:27.990
+well as I've mentioned already.
+
+00:03:28.000 --> 00:03:29.990
+Uh just to say about the type here it's
+
+00:03:30.000 --> 00:03:33.110
+uh for the clock frequency it's a I've
+
+00:03:33.120 --> 00:03:35.030
+defined a physical type for frequency in
+
+00:03:35.040 --> 00:03:37.350
+the util package. So the clock can be
+
+00:03:37.360 --> 00:03:40.710
+written for example as 100 MHz.
+
+00:03:40.720 --> 00:03:42.309
+Uh so the first thing is we have to
+
+00:03:42.319 --> 00:03:44.070
+synchronise the signal. So this is just
+
+00:03:44.080 --> 00:03:46.149
+showing an example here of uh the
+
+00:03:46.159 --> 00:03:48.309
+signal. We've got the clock at the top
+
+00:03:48.319 --> 00:03:50.949
+and you can see I've got the input data
+
+00:03:50.959 --> 00:03:54.229
+uh dri coming in and it it changes at
+
+00:03:54.239 --> 00:03:55.990
+the where I've drawn the red line and
+
+00:03:56.000 --> 00:03:57.830
+you can see it can change. It's not
+
+00:03:57.840 --> 00:03:59.670
+synchronised. It basically can change at
+
+00:03:59.680 --> 00:04:01.030
+any moment and it doesn't change at a
+
+00:04:01.040 --> 00:04:03.509
+clock edge.
+
+00:04:03.519 --> 00:04:05.190
+Uh in this example I've actually
+
+00:04:05.200 --> 00:04:07.830
+specified that the shift register for
+
+00:04:07.840 --> 00:04:09.750
+the synchroniser is five flip-flops
+
+00:04:09.760 --> 00:04:11.429
+long. I've specified that generic
+
+00:04:11.439 --> 00:04:14.390
+parameter as five and then and that that
+
+00:04:14.400 --> 00:04:16.150
+now I'll have ASYNC_REG. That's really
+
+00:04:16.160 --> 00:04:18.150
+just to show the example and to to make
+
+00:04:18.160 --> 00:04:20.069
+it easier to see the example. So that's
+
+00:04:20.079 --> 00:04:22.870
+the input unsynchronised signal. Here is
+
+00:04:22.880 --> 00:04:24.710
+the output synchronised signal and you
+
+00:04:24.720 --> 00:04:26.230
+can see it changes on the clock edge
+
+00:04:26.240 --> 00:04:28.230
+where the green line is and it's delayed
+
+00:04:28.240 --> 00:04:30.310
+by five clock cycles. Delayed by
+
+00:04:30.320 --> 00:04:32.150
+whatever number we specified for ip_pipe_len
+
+00:04:32.160 --> 00:04:34.070
+and of course it's going to be
+
+00:04:34.080 --> 00:04:40.333
+stable for a number of whole cycles.
+
+00:04:41.120 --> 00:04:43.830
+So in your implementation uh this is you
+
+00:04:43.840 --> 00:04:45.350
+need to make this a generic parameter.
+
+00:04:45.360 --> 00:04:48.150
+So it's so you can change it. That's um
+
+00:04:48.160 --> 00:04:50.390
+and some of the tests may change that to
+
+00:04:50.400 --> 00:04:53.430
+test that you've done that. Um mark them
+
+00:04:53.440 --> 00:04:55.830
+with ASYNC_REG
+
+00:04:55.840 --> 00:04:57.430
+as well. So that so that then that means
+
+00:04:57.440 --> 00:04:59.110
+the flip-flops are set close together
+
+00:04:59.120 --> 00:05:00.870
+when it comes to synthesise and it also
+
+00:05:00.880 --> 00:05:04.310
+means they won't be optimised away.
+
+00:05:04.320 --> 00:05:06.629
+Second job this has to do is to filter
+
+00:05:06.639 --> 00:05:08.629
+out some noise.
+
+00:05:08.639 --> 00:05:10.629
+Uh and the filter we're using here is a
+
+00:05:10.639 --> 00:05:13.830
+very simple counter. On every counter
+
+00:05:13.840 --> 00:05:15.670
+clock cycle, it counts up if the
+
+00:05:15.680 --> 00:05:17.990
+synchronised input is one. So it's now
+
+00:05:18.000 --> 00:05:19.909
+this this as I said everything uses a
+
+00:05:19.919 --> 00:05:21.590
+synchronised output from now on. This
+
+00:05:21.600 --> 00:05:25.830
+uses a synchronised uh component. uh it
+
+00:05:25.840 --> 00:05:28.629
+counts up if it's one and it counts uh
+
+00:05:28.639 --> 00:05:31.189
+down for each zero
+
+00:05:31.199 --> 00:05:34.150
+and uh and it counts between zero and ip_delay.
+
+00:05:34.160 --> 00:05:36.950
+So ip_delay was remember is is uh
+
+00:05:36.960 --> 00:05:39.110
+converted into a number of clock cycles.
+
+00:05:39.120 --> 00:05:41.510
+So dfo just changes when the count
+
+00:05:41.520 --> 00:05:43.830
+reaches zero it basically says a zero
+
+00:05:43.840 --> 00:05:45.830
+has been set or if it reaches its
+
+00:05:45.840 --> 00:05:47.749
+maximum count it then and then it will
+
+00:05:47.759 --> 00:05:49.749
+change back to a one. So every clock
+
+00:05:49.759 --> 00:05:51.909
+cycle it counts either up or down. The
+
+00:05:51.919 --> 00:05:53.909
+output only changes when the
+
+00:05:53.919 --> 00:05:56.710
+the count reaches one end. Now of course
+
+00:05:56.720 --> 00:05:58.629
+a noise spike will move the count a
+
+00:05:58.639 --> 00:06:00.790
+little but not far enough to change the
+
+00:06:00.800 --> 00:06:05.484
+output a lot. So on and so
+
+00:06:07.039 --> 00:06:10.950
+on this so uh the idea is is that
+
+00:06:10.960 --> 00:06:12.629
+there's only a small change the noise
+
+00:06:12.639 --> 00:06:14.230
+will only make a small change in the
+
+00:06:14.240 --> 00:06:17.749
+delay of the signal in the jitter.
+
+00:06:17.759 --> 00:06:19.909
+Um so
+
+00:06:19.919 --> 00:06:21.909
+here here is just to show you an example
+
+00:06:21.919 --> 00:06:24.469
+of the we've got an unsynchronised input
+
+00:06:24.479 --> 00:06:26.309
+a synchronised input we've got the
+
+00:06:26.319 --> 00:06:28.309
+counter as you can see counting up and
+
+00:06:28.319 --> 00:06:30.870
+down and then this is what the output
+
+00:06:30.880 --> 00:06:33.909
+filtered signal will appear like so the
+
+00:06:33.919 --> 00:06:35.990
+price of this filtering so the noise has
+
+00:06:36.000 --> 00:06:39.110
+gone from dfo but every edge is delayed
+
+00:06:39.120 --> 00:06:41.189
+by about ip_delay there will be some
+
+00:06:41.199 --> 00:06:42.870
+jitter due to due to the fact it is
+
+00:06:42.880 --> 00:06:44.950
+random noise so so the you know where
+
+00:06:44.960 --> 00:06:47.430
+where the count um how many counts you
+
+00:06:47.440 --> 00:06:49.189
+get inside a particular period can vary
+
+00:06:49.199 --> 00:06:52.550
+because it's noisy. uh but uh it is very
+
+00:06:52.560 --> 00:06:55.029
+much filtered um and it
+
+00:06:55.039 --> 00:06:58.309
+has a delay in it and that's why when we
+
+00:06:58.319 --> 00:07:01.350
+come to the next stage, rc_sync, it also
+
+00:07:01.360 --> 00:07:04.950
+has an ip_delay generic too uh basically
+
+00:07:04.960 --> 00:07:06.469
+because it must take account of that
+
+00:07:06.479 --> 00:07:07.909
+delay when it works out when the
+
+00:07:07.919 --> 00:07:10.070
+triggers should be right so that they
+
+00:07:10.080 --> 00:07:12.469
+line up with the unfiltered so yes the
+
+00:07:12.479 --> 00:07:13.990
+filtered output's delayed we have to
+
+00:07:14.000 --> 00:07:15.749
+take account of that delay later so we
+
+00:07:15.759 --> 00:07:17.430
+we actually use the same generic
+
+00:07:17.440 --> 00:07:21.749
+parameter for the next stage as
+
+00:07:21.759 --> 00:07:24.230
+Um so just to be clear
+
+00:07:24.240 --> 00:07:26.629
+here that we shouldn't embed any of
+
+00:07:26.639 --> 00:07:29.830
+these constants in our design as magic
+
+00:07:29.840 --> 00:07:32.629
+numbers so to speak. Uh we should base
+
+00:07:32.639 --> 00:07:34.469
+it all on the clock frequency. Remember
+
+00:07:34.479 --> 00:07:36.629
+that the simulation clock frequency is
+
+00:07:36.639 --> 00:07:39.510
+25.5 kHz basically to make the
+
+00:07:39.520 --> 00:07:41.430
+simulations finish on time and not to
+
+00:07:41.440 --> 00:07:45.029
+produce huge uh waveform files. But on
+
+00:07:45.039 --> 00:07:48.150
+hardware it runs at 100 MHz. So this is
+
+00:07:48.160 --> 00:07:49.589
+basically a general rule. Never write
+
+00:07:49.599 --> 00:07:51.350
+the number of cycles in because they
+
+00:07:51.360 --> 00:07:54.070
+depend on the clock frequency. So that's
+
+00:07:54.080 --> 00:07:56.309
+why we've we've got this function cycles
+
+00:07:56.319 --> 00:07:58.230
+that I've provided in util. It takes the
+
+00:07:58.240 --> 00:08:00.070
+clock frequency and and the time
+
+00:08:00.080 --> 00:08:01.670
+measurement and works out the number of
+
+00:08:01.680 --> 00:08:04.790
+delay cycles simply and it it rounds
+
+00:08:04.800 --> 00:08:11.510
+correct correctly. Um
+
+00:08:11.520 --> 00:08:13.510
+u so bear in mind the obvious integer
+
+00:08:13.520 --> 00:08:15.270
+formula that you might use actually
+
+00:08:15.280 --> 00:08:17.189
+won't do that. I should say that as well
+
+00:08:17.199 --> 00:08:19.189
+if you were to divide by 1 kHz it'll
+
+00:08:19.199 --> 00:08:21.830
+actually for example it truncates 25.5
+
+00:08:21.840 --> 00:08:24.390
+to 25. So just to be aware of that that
+
+00:08:24.400 --> 00:08:25.909
+this you have a look at this cycles
+
+00:08:25.919 --> 00:08:27.350
+function and see if you can work out why
+
+00:08:27.360 --> 00:08:29.510
+it does the rounding uh more correctly.
+
+00:08:29.520 --> 00:08:31.029
+So that's what I recommend you use
+
+00:08:31.039 --> 00:08:33.029
+everywhere in the practical where you
+
+00:08:33.039 --> 00:08:36.790
+want to convert a time into a a number
+
+00:08:36.800 --> 00:08:39.029
+of clock cycles.
+
+00:08:39.039 --> 00:08:41.750
+So what I want you to do uh in terms of
+
+00:08:41.760 --> 00:08:43.909
+uh exercise in terms of uh practicing
+
+00:08:43.919 --> 00:08:46.070
+this is have a go at sketching the two
+
+00:08:46.080 --> 00:08:47.910
+aspects of this design the synchroniser
+
+00:08:47.920 --> 00:08:51.030
+and the filter as a datapath on paper.
+
+00:08:51.040 --> 00:08:53.350
+Think about one process for each. No
+
+00:08:53.360 --> 00:08:55.990
+magic numbers as I said no cycles uh no
+
+00:08:56.000 --> 00:08:59.190
+no embedded number clock
+
+00:08:59.200 --> 00:09:01.350
+uh counts right to calculate them from
+
+00:09:01.360 --> 00:09:04.870
+the clock frequency.
+
+00:09:04.880 --> 00:09:08.070
+uh as I mentioned before uh VHDL-2008
+
+00:09:08.080 --> 00:09:10.949
+does let you read the output dro
+
+00:09:10.959 --> 00:09:13.590
+directly but in this course I've kept to
+
+00:09:13.600 --> 00:09:15.190
+the convention where I declare a
+
+00:09:15.200 --> 00:09:16.710
+separate signal that the outputs
+
+00:09:16.720 --> 00:09:20.389
+connected to with _i after it
+
+00:09:20.399 --> 00:09:23.990
+uh which basically works with every tool
+
+00:09:24.000 --> 00:09:25.670
+um
+
+00:09:25.680 --> 00:09:28.310
+and and and I've said suggested you um
+
+00:09:28.320 --> 00:09:30.550
+explain it in no more than um two pages
+
+00:09:30.560 --> 00:09:31.750
+that should easily be enough for you to
+
+00:09:31.760 --> 00:09:33.269
+explain your design before you have a
+
+00:09:33.279 --> 00:09:34.949
+look at coding
+
+00:09:34.959 --> 00:09:36.949
+uh once you've designed it and coded it
+
+00:09:36.959 --> 00:09:41.350
+and and implemented it, you can test it.
+
+00:09:41.360 --> 00:09:44.630
+So task ip_filter.cap runs the testbench
+
+00:09:44.640 --> 00:09:47.531
+uh on using the recorded data
+
+00:09:48.720 --> 00:09:51.509
+um before uh the noise starts. So so it
+
+00:09:51.519 --> 00:09:53.590
+actually generate it has some um data
+
+00:09:53.600 --> 00:09:55.509
+that it has that doesn't have noise. It
+
+00:09:55.519 --> 00:09:57.269
+then does a drop out and then it has it
+
+00:09:57.279 --> 00:09:59.110
+adds some noise into the data before the
+
+00:09:59.120 --> 00:10:02.150
+noise starts. It times every edge. So it
+
+00:10:02.160 --> 00:10:04.630
+it will check that your timing matches
+
+00:10:04.640 --> 00:10:06.310
+the generic parameters that have been
+
+00:10:06.320 --> 00:10:07.750
+given to it. So it does matter that
+
+00:10:07.760 --> 00:10:09.829
+you've done the calculations correctly.
+
+00:10:09.839 --> 00:10:11.750
+So dro must follow the input after the
+
+00:10:11.760 --> 00:10:13.990
+length of the synchroniser and dfo
+
+00:10:14.000 --> 00:10:16.470
+after ip_delay. So it does check that
+
+00:10:16.480 --> 00:10:18.230
+the delays are what is what would be
+
+00:10:18.240 --> 00:10:20.630
+expected for that how I've described how
+
+00:10:20.640 --> 00:10:22.710
+it performs and if a check fails the
+
+00:10:22.720 --> 00:10:25.509
+message says by how much. Uh you can
+
+00:10:25.519 --> 00:10:28.389
+then do task ip_filter.view that
+
+00:10:28.399 --> 00:10:29.990
+will actually view let you view the
+
+00:10:30.000 --> 00:10:32.230
+output.
+
+00:10:32.240 --> 00:10:35.430
+Um and you can also view the uh use the
+
+00:10:35.440 --> 00:10:37.910
+waveform viewer which is just task ip_filter_testbench
+
+00:10:37.920 --> 00:10:39.829
+that opens the and actually
+
+00:10:39.839 --> 00:10:41.590
+looks let you look inside your circuit
+
+00:10:41.600 --> 00:10:43.430
+at the signals and so you can see you
+
+00:10:43.440 --> 00:10:44.710
+can actually follow the counter and
+
+00:10:44.720 --> 00:10:47.350
+things as well inside it. Uh the actual
+
+00:10:47.360 --> 00:10:50.470
+testbench uh ends with a PASS or FAIL
+
+00:10:50.480 --> 00:10:52.550
+um and it will tell you the first failed
+
+00:10:52.560 --> 00:10:56.470
+check like which is quite helpful.
+
+00:10:56.480 --> 00:10:58.949
+So, so as I said, summary, have a go at
+
+00:10:58.959 --> 00:11:00.470
+it. That's the whole point of this. I do
+
+00:11:00.480 --> 00:11:02.550
+give you practical work to to have a go
+
+00:11:02.560 --> 00:11:04.389
+at these things. Synchronise first is
+
+00:11:04.399 --> 00:11:06.550
+the key thing. So, it's a chain of these
+
+00:11:06.560 --> 00:11:08.630
+flip-flops using ASYNC_REG as I
+
+00:11:08.640 --> 00:11:10.470
+mentioned before. Then filter because
+
+00:11:10.480 --> 00:11:13.430
+the filter has to use the synchronised
+
+00:11:13.440 --> 00:11:15.430
+input using a bounded counter that
+
+00:11:15.440 --> 00:11:17.590
+ignores short spikes at the cost of a
+
+00:11:17.600 --> 00:11:20.310
+delay exactly the way I've described.
+
+00:11:20.320 --> 00:11:22.230
+make and the third point that I've
+
+00:11:22.240 --> 00:11:25.509
+covered here is work in times um uh and
+
+00:11:25.519 --> 00:11:27.509
+and the clock frequency and then use
+
+00:11:27.519 --> 00:11:29.670
+cycles to convert into a number of
+
+00:11:29.680 --> 00:11:31.990
+cycles. So write the designs, run the
+
+00:11:32.000 --> 00:11:34.870
+task and and see if it works and compare
+
+00:11:34.880 --> 00:11:36.310
+the output with the one that's in the
+
+00:11:36.320 --> 00:11:37.910
+workbook I've given you that describes
+
+00:11:37.920 --> 00:11:39.190
+this. When you're done, you can commit
+
+00:11:39.200 --> 00:11:41.430
+and push. U and the other thing you can
+
+00:11:41.440 --> 00:11:43.910
+do is if it passes by the way there will
+
+00:11:43.920 --> 00:11:47.350
+also be a the tool the AI tool if you if
+
+00:11:47.360 --> 00:11:49.670
+you're using it we'll we'll run a code
+
+00:11:49.680 --> 00:11:51.110
+review as well which will give you some
+
+00:11:51.120 --> 00:11:54.389
+additional feedback.
+
+00:11:54.399 --> 00:11:55.990
+Uh next I'm going to look a little bit
+
+00:11:56.000 --> 00:11:59.680
+about synchronisation and jitter.
+

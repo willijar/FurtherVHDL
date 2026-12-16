@@ -1,0 +1,1537 @@
+WEBVTT
+Kind: captions
+Language: en-GB
+
+00:00:01.360 --> 00:00:04.070
+So uh so far we've assumed that clock
+
+00:00:04.080 --> 00:00:05.910
+edges arrive at every flip-flop at the
+
+00:00:05.920 --> 00:00:07.430
+same moment and that the edges are
+
+00:00:07.440 --> 00:00:10.230
+evenly spaced. Neither of these is quite
+
+00:00:10.240 --> 00:00:12.629
+true. And this video looks at what
+
+00:00:12.639 --> 00:00:15.110
+happens when they aren't uh and how Vivado
+
+00:00:15.120 --> 00:00:16.950
+how the tools check that your design
+
+00:00:16.960 --> 00:00:19.590
+still meets its timing.
+
+00:00:19.600 --> 00:00:22.710
+So in uh the previous course I did,
+
+00:00:22.720 --> 00:00:25.349
+LearnVHDL, uh the .xdc file only really told
+
+00:00:25.359 --> 00:00:27.589
+the Vivado which pins to use. Here we're
+
+00:00:27.599 --> 00:00:28.950
+going to talk about how we also tell
+
+00:00:28.960 --> 00:00:32.389
+Vivado how fast the clock is.
+
+00:00:32.399 --> 00:00:34.310
+So we've already dealt with the idea of
+
+00:00:34.320 --> 00:00:35.990
+setup and hold times that we need for
+
+00:00:36.000 --> 00:00:38.229
+flip-flops that we need synchronisers
+
+00:00:38.239 --> 00:00:39.750
+for signals that cross
+
+00:00:39.760 --> 00:00:42.549
+different clock domains. Uh we've talked
+
+00:00:42.559 --> 00:00:44.709
+about finite state machine timing
+
+00:00:44.719 --> 00:00:47.350
+diagrams and the pin constraints in the .xdc
+
+00:00:47.360 --> 00:00:48.869
+file. So here we're going to look at
+
+00:00:48.879 --> 00:00:52.549
+clock skew and jitter and how clock is
+
+00:00:52.559 --> 00:00:55.110
+distributed in an FPGA. We're going to
+
+00:00:55.120 --> 00:00:56.790
+look at how that skew affects a
+
+00:00:56.800 --> 00:00:58.389
+controller and the circuit that controls
+
+00:00:58.399 --> 00:01:00.470
+it. So we're going to deal with the the
+
+00:01:00.480 --> 00:01:02.229
+design case where we have a finite state
+
+00:01:02.239 --> 00:01:04.229
+machine controller controlling some
+
+00:01:04.239 --> 00:01:06.550
+other circuit and the consequences of
+
+00:01:06.560 --> 00:01:08.630
+clock skew between them. And then we're
+
+00:01:08.640 --> 00:01:09.750
+going to look a little bit about the
+
+00:01:09.760 --> 00:01:12.950
+timing constraints you can use uh for
+
+00:01:12.960 --> 00:01:15.910
+for uh managing this with in synthesis
+
+00:01:15.920 --> 00:01:17.590
+using create_clock and some other
+
+00:01:17.600 --> 00:01:19.030
+things. Not going to cover those in a
+
+00:01:19.040 --> 00:01:20.469
+huge amount of detail but enough that
+
+00:01:20.479 --> 00:01:22.310
+you can go and look them up and then
+
+00:01:22.320 --> 00:01:24.310
+also talk about in fact that we have
+
+00:01:24.320 --> 00:01:26.230
+jitter in our received radio clock
+
+00:01:26.240 --> 00:01:27.990
+signal.
+
+00:01:28.000 --> 00:01:30.789
+So um
+
+00:01:30.799 --> 00:01:32.550
+clearly uh the clock drives every
+
+00:01:32.560 --> 00:01:34.230
+flip-flop in a design. It's the most
+
+00:01:34.240 --> 00:01:37.429
+heavily loaded signal on the chip and a
+
+00:01:37.439 --> 00:01:39.830
+long wire has resistance and so every
+
+00:01:39.840 --> 00:01:42.230
+flip-flop adds some capacitance to that
+
+00:01:42.240 --> 00:01:44.469
+so that the edge takes longer and longer
+
+00:01:44.479 --> 00:01:47.510
+to reach the the far end than the near
+
+00:01:47.520 --> 00:01:50.230
+end. So there is a delay along that
+
+00:01:50.240 --> 00:01:51.830
+distribution. So on a small chip the
+
+00:01:51.840 --> 00:01:54.230
+clock clock distribution network could
+
+00:01:54.240 --> 00:01:56.310
+be just a wire and possibly with an
+
+00:01:56.320 --> 00:01:59.109
+inverter if you're using um dual phase
+
+00:01:59.119 --> 00:02:01.429
+clocks or inverted clocks. In practical
+
+00:02:01.439 --> 00:02:03.510
+chips, the delay of that wire, the RC
+
+00:02:03.520 --> 00:02:05.590
+delay uh of that wire resistance and the
+
+00:02:05.600 --> 00:02:07.190
+gate load, which is really what causes
+
+00:02:07.200 --> 00:02:11.750
+the delay on chips is can get very long
+
+00:02:11.760 --> 00:02:13.510
+and that becomes a problem. So
+
+00:02:13.520 --> 00:02:15.430
+variations in this delay cause the clock
+
+00:02:15.440 --> 00:02:16.710
+to get to different elements at
+
+00:02:16.720 --> 00:02:18.150
+different times. And this is what we
+
+00:02:18.160 --> 00:02:21.030
+mean by clock skew. In reality, most
+
+00:02:21.040 --> 00:02:23.670
+chips actually use repeaters to buffer
+
+00:02:23.680 --> 00:02:25.830
+the clock and equalise that delay if
+
+00:02:25.840 --> 00:02:28.150
+possible. And this reduces but does not
+
+00:02:28.160 --> 00:02:31.030
+eliminate the skew. So they
+
+00:02:31.040 --> 00:02:32.229
+basically break it into a tree of
+
+00:02:32.239 --> 00:02:33.910
+buffers and repeaters with matched path
+
+00:02:33.920 --> 00:02:35.910
+lengths. So that's how they typically do
+
+00:02:35.920 --> 00:02:38.949
+it. Roughly is important but it's not
+
+00:02:38.959 --> 00:02:40.949
+it's never zero. It's never it makes
+
+00:02:40.959 --> 00:02:43.110
+small. So
+
+00:02:43.120 --> 00:02:45.670
+skew is this fixed offset between two
+
+00:02:45.680 --> 00:02:47.830
+points in the clock network. So in this
+
+00:02:47.840 --> 00:02:52.229
+example clock two always uh arrives a
+
+00:02:52.239 --> 00:02:55.589
+little after clock one.
+
+00:02:55.599 --> 00:02:57.670
+Okay. And it's it has to be this
+
+00:02:57.680 --> 00:03:00.150
+outright. So within that jitter is the
+
+00:03:00.160 --> 00:03:02.390
+cycle-to-cycle variation from one cycle
+
+00:03:02.400 --> 00:03:04.470
+to the next. Some periods are some
+
+00:03:04.480 --> 00:03:06.149
+delays some periods are slightly shorter
+
+00:03:06.159 --> 00:03:07.830
+than nominal and some are slightly
+
+00:03:07.840 --> 00:03:10.710
+longer and this arises either uh from
+
+00:03:10.720 --> 00:03:13.509
+the clock source itself uh which could
+
+00:03:13.519 --> 00:03:15.030
+be a crystal oscillator or phase-locked
+
+00:03:15.040 --> 00:03:16.949
+loop or from any noise picked up on the
+
+00:03:16.959 --> 00:03:19.030
+way or even perhaps thermal variations
+
+00:03:19.040 --> 00:03:22.390
+in in the circuits.
+
+00:03:22.400 --> 00:03:24.790
+If you have a very uh short period, of
+
+00:03:24.800 --> 00:03:26.790
+course, we have much less time for the
+
+00:03:26.800 --> 00:03:28.470
+log for the logic between two
+
+00:03:28.480 --> 00:03:30.949
+flip-flops. So the timing tools have to
+
+00:03:30.959 --> 00:03:32.710
+allow for the worst case. When timing
+
+00:03:32.720 --> 00:03:34.710
+tools are looking at these skew and
+
+00:03:34.720 --> 00:03:37.750
+jitter, they have to allow for the worst
+
+00:03:37.760 --> 00:03:43.190
+case.
+
+00:03:43.200 --> 00:03:45.750
+Uh on the 7 series FPGA, which is what
+
+00:03:45.760 --> 00:03:47.990
+the Basys 3 used, but very similar for
+
+00:03:48.000 --> 00:03:51.190
+other types of FPGA as well. the clock
+
+00:03:51.200 --> 00:03:54.149
+tree is automatically built for you. And
+
+00:03:54.159 --> 00:03:56.229
+so what happens is in the in the board
+
+00:03:56.239 --> 00:03:58.229
+that I've suggested, the Basys 3 that
+
+00:03:58.239 --> 00:03:59.509
+I'm talking about for the practical
+
+00:03:59.519 --> 00:04:01.350
+work, the 100 MHz oscillator which
+
+00:04:01.360 --> 00:04:03.830
+comes off the board goes into a clock
+
+00:04:03.840 --> 00:04:07.190
+capable input pin W5 and Vivado routes it
+
+00:04:07.200 --> 00:04:09.030
+through a global buffer, BUFG. So
+
+00:04:09.040 --> 00:04:11.030
+basically it has a global buffer um
+
+00:04:11.040 --> 00:04:13.589
+called BUFG and that's used to
+
+00:04:13.599 --> 00:04:16.550
+distribute clocks down to regions and we
+
+00:04:16.560 --> 00:04:19.189
+have regional clock buffers before uh
+
+00:04:19.199 --> 00:04:20.789
+which then distributed clocks within a
+
+00:04:20.799 --> 00:04:22.469
+specific region. So this is our clock
+
+00:04:22.479 --> 00:04:25.030
+tree that I talked about. uh this is
+
+00:04:25.040 --> 00:04:28.230
+designed as a low skew network um where
+
+00:04:28.240 --> 00:04:30.390
+where the idea is that the delay down
+
+00:04:30.400 --> 00:04:32.390
+here every every one of these should see
+
+00:04:32.400 --> 00:04:34.870
+the same delay and then ideally when
+
+00:04:34.880 --> 00:04:37.350
+this is this distributed in a region and
+
+00:04:37.360 --> 00:04:39.189
+when it goes to the gates it should also
+
+00:04:39.199 --> 00:04:43.350
+tries to minimise the variation
+
+00:04:43.360 --> 00:04:46.070
+um so that's the idea and the global
+
+00:04:46.080 --> 00:04:48.550
+clock tree as I say low skew low latency
+
+00:04:48.560 --> 00:04:50.550
+uh the regional clock tree is low a low
+
+00:04:50.560 --> 00:04:53.110
+skew skew network
+
+00:04:53.120 --> 00:04:55.189
+um so That's basically how clocks are
+
+00:04:55.199 --> 00:04:57.350
+distributed. If you need a different
+
+00:04:57.360 --> 00:04:59.430
+frequency from the system clock from the
+
+00:04:59.440 --> 00:05:02.550
+input clock then the there are also
+
+00:05:02.560 --> 00:05:04.310
+clock management tiles made available
+
+00:05:04.320 --> 00:05:06.390
+that you must you should use and there
+
+00:05:06.400 --> 00:05:07.990
+are two types that that are provided
+
+00:05:08.000 --> 00:05:11.110
+with these 7 series. There is MMCM
+
+00:05:11.120 --> 00:05:13.110
+which is called Mixed-Mode Clock Manager
+
+00:05:13.120 --> 00:05:16.070
+and so you have to use the particular um
+
+00:05:16.080 --> 00:05:17.909
+macros or entities if you want that they
+
+00:05:17.919 --> 00:05:21.350
+provide that Vivado provides to use these.
+
+00:05:21.360 --> 00:05:23.909
+Um, and this this provides frequency
+
+00:05:23.919 --> 00:05:26.150
+synthesis, phase shifting, and jitter
+
+00:05:26.160 --> 00:05:28.150
+filtering. There's also a phase-locked
+
+00:05:28.160 --> 00:05:29.830
+loop which provides frequency synthesis
+
+00:05:29.840 --> 00:05:31.590
+and phase alignment. It's less it's
+
+00:05:31.600 --> 00:05:33.510
+easier to use but less flexible than the
+
+00:05:33.520 --> 00:05:36.550
+more general MMCM.
+
+00:05:36.560 --> 00:05:38.950
+So, these basically can generate uh
+
+00:05:38.960 --> 00:05:40.870
+clocks from the input and clean up the
+
+00:05:40.880 --> 00:05:42.950
+jitter on the way. That's the key thing.
+
+00:05:42.960 --> 00:05:44.790
+So, always use those resources for
+
+00:05:44.800 --> 00:05:48.950
+clocks in in your design. Never use
+
+00:05:48.960 --> 00:05:50.870
+never derive a clock using ordinary
+
+00:05:50.880 --> 00:05:53.189
+logic. And the reason is that general
+
+00:05:53.199 --> 00:05:55.110
+routing has far more skew than the
+
+00:05:55.120 --> 00:05:57.909
+clock distribution network. Uh and
+
+00:05:57.919 --> 00:06:00.070
+therefore your circuits are more likely
+
+00:06:00.080 --> 00:06:05.110
+to fail.
+
+00:06:05.120 --> 00:06:07.350
+So in in a general synchronous system
+
+00:06:07.360 --> 00:06:08.870
+that I've talked about before, we have
+
+00:06:08.880 --> 00:06:12.550
+our uh our our we have our state
+
+00:06:12.560 --> 00:06:14.629
+machine. So it's got its next state
+
+00:06:14.639 --> 00:06:16.390
+logic, a state register which is driven
+
+00:06:16.400 --> 00:06:18.790
+by a clock and its state output logic. So
+
+00:06:18.800 --> 00:06:20.230
+the state output logic and the
+
+00:06:20.240 --> 00:06:24.469
+conditional output logic um that's uh
+
+00:06:24.479 --> 00:06:25.749
+combinational logic and the next state
+
+00:06:25.759 --> 00:06:27.189
+logic is combination but we have a clock
+
+00:06:27.199 --> 00:06:29.350
+going into the state register and then
+
+00:06:29.360 --> 00:06:31.510
+this is obviously controlling a
+
+00:06:31.520 --> 00:06:33.990
+controlled circuit which has also got a
+
+00:06:34.000 --> 00:06:36.309
+clock coming in. So remember that some
+
+00:06:36.319 --> 00:06:38.550
+of the outputs of the control circuit go
+
+00:06:38.560 --> 00:06:40.950
+into the state machine and the state
+
+00:06:40.960 --> 00:06:43.189
+machine has also has outputs which
+
+00:06:43.199 --> 00:06:45.350
+control the circuit.
+
+00:06:45.360 --> 00:06:47.510
+Um they're both driven by a clock but
+
+00:06:47.520 --> 00:06:48.710
+there might but we're now going to look
+
+00:06:48.720 --> 00:06:50.870
+at what happens if there is some clock
+
+00:06:50.880 --> 00:06:54.150
+skew between these two.
+
+00:06:54.160 --> 00:06:55.270
+So that's what I'm going to talk about
+
+00:06:55.280 --> 00:06:57.430
+in the next three slides. So uh in a
+
+00:06:57.440 --> 00:06:59.189
+system with no clock skew, this is what
+
+00:06:59.199 --> 00:07:00.550
+I've shown here. So what I've got I've
+
+00:07:00.560 --> 00:07:02.710
+got the clock at the top. I've got the
+
+00:07:02.720 --> 00:07:04.870
+timing diagram for the algorithmic state
+
+00:07:04.880 --> 00:07:06.550
+machine for the different components
+
+00:07:06.560 --> 00:07:08.870
+here. Then I've right and so we've got
+
+00:07:08.880 --> 00:07:11.830
+external inputs at the top. We've got
+
+00:07:11.840 --> 00:07:15.749
+the inputs to the machine from the uh
+
+00:07:15.759 --> 00:07:18.070
+circuit and so on. So the different
+
+00:07:18.080 --> 00:07:20.309
+timing here we've got the external
+
+00:07:20.319 --> 00:07:24.070
+inputs to the uh controlled circuit and
+
+00:07:24.080 --> 00:07:25.909
+then here we've got inputs from the
+
+00:07:25.919 --> 00:07:27.749
+state machine and then of course the
+
+00:07:27.759 --> 00:07:29.990
+outputs from from this circuit as well.
+
+00:07:30.000 --> 00:07:32.070
+So what you'll see here is that the two
+
+00:07:32.080 --> 00:07:34.230
+clocks right at the top and the bottom
+
+00:07:34.240 --> 00:07:37.270
+are synchronised. Of course the uh
+
+00:07:37.280 --> 00:07:39.430
+outputs of the state machine are
+
+00:07:39.440 --> 00:07:41.510
+slightly delayed because of the delays
+
+00:07:41.520 --> 00:07:44.309
+in the logic but they have settled by
+
+00:07:44.319 --> 00:07:46.390
+the next clock edge. So by the time we
+
+00:07:46.400 --> 00:07:48.309
+come to the next clock edge when the
+
+00:07:48.319 --> 00:07:49.909
+control circuit is going to read these
+
+00:07:49.919 --> 00:07:51.909
+they're stable. Similarly when we looked
+
+00:07:51.919 --> 00:07:54.309
+at the control circuit you can see its
+
+00:07:54.319 --> 00:07:55.909
+outputs are slightly delayed as well.
+
+00:07:55.919 --> 00:07:57.909
+I've just drawn them the same amount and
+
+00:07:57.919 --> 00:07:59.589
+by the time these are fed back and
+
+00:07:59.599 --> 00:08:01.350
+they're read by the state machine they
+
+00:08:01.360 --> 00:08:05.510
+have settled right so as I said so in
+
+00:08:05.520 --> 00:08:07.510
+the same way everything the outputs from
+
+00:08:07.520 --> 00:08:09.110
+the state machine settles before the
+
+00:08:09.120 --> 00:08:11.189
+next clock edge when the controller
+
+00:08:11.199 --> 00:08:12.629
+reads it and the outputs from the
+
+00:08:12.639 --> 00:08:15.110
+controller have settled on on the next
+
+00:08:15.120 --> 00:08:17.510
+clock edge in time for the state machine
+
+00:08:17.520 --> 00:08:19.990
+to read it. So every signal has a whole
+
+00:08:20.000 --> 00:08:21.830
+clock period to get to where it needs to
+
+00:08:21.840 --> 00:08:24.710
+be. What if we delay the clock to the
+
+00:08:24.720 --> 00:08:27.029
+controlled circuit? So here you can see
+
+00:08:27.039 --> 00:08:29.189
+I've delayed the clock to the controlled
+
+00:08:29.199 --> 00:08:32.230
+circuit. So what we've got here is of
+
+00:08:32.240 --> 00:08:34.070
+course so what I've shown here here we
+
+00:08:34.080 --> 00:08:36.469
+have the controller
+
+00:08:36.479 --> 00:08:38.149
+right controller remember is driven by
+
+00:08:38.159 --> 00:08:40.790
+the top clock which is not delayed. Its
+
+00:08:40.800 --> 00:08:44.870
+outputs right are still changing when
+
+00:08:44.880 --> 00:08:47.829
+the controller clock edge arrives right.
+
+00:08:47.839 --> 00:08:50.389
+So they haven't settled yet.
+
+00:08:50.399 --> 00:08:51.829
+Okay. And that's obviously going to be a
+
+00:08:51.839 --> 00:08:53.990
+problem. the the inputs are not stable
+
+00:08:54.000 --> 00:08:56.550
+at the point of the clock edge. That's
+
+00:08:56.560 --> 00:08:59.590
+assuming the delay is long enough. So
+
+00:08:59.600 --> 00:09:01.509
+now what we might see is new control
+
+00:09:01.519 --> 00:09:02.870
+values or they might even not have
+
+00:09:02.880 --> 00:09:04.310
+settled at all. There might be some it
+
+00:09:04.320 --> 00:09:07.670
+might not even be consistent.
+
+00:09:07.680 --> 00:09:09.910
+Um and this break so basically it breaks
+
+00:09:09.920 --> 00:09:11.670
+the whole time and the result is going
+
+00:09:11.680 --> 00:09:13.990
+to be unpredictable. So a skewed clock
+
+00:09:14.000 --> 00:09:16.710
+can fail however slow the clock is right
+
+00:09:16.720 --> 00:09:20.150
+in principle it's unpredictable in this
+
+00:09:20.160 --> 00:09:22.389
+um
+
+00:09:22.399 --> 00:09:24.310
+alternatively turn it the other way
+
+00:09:24.320 --> 00:09:25.670
+around of course the same problem the
+
+00:09:25.680 --> 00:09:27.509
+other way around now the controller's
+
+00:09:27.519 --> 00:09:29.509
+clock is delayed
+
+00:09:29.519 --> 00:09:31.509
+and its outputs that are controlling
+
+00:09:31.519 --> 00:09:34.230
+this circuit
+
+00:09:34.240 --> 00:09:36.870
+okay uh may not have settled so now the
+
+00:09:36.880 --> 00:09:38.150
+controller's late the controller
+
+00:09:38.160 --> 00:09:41.430
+circuits responses have already started
+
+00:09:41.440 --> 00:09:43.750
+to change when the controller samples
+
+00:09:43.760 --> 00:09:46.470
+them. So basically the controller sees a
+
+00:09:46.480 --> 00:09:49.269
+response one cycle too early right
+
+00:09:49.279 --> 00:09:51.590
+because right which is what going to
+
+00:09:51.600 --> 00:09:52.870
+happen because the output of this has
+
+00:09:52.880 --> 00:09:55.190
+started changing too early as shown here
+
+00:09:55.200 --> 00:09:57.509
+you can see that it's its outputs are
+
+00:09:57.519 --> 00:09:59.670
+changing it sees it might see them too
+
+00:09:59.680 --> 00:10:03.190
+early in both uh or it might catch them
+
+00:10:03.200 --> 00:10:05.829
+mid change so might be you know might be
+
+00:10:05.839 --> 00:10:07.990
+undefined behaviour so the controller
+
+00:10:08.000 --> 00:10:10.550
+sees a response one time or right both
+
+00:10:10.560 --> 00:10:13.269
+cases the cure is the same
+
+00:10:13.279 --> 00:10:14.550
+Clock the whole
+
+00:10:14.560 --> 00:10:17.430
+design from one low-skew clock network
+
+00:10:17.440 --> 00:10:20.069
+and let the timing tools check that the
+
+00:10:20.079 --> 00:10:22.710
+path meets both the setup and hold time
+
+00:10:22.720 --> 00:10:25.430
+for both circuits. So that's basically
+
+00:10:25.440 --> 00:10:27.990
+what what we we do
+
+00:10:28.000 --> 00:10:30.230
+and to do that we use the timing
+
+00:10:30.240 --> 00:10:32.630
+constraints for synthesis in the design.
+
+00:10:32.640 --> 00:10:34.069
+So we're now looking at synthesising
+
+00:10:34.079 --> 00:10:36.949
+real designs. Um
+
+00:10:36.959 --> 00:10:38.870
+Vivado can only check timing if you tell
+
+00:10:38.880 --> 00:10:41.670
+it what the timing should be.
+
+00:10:41.680 --> 00:10:44.870
+uh and this is a set this comes from
+
+00:10:44.880 --> 00:10:47.190
+AMD's own recommendation. This is the
+
+00:10:47.200 --> 00:10:48.550
+order in which you should define them.
+
+00:10:48.560 --> 00:10:49.509
+I'm going to go through all of these
+
+00:10:49.519 --> 00:10:50.949
+because we don't do all of them in this
+
+00:10:50.959 --> 00:10:52.790
+course but these are all the things you
+
+00:10:52.800 --> 00:10:55.110
+can use. Uh so the first thing you
+
+00:10:55.120 --> 00:10:56.470
+should do is create your clocks which
+
+00:10:56.480 --> 00:10:58.790
+I've mentioned already. Uh this sets the
+
+00:10:58.800 --> 00:11:00.630
+period that every flip-flop to flip-flop
+
+00:11:00.640 --> 00:11:03.190
+path must meet. So at 100 MHz that's 10
+
+00:11:03.200 --> 00:11:04.790
+nanoseconds.
+
+00:11:04.800 --> 00:11:07.910
+Um and you can also set input jitter and
+
+00:11:07.920 --> 00:11:09.750
+clock uncertainty as well if it's a if
+
+00:11:09.760 --> 00:11:11.430
+you have those for the specific clock
+
+00:11:11.440 --> 00:11:13.750
+circuits. The second thing you do is you
+
+00:11:13.760 --> 00:11:16.069
+would want to set it the variation in
+
+00:11:16.079 --> 00:11:19.030
+input delays and output delays. So these
+
+00:11:19.040 --> 00:11:20.630
+are the delays of signals at the input
+
+00:11:20.640 --> 00:11:23.430
+and output pins of the chip
+
+00:11:23.440 --> 00:11:24.790
+and that that also needs that
+
+00:11:24.800 --> 00:11:26.630
+information if it's going to fully take
+
+00:11:26.640 --> 00:11:29.269
+account of these. Uh the third you can
+
+00:11:29.279 --> 00:11:31.829
+say which clocks are unrelated. Um, so
+
+00:11:31.839 --> 00:11:33.670
+this is helpful. If you say clocks are
+
+00:11:33.680 --> 00:11:35.829
+unrelated, then the tools don't have to
+
+00:11:35.839 --> 00:11:38.310
+worry about or if they're unrelated then
+
+00:11:38.320 --> 00:11:40.389
+it it sorry if if they're unrelated then
+
+00:11:40.399 --> 00:11:41.430
+they do have to worry about
+
+00:11:41.440 --> 00:11:43.829
+synchronisation. So that basically tells
+
+00:11:43.839 --> 00:11:46.790
+it where it needs synchronisers
+
+00:11:46.800 --> 00:11:48.710
+um and therefore also and also make sure
+
+00:11:48.720 --> 00:11:50.630
+that the that those signals from them
+
+00:11:50.640 --> 00:11:52.069
+that are synchronised are not timed as
+
+00:11:52.079 --> 00:11:54.470
+ordinary paths. And last last bit which
+
+00:11:54.480 --> 00:11:56.550
+is what I was going to mention before
+
+00:11:56.560 --> 00:11:58.630
+you can actually mention some exceptions
+
+00:11:58.640 --> 00:12:00.949
+to this. Basically, if the these
+
+00:12:00.959 --> 00:12:02.790
+constraints up to here might over
+
+00:12:02.800 --> 00:12:04.470
+constrain the design and you may not
+
+00:12:04.480 --> 00:12:05.910
+need all of those constraints and you
+
+00:12:05.920 --> 00:12:08.310
+can give it some information about that.
+
+00:12:08.320 --> 00:12:10.629
+These relax or or tighten, you can also
+
+00:12:10.639 --> 00:12:12.230
+tighten constraints for particular
+
+00:12:12.240 --> 00:12:14.150
+paths. For most of this course, we're
+
+00:12:14.160 --> 00:12:16.230
+only really going to do the first step
+
+00:12:16.240 --> 00:12:18.790
+um is all you need. And really the Vivado
+
+00:12:18.800 --> 00:12:21.269
+timing wizard often helps with the rest.
+
+00:12:21.279 --> 00:12:23.110
+So quite often you use the timing wizard
+
+00:12:23.120 --> 00:12:25.910
+to help with these. So for the practical
+
+00:12:25.920 --> 00:12:28.470
+work the uh associated with this uh for
+
+00:12:28.480 --> 00:12:30.790
+you to practice it on we basically the
+
+00:12:30.800 --> 00:12:33.110
+top level design sets a clock. So it
+
+00:12:33.120 --> 00:12:35.269
+sets that the input uh basically it says
+
+00:12:35.279 --> 00:12:38.629
+that the pin W5 is clock which is what
+
+00:12:38.639 --> 00:12:40.389
+you have to call it in the design. create_clock
+
+00:12:40.399 --> 00:12:42.710
+defines what that is. It's got a
+
+00:12:42.720 --> 00:12:45.670
+period which is specified in uh nanoseconds, so
+
+00:12:45.680 --> 00:12:47.910
+10 nanoseconds because it's a 100 MHz
+
+00:12:47.920 --> 00:12:49.590
+oscillator
+
+00:12:49.600 --> 00:12:51.750
+-waveform basically says where the uh
+
+00:12:51.760 --> 00:12:54.310
+rising and falling edge are. So 0 and 5
+
+00:12:54.320 --> 00:12:57.430
+nanoseconds because it's a square wave.
+
+00:12:57.440 --> 00:13:01.910
+Um without setting this create_clock, Vivado
+
+00:13:01.920 --> 00:13:04.069
+will still build your design but has no
+
+00:13:04.079 --> 00:13:05.990
+period to check against has no way of
+
+00:13:06.000 --> 00:13:07.670
+doing work checking that the timing will
+
+00:13:07.680 --> 00:13:09.430
+work. So the timing report would tell
+
+00:13:09.440 --> 00:13:11.670
+you nothing. You'll also probably get a
+
+00:13:11.680 --> 00:13:14.069
+warning about it with it. Vivado will work
+
+00:13:14.079 --> 00:13:16.150
+out the delay of every path from a clock
+
+00:13:16.160 --> 00:13:18.230
+edge through the logic to the next flip-flop
+
+00:13:18.240 --> 00:13:22.069
+and compares it with that period.
+
+00:13:22.079 --> 00:13:25.190
+Um so I said this is what I defined. Um
+
+00:13:25.200 --> 00:13:26.870
+I should say if you're doing derived
+
+00:13:26.880 --> 00:13:31.670
+clocks using sorry an MMCM or PLL it
+
+00:13:31.680 --> 00:13:33.590
+will this means that that these are
+
+00:13:33.600 --> 00:13:35.670
+actually derived from this system clock
+
+00:13:35.680 --> 00:13:39.190
+and again uh the Vivado can take account
+
+00:13:39.200 --> 00:13:42.150
+of them.
+
+00:13:42.160 --> 00:13:43.990
+So what will happen when you do a design
+
+00:13:44.000 --> 00:13:47.269
+is you'll get you get a timing summary.
+
+00:13:47.279 --> 00:13:49.750
+Um these numbers I've given here are
+
+00:13:49.760 --> 00:13:51.509
+actually an example of three different
+
+00:13:51.519 --> 00:13:53.269
+cases where I have set three different
+
+00:13:53.279 --> 00:13:56.310
+clock periods. One at 10 nanoseconds
+
+00:13:56.320 --> 00:13:58.069
+uh one at four and one at three and this
+
+00:13:58.079 --> 00:13:59.990
+is actually for a 16 bit multiply
+
+00:14:00.000 --> 00:14:02.230
+accumulate uh which is actually going to
+
+00:14:02.240 --> 00:14:06.310
+use a DSP slice on the hardware.
+
+00:14:06.320 --> 00:14:08.150
+So what what do these numbers mean in
+
+00:14:08.160 --> 00:14:10.790
+the report that you get? WNS is the
+
+00:14:10.800 --> 00:14:14.069
+setup slack and WHS is the worst; these
+
+00:14:14.079 --> 00:14:15.829
+are the worst case setup and hold
+
+00:14:15.839 --> 00:14:17.670
+slack. So they've taken account of
+
+00:14:17.680 --> 00:14:20.550
+jitter. Uh both of these must be above
+
+00:14:20.560 --> 00:14:23.509
+zero. Right? So a positive number means
+
+00:14:23.519 --> 00:14:25.350
+that everything's changed in time. A
+
+00:14:25.360 --> 00:14:27.430
+negative number means uh we've got a
+
+00:14:27.440 --> 00:14:29.269
+problem. Right? That's basically what
+
+00:14:29.279 --> 00:14:31.750
+the report means. TNS is just the sum of
+
+00:14:31.760 --> 00:14:35.110
+these um within it.
+
+00:14:35.120 --> 00:14:37.509
+So slack is basically the required time
+
+00:14:37.519 --> 00:14:39.110
+minus the actual arrival time. So
+
+00:14:39.120 --> 00:14:40.790
+negative means the path is too slow.
+
+00:14:40.800 --> 00:14:43.189
+That's basically what I've said.
+
+00:14:43.199 --> 00:14:44.790
+The detailed timing report names the
+
+00:14:44.800 --> 00:14:47.350
+worst path. And in this case, it's
+
+00:14:47.360 --> 00:14:48.710
+actually uh would actually tell you
+
+00:14:48.720 --> 00:14:50.629
+which path in the design. I haven't
+
+00:14:50.639 --> 00:14:52.230
+printed that here. It would be too long.
+
+00:14:52.240 --> 00:14:53.829
+But but you I'm going to ask you to do
+
+00:14:53.839 --> 00:14:56.790
+this for yourself. Uh here it's from a
+
+00:14:56.800 --> 00:14:58.870
+counter through four carry chain blocks
+
+00:14:58.880 --> 00:15:01.750
+into the DSP slice itself. And you can
+
+00:15:01.760 --> 00:15:05.110
+see that once we get to three nanoseconds, uh
+
+00:15:05.120 --> 00:15:07.509
+we now right so at 10 nanoseconds the the
+
+00:15:07.519 --> 00:15:09.990
+worst case is 6.6
+
+00:15:10.000 --> 00:15:12.870
+uh nanoseconds. We have loads of time. Um so
+
+00:15:12.880 --> 00:15:15.910
+result is met. 4 nanoseconds. Uh somewhat
+
+00:15:15.920 --> 00:15:18.230
+less time but timing constraints are
+
+00:15:18.240 --> 00:15:20.230
+met. As soon as we go to 3 nanoseconds it
+
+00:15:20.240 --> 00:15:22.629
+will say not met. Um and it will
+
+00:15:22.639 --> 00:15:24.069
+basically that will so it will give you
+
+00:15:24.079 --> 00:15:26.389
+a warning.
+
+00:15:26.399 --> 00:15:28.550
+Um and by the way the clock uncertainty
+
+00:15:28.560 --> 00:15:31.590
+time in the report is where Vivado allows for
+
+00:15:31.600 --> 00:15:33.590
+jitter.
+
+00:15:33.600 --> 00:15:35.350
+Normally uh when you synthesise the
+
+00:15:35.360 --> 00:15:38.870
+design using task uh in the practical uh
+
+00:15:38.880 --> 00:15:40.389
+GitHub repository I've given you we use
+
+00:15:40.399 --> 00:15:42.629
+task that writes the summary this
+
+00:15:42.639 --> 00:15:44.389
+summary into the log folder. So you can
+
+00:15:44.399 --> 00:15:46.389
+have a look inside the log
+
+00:15:46.399 --> 00:15:48.230
+subfolder to find these. I mean it
+
+00:15:48.240 --> 00:15:49.509
+prints them out on the terminal but
+
+00:15:49.519 --> 00:15:51.189
+that's a very long report. So look at
+
+00:15:51.199 --> 00:15:54.310
+the timing report in the log folder.
+
+00:15:54.320 --> 00:15:56.470
+Uh so although I've talked about jitter
+
+00:15:56.480 --> 00:15:58.069
+as a property of clocks it's not just
+
+00:15:58.079 --> 00:16:01.189
+that. um uh in in our practical for
+
+00:16:01.199 --> 00:16:03.430
+example the radio clock signal after the
+
+00:16:03.440 --> 00:16:06.310
+input synchroniser, dro, and after the
+
+00:16:06.320 --> 00:16:09.030
+filter, dfo, has also got jitter in it. So
+
+00:16:09.040 --> 00:16:11.430
+the received signal so here I've got uh
+
+00:16:11.440 --> 00:16:14.870
+MSF pulses the received MSF pulses are
+
+00:16:14.880 --> 00:16:18.150
+not exactly 1 second apart and the edges
+
+00:16:18.160 --> 00:16:19.749
+wandered by a few milliseconds because
+
+00:16:19.759 --> 00:16:21.990
+of noise in the radio receiver and of
+
+00:16:22.000 --> 00:16:23.590
+course the receiver's own filtering. So
+
+00:16:23.600 --> 00:16:24.629
+here I just want to talk about the
+
+00:16:24.639 --> 00:16:27.430
+filtering it. It in some ways it also
+
+00:16:27.440 --> 00:16:29.509
+will add some jitter. So if we look at
+
+00:16:29.519 --> 00:16:31.990
+this example here, here is uh the
+
+00:16:32.000 --> 00:16:33.749
+filtered signal that we're using.
+
+00:16:33.759 --> 00:16:35.670
+Remember we're counting up and down.
+
+00:16:35.680 --> 00:16:39.030
+You'll notice that there are two pulses
+
+00:16:39.040 --> 00:16:43.189
+marked as positive in right and then one
+
+00:16:43.199 --> 00:16:45.110
+here. So what would happen if we if
+
+00:16:45.120 --> 00:16:47.030
+remember we're counting up and down
+
+00:16:47.040 --> 00:16:49.430
+there's going to be one clock period
+
+00:16:49.440 --> 00:16:51.430
+difference jitter here, right? because
+
+00:16:51.440 --> 00:16:54.230
+we've got two extra high ones and and
+
+00:16:54.240 --> 00:16:58.230
+then we take away one here. So, uh
+
+00:16:58.240 --> 00:17:00.150
+because of the filtering and because we
+
+00:17:00.160 --> 00:17:02.710
+have noise the the where where the
+
+00:17:02.720 --> 00:17:04.549
+filter output occurs will move backwards
+
+00:17:04.559 --> 00:17:06.150
+and forwards by the difference between
+
+00:17:06.160 --> 00:17:08.710
+the number of extra positive pulse well
+
+00:17:08.720 --> 00:17:10.549
+by the number of extra positive or the
+
+00:17:10.559 --> 00:17:13.270
+number of extra zero pulses that come
+
+00:17:13.280 --> 00:17:16.069
+through it. So
+
+00:17:16.079 --> 00:17:17.590
+uh just bear in mind there that there
+
+00:17:17.600 --> 00:17:19.270
+will be some jitter here and that has to
+
+00:17:19.280 --> 00:17:20.870
+be checked in your design to make sure
+
+00:17:20.880 --> 00:17:23.350
+that it was in a certain timing. So rc_sample
+
+00:17:23.360 --> 00:17:24.870
+checks that every edge falls within a
+
+00:17:24.880 --> 00:17:26.309
+maximum jitter window. That's part of
+
+00:17:26.319 --> 00:17:27.909
+what I'm going to ask you to do in this
+
+00:17:27.919 --> 00:17:29.909
+to actually look at the jitter. So in
+
+00:17:29.919 --> 00:17:32.070
+summary um I want you to have a go. So
+
+00:17:32.080 --> 00:17:33.590
+in summary, skew is a fixed difference
+
+00:17:33.600 --> 00:17:36.390
+in clock signal due to uh basically the
+
+00:17:36.400 --> 00:17:39.110
+loading across the clock. Uh jitter is
+
+00:17:39.120 --> 00:17:40.390
+something that varies from cycle to
+
+00:17:40.400 --> 00:17:45.430
+cycle due to noise. uh typically
+
+00:17:45.440 --> 00:17:47.750
+if we use the FPGA's global clock
+
+00:17:47.760 --> 00:17:49.669
+networks
+
+00:17:49.679 --> 00:17:52.230
+uh the tools can take account of that uh
+
+00:17:52.240 --> 00:17:54.310
+properly and and basic rule is never
+
+00:17:54.320 --> 00:17:57.350
+make clocks from the logic itself. Uh
+
+00:17:57.360 --> 00:18:00.070
+every clock that you use needs a create_clock
+
+00:18:00.080 --> 00:18:02.630
+constraint and in the timing
+
+00:18:02.640 --> 00:18:04.310
+report you can look at that and actually
+
+00:18:04.320 --> 00:18:06.310
+you need to make sure look at that
+
+00:18:06.320 --> 00:18:08.150
+summary every time you synthesise the
+
+00:18:08.160 --> 00:18:09.669
+design to make sure you've met the
+
+00:18:09.679 --> 00:18:11.830
+timing. I should actually say and I've
+
+00:18:11.840 --> 00:18:14.230
+done this. I've synthesised and
+
+00:18:14.240 --> 00:18:16.390
+implemented designs that failed the
+
+00:18:16.400 --> 00:18:19.510
+timing summary and yet worked. And
+
+00:18:19.520 --> 00:18:22.789
+that's really because the because uh the
+
+00:18:22.799 --> 00:18:24.470
+synthesis tools take account of the
+
+00:18:24.480 --> 00:18:27.270
+worst case and will also take account of
+
+00:18:27.280 --> 00:18:31.110
+perhaps variations in chips and possible
+
+00:18:31.120 --> 00:18:32.710
+variations due to the temperatures and
+
+00:18:32.720 --> 00:18:35.669
+things like that. So in ideal conditions
+
+00:18:35.679 --> 00:18:37.430
+I have and I've done this myself because
+
+00:18:37.440 --> 00:18:38.789
+I didn't bother checking the report.
+
+00:18:38.799 --> 00:18:41.029
+I've implemented a design. It worked and
+
+00:18:41.039 --> 00:18:44.390
+it but in general please don't do that
+
+00:18:44.400 --> 00:18:45.990
+you know because your circuit might may
+
+00:18:46.000 --> 00:18:47.510
+fail then if it gets warm and things
+
+00:18:47.520 --> 00:18:49.510
+like that.
+
+00:18:49.520 --> 00:18:51.029
+So what I'd like you to do and you don't
+
+00:18:51.039 --> 00:18:53.990
+need a board to do this uh is write your
+
+00:18:54.000 --> 00:18:56.150
+own 16-bit multiply accumulate. So
+
+00:18:56.160 --> 00:18:57.110
+that's just where you have an
+
+00:18:57.120 --> 00:18:59.190
+accumulator adding something up. It's a
+
+00:18:59.200 --> 00:19:02.230
+is right uh I said 16-bit. So you can
+
+00:19:02.240 --> 00:19:04.150
+just use 16-bit values. You can make it
+
+00:19:04.160 --> 00:19:06.789
+bigger. Uh it's up to you. Uh so write
+
+00:19:06.799 --> 00:19:08.789
+that in VHDL. write in a constraints
+
+00:19:08.799 --> 00:19:11.029
+file uh for the board. So that's
+
+00:19:11.039 --> 00:19:13.510
+basically setting a 100 MHz clock.
+
+00:19:13.520 --> 00:19:15.909
+Synthesise it using the task and read
+
+00:19:15.919 --> 00:19:18.230
+the timing summary in the log folder and
+
+00:19:18.240 --> 00:19:20.549
+then change the period. Just change the
+
+00:19:20.559 --> 00:19:23.510
+period and see what happens when where
+
+00:19:23.520 --> 00:19:26.390
+where WNS goes negative. So that's how
+
+00:19:26.400 --> 00:19:28.070
+you can kind of learn how to read the
+
+00:19:28.080 --> 00:19:31.590
+reports. Um, so the next video I'm going
+
+00:19:31.600 --> 00:19:32.870
+to make is actually about the
+
+00:19:32.880 --> 00:19:36.240
+synchronisation stage.
+
