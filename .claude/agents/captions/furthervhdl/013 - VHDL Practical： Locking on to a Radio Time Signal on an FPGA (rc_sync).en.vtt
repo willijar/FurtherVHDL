@@ -1,0 +1,739 @@
+WEBVTT
+Kind: captions
+Language: en-GB
+
+00:00:00.960 --> 00:00:02.629
+So we're now going to look at the
+
+00:00:02.639 --> 00:00:05.990
+rc_sync part of the practical the receiver.
+
+00:00:06.000 --> 00:00:07.749
+It's the heart of the receiver and it's
+
+00:00:07.759 --> 00:00:11.190
+usually the hardest stage to get right.
+
+00:00:11.200 --> 00:00:13.270
+It takes the filtered signal that comes
+
+00:00:13.280 --> 00:00:15.749
+from the previous stage, ip_filter. It
+
+00:00:15.759 --> 00:00:18.550
+has to find the start of each second and
+
+00:00:18.560 --> 00:00:20.790
+from then on produces a trigger every
+
+00:00:20.800 --> 00:00:24.390
+100 milliseconds for the sampler.
+
+00:00:24.400 --> 00:00:27.109
+uh the clock skew uh jitter and timing
+
+00:00:27.119 --> 00:00:29.669
+constraints video showed that the
+
+00:00:29.679 --> 00:00:31.189
+seconds in the received signal don't
+
+00:00:31.199 --> 00:00:32.790
+arrive at exactly at the same count
+
+00:00:32.800 --> 00:00:34.709
+every time. So we have jitter here. So
+
+00:00:34.719 --> 00:00:36.709
+rc_sync has to keep in step with a
+
+00:00:36.719 --> 00:00:39.270
+signal that wanders about and know when
+
+00:00:39.280 --> 00:00:41.190
+the signal has dropped out when it has
+
+00:00:41.200 --> 00:00:45.110
+lost it. Um so um and of course then it
+
+00:00:45.120 --> 00:00:46.709
+has to recover when the signal comes
+
+00:00:46.719 --> 00:00:49.190
+back again.
+
+00:00:49.200 --> 00:00:52.389
+So here we are, the second part stage in
+
+00:00:52.399 --> 00:00:54.310
+this uh
+
+00:00:54.320 --> 00:00:56.790
+uh receiver. Um it reads only the
+
+00:00:56.800 --> 00:01:00.790
+filtered signal dfo from ip_filter. Um
+
+00:01:00.800 --> 00:01:02.790
+on the input I've called it dfi. So
+
+00:01:02.800 --> 00:01:04.310
+that's all it needs coming in is this
+
+00:01:04.320 --> 00:01:07.030
+filtered signal. It has two outputs that
+
+00:01:07.040 --> 00:01:08.950
+then drive the subsequent sample. So
+
+00:01:08.960 --> 00:01:10.630
+it's got two outputs that drive the
+
+00:01:10.640 --> 00:01:14.230
+subsequent sampler, rc_sample. tr marks
+
+00:01:14.240 --> 00:01:16.230
+the start of every 100 millisecond
+
+00:01:16.240 --> 00:01:18.390
+sampling slot. So it's basically telling
+
+00:01:18.400 --> 00:01:20.070
+the sampler when it can start sampling
+
+00:01:20.080 --> 00:01:22.550
+the 100 milliseconds
+
+00:01:22.560 --> 00:01:24.950
+uh pulse widths.
+
+00:01:24.960 --> 00:01:27.830
+Um and it also has so, which marks the
+
+00:01:27.840 --> 00:01:30.390
+start of a new second when when uh the
+
+00:01:30.400 --> 00:01:33.749
+data sequence starts for that second.
+
+00:01:33.759 --> 00:01:34.870
+Uh like
+
+00:01:34.880 --> 00:01:37.190
+ip_filter, there's a separate rc_sync for
+
+00:01:37.200 --> 00:01:39.590
+each of the two signals,
+
+00:01:39.600 --> 00:01:44.230
+that is MSF or DCF. Um so uh and
+
+00:01:44.240 --> 00:01:47.109
+its testbench reads the input data
+
+00:01:47.119 --> 00:01:49.830
+ip_filter.cap
+
+00:01:49.840 --> 00:01:52.550
+uh and then writes out the rc_sync.cap
+
+00:01:52.560 --> 00:01:54.389
+that will go to the subsequent stage. So
+
+00:01:54.399 --> 00:01:57.830
+so the same as uh for all the stages.
+
+00:01:57.840 --> 00:02:00.469
+Here's the entity specification. It has
+
+00:02:00.479 --> 00:02:02.550
+three generics in it. Uh one is the
+
+00:02:02.560 --> 00:02:04.550
+clock frequency because obviously that
+
+00:02:04.560 --> 00:02:05.990
+will vary depending whether we're
+
+00:02:06.000 --> 00:02:08.229
+simulating or whether we're running it
+
+00:02:08.239 --> 00:02:09.990
+in hardware.
+
+00:02:10.000 --> 00:02:13.670
+uh we have to um define how long rc_sync
+
+00:02:13.680 --> 00:02:15.830
+can go without finding a second before
+
+00:02:15.840 --> 00:02:18.229
+it gives up. So we call this the maximum
+
+00:02:18.239 --> 00:02:20.150
+unsync duration.
+
+00:02:20.160 --> 00:02:22.390
+Um and I should say that
+
+00:02:22.400 --> 00:02:25.750
+uh 2 seconds is um as long as you can
+
+00:02:25.760 --> 00:02:27.350
+use
+
+00:02:27.360 --> 00:02:30.390
+uh because of the DCF how the DCF signal
+
+00:02:30.400 --> 00:02:32.390
+is encoded if you read that. And finally
+
+00:02:32.400 --> 00:02:35.110
+it needs ip_delay. Uh and this is the
+
+00:02:35.120 --> 00:02:37.750
+same ip_delay amount. It's the amount of
+
+00:02:37.760 --> 00:02:39.589
+delay that's in the received signal. So
+
+00:02:39.599 --> 00:02:41.589
+it's ip_filter's delay. It has to be the
+
+00:02:41.599 --> 00:02:43.350
+same constant.
+
+00:02:43.360 --> 00:02:45.509
+Um it's defined it's in defined in the
+
+00:02:45.519 --> 00:02:47.350
+utility package. So both of them always
+
+00:02:47.360 --> 00:02:49.350
+agree on it.
+
+00:02:49.360 --> 00:02:51.670
+Uh on output we have obviously or sorry
+
+00:02:51.680 --> 00:02:54.070
+we have uh input port. Uh we've got a
+
+00:02:54.080 --> 00:02:56.470
+reset input. We've got dfi coming in as
+
+00:02:56.480 --> 00:02:57.990
+I mentioned and we've got our two
+
+00:02:58.000 --> 00:03:02.470
+outputs tr and so. Uh both of these
+
+00:03:02.480 --> 00:03:06.149
+are single clock cycle pulses by the
+
+00:03:06.159 --> 00:03:09.350
+way. So here I show what the uh inputs
+
+00:03:09.360 --> 00:03:11.509
+and outputs look like for rc_sync.
+
+00:03:11.519 --> 00:03:13.430
+rc_sync finds the start of a second. So
+
+00:03:13.440 --> 00:03:15.589
+here we have the input data. rc_sync
+
+00:03:15.599 --> 00:03:17.509
+finds the start of a second and from
+
+00:03:17.519 --> 00:03:20.550
+then on produces a tr pulse every 100
+
+00:03:20.560 --> 00:03:23.990
+milliseconds as 10 of those per second.
+
+00:03:24.000 --> 00:03:26.390
+The tr at the start of the second also
+
+00:03:26.400 --> 00:03:28.710
+has an so pulse, right? Which marks the
+
+00:03:28.720 --> 00:03:31.350
+start of second uh with it. Both are
+
+00:03:31.360 --> 00:03:33.589
+exactly one clock cycle long. That's
+
+00:03:33.599 --> 00:03:35.190
+important because the subsequent stage
+
+00:03:35.200 --> 00:03:37.350
+counts between them. So a longer pulse
+
+00:03:37.360 --> 00:03:40.550
+would be counted uh twice.
+
+00:03:40.560 --> 00:03:42.390
+So we need to know how to find the start
+
+00:03:42.400 --> 00:03:44.949
+of a second. Well, a second starts with
+
+00:03:44.959 --> 00:03:47.190
+a pulse after a long run of zeros. If
+
+00:03:47.200 --> 00:03:48.949
+you look at the the uh data format
+
+00:03:48.959 --> 00:03:51.190
+that's used, so each second begins with
+
+00:03:51.200 --> 00:03:54.390
+a pulse after most of the uh previous second
+
+00:03:54.400 --> 00:03:56.390
+at zero. So a long run of zeros followed
+
+00:03:56.400 --> 00:03:59.110
+by a one marks a second and you can have
+
+00:03:59.120 --> 00:04:00.789
+to work out how long how many that is.
+
+00:04:00.799 --> 00:04:03.030
+So counting those number of zeros tells
+
+00:04:03.040 --> 00:04:06.470
+you whether the run was long enough.
+
+00:04:06.480 --> 00:04:07.990
+So that's the first thing that you have
+
+00:04:08.000 --> 00:04:09.910
+to think about in this design. The
+
+00:04:09.920 --> 00:04:11.670
+second thing, or conundrum if
+
+00:04:11.680 --> 00:04:14.470
+you want is that the input is delayed.
+
+00:04:14.480 --> 00:04:16.629
+Right? So because it's been filtered, it
+
+00:04:16.639 --> 00:04:19.430
+arrives ip_delay late,
+
+00:04:19.440 --> 00:04:21.590
+but the triggers that you output have to
+
+00:04:21.600 --> 00:04:23.510
+line up with the unfiltered signal which
+
+00:04:23.520 --> 00:04:25.110
+is used in subsequent parts of the
+
+00:04:25.120 --> 00:04:28.950
+circuit that rc_sample measures.
+
+00:04:28.960 --> 00:04:30.790
+Now, so that's something that you have
+
+00:04:30.800 --> 00:04:32.150
+to think about when you're doing this
+
+00:04:32.160 --> 00:04:34.469
+design. How does the output come before
+
+00:04:34.479 --> 00:04:36.629
+this input that causes it? Well, the
+
+00:04:36.639 --> 00:04:38.310
+seconds are periodic. So think about
+
+00:04:38.320 --> 00:04:43.670
+think about what you you can predict.
+
+00:04:43.680 --> 00:04:46.790
+Um so I just wanted to show here that uh
+
+00:04:46.800 --> 00:04:49.030
+if the A bit is zero and the B bit is
+
+00:04:49.040 --> 00:04:51.510
+one um you get a double pulse as shown
+
+00:04:51.520 --> 00:04:53.830
+here we've got a double pulse uh and
+
+00:04:53.840 --> 00:04:56.070
+as for an MSF signal, the MSF second
+
+00:04:56.080 --> 00:04:57.670
+has two pulses one at the start and
+
+00:04:57.680 --> 00:05:00.870
+another 200 milliseconds in only the
+
+00:05:00.880 --> 00:05:03.909
+first one starts a second. So a design
+
+00:05:03.919 --> 00:05:05.670
+that simply waits for a rising edge
+
+00:05:05.680 --> 00:05:07.990
+would actually see 2 seconds. So the
+
+00:05:08.000 --> 00:05:10.629
+count of zeros before that pulse matters
+
+00:05:10.639 --> 00:05:13.270
+and the gap uh before the second pulse
+
+00:05:13.280 --> 00:05:16.310
+is far too short to correspond to uh the
+
+00:05:16.320 --> 00:05:20.150
+beginning of a new second.
+
+00:05:20.160 --> 00:05:23.189
+Uh the second thing that this uh circuit
+
+00:05:23.199 --> 00:05:25.350
+rc_sync has to do is it must notice
+
+00:05:25.360 --> 00:05:27.749
+and stop producing triggers when the
+
+00:05:27.759 --> 00:05:30.310
+signal drops out. Right? The reason it
+
+00:05:30.320 --> 00:05:31.670
+needs to do that is to make sure that
+
+00:05:31.680 --> 00:05:33.388
+the later stages don't end up decoding
+
+00:05:33.919 --> 00:05:37.510
+just noise. So it has to detect that. So
+
+00:05:37.520 --> 00:05:40.629
+here is part of the uh data sequence
+
+00:05:40.639 --> 00:05:42.790
+that's sent in the the uh from the test
+
+00:05:42.800 --> 00:05:44.550
+bench and you can see I've I've
+
+00:05:44.560 --> 00:05:47.110
+synthesised a dropout
+
+00:05:47.120 --> 00:05:50.230
+um of at least 2 seconds. So after 2
+
+00:05:50.240 --> 00:05:52.950
+seconds without as a a valid signal the
+
+00:05:52.960 --> 00:05:55.270
+tr pulses coming out have to stop and of
+
+00:05:55.280 --> 00:05:57.510
+course the so pulses have to start have
+
+00:05:57.520 --> 00:06:00.150
+to stop. uh and then when the signal
+
+00:06:00.160 --> 00:06:02.150
+restarts which is shown here the signal
+
+00:06:02.160 --> 00:06:05.749
+re the input signal restarts uh rc_sync
+
+00:06:05.759 --> 00:06:08.710
+must lock on again from scratch.
+
+00:06:08.720 --> 00:06:11.270
+So as I said the testbench's recording
+
+00:06:11.280 --> 00:06:13.189
+restarts the other thing to bear in mind
+
+00:06:13.199 --> 00:06:15.029
+is the way I've set up the testbench
+
+00:06:15.039 --> 00:06:17.189
+for this when the signal restarts after
+
+00:06:17.199 --> 00:06:19.909
+a dropout it restarts with noise and in
+
+00:06:19.919 --> 00:06:21.909
+the middle of a double pulse just to
+
+00:06:21.919 --> 00:06:23.749
+make things a little more complicated
+
+00:06:23.759 --> 00:06:26.790
+which will catch out many designs. Um
+
+00:06:26.800 --> 00:06:29.670
+it's just to say for DCF uh 77 the kind
+
+00:06:29.680 --> 00:06:31.029
+of extension thing that you could look
+
+00:06:31.039 --> 00:06:33.590
+at signal the German radio signal it has
+
+00:06:33.600 --> 00:06:36.790
+no pulse in in uh second 59. So 2
+
+00:06:36.800 --> 00:06:38.710
+seconds is the shortest safe limit we
+
+00:06:38.720 --> 00:06:43.110
+could use for this. So um if we have no
+
+00:06:43.120 --> 00:06:45.749
+uh second for maximum unsync duration we
+
+00:06:45.759 --> 00:06:47.749
+have to stop them both and restart
+
+00:06:47.759 --> 00:06:49.350
+cleanly when the signal begins even
+
+00:06:49.360 --> 00:06:52.870
+midway through a double pulse.
+
+00:06:52.880 --> 00:06:55.110
+So what you need to do design it first.
+
+00:06:55.120 --> 00:06:56.950
+This is this is one where you really it
+
+00:06:56.960 --> 00:06:59.830
+helps a lot if you're designing uh do a
+
+00:06:59.840 --> 00:07:03.000
+design first. rc_sync is a controller,
+
+00:07:03.000 --> 00:07:07.000
+with counters for the zeros, the time since
+
+00:07:07.000 --> 00:07:11.000
+the last second, and the 100 millisecond slots.
+
+00:07:11.000 --> 00:07:14.000
+Draw the controller's states as an ASM chart in the
+
+00:07:14.000 --> 00:07:16.390
+LearnVHDL notation, an algorithmic state
+
+00:07:16.400 --> 00:07:20.629
+machine uh chart. uh and then for every
+
+00:07:20.639 --> 00:07:22.710
+state ask what happens if the signal
+
+00:07:22.720 --> 00:07:25.510
+vanishes or a spike arrives right that's
+
+00:07:25.520 --> 00:07:28.150
+what you need to think think about
+
+00:07:28.160 --> 00:07:30.550
+so um so you have to think about you
+
+00:07:30.560 --> 00:07:32.150
+know the what the states have to do you
+
+00:07:32.160 --> 00:07:33.430
+have to think about what happens if the
+
+00:07:33.440 --> 00:07:36.230
+signal drops out or if a spike arrives
+
+00:07:36.240 --> 00:07:39.189
+turn every when you're doing this um
+
+00:07:39.199 --> 00:07:41.029
+give every time turn every time that
+
+00:07:41.039 --> 00:07:42.629
+you're using this time period into a
+
+00:07:42.639 --> 00:07:45.430
+named constant uh with and use the
+
+00:07:45.440 --> 00:07:48.790
+cycles function so it basically um it'll
+
+00:07:48.800 --> 00:07:50.550
+be independent of clock frequency.
+
+00:07:50.560 --> 00:07:52.150
+That's very important because the clock
+
+00:07:52.160 --> 00:07:54.390
+frequency will vary between simulation
+
+00:07:54.400 --> 00:07:56.629
+and hardware. And that means there are
+
+00:07:56.639 --> 00:07:58.629
+no magic numbers so to speak in your
+
+00:07:58.639 --> 00:08:00.869
+design.
+
+00:08:00.879 --> 00:08:04.309
+Uh once you've uh designed it um and
+
+00:08:04.319 --> 00:08:06.550
+implement it in VHDL, you can test it in
+
+00:08:06.560 --> 00:08:10.230
+the usual way. So task rc_sync.cap will
+
+00:08:10.240 --> 00:08:13.189
+basically rer uh by the way the way
+
+00:08:13.199 --> 00:08:15.029
+these tasks are set up if a previous
+
+00:08:15.039 --> 00:08:17.029
+stage was modified it will be it'll be
+
+00:08:17.039 --> 00:08:19.430
+rerun as well. So, it'll rerun ip_filter
+
+00:08:19.440 --> 00:08:22.150
+if if it had changed on on the way. Um,
+
+00:08:22.160 --> 00:08:25.670
+and if your ip_filter isn't passed yet,
+
+00:08:25.680 --> 00:08:27.510
+you can use a reference signal. So, the
+
+00:08:27.520 --> 00:08:29.830
+second line on on this is showing how
+
+00:08:29.840 --> 00:08:32.149
+you could use a reference input if you
+
+00:08:32.159 --> 00:08:36.230
+haven't got your ip_filter working yet.
+
+00:08:36.240 --> 00:08:38.230
+Uh, the the testbench does a number of
+
+00:08:38.240 --> 00:08:40.709
+checks. It checks every second marker in
+
+00:08:40.719 --> 00:08:44.149
+the clean signal gets exactly one so,
+
+00:08:44.159 --> 00:08:47.829
+right? Uh, uh, sorry. And and that the
+
+00:08:47.839 --> 00:08:50.150
+second it gets exactly one second output
+
+00:08:50.160 --> 00:08:51.910
+within the allowed jitter. So there is
+
+00:08:51.920 --> 00:08:54.070
+some allowed jitter in the testbench
+
+00:08:54.080 --> 00:08:56.389
+and that and it also only works if
+
+00:08:56.399 --> 00:08:58.710
+you've allowed for ip_delay. So it will
+
+00:08:58.720 --> 00:09:00.230
+check that you've compensated for the
+
+00:09:00.240 --> 00:09:02.389
+delay in the incoming signal and that
+
+00:09:02.399 --> 00:09:03.910
+there is and it will also check that you
+
+00:09:03.920 --> 00:09:05.829
+haven't got extra s uh second output
+
+00:09:05.839 --> 00:09:08.150
+pulses. It checks that the tr comes
+
+00:09:08.160 --> 00:09:10.070
+every 100 milliseconds and that both
+
+00:09:10.080 --> 00:09:12.630
+pulses are exactly one clock cycle long.
+
+00:09:12.640 --> 00:09:14.550
+And during the dropout period of which
+
+00:09:14.560 --> 00:09:16.790
+is at about 90 seconds it checks that
+
+00:09:16.800 --> 00:09:18.470
+once the signal has gone for longer than
+
+00:09:18.480 --> 00:09:21.430
+max_unsync_duration, tr and so both
+
+00:09:21.440 --> 00:09:23.951
+stop.
+
+00:09:23.961 --> 00:09:25.750
+Um do expect this is
+
+00:09:25.760 --> 00:09:27.509
+this is probably the hardest one to get
+
+00:09:27.519 --> 00:09:29.269
+right. So do expect you'll have to have
+
+00:09:29.279 --> 00:09:30.710
+several iterations when you're doing
+
+00:09:30.720 --> 00:09:33.110
+this and use the waveform viewer to to
+
+00:09:33.120 --> 00:09:34.550
+look at your counters to see what's
+
+00:09:34.560 --> 00:09:36.470
+going on in it.
+
+00:09:36.480 --> 00:09:39.990
+So in summary, uh it turns a noisy
+
+00:09:40.000 --> 00:09:42.389
+wandering signal into a steady beat of
+
+00:09:42.399 --> 00:09:44.230
+triggers that the rest of the receiver
+
+00:09:44.240 --> 00:09:46.550
+can rely on. It is the most challenging
+
+00:09:46.560 --> 00:09:48.949
+stage. So uh you will need to discuss
+
+00:09:48.959 --> 00:09:51.030
+your design almost certainly with the AI
+
+00:09:51.040 --> 00:09:53.030
+tutor if you're using it. And do keep
+
+00:09:53.040 --> 00:09:55.910
+the waveform viewer open. Do use it uh
+
+00:09:55.920 --> 00:09:59.279
+when you're doing it.
+

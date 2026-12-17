@@ -261,6 +261,7 @@ published.
 | 010 | Clock-Domain Crossing: Synchronising Bits, Pulses, Buses and Resets | `T_-bHzxizKg` |
 | 011 | VHDL Practical: Synchronising and Filtering a Noisy Radio Signal (ip_filter) | `NSSeXmmKANE` |
 | 012 | Clock Skew, Jitter and Timing Constraints: create_clock and the Timing Summary | `blHB1Lp2zZg` |
+| 013 | VHDL Practical: Locking on to a Radio Time Signal on an FPGA (rc_sync) | `6fMflK0Gsog` |
 
 ## Your memory of this student
 
