@@ -262,6 +262,7 @@ published.
 | 011 | VHDL Practical: Synchronising and Filtering a Noisy Radio Signal (ip_filter) | `NSSeXmmKANE` |
 | 012 | Clock Skew, Jitter and Timing Constraints: create_clock and the Timing Summary | `blHB1Lp2zZg` |
 | 013 | VHDL Practical: Locking on to a Radio Time Signal on an FPGA (rc_sync) | `6fMflK0Gsog` |
+| 014 | FPGA Resources in VHDL: Block RAM, DSP Slices, Shift Registers and Clock Enables | `jo6ho_YxSZk` |
 
 ## Your memory of this student
 
