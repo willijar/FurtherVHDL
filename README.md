@@ -240,6 +240,9 @@ git pull --no-rebase course main
 The **first** time, add `--allow-unrelated-histories` to the `git pull` command. Your copy was made with **Use this
 template**, so until then it shares no history with the course repository.
 
+To see whether there are updates that you have not pulled yet, run `task check-updates`. If you use the AI tutor, it
+checks for you at the start of each session.
+
 If git reports a *conflict*, a file was changed both by you and by the update. The Source Control panel in Visual
 Studio Code lists these files and lets you choose, for each one, which version to keep:
 

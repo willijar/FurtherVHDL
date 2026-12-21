@@ -22,10 +22,30 @@
       "Edit(/.github/**)",
       "Edit(/.vscode/**)",
       "Edit(/.claude/agents/**)",
+      "Edit(/.claude/hooks/**)",
       "Edit(/.claude/settings.json)"
     ]
   },
   "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "timeout": 30,
+            "command": "[ \"$OS\" = \"Windows_NT\" ] && exit 0; sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/course-updates.sh\" hook"
+          },
+          {
+            "type": "command",
+            "shell": "powershell",
+            "timeout": 30,
+            "command": "if ($env:OS -ne 'Windows_NT') { exit 0 }; powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$env:CLAUDE_PROJECT_DIR\\.claude\\hooks\\course-updates.ps1\" hook; exit 0"
+          }
+        ]
+      }
+    ],
     "FileChanged": [
       {
         "matcher": "sim_result.txt",

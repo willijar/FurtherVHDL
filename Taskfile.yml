@@ -142,6 +142,14 @@ tasks:
       - git restore --source=FETCH_HEAD --worktree -- reference
       - echo "Reference traces are in reference/. Run a stage on one with, for example, task rc_sample.cap INPUT=reference/rc_sync.cap"
 
+  check-updates:
+    desc: Check whether the course has updates that your copy does not have yet (see Getting course updates in README.md)
+    cmds:
+      - cmd: sh .claude/hooks/course-updates.sh
+        platforms: [linux, darwin]
+      - cmd: powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/course-updates.ps1
+        platforms: [windows]
+
   rc_sample_unit_testbench:
     desc: Run your own rc_sample testbench and open the waveform viewer
     cmds:
