@@ -1,0 +1,1162 @@
+WEBVTT
+Kind: captions
+Language: en-GB
+
+00:00:00.480 --> 00:00:02.869
+So previously in the clock skew, jitter
+
+00:00:02.879 --> 00:00:05.670
+and timing constraints video uh I showed
+
+00:00:05.680 --> 00:00:08.070
+how to read a timing summary. So
+
+00:00:08.080 --> 00:00:10.150
+basically if the worst negative slack in
+
+00:00:10.160 --> 00:00:12.870
+the uh timing summary, the WNS is below
+
+00:00:12.880 --> 00:00:15.589
+zero, that means that a path is too too
+
+00:00:15.599 --> 00:00:17.269
+slow for the clock. The logic's not
+
+00:00:17.279 --> 00:00:19.109
+going to complete before the next uh
+
+00:00:19.119 --> 00:00:20.950
+clock period. It didn't say what to do
+
+00:00:20.960 --> 00:00:22.630
+about it, and that's what this video is
+
+00:00:22.640 --> 00:00:25.750
+about. Uh you will need to know this for
+
+00:00:25.760 --> 00:00:27.750
+the practical work associated with this
+
+00:00:27.760 --> 00:00:29.910
+set of videos. If you run the complete
+
+00:00:29.920 --> 00:00:31.990
+radio clock receiver at 100 megahertz
+
+00:00:32.000 --> 00:00:34.870
+on the Basys 3 board that I suggest a
+
+00:00:34.880 --> 00:00:37.190
+reasonable design for one of the stages
+
+00:00:37.200 --> 00:00:40.630
+will fail timing. Um so you then have to
+
+00:00:40.640 --> 00:00:42.869
+think about what to do about that. Every
+
+00:00:42.879 --> 00:00:45.110
+figure and in this video actually comes
+
+00:00:45.120 --> 00:00:47.910
+from synthesising the examples for that
+
+00:00:47.920 --> 00:00:50.709
+particular board for the Basys 3 Artix-7
+
+00:00:50.719 --> 00:00:52.549
+and using task. So, we're going to look
+
+00:00:52.559 --> 00:00:55.110
+at obviously reading the failing report,
+
+00:00:55.120 --> 00:00:57.189
+tracing it back to the VH to work out
+
+00:00:57.199 --> 00:00:59.910
+what it were in the VHDL, it's too slow,
+
+00:00:59.920 --> 00:01:03.189
+and then what we might do about it.
+
+00:01:03.199 --> 00:01:04.630
+The example we're going to use is a
+
+00:01:04.640 --> 00:01:07.590
+level detector where we add up the last
+
+00:01:07.600 --> 00:01:09.429
+eight 12- bit samples. So, we have 12-
+
+00:01:09.439 --> 00:01:11.350
+bit samples in a shift register. We want
+
+00:01:11.360 --> 00:01:13.350
+to add them all up and say whether the
+
+00:01:13.360 --> 00:01:15.910
+total is over some threshold.
+
+00:01:15.920 --> 00:01:19.429
+Um let's say the samples come from a uh
+
+00:01:19.439 --> 00:01:21.190
+some logic so that synthesis can't
+
+00:01:21.200 --> 00:01:24.390
+remove it. Um
+
+00:01:24.400 --> 00:01:26.070
+uh so something like a linear feedback
+
+00:01:26.080 --> 00:01:28.789
+shift register. Um and then there is an
+
+00:01:28.799 --> 00:01:30.789
+output which drives an LED that says
+
+00:01:30.799 --> 00:01:33.030
+when it's over it. So we can't uh get
+
+00:01:33.040 --> 00:01:36.230
+rid of these uh right now here is the
+
+00:01:36.240 --> 00:01:38.710
+VHDL. You'll see that we've written the
+
+00:01:38.720 --> 00:01:41.670
+sum uh which is unsigned 14 down to
+
+00:01:41.680 --> 00:01:43.910
+zero. So it's a 15 bit value because
+
+00:01:43.920 --> 00:01:46.710
+we're adding up uh eight 12- bit values.
+
+00:01:46.720 --> 00:01:48.710
+We'll need 15 bits for the sum. It's a
+
+00:01:48.720 --> 00:01:51.429
+variable. Um and what that means is in
+
+00:01:51.439 --> 00:01:54.310
+in in this clocked process uh we
+
+00:01:54.320 --> 00:01:56.389
+obviously initialise sum. This loop will
+
+00:01:56.399 --> 00:01:59.030
+actually uh add all of the seven
+
+00:01:59.040 --> 00:02:01.749
+additions and and the comparison will
+
+00:02:01.759 --> 00:02:04.550
+all happen inside one clock edge. So
+
+00:02:04.560 --> 00:02:06.870
+they're all happening one after another.
+
+00:02:06.880 --> 00:02:08.790
+They're basically describing a chain of
+
+00:02:08.800 --> 00:02:10.630
+adders one after the other. That's
+
+00:02:10.640 --> 00:02:12.309
+what's described when when we draw it
+
+00:02:12.319 --> 00:02:15.110
+like this when we use a variable.
+
+00:02:15.120 --> 00:02:16.790
+And each one of those has to wait for
+
+00:02:16.800 --> 00:02:19.110
+the result of the previous one. So this
+
+00:02:19.120 --> 00:02:21.510
+looks like the slowest uh possible
+
+00:02:21.520 --> 00:02:24.229
+structure. We're doing seven 15 bit
+
+00:02:24.239 --> 00:02:26.790
+additions and a comparison or trying to
+
+00:02:26.800 --> 00:02:31.990
+do it all in one clock cycle.
+
+00:02:32.000 --> 00:02:35.030
+So we synthesise that uh at 100 mega. So
+
+00:02:35.040 --> 00:02:37.509
+we start at 100 MHz. So that's 10 nanosecond
+
+00:02:37.519 --> 00:02:39.509
+clock period.
+
+00:02:39.519 --> 00:02:41.030
+uh and we've I've shown here for three
+
+00:02:41.040 --> 00:02:42.630
+different designs. So, so each design
+
+00:02:42.640 --> 00:02:44.309
+here we've routed with a clock period
+
+00:02:44.319 --> 00:02:46.070
+set to 10, five, four and three
+
+00:02:46.080 --> 00:02:47.750
+nanoseconds.
+
+00:02:47.760 --> 00:02:51.030
+All three of them uh pass at 10 nanoseconds
+
+00:02:51.040 --> 00:02:54.150
+at 100 MHz. All three meet the timing at
+
+00:02:54.160 --> 00:02:56.390
+5 nanoseconds. You can see that we've done a
+
+00:02:56.400 --> 00:02:58.949
+chain uh that that design I just shown
+
+00:02:58.959 --> 00:03:00.710
+you fails because we've got a negative
+
+00:03:00.720 --> 00:03:05.030
+slack. Uh and the other option is is uh
+
+00:03:05.040 --> 00:03:07.110
+where we've done a hand optimised tree.
+
+00:03:07.120 --> 00:03:10.309
+What I mean by that is we so we could
+
+00:03:10.319 --> 00:03:13.509
+actually try and write this so it does
+
+00:03:13.519 --> 00:03:15.350
+four sums
+
+00:03:15.360 --> 00:03:18.229
+um in parallel and then adds those up.
+
+00:03:18.239 --> 00:03:20.470
+So that's two more sums and then adds
+
+00:03:20.480 --> 00:03:23.030
+the the next two up. So effectively you
+
+00:03:23.040 --> 00:03:25.350
+would have it looks like you've got
+
+00:03:25.360 --> 00:03:27.430
+three sums one after the other. So you
+
+00:03:27.440 --> 00:03:29.830
+can handw write that and you can see
+
+00:03:29.840 --> 00:03:32.309
+it's uh this handwritten tree is
+
+00:03:32.319 --> 00:03:34.309
+actually not really much faster. You can
+
+00:03:34.319 --> 00:03:36.309
+see that it also fails, a bit of a
+
+00:03:36.319 --> 00:03:39.030
+surprise. Why? Because Vivado has actually
+
+00:03:39.040 --> 00:03:41.190
+rebalanced the original chain. So, it's
+
+00:03:41.200 --> 00:03:43.509
+already done something for you uh to
+
+00:03:43.519 --> 00:03:45.509
+optimise it. And finally, I'm going to
+
+00:03:45.519 --> 00:03:47.750
+come to the pipeline tree version. And
+
+00:03:47.760 --> 00:03:49.270
+I'm going to talk about that later in
+
+00:03:49.280 --> 00:03:51.190
+the video. And you can see it easily
+
+00:03:51.200 --> 00:03:53.990
+meets the slack all the way up to about
+
+00:03:54.000 --> 00:03:59.990
+250 MHz. Now, pipelining, right? Uh so,
+
+00:04:00.000 --> 00:04:02.710
+um requires a lot more more registers.
+
+00:04:02.720 --> 00:04:05.110
+So it needed 159 flip-flops instead of
+
+00:04:05.120 --> 00:04:08.309
+the 65 for the other versions. Uh the
+
+00:04:08.319 --> 00:04:10.229
+other thing to notice here is that Vivado
+
+00:04:10.239 --> 00:04:12.149
+only works as hard as the constraints
+
+00:04:12.159 --> 00:04:14.309
+constraints asks. At 10 nanosecond, if we
+
+00:04:14.319 --> 00:04:16.390
+look at the chain, the chain's path
+
+00:04:16.400 --> 00:04:19.349
+actually took 8.6. So it's 10 minus 1.4
+
+00:04:19.359 --> 00:04:23.909
+is 8.6 nanoseconds. At five, it took 6.5. So
+
+00:04:23.919 --> 00:04:26.310
+you'll notice that Vivado uh only only
+
+00:04:26.320 --> 00:04:27.990
+does as much as it needs to to meet the
+
+00:04:28.000 --> 00:04:30.310
+timing constraint.
+
+00:04:30.320 --> 00:04:32.390
+So this is the uh up here we've got the
+
+00:04:32.400 --> 00:04:35.590
+example of the uh a report that comes
+
+00:04:35.600 --> 00:04:37.830
+out of this of a of a slack violation
+
+00:04:37.840 --> 00:04:39.749
+where we failed. This is for the chain
+
+00:04:39.759 --> 00:04:42.790
+at 5 nanoseconds. I've left out I've
+
+00:04:42.800 --> 00:04:44.310
+shortened a few lines in this to make it
+
+00:04:44.320 --> 00:04:47.590
+fit on the slide. So you do a search
+
+00:04:47.600 --> 00:04:49.909
+through the the uh log files you'll find
+
+00:04:49.919 --> 00:04:52.150
+slack violated and the path starts at a
+
+00:04:52.160 --> 00:04:54.550
+clock edge on the register. So it says
+
+00:04:54.560 --> 00:04:57.350
+Source: x_reg
+
+00:04:57.360 --> 00:04:59.749
+uh and it goes through nine levels of
+
+00:04:59.759 --> 00:05:02.469
+logic and ends at a D input of over_reg.
+
+00:05:02.479 --> 00:05:04.950
+Right? So it tells you tells you
+
+00:05:04.960 --> 00:05:07.350
+that here that it's got the destination.
+
+00:05:07.360 --> 00:05:09.110
+Um it tells you the requirement. It
+
+00:05:09.120 --> 00:05:11.749
+tells you the actual delay and how much
+
+00:05:11.759 --> 00:05:13.590
+of it is in the logic and how much is in
+
+00:05:13.600 --> 00:05:16.310
+the routing. Uh more than half of the
+
+00:05:16.320 --> 00:05:18.469
+delay is routing. Um and that is the
+
+00:05:18.479 --> 00:05:20.870
+wires between the lookup tables. So
+
+00:05:20.880 --> 00:05:23.430
+fewer logic levels usually means less
+
+00:05:23.440 --> 00:05:26.150
+routing too. Uh and by the way each
+
+00:05:26.160 --> 00:05:28.150
+CARRY4. So if when I talked
+
+00:05:28.160 --> 00:05:30.870
+previously about the uh logic blocks on
+
+00:05:30.880 --> 00:05:33.749
+on the FPGA they have extra carry logic
+
+00:05:33.759 --> 00:05:35.749
+these CARRY4 units. It's the four
+
+00:05:35.759 --> 00:05:38.550
+bit carry chain and every addition and
+
+00:05:38.560 --> 00:05:40.710
+every comparison of a wide number uses
+
+00:05:40.720 --> 00:05:43.749
+those. So you need to be aware of that.
+
+00:05:43.759 --> 00:05:45.990
+So this describes you the whole path of
+
+00:05:46.000 --> 00:05:48.469
+of what of what's happening and and what
+
+00:05:48.479 --> 00:05:53.510
+logic levels there are in the way.
+
+00:05:53.520 --> 00:05:56.150
+Um to work to work this back to the VHDL
+
+00:05:56.160 --> 00:05:58.230
+you have to read it a little bit. So
+
+00:05:58.240 --> 00:06:00.950
+Vivado names each register uh after the
+
+00:06:00.960 --> 00:06:03.189
+signal it holds with reg added. So x_reg
+
+00:06:03.199 --> 00:06:05.670
+here corresp.
+
+00:06:05.680 --> 00:06:07.510
+So we've we've we've we can see it's
+
+00:06:07.520 --> 00:06:09.670
+named it in that way and with an array
+
+00:06:09.680 --> 00:06:12.390
+dimension and then which bit. So x_reg
+
+00:06:12.400 --> 00:06:17.029
+[1][3] is bit three of x(1). over_reg is
+
+00:06:17.039 --> 00:06:18.950
+the over signal in the VHDL. So you can
+
+00:06:18.960 --> 00:06:21.029
+read this immediately back to your VHDL
+
+00:06:21.039 --> 00:06:24.150
+design. Uh it will create some names
+
+00:06:24.160 --> 00:06:26.150
+like this that corresponds to nets in
+
+00:06:26.160 --> 00:06:28.309
+between which get these generated names.
+
+00:06:28.319 --> 00:06:29.830
+They only tell you which register they
+
+00:06:29.840 --> 00:06:31.830
+feed. So really you need to start
+
+00:06:31.840 --> 00:06:33.670
+looking at the two ends to tie it back
+
+00:06:33.680 --> 00:06:35.510
+to your logic. You not worry too much
+
+00:06:35.520 --> 00:06:37.749
+about those.
+
+00:06:37.759 --> 00:06:39.189
+If you've got a design with a
+
+00:06:39.199 --> 00:06:40.550
+hierarchical design with several
+
+00:06:40.560 --> 00:06:42.230
+components and then it will give the
+
+00:06:42.240 --> 00:06:45.590
+names uh where it will tell you uh the
+
+00:06:45.600 --> 00:06:47.430
+instance name as well. So it'll show you
+
+00:06:47.440 --> 00:06:48.870
+the tree how far you know the
+
+00:06:48.880 --> 00:06:51.029
+hierarchical tree a bit like a directory
+
+00:06:51.039 --> 00:06:53.350
+structure down to the so it'll tell you
+
+00:06:53.360 --> 00:06:55.510
+the component that distinied it in as
+
+00:06:55.520 --> 00:06:58.070
+well and the symbol unit and so on. Um
+
+00:06:58.080 --> 00:07:00.070
+so you've got that information and then
+
+00:07:00.080 --> 00:07:01.589
+what you can do is you can look at your
+
+00:07:01.599 --> 00:07:03.749
+logic and see what actually lies between
+
+00:07:03.759 --> 00:07:07.270
+those two um registers. Uh, and that's
+
+00:07:07.280 --> 00:07:09.589
+basically what you you do. So, here we
+
+00:07:09.599 --> 00:07:11.350
+have all seven additions and the
+
+00:07:11.360 --> 00:07:13.110
+comparison. If we if we go back here,
+
+00:07:13.120 --> 00:07:15.029
+we've actually got seven additions and a
+
+00:07:15.039 --> 00:07:19.749
+comparison going on. Uh,
+
+00:07:19.759 --> 00:07:22.950
+so what can we do to improve this? Um,
+
+00:07:22.960 --> 00:07:25.110
+so I've already shown you if we rewrite
+
+00:07:25.120 --> 00:07:26.629
+this as a tree, we react the same
+
+00:07:26.639 --> 00:07:28.790
+additions as a tree, uh, it didn't
+
+00:07:28.800 --> 00:07:30.390
+actually improve anything, right?
+
+00:07:30.400 --> 00:07:32.230
+Synthesis already rebalanced the the
+
+00:07:32.240 --> 00:07:35.270
+addition for us. So we can't do
+
+00:07:35.280 --> 00:07:37.670
+restructuring but it but it only helps
+
+00:07:37.680 --> 00:07:40.070
+if we can reduce the logic if we can
+
+00:07:40.080 --> 00:07:41.589
+take it doesn't help if you just
+
+00:07:41.599 --> 00:07:44.070
+rearrange things. So writing a tree just
+
+00:07:44.080 --> 00:07:46.550
+rearranges things it didn't help but if
+
+00:07:46.560 --> 00:07:48.950
+it removes work that the synthesis can't
+
+00:07:48.960 --> 00:07:52.629
+uh that uh that's unnecessary in in it
+
+00:07:52.639 --> 00:07:54.390
+then that will help. So the first thing
+
+00:07:54.400 --> 00:07:56.950
+is to do is to use narrower numbers. So
+
+00:07:56.960 --> 00:07:59.830
+only use as wide uh registers as you
+
+00:07:59.840 --> 00:08:01.909
+need and that means you've got fewer
+
+00:08:01.919 --> 00:08:04.950
+CARRY4s and um and that will reduce
+
+00:08:04.960 --> 00:08:07.189
+the delay as well in ter particularly in
+
+00:08:07.199 --> 00:08:10.150
+terms of path delay. uh don't obviously
+
+00:08:10.160 --> 00:08:11.749
+this is kind of obvious but don't
+
+00:08:11.759 --> 00:08:13.510
+recompute or reselect something you
+
+00:08:13.520 --> 00:08:16.150
+already have store it um and then reuse
+
+00:08:16.160 --> 00:08:18.950
+it and the other thing of course is try
+
+00:08:18.960 --> 00:08:20.950
+to move move as much work out of the
+
+00:08:20.960 --> 00:08:22.950
+clock cycle as possible precompute
+
+00:08:22.960 --> 00:08:25.430
+constants and doing a comparisons with a
+
+00:08:25.440 --> 00:08:27.430
+constant as well so anything that
+
+00:08:27.440 --> 00:08:29.189
+depends on constants or slow changing
+
+00:08:29.199 --> 00:08:31.909
+signals can be worked once outside the
+
+00:08:31.919 --> 00:08:34.149
+critical cycle and if the path is still
+
+00:08:34.159 --> 00:08:35.990
+too long you're going to need more clock
+
+00:08:36.000 --> 00:08:38.310
+cycles basically
+
+00:08:38.320 --> 00:08:40.790
+And so then we come to the next thing we
+
+00:08:40.800 --> 00:08:42.709
+need to look at which is is uh a
+
+00:08:42.719 --> 00:08:45.750
+pipeline. So pipelining splits the path
+
+00:08:45.760 --> 00:08:47.750
+with registers.
+
+00:08:47.760 --> 00:08:50.310
+So here um here is the pipeline version
+
+00:08:50.320 --> 00:08:52.870
+of this addition that I've talked about.
+
+00:08:52.880 --> 00:08:56.870
+So s2 and sum are signals. They're all
+
+00:08:56.880 --> 00:09:00.710
+signals. So each addition here each
+
+00:09:00.720 --> 00:09:03.910
+assignment is a register. Okay? So bear
+
+00:09:03.920 --> 00:09:05.910
+that in mind. These are registers now.
+
+00:09:05.920 --> 00:09:08.389
+And each clock cycle actually contains
+
+00:09:08.399 --> 00:09:11.670
+in terms of duration either a 15 bit
+
+00:09:11.680 --> 00:09:15.590
+addition or the comparison at the end.
+
+00:09:15.600 --> 00:09:17.350
+Um so what's happening here if we think
+
+00:09:17.360 --> 00:09:20.630
+if we just follow through um is we do in
+
+00:09:20.640 --> 00:09:22.630
+the first clock stage one we actually
+
+00:09:22.640 --> 00:09:24.790
+have a loop and we're doing four sums in
+
+00:09:24.800 --> 00:09:27.590
+parallel. Right? So each sum will take
+
+00:09:27.600 --> 00:09:29.269
+roughly the same length of time and
+
+00:09:29.279 --> 00:09:31.430
+we're doing four sums in parallel. that
+
+00:09:31.440 --> 00:09:35.670
+produces a result into the S register S
+
+00:09:35.680 --> 00:09:37.910
+on the next clock cycle. So that's only
+
+00:09:37.920 --> 00:09:39.190
+available remember at the end of the
+
+00:09:39.200 --> 00:09:41.190
+process as a signal and the next clock
+
+00:09:41.200 --> 00:09:43.750
+cycle we've stage two and we add
+
+00:09:43.760 --> 00:09:47.190
+together S0 and S1 and S2 and S3 in
+
+00:09:47.200 --> 00:09:49.430
+parallel and we save that in our reg our
+
+00:09:49.440 --> 00:09:51.269
+our stage two register S2 I've called
+
+00:09:51.279 --> 00:09:54.070
+it. Finally stage three three we do the
+
+00:09:54.080 --> 00:09:55.910
+final sum where we add those two values
+
+00:09:55.920 --> 00:09:57.590
+together
+
+00:09:57.600 --> 00:09:59.509
+um and then that result is available for
+
+00:09:59.519 --> 00:10:01.350
+the comparison.
+
+00:10:01.360 --> 00:10:04.470
+So um each so as I said each clock cycle
+
+00:10:04.480 --> 00:10:06.710
+only has in terms of duration one 15 bit
+
+00:10:06.720 --> 00:10:09.670
+addition or comparison the longest f
+
+00:10:09.680 --> 00:10:11.750
+path now falls from 6 and a half to
+
+00:10:11.760 --> 00:10:15.030
+about 3.6 nanoseconds when we do that. Uh
+
+00:10:15.040 --> 00:10:17.269
+and this and the other thing why is this
+
+00:10:17.279 --> 00:10:21.269
+good on an FPGA? Remember FPGAs have lots
+
+00:10:21.279 --> 00:10:23.910
+of flip-flops. So actually we do have
+
+00:10:23.920 --> 00:10:25.910
+available lots of resources for to do
+
+00:10:25.920 --> 00:10:28.150
+this. Every slice has eight flip-flops
+
+00:10:28.160 --> 00:10:30.389
+mostly unused when the previous one. So
+
+00:10:30.399 --> 00:10:32.550
+these extra 94 registers cost almost
+
+00:10:32.560 --> 00:10:34.790
+nothing in an FPGA.
+
+00:10:34.800 --> 00:10:36.470
+Uh and I should say this is the same
+
+00:10:36.480 --> 00:10:39.030
+idea when we talked about the DSP slice.
+
+00:10:39.040 --> 00:10:40.870
+How come it you you can use it to reach
+
+00:10:40.880 --> 00:10:44.069
+the full speed? So when we look at this,
+
+00:10:44.079 --> 00:10:46.310
+what we've done is we've added latency.
+
+00:10:46.320 --> 00:10:47.750
+So if we follow through what's happening
+
+00:10:47.760 --> 00:10:51.110
+here, this is clock edges 1 to 5. X is
+
+00:10:51.120 --> 00:10:53.269
+our input signal. And in each clock,
+
+00:10:53.279 --> 00:10:55.110
+remember, we've got in each clock cycle,
+
+00:10:55.120 --> 00:10:57.509
+we've got XA is our first set we're
+
+00:10:57.519 --> 00:10:59.430
+going to add up. And then XB, XC, and so
+
+00:10:59.440 --> 00:11:01.350
+on. So we've got our five sets of
+
+00:11:01.360 --> 00:11:04.870
+samples that we want to add up. Uh S
+
+00:11:04.880 --> 00:11:07.350
+from XA is available on the second clock
+
+00:11:07.360 --> 00:11:13.110
+cycle. S2 on the third, S2B on on the uh
+
+00:11:13.120 --> 00:11:15.829
+fourth, sorry, Sum on the fourth and
+
+00:11:15.839 --> 00:11:17.670
+over on the fifth. So you can see it
+
+00:11:17.680 --> 00:11:20.150
+goes through, it takes uh the result
+
+00:11:20.160 --> 00:11:23.030
+comes out four clock cycles later,
+
+00:11:23.040 --> 00:11:27.190
+right? So uh instead of one for a level
+
+00:11:27.200 --> 00:11:29.590
+detector that doesn't mind. So latency
+
+00:11:29.600 --> 00:11:31.590
+grows, right? The result is available
+
+00:11:31.600 --> 00:11:33.670
+four clock cycle later. Four cycles
+
+00:11:33.680 --> 00:11:35.670
+later. The throughput however stays the
+
+00:11:35.680 --> 00:11:38.630
+same because while we're processing
+
+00:11:38.640 --> 00:11:43.110
+um su adding up for s2 for a we can also
+
+00:11:43.120 --> 00:11:45.030
+we can use the s register to add up for
+
+00:11:45.040 --> 00:11:48.150
+b. So the throughput is unchanged. Uh we
+
+00:11:48.160 --> 00:11:50.150
+get one result every clock cycle. The
+
+00:11:50.160 --> 00:11:52.870
+latency g grows in this case it's four
+
+00:11:52.880 --> 00:11:55.670
+clock cycles to do this. Now since this
+
+00:11:55.680 --> 00:11:57.910
+is a level detector it's it's it's
+
+00:11:57.920 --> 00:12:00.470
+harmless. Uh
+
+00:12:00.480 --> 00:12:01.910
+it's a harmless thing. But the thing to
+
+00:12:01.920 --> 00:12:03.990
+bear in mind if you have a design with a
+
+00:12:04.000 --> 00:12:06.069
+signal that marks when a result is valid
+
+00:12:06.079 --> 00:12:08.389
+such as a write strobe
+
+00:12:08.399 --> 00:12:10.310
+uh if you pipeline the data you also
+
+00:12:10.320 --> 00:12:12.389
+have to delay the strobe and pipe and
+
+00:12:12.399 --> 00:12:14.150
+basically by the same amount. So you do
+
+00:12:14.160 --> 00:12:16.069
+need to remember that the delay is going
+
+00:12:16.079 --> 00:12:18.150
+to the data is coming out later if you
+
+00:12:18.160 --> 00:12:19.910
+have any other signals that correspond
+
+00:12:19.920 --> 00:12:21.350
+to it. You need to delay them by this
+
+00:12:21.360 --> 00:12:23.990
+the same amount. Um in this case if you
+
+00:12:24.000 --> 00:12:25.430
+didn't do that it would arrive too early
+
+00:12:25.440 --> 00:12:27.509
+and then the next stage would see an old
+
+00:12:27.519 --> 00:12:29.750
+value. So you'd use a shift register to
+
+00:12:29.760 --> 00:12:31.990
+delay all our signals by the same amount
+
+00:12:32.000 --> 00:12:35.910
+um of the same length as our pipeline.
+
+00:12:35.920 --> 00:12:37.750
+Other options that are available uh
+
+00:12:37.760 --> 00:12:39.269
+there is something that you can set in
+
+00:12:39.279 --> 00:12:43.030
+constraints called uh set_multicycle_path:
+
+00:12:43.040 --> 00:12:45.990
+you basically it's where you can
+
+00:12:46.000 --> 00:12:48.870
+tell Vivado that a path is allowed N
+
+00:12:48.880 --> 00:12:51.910
+cycles. Now that's only true valid if
+
+00:12:51.920 --> 00:12:54.710
+the data really is held for N cycles
+
+00:12:54.720 --> 00:12:56.389
+and the tools don't check that for you.
+
+00:12:56.399 --> 00:12:57.750
+That's something that if you do that,
+
+00:12:57.760 --> 00:12:59.750
+you have to make sure it's correct. So,
+
+00:12:59.760 --> 00:13:01.910
+it's only legitimate if if it's true.
+
+00:13:01.920 --> 00:13:03.670
+And a mistake in that would produce an
+
+00:13:03.680 --> 00:13:06.230
+incorrect timing report without any
+
+00:13:06.240 --> 00:13:08.629
+warnings. So, your design might fail
+
+00:13:08.639 --> 00:13:10.470
+without without any warning to you. So,
+
+00:13:10.480 --> 00:13:12.150
+only use it if you can prove prove the
+
+00:13:12.160 --> 00:13:13.990
+data is stable. Uh you could have
+
+00:13:14.000 --> 00:13:15.670
+obviously slowed the clock down and
+
+00:13:15.680 --> 00:13:17.430
+that's fine if the whole design can run
+
+00:13:17.440 --> 00:13:20.470
+slower, but one slow path, you know,
+
+00:13:20.480 --> 00:13:21.670
+really you don't want to do that. You
+
+00:13:21.680 --> 00:13:23.430
+don't want to set one slow path and set
+
+00:13:23.440 --> 00:13:26.790
+the clock for everything.
+
+00:13:26.800 --> 00:13:29.030
+Um and then the other thing is that
+
+00:13:29.040 --> 00:13:30.870
+there is a retiming. Vivado can actually
+
+00:13:30.880 --> 00:13:34.629
+move registers along a path for you. Um
+
+00:13:34.639 --> 00:13:37.030
+it's an option in Vivado synthesis in the
+
+00:13:37.040 --> 00:13:39.269
+for physical optimisation. It moves
+
+00:13:39.279 --> 00:13:40.790
+registers you've already created and
+
+00:13:40.800 --> 00:13:43.110
+written. It doesn't add latency for you,
+
+00:13:43.120 --> 00:13:45.509
+right? That's still down to you. Uh the
+
+00:13:45.519 --> 00:13:46.790
+problem with that is it's a little bit
+
+00:13:46.800 --> 00:13:50.550
+hidden. Um it's behind the scenes. So in
+
+00:13:50.560 --> 00:13:52.470
+really I'm suggesting that that in this
+
+00:13:52.480 --> 00:13:54.230
+course certainly we should really only
+
+00:13:54.240 --> 00:13:56.310
+be looking at first restructure can you
+
+00:13:56.320 --> 00:13:57.990
+restructure it to reduce the amount of
+
+00:13:58.000 --> 00:14:00.230
+things in the path take them outside the
+
+00:14:00.240 --> 00:14:02.710
+the critical time the critical clocked
+
+00:14:02.720 --> 00:14:05.350
+uh period uh and then if that doesn't
+
+00:14:05.360 --> 00:14:07.590
+work then pipeline these are under your
+
+00:14:07.600 --> 00:14:11.350
+control and are visible in VHDL
+
+00:14:11.360 --> 00:14:13.509
+so just to say that again there I have
+
+00:14:13.519 --> 00:14:15.269
+some examples you can do these with you
+
+00:14:15.279 --> 00:14:18.150
+can do these synthesis without any board
+
+00:14:18.160 --> 00:14:20.069
+um so use the multiply-accumulate
+
+00:14:20.079 --> 00:14:22.069
+setup that I I gave in the previous
+
+00:14:22.079 --> 00:14:24.389
+video for clock skew uh jitter and
+
+00:14:24.399 --> 00:14:26.629
+timing constraints video. Create an a
+
+00:14:26.639 --> 00:14:29.269
+constraints file for it and set the
+
+00:14:29.279 --> 00:14:32.790
+clock with a 5 nanosecond clock uh and then
+
+00:14:32.800 --> 00:14:36.629
+have an LED pin. Um
+
+00:14:36.639 --> 00:14:39.430
+uh so as I say in the constraints file
+
+00:14:39.440 --> 00:14:42.069
+set it for a 5 nanoseconds clock remember to
+
+00:14:42.079 --> 00:14:45.430
+do that. Uh so that would mean you also
+
+00:14:45.440 --> 00:14:47.350
+have to set the waveform for the period.
+
+00:14:47.360 --> 00:14:49.269
+So you don't just set the 5 nanosecond you
+
+00:14:49.279 --> 00:14:51.430
+have to change the period so it's 0 2
+
+00:14:51.440 --> 00:14:53.829
+and a half right you have to set that as
+
+00:14:53.839 --> 00:14:56.550
+well um and then what you should look at
+
+00:14:56.560 --> 00:14:58.629
+is to see uh if we look at the synthesis
+
+00:14:58.639 --> 00:15:00.790
+task actually that I've given you report
+
+00:15:00.800 --> 00:15:02.870
+either TIMING MET or TIMING NOT MET at
+
+00:15:02.880 --> 00:15:06.310
+the end and if your receiver fails uh
+
+00:15:06.320 --> 00:15:08.870
+use uh look up the report and and
+
+00:15:08.880 --> 00:15:11.590
+optimise it for yourself
+
+00:15:11.600 --> 00:15:12.710
+um
+
+00:15:12.720 --> 00:15:13.990
+and this particular and the practical
+
+00:15:14.000 --> 00:15:15.590
+associated with these you should always
+
+00:15:15.600 --> 00:15:17.350
+check the timing summary after synthesis
+
+00:15:17.360 --> 00:15:19.189
+when you come to rc_top_level.
+
+00:15:19.199 --> 00:15:21.509
+So that's when you can check it
+
+00:15:21.519 --> 00:15:23.509
+for the whole design.
+
+00:15:23.519 --> 00:15:25.269
+Uh next we're going to look at uh
+
+00:15:25.279 --> 00:15:29.199
+optimising finite state machines.
+

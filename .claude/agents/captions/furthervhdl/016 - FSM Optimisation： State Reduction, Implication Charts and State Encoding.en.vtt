@@ -1,0 +1,1240 @@
+WEBVTT
+Kind: captions
+Language: en-GB
+
+00:00:00.560 --> 00:00:02.629
+So when designing a state diagram
+
+00:00:02.639 --> 00:00:05.190
+straight from a specification, we often
+
+00:00:05.200 --> 00:00:06.789
+end up with more state than are
+
+00:00:06.799 --> 00:00:09.030
+absolutely necessary and that's because
+
+00:00:09.040 --> 00:00:10.870
+the same behaviour can turn up along
+
+00:00:10.880 --> 00:00:14.070
+several paths. Now fewer states can mean
+
+00:00:14.080 --> 00:00:17.349
+fewer flip-flops and simpler logic. U
+
+00:00:17.359 --> 00:00:19.750
+this video is looking at two methods for
+
+00:00:19.760 --> 00:00:21.750
+finding equivalent states that we can
+
+00:00:21.760 --> 00:00:23.910
+use. So previously we've actually really
+
+00:00:23.920 --> 00:00:26.390
+just done it by inspection. Um so these
+
+00:00:26.400 --> 00:00:28.310
+are more heuristics that we can use and
+
+00:00:28.320 --> 00:00:29.669
+we're going to look at how we're also
+
+00:00:29.679 --> 00:00:31.109
+going to look at how states are given
+
+00:00:31.119 --> 00:00:33.030
+binary codes and what difference that
+
+00:00:33.040 --> 00:00:35.270
+might make and also going to look at how
+
+00:00:35.280 --> 00:00:39.670
+you can um tell Vivado uh what to do for
+
+00:00:39.680 --> 00:00:41.190
+you. So we can look at what Vivado the
+
+00:00:41.200 --> 00:00:43.350
+synthesis tool can do for you in in that
+
+00:00:43.360 --> 00:00:45.750
+as well.
+
+00:00:45.760 --> 00:00:47.750
+So the aim we've got in our state
+
+00:00:47.760 --> 00:00:50.470
+machine is to identify and combine
+
+00:00:50.480 --> 00:00:52.790
+states that have equivalent exactly
+
+00:00:52.800 --> 00:00:55.110
+equivalent behaviour. And what we mean by
+
+00:00:55.120 --> 00:00:57.510
+that is that the two states for all
+
+00:00:57.520 --> 00:00:59.990
+input combinations have to have the same
+
+00:01:00.000 --> 00:01:02.709
+outputs and have to have the same or
+
+00:01:02.719 --> 00:01:04.149
+equivalent next states. Now that's
+
+00:01:04.159 --> 00:01:09.670
+recursive. It's a recursive definition.
+
+00:01:09.680 --> 00:01:11.910
+Um so if two states can never be told
+
+00:01:11.920 --> 00:01:13.990
+apart by looking at their outputs
+
+00:01:14.000 --> 00:01:16.230
+whatever the inputs the machine only
+
+00:01:16.240 --> 00:01:17.590
+needs one of them. That's really the
+
+00:01:17.600 --> 00:01:19.270
+bottom line. And we're going to look at
+
+00:01:19.280 --> 00:01:21.270
+two approaches. The first the simplest
+
+00:01:21.280 --> 00:01:23.429
+one is row matching. It's a very quick
+
+00:01:23.439 --> 00:01:25.510
+method. It's kind of doing it by
+
+00:01:25.520 --> 00:01:27.510
+inspection if you want and it finds the
+
+00:01:27.520 --> 00:01:29.910
+easy cases. And then we're also going to
+
+00:01:29.920 --> 00:01:31.910
+mention implication charts which can
+
+00:01:31.920 --> 00:01:34.149
+find them all.
+
+00:01:34.159 --> 00:01:36.710
+So the example I've got here is a four
+
+00:01:36.720 --> 00:01:39.670
+bit sequence Mealy detector. So this Mealy
+
+00:01:39.680 --> 00:01:41.749
+machine reads four bits at a time and
+
+00:01:41.759 --> 00:01:44.230
+outputs a one on the fourth bit. So it's
+
+00:01:44.240 --> 00:01:45.510
+a set of time. They're in series
+
+00:01:45.520 --> 00:01:47.429
+obviously. It's designed to detect these
+
+00:01:47.439 --> 00:01:51.350
+two four-bit sequences 0 1 1 0 or 1 0 1
+
+00:01:51.360 --> 00:01:53.429
+0. And if we write it directly as a
+
+00:01:53.439 --> 00:01:55.510
+tree. So you can see I've marked the two
+
+00:01:55.520 --> 00:01:57.109
+paths, one in blue and one in red. The
+
+00:01:57.119 --> 00:01:59.910
+one in red corresponds to receiving 1 0
+
+00:01:59.920 --> 00:02:02.230
+1
+
+00:02:02.240 --> 00:02:04.310
+uh zero and it outputs a one in the last
+
+00:02:04.320 --> 00:02:07.270
+branch down here for example. So if you
+
+00:02:07.280 --> 00:02:10.469
+look at this um got one state for every
+
+00:02:10.479 --> 00:02:13.750
+prefix of up to three bits. So that's 15
+
+00:02:13.760 --> 00:02:16.710
+states in all that we need for this.
+
+00:02:16.720 --> 00:02:18.790
+Uh and then at the end it returns back
+
+00:02:18.800 --> 00:02:20.390
+uh to the initial state, the reset
+
+00:02:20.400 --> 00:02:22.710
+state. So the highlighted path is 0 1 1
+
+00:02:22.720 --> 00:02:25.350
+0. Uh now many of these states of course
+
+00:02:25.360 --> 00:02:28.070
+behave in exactly the same way. So
+
+00:02:28.080 --> 00:02:30.470
+that's really the bottom line. So this
+
+00:02:30.480 --> 00:02:33.030
+is our state table for this. Uh and
+
+00:02:33.040 --> 00:02:34.229
+we're looking for rows that are
+
+00:02:34.239 --> 00:02:35.910
+identical. So we draw our state table.
+
+00:02:35.920 --> 00:02:37.589
+We've got our input sequence, our
+
+00:02:37.599 --> 00:02:39.589
+current state, the next state depending
+
+00:02:39.599 --> 00:02:41.350
+on the two possible inputs, either a
+
+00:02:41.360 --> 00:02:43.910
+zero or a one, and then the output. Of
+
+00:02:43.920 --> 00:02:45.910
+course, we've only got the two outputs
+
+00:02:45.920 --> 00:02:49.190
+set to one. We've only got uh uh we've
+
+00:02:49.200 --> 00:02:51.110
+only got the two ones here when we've
+
+00:02:51.120 --> 00:02:55.750
+detected the full sequence.
+
+00:02:55.760 --> 00:02:58.070
+So we're looking for uh states that
+
+00:02:58.080 --> 00:03:01.030
+match exactly. So if we look at the
+
+00:03:01.040 --> 00:03:02.710
+bottom here, we start at the bottom.
+
+00:03:02.720 --> 00:03:05.430
+You'll see that these two states S10 and
+
+00:03:05.440 --> 00:03:08.470
+S12 have exactly the same outputs no
+
+00:03:08.480 --> 00:03:10.949
+matter the input and have this exactly
+
+00:03:10.959 --> 00:03:14.309
+the same uh subsequent states. So
+
+00:03:14.319 --> 00:03:16.229
+they're equivalent and we can replace
+
+00:03:16.239 --> 00:03:20.229
+those uh with S10 prime. Let's call it.
+
+00:03:20.239 --> 00:03:22.949
+If we look at the all the other states
+
+00:03:22.959 --> 00:03:25.750
+here, they're also exactly equivalent.
+
+00:03:25.760 --> 00:03:27.270
+And so we can merge all of those
+
+00:03:27.280 --> 00:03:28.710
+together and replace them with a new
+
+00:03:28.720 --> 00:03:31.350
+state called S7 prime. So we've now
+
+00:03:31.360 --> 00:03:34.149
+replaced all of this with two states. S7
+
+00:03:34.159 --> 00:03:36.470
+prime for these ones in green and S10
+
+00:03:36.480 --> 00:03:38.390
+prime here.
+
+00:03:38.400 --> 00:03:40.149
+So rename them. And then we look again.
+
+00:03:40.159 --> 00:03:42.390
+And if we look again, we'll find that S3
+
+00:03:42.400 --> 00:03:46.149
+and S6 match uh are equivalent because
+
+00:03:46.159 --> 00:03:48.550
+we now obviously replace this the state
+
+00:03:48.560 --> 00:03:50.390
+labels in here with the new states. And
+
+00:03:50.400 --> 00:03:53.990
+we'll also find that S4 and S5. And so
+
+00:03:54.000 --> 00:03:56.309
+what we end up with is a new state table
+
+00:03:56.319 --> 00:03:58.390
+like this. So S3 prime means the first
+
+00:03:58.400 --> 00:04:01.509
+two bits were the same 0 0 1 1. So the
+
+00:04:01.519 --> 00:04:04.789
+sequence can no longer match. That's
+
+00:04:04.799 --> 00:04:06.630
+what that means. S4 prime means they
+
+00:04:06.640 --> 00:04:09.350
+were different 0 1 or 1 0. So they still
+
+00:04:09.360 --> 00:04:12.789
+can, right? So S7 prime is then the dead
+
+00:04:12.799 --> 00:04:14.630
+end that we need because we have to even
+
+00:04:14.640 --> 00:04:16.229
+though we know we can't match, we still
+
+00:04:16.239 --> 00:04:17.509
+have to wait for the same number of
+
+00:04:17.519 --> 00:04:19.430
+bits, the same number of clock cycles,
+
+00:04:19.440 --> 00:04:21.030
+waits for the fourth bit and outputs a
+
+00:04:21.040 --> 00:04:24.950
+zero. And S10 S10 prime down at the
+
+00:04:24.960 --> 00:04:27.270
+bottom here corresponds to when we've
+
+00:04:27.280 --> 00:04:29.830
+detected the sequence uh and it outputs
+
+00:04:29.840 --> 00:04:32.710
+a one if that the final bit is zero. So
+
+00:04:32.720 --> 00:04:36.230
+um so we we've done two passes of this
+
+00:04:36.240 --> 00:04:40.310
+row matching and we've now reduced it uh
+
+00:04:40.320 --> 00:04:45.670
+the the table substantially.
+
+00:04:45.680 --> 00:04:48.070
+Uh now and this is our state diagram
+
+00:04:48.080 --> 00:04:49.990
+from this. We've uh if you compare the
+
+00:04:50.000 --> 00:04:51.350
+two diagrams you can see how much
+
+00:04:51.360 --> 00:04:53.749
+simpler it is. It has exactly the same
+
+00:04:53.759 --> 00:04:56.310
+behaviour but with seven states and
+
+00:04:56.320 --> 00:04:59.270
+therefore it only needs three flip-flops
+
+00:04:59.280 --> 00:05:00.870
+uh instead of four that we'd need for
+
+00:05:00.880 --> 00:05:03.909
+the 15 states here. Its structure also I
+
+00:05:03.919 --> 00:05:05.350
+think makes the design easier to
+
+00:05:05.360 --> 00:05:07.670
+understand. Two states record whether
+
+00:05:07.680 --> 00:05:10.230
+the first two bits are zero um for
+
+00:05:10.240 --> 00:05:12.710
+example and so on. So I think this is
+
+00:05:12.720 --> 00:05:15.270
+actually easier to read as well. Now
+
+00:05:15.280 --> 00:05:17.510
+there is a limit to row matching and
+
+00:05:17.520 --> 00:05:19.510
+here is a very simple it's a three-state
+
+00:05:19.520 --> 00:05:22.070
+odd parity checker. Now, if we look at
+
+00:05:22.080 --> 00:05:24.390
+this, it looks like we can't simplify it
+
+00:05:24.400 --> 00:05:26.710
+because none of these states match. But
+
+00:05:26.720 --> 00:05:29.749
+if we look carefully, state zero stays
+
+00:05:29.759 --> 00:05:32.550
+in state zero when the input is zero.
+
+00:05:32.560 --> 00:05:34.629
+And state two stays in state two when
+
+00:05:34.639 --> 00:05:36.870
+the input is zero. They're actually
+
+00:05:36.880 --> 00:05:40.870
+identical, right? Um so they're although
+
+00:05:40.880 --> 00:05:42.790
+the rows don't look identical, they
+
+00:05:42.800 --> 00:05:44.870
+actually have identical behaviour. Row
+
+00:05:44.880 --> 00:05:46.469
+matching wouldn't see these two states
+
+00:05:46.479 --> 00:05:49.670
+as equivalent because uh each one's next
+
+00:05:49.680 --> 00:05:51.909
+state is itself
+
+00:05:51.919 --> 00:05:53.590
+and the solution to that is to use the
+
+00:05:53.600 --> 00:05:56.230
+implication chart method and it assumes
+
+00:05:56.240 --> 00:05:57.749
+states are equivalent until it proves
+
+00:05:57.759 --> 00:06:01.909
+they are not.
+
+00:06:01.919 --> 00:06:04.309
+Okay, so here's the implication chart.
+
+00:06:04.319 --> 00:06:08.870
+So this is for a detector. Uh it's it
+
+00:06:08.880 --> 00:06:11.670
+detects the sequences 0 1 0 1 1 0. So
+
+00:06:11.680 --> 00:06:13.430
+this is the table for our detector. You
+
+00:06:13.440 --> 00:06:16.309
+need to look carefully at this. And the
+
+00:06:16.319 --> 00:06:18.790
+chart that we produce has a box for
+
+00:06:18.800 --> 00:06:21.350
+every pair of states. Now, if we swap
+
+00:06:21.360 --> 00:06:24.950
+two states, if if we compare S0 to S1,
+
+00:06:24.960 --> 00:06:26.710
+right, we don't, you know, it's the same
+
+00:06:26.720 --> 00:06:28.469
+as comparing S1 to S0. So, it's the
+
+00:06:28.479 --> 00:06:30.150
+bottom triangle. We we need to look at
+
+00:06:30.160 --> 00:06:32.070
+look do the comparison once. So, we have
+
+00:06:32.080 --> 00:06:35.430
+a triangle
+
+00:06:35.440 --> 00:06:37.830
+um in this table. And so the first thing
+
+00:06:37.840 --> 00:06:42.390
+we do is we start by by crossing out
+
+00:06:42.400 --> 00:06:45.510
+every pair who outputs. So by the way
+
+00:06:45.520 --> 00:06:46.710
+and we'll talk about this in a minute in
+
+00:06:46.720 --> 00:06:49.590
+implied states. The first thing we do is we
+
+00:06:49.600 --> 00:06:52.790
+cross out every box where they're diff
+
+00:06:52.800 --> 00:06:55.110
+where the outputs are different. Right?
+
+00:06:55.120 --> 00:06:59.430
+So if we look at this um
+
+00:06:59.440 --> 00:07:03.029
+uh S4 and S6 output a one if we look
+
+00:07:03.039 --> 00:07:06.870
+at our table right so S4 and S6 so S4
+
+00:07:06.880 --> 00:07:09.189
+cannot be equivalent and S6 cannot to be
+
+00:07:09.199 --> 00:07:12.870
+equivalent to the uh um and the others
+
+00:07:12.880 --> 00:07:14.309
+don't so it can't be neither of those
+
+00:07:14.319 --> 00:07:15.589
+can be equivalent to the other states so
+
+00:07:15.599 --> 00:07:18.390
+we've crossed all of those out right so
+
+00:07:18.400 --> 00:07:22.550
+S6 can only be equivalent to S4
+
+00:07:22.560 --> 00:07:25.110
+and S um and S4 could only going to be
+
+00:07:25.120 --> 00:07:27.189
+equivalent to you know, S6. So we've
+
+00:07:27.199 --> 00:07:29.029
+crossed all the ones where where the
+
+00:07:29.039 --> 00:07:30.710
+outputs uh are different and when we
+
+00:07:30.720 --> 00:07:32.469
+look at we compare them and then in here
+
+00:07:32.479 --> 00:07:35.430
+we have what's called the implied pairs.
+
+00:07:35.440 --> 00:07:37.430
+So if we look at the what what are these
+
+00:07:37.440 --> 00:07:40.950
+inside each of these uh so if we look at
+
+00:07:40.960 --> 00:07:44.309
+the S0 S1 box so the very top left hand
+
+00:07:44.319 --> 00:07:48.790
+corner so S0 can go to state S1
+
+00:07:48.800 --> 00:07:51.510
+right and S1 if if we look on on the
+
+00:07:51.520 --> 00:07:53.670
+next state value would go to state S3.
+
+00:07:53.680 --> 00:07:56.230
+So we've drawn the implied pair. So on
+
+00:07:56.240 --> 00:07:59.589
+the left we've got S0 can go to S1 and
+
+00:07:59.599 --> 00:08:01.510
+S1 can go to S3. We've put those two
+
+00:08:01.520 --> 00:08:03.909
+together. Uh if the if if we look at the
+
+00:08:03.919 --> 00:08:06.230
+table, if we had a next state input of
+
+00:08:06.240 --> 00:08:10.710
+one, S0 goes to S uh
+
+00:08:10.720 --> 00:08:15.270
+two and state one goes to S4. So we've
+
+00:08:15.280 --> 00:08:16.950
+drawn those in the box. So we've got
+
+00:08:16.960 --> 00:08:18.790
+what are called the the implied pairs in
+
+00:08:18.800 --> 00:08:23.830
+each of these boxes. So what we do now
+
+00:08:23.840 --> 00:08:26.950
+is we look at these implied pairs
+
+00:08:26.960 --> 00:08:29.350
+uh and so these are the pairs of next
+
+00:08:29.360 --> 00:08:30.869
+states that would have to be equivalent
+
+00:08:30.879 --> 00:08:32.709
+for for these two the two states to be
+
+00:08:32.719 --> 00:08:34.230
+equivalent
+
+00:08:34.240 --> 00:08:37.110
+and we cross out, basically we look at every
+
+00:08:37.120 --> 00:08:38.630
+box
+
+00:08:38.640 --> 00:08:41.110
+that has in it one of the crossed out
+
+00:08:41.120 --> 00:08:44.070
+boxes. So this top left hand box has S4
+
+00:08:44.080 --> 00:08:49.190
+in it has has an S2 S4 in it. S2 S4 is
+
+00:08:49.200 --> 00:08:51.190
+crossed out.
+
+00:08:51.200 --> 00:08:54.070
+So we can cross out that box
+
+00:08:54.080 --> 00:08:55.829
+and we go through the whole table the
+
+00:08:55.839 --> 00:08:57.430
+same way. So we actually scan through
+
+00:08:57.440 --> 00:09:00.310
+the whole table. If one of the implied
+
+00:09:00.320 --> 00:09:02.710
+pairs is crossed out inside a box, we
+
+00:09:02.720 --> 00:09:05.030
+cross out that box and we keep doing it
+
+00:09:05.040 --> 00:09:07.590
+and we go we scan through once and
+
+00:09:07.600 --> 00:09:10.630
+whatever is left
+
+00:09:10.640 --> 00:09:12.710
+uh uncrossed is a pair of equivalent
+
+00:09:12.720 --> 00:09:14.550
+states. So we've got rid of the states
+
+00:09:14.560 --> 00:09:16.070
+that can't be equivalent. What's left
+
+00:09:16.080 --> 00:09:19.110
+are equivalent states. So here we've got
+
+00:09:19.120 --> 00:09:22.070
+S1 and S2 at the top left are equ are
+
+00:09:22.080 --> 00:09:28.470
+equivalent. S3 and S5 and uh S4 and S6
+
+00:09:28.480 --> 00:09:30.310
+are equivalent.
+
+00:09:30.320 --> 00:09:32.550
+And that now means we've got four states
+
+00:09:32.560 --> 00:09:36.790
+instead of seven in this case.
+
+00:09:36.800 --> 00:09:39.110
+Um so the implication is
+
+00:09:39.120 --> 00:09:41.829
+straightforward. Uh it's mechanical. It
+
+00:09:41.839 --> 00:09:43.190
+can be implemented in tools and
+
+00:09:43.200 --> 00:09:46.230
+software. So it's very easy to do. Uh at
+
+00:09:46.240 --> 00:09:47.990
+least it can lead to smaller state
+
+00:09:48.000 --> 00:09:51.030
+machines with fewer flip-flops. Um that
+
+00:09:51.040 --> 00:09:54.389
+isn't always the best option. Why? Well,
+
+00:09:54.399 --> 00:09:56.470
+the logic expressions when we minimise
+
+00:09:56.480 --> 00:09:58.550
+our state machine, it's the same as min
+
+00:09:58.560 --> 00:09:59.990
+minimising combinational logic. The
+
+00:10:00.000 --> 00:10:02.790
+logic expressions might actually end up
+
+00:10:02.800 --> 00:10:05.990
+uh more complex actually um or be less
+
+00:10:06.000 --> 00:10:09.110
+efficient and have longer delays. U they
+
+00:10:09.120 --> 00:10:10.550
+might they might have more gates in a
+
+00:10:10.560 --> 00:10:13.590
+row for example.
+
+00:10:13.600 --> 00:10:16.230
+Um so that's one of the challenges. We
+
+00:10:16.240 --> 00:10:17.750
+might we might simplify it but actually
+
+00:10:17.760 --> 00:10:21.670
+it can slow things down. Um uh al uh and
+
+00:10:21.680 --> 00:10:22.949
+and a state machine which has a
+
+00:10:22.959 --> 00:10:24.550
+meaningful state for every step is
+
+00:10:24.560 --> 00:10:26.949
+actually can be easier to read and debug
+
+00:10:26.959 --> 00:10:28.710
+when outputs don't matter in some
+
+00:10:28.720 --> 00:10:30.150
+states. There are many possible
+
+00:10:30.160 --> 00:10:32.630
+reductions and in fact the chart can't
+
+00:10:32.640 --> 00:10:34.230
+choose between them which is easier to
+
+00:10:34.240 --> 00:10:35.750
+read.
+
+00:10:35.760 --> 00:10:39.509
+Um right so state minimisation isn't
+
+00:10:39.519 --> 00:10:41.350
+always the best thing to do. Just be
+
+00:10:41.360 --> 00:10:43.910
+aware of that. So the next thing we're
+
+00:10:43.920 --> 00:10:46.630
+going to look at is state assignment.
+
+00:10:46.640 --> 00:10:49.350
+Uh previously we talked about doing this
+
+00:10:49.360 --> 00:10:51.269
+in the LearnVHDL. The previous set of
+
+00:10:51.279 --> 00:10:53.269
+videos I did algorithmic state machine.
+
+00:10:53.279 --> 00:10:55.670
+We did it by hand.
+
+00:10:55.680 --> 00:10:59.350
+Um uh but actually the logic we need to
+
+00:10:59.360 --> 00:11:01.110
+implement a state machine depends
+
+00:11:01.120 --> 00:11:04.870
+strongly on how we assign binary codes.
+
+00:11:04.880 --> 00:11:07.030
+Right? The only guaranteed approach to
+
+00:11:07.040 --> 00:11:08.710
+optimise it is actually to try every
+
+00:11:08.720 --> 00:11:10.949
+combination. um for small machines you
+
+00:11:10.959 --> 00:11:12.389
+can obviously get a computer program to
+
+00:11:12.399 --> 00:11:13.430
+do it for you. It's quite
+
+00:11:13.440 --> 00:11:16.949
+straightforward.
+
+00:11:16.959 --> 00:11:19.350
+Uh and and then you can look at you know
+
+00:11:19.360 --> 00:11:21.670
+the consequences of different patterns.
+
+00:11:21.680 --> 00:11:23.590
+Uh bear in mind on a field programmable
+
+00:11:23.600 --> 00:11:25.750
+gate array, flip-flops are cheap. There's
+
+00:11:25.760 --> 00:11:27.350
+lots of them and lookup tables are
+
+00:11:27.360 --> 00:11:29.590
+normally the limit. So actually we can
+
+00:11:29.600 --> 00:11:32.069
+use far more bits than necessary to if
+
+00:11:32.079 --> 00:11:35.590
+we want to to simplify the logic. So one
+
+00:11:35.600 --> 00:11:38.710
+hot encoding um is an example where we
+
+00:11:38.720 --> 00:11:41.910
+use we we have m bits for m states and
+
+00:11:41.920 --> 00:11:44.150
+only one of those bits is set per state
+
+00:11:44.160 --> 00:11:46.470
+that's called one-hot and then the
+
+00:11:46.480 --> 00:11:48.150
+outputs come from the state bits
+
+00:11:48.160 --> 00:11:50.150
+directly right so that's the advantage
+
+00:11:50.160 --> 00:11:52.230
+of this and this is efficient and is
+
+00:11:52.240 --> 00:11:54.550
+often used in FPGAs
+
+00:11:54.560 --> 00:11:57.269
+uh for sparse state diagrams where
+
+00:11:57.279 --> 00:11:58.949
+there are a few transitions per state
+
+00:11:58.959 --> 00:12:00.630
+and it can minimise the number of common
+
+00:12:00.640 --> 00:12:02.710
+logic blocks. I should say the other
+
+00:12:02.720 --> 00:12:05.509
+approach you could take here is a is
+
+00:12:05.519 --> 00:12:06.870
+output oriented coding where you
+
+00:12:06.880 --> 00:12:08.470
+implement mirror output directly in the
+
+00:12:08.480 --> 00:12:11.190
+state bits itself. This is an example. A
+
+00:12:11.200 --> 00:12:12.629
+counter would be another example of
+
+00:12:12.639 --> 00:12:16.230
+that.
+
+00:12:16.240 --> 00:12:18.550
+Um I've also in the previous set of
+
+00:12:18.560 --> 00:12:20.069
+videos talked about some heuristic
+
+00:12:20.079 --> 00:12:21.590
+methods you can use if you don't want to
+
+00:12:21.600 --> 00:12:23.750
+try it at all such as minimum bit change
+
+00:12:23.760 --> 00:12:25.990
+heuristic
+
+00:12:26.000 --> 00:12:27.910
+um
+
+00:12:27.920 --> 00:12:30.389
+uh which which uh can be useful if
+
+00:12:30.399 --> 00:12:31.990
+you're worried about the timing of
+
+00:12:32.000 --> 00:12:33.670
+output bits particularly in asynchronous
+
+00:12:33.680 --> 00:12:36.629
+machines. Uh and so uh the guidelines
+
+00:12:36.639 --> 00:12:38.310
+are to give adjacent codes to states
+
+00:12:38.320 --> 00:12:40.150
+with the same next state the same
+
+00:12:40.160 --> 00:12:41.990
+previous state or the same output. Those
+
+00:12:42.000 --> 00:12:44.310
+are kind of guidelines that you might do
+
+00:12:44.320 --> 00:12:46.069
+as I said, but quite often you might end
+
+00:12:46.079 --> 00:12:50.310
+up in an FPGA doing one-hot. Um, so there
+
+00:12:50.320 --> 00:12:52.629
+are lots of choices here. Um, and the
+
+00:12:52.639 --> 00:12:55.110
+only way really to fully optimise it is
+
+00:12:55.120 --> 00:12:57.030
+to try every combination, which isn't
+
+00:12:57.040 --> 00:12:59.350
+always appropriate. Uh, just to say a
+
+00:12:59.360 --> 00:13:00.710
+little about bit about when you're
+
+00:13:00.720 --> 00:13:03.990
+synthesising these in um in VHDL for
+
+00:13:04.000 --> 00:13:07.030
+Vivado.
+
+00:13:07.040 --> 00:13:10.230
+Uh we we um and the log report here is
+
+00:13:10.240 --> 00:13:12.150
+by the way from running Vivado it's uh
+
+00:13:12.160 --> 00:13:14.150
+you'll it's um and what you will find in
+
+00:13:14.160 --> 00:13:16.230
+the log reports from the running Vivado
+
+00:13:16.240 --> 00:13:18.629
+synthesis it's either it will say uh
+
+00:13:18.639 --> 00:13:21.110
+inferred FSM for inferred finite state
+
+00:13:21.120 --> 00:13:22.949
+machine and then encoded FSM and it
+
+00:13:22.959 --> 00:13:25.750
+will tell you the encoding it's doing
+
+00:13:25.760 --> 00:13:27.509
+uh followed by a table and then it gives
+
+00:13:27.519 --> 00:13:30.150
+you a table of each state's new code um
+
+00:13:30.160 --> 00:13:32.470
+and you can have a look at it. So we can
+
+00:13:32.480 --> 00:13:33.829
+get the synthesis tool to do the
+
+00:13:33.839 --> 00:13:36.870
+encoding for it. We use the attribute
+
+00:13:36.880 --> 00:13:39.110
+fsm_encoding
+
+00:13:39.120 --> 00:13:40.550
+and that's in the template I've given
+
+00:13:40.560 --> 00:13:42.069
+you. So I did give you a template before
+
+00:13:42.079 --> 00:13:45.269
+for finite state machines. Uh so it's a
+
+00:13:45.279 --> 00:13:46.949
+string attribute and then we can
+
+00:13:46.959 --> 00:13:50.069
+allocate uh a value to it and there's a
+
+00:13:50.079 --> 00:13:53.110
+set of values that Vivado supports. So
+
+00:13:53.120 --> 00:13:55.190
+one_hot would do the one-hot type I
+
+00:13:55.200 --> 00:13:56.550
+talked about previously when it's
+
+00:13:56.560 --> 00:13:58.470
+allocating the bit. So this attribute is
+
+00:13:58.480 --> 00:14:01.430
+what what you would uh assign to your
+
+00:14:01.440 --> 00:14:04.069
+state variable right your state variable
+
+00:14:04.079 --> 00:14:06.150
+type I should say. So if you have a
+
+00:14:06.160 --> 00:14:09.670
+state uh type um you can allocate this
+
+00:14:09.680 --> 00:14:12.310
+attribute or a state variable.
+
+00:14:12.320 --> 00:14:16.550
+Um so uh and then what we do is we let
+
+00:14:16.560 --> 00:14:17.829
+the synthesis tool do the state
+
+00:14:17.839 --> 00:14:19.590
+assignment for us according to whatever
+
+00:14:19.600 --> 00:14:22.870
+rules we've decided on.
+
+00:14:22.880 --> 00:14:24.710
+And when I did this previously, I used a
+
+00:14:24.720 --> 00:14:30.310
+enum_encoding uh uh uh on their own. Um
+
+00:14:30.320 --> 00:14:33.110
+so what happened is actually Vivado
+
+00:14:33.120 --> 00:14:36.230
+silently re-encodes the states.
+
+00:14:36.240 --> 00:14:38.150
+Um if you actually want to manually
+
+00:14:38.160 --> 00:14:39.829
+allocate states you have to you then
+
+00:14:39.839 --> 00:14:41.829
+would you would then use uh
+
+00:14:41.839 --> 00:14:45.670
+user_encoding as the attribute and then uh
+
+00:14:45.680 --> 00:14:47.350
+that's only works if you use
+
+00:14:47.360 --> 00:14:51.189
+fsm_encoding as user_encoding which uh
+
+00:14:51.199 --> 00:14:53.430
+with a with
+
+00:14:53.440 --> 00:14:57.670
+sorry with enum_encoding. Um
+
+00:14:57.680 --> 00:14:59.509
+anyway this is an example of of
+
+00:14:59.519 --> 00:15:01.590
+different ways of allocating bits to a
+
+00:15:01.600 --> 00:15:04.310
+three-bit detector synthesised. If we do
+
+00:15:04.320 --> 00:15:06.069
+the seven state, this is the example I
+
+00:15:06.079 --> 00:15:07.990
+used previously. If we have the seven
+
+00:15:08.000 --> 00:15:11.030
+state example and we do auto sequential,
+
+00:15:11.040 --> 00:15:12.949
+we we need three flip-flops and three
+
+00:15:12.959 --> 00:15:15.269
+lookup tables. If we try a Johnson
+
+00:15:15.279 --> 00:15:17.509
+encoding, we get four flip-flops and
+
+00:15:17.519 --> 00:15:19.350
+three. And then of course, if we use an
+
+00:15:19.360 --> 00:15:20.870
+implication chart with four states,
+
+00:15:20.880 --> 00:15:22.550
+we've got two flip-flops. We need few
+
+00:15:22.560 --> 00:15:26.310
+needed fewer and two lookup tables.
+
+00:15:26.320 --> 00:15:30.230
+Um
+
+00:15:30.240 --> 00:15:33.269
+so Vivado uh chooses an encoding but it
+
+00:15:33.279 --> 00:15:35.829
+won't merge equivalent states for you
+
+00:15:35.839 --> 00:15:37.990
+and just to say enum_encoding is is is
+
+00:15:38.000 --> 00:15:40.790
+is ignored unless you set set this is
+
+00:15:40.800 --> 00:15:42.230
+another attribute is ignored unless you
+
+00:15:42.240 --> 00:15:45.110
+set fsm_encoding to user_encoding. The other
+
+00:15:45.120 --> 00:15:46.629
+thing is there is another attribute
+
+00:15:46.639 --> 00:15:50.150
+called fsm_safe_state uh which which I
+
+00:15:50.160 --> 00:15:52.949
+will cover in a subsequent video about
+
+00:15:52.959 --> 00:15:55.430
+illegal states deadlock and and safe
+
+00:15:55.440 --> 00:15:57.430
+FSMs. So that's really the end of
+
+00:15:57.440 --> 00:16:00.389
+what I wanted to say here. Um some some
+
+00:16:00.399 --> 00:16:02.790
+things for you to do is to for yourself
+
+00:16:02.800 --> 00:16:05.110
+to reduce the odd parity checker with an
+
+00:16:05.120 --> 00:16:06.470
+implication chart. That shouldn't take
+
+00:16:06.480 --> 00:16:09.509
+too long. Uh write a three-bit detector
+
+00:16:09.519 --> 00:16:11.829
+with seven states uh and then with four
+
+00:16:11.839 --> 00:16:13.749
+and simulate both against the same test
+
+00:16:13.759 --> 00:16:16.470
+bench. see how they behave and then
+
+00:16:16.480 --> 00:16:19.509
+synthesise both but try this
+
+00:16:19.519 --> 00:16:22.470
+fsm_encoding attribute. Um it's in that's
+
+00:16:22.480 --> 00:16:24.150
+explained a little more in the template
+
+00:16:24.160 --> 00:16:26.550
+I give in uh on the GitHub repository
+
+00:16:26.560 --> 00:16:28.230
+for the practical work explained a bit
+
+00:16:28.240 --> 00:16:30.150
+more in there. Synthesise them both
+
+00:16:30.160 --> 00:16:32.710
+using a different fsm_encoding values and
+
+00:16:32.720 --> 00:16:34.870
+look at the output logs. Look for for
+
+00:16:34.880 --> 00:16:36.790
+how it's allocated the bits. It can be
+
+00:16:36.800 --> 00:16:40.629
+quite revealing shall we say. So this is
+
+00:16:40.639 --> 00:16:43.030
+we've talked about simplifying uh state
+
+00:16:43.040 --> 00:16:44.389
+machines and on the next video we're
+
+00:16:44.399 --> 00:16:46.069
+going to look at how we split a big
+
+00:16:46.079 --> 00:16:48.069
+state machine into smaller ones. How do
+
+00:16:48.079 --> 00:16:50.880
+we partition them up?
+

@@ -263,6 +263,9 @@ published.
 | 012 | Clock Skew, Jitter and Timing Constraints: create_clock and the Timing Summary | `blHB1Lp2zZg` |
 | 013 | VHDL Practical: Locking on to a Radio Time Signal on an FPGA (rc_sync) | `6fMflK0Gsog` |
 | 014 | FPGA Resources in VHDL: Block RAM, DSP Slices, Shift Registers and Clock Enables | `jo6ho_YxSZk` |
+| 015 | Timing Closure in VHDL: Reading the Failing Path and Pipelining on an FPGA | `Sabaemtlya4` |
+| 016 | FSM Optimisation: State Reduction, Implication Charts and State Encoding | `sV-bBWtD2HE` |
+| 017 | FSM Partitioning: Splitting a State Machine into Communicating FSMs in VHDL | `FfK1RgMXTbA` |
 
 ## Your memory of this student
 

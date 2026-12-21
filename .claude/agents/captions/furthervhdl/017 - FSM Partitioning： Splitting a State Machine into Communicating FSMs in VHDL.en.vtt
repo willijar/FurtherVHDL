@@ -1,0 +1,679 @@
+WEBVTT
+Kind: captions
+Language: en-GB
+
+00:00:00.640 --> 00:00:02.149
+So previously when I've talked about
+
+00:00:02.159 --> 00:00:04.230
+structured design methods, we've split a
+
+00:00:04.240 --> 00:00:06.710
+whole system into blocks.
+
+00:00:06.720 --> 00:00:09.030
+This video is applying the same idea
+
+00:00:09.040 --> 00:00:11.350
+where we where we inside a single state
+
+00:00:11.360 --> 00:00:13.910
+machine where we take one large finite
+
+00:00:13.920 --> 00:00:16.630
+state machine uh and we we split it into
+
+00:00:16.640 --> 00:00:19.269
+two or more smaller ones that hand
+
+00:00:19.279 --> 00:00:22.150
+control off to each other. The rules I'm
+
+00:00:22.160 --> 00:00:23.509
+going to describe how to do this are
+
+00:00:23.519 --> 00:00:25.509
+mechanical and and they're designed so
+
+00:00:25.519 --> 00:00:27.189
+that the partitioned machines behave
+
+00:00:27.199 --> 00:00:32.069
+exactly like the original
+
+00:00:32.079 --> 00:00:33.910
+And then this the following the video
+
+00:00:33.920 --> 00:00:34.950
+following from this will actually look
+
+00:00:34.960 --> 00:00:36.150
+at machines that are designed to
+
+00:00:36.160 --> 00:00:38.549
+cooperate from the start.
+
+00:00:38.559 --> 00:00:40.630
+So why do we want to partition? Well
+
+00:00:40.640 --> 00:00:42.630
+a large state machine can be hard to
+
+00:00:42.640 --> 00:00:45.830
+understand and hard to test and every
+
+00:00:45.840 --> 00:00:49.350
+state logic may depend on many inputs.
+
+00:00:49.360 --> 00:00:51.350
+So smaller machines can have simpler
+
+00:00:51.360 --> 00:00:53.750
+logics. Simpler logic obviously fewer
+
+00:00:53.760 --> 00:00:57.590
+states. Uh the other um and the other
+
+00:00:57.600 --> 00:00:59.430
+thing is that with a partition is only
+
+00:00:59.440 --> 00:01:00.950
+when one machine is actually doing work
+
+00:01:00.960 --> 00:01:02.869
+at a time and the others can wait while
+
+00:01:02.879 --> 00:01:05.670
+they're with their clock enables off uh
+
+00:01:05.680 --> 00:01:07.030
+which can be useful as well and that
+
+00:01:07.040 --> 00:01:08.950
+will save energy
+
+00:01:08.960 --> 00:01:12.310
+set to off.
+
+00:01:12.320 --> 00:01:15.030
+Um so we have to think about where when
+
+00:01:15.040 --> 00:01:16.310
+we're going to divide our state machine
+
+00:01:16.320 --> 00:01:18.070
+up where we want to do it. The aim is to
+
+00:01:18.080 --> 00:01:19.670
+cut the state machine where a few
+
+00:01:19.680 --> 00:01:21.670
+transitions cross it. that will simplify
+
+00:01:21.680 --> 00:01:23.990
+the logic because every transition that
+
+00:01:24.000 --> 00:01:25.670
+crosses the cut becomes a handover
+
+00:01:25.680 --> 00:01:28.310
+between the machines. Finding the best
+
+00:01:28.320 --> 00:01:30.550
+cut is a graph partitioning problem and
+
+00:01:30.560 --> 00:01:32.630
+the same kind that tools already solve
+
+00:01:32.640 --> 00:01:35.749
+when they place logic on a chip. Um so
+
+00:01:35.759 --> 00:01:37.429
+we keep strongly connected states in the
+
+00:01:37.439 --> 00:01:38.870
+same machine. And the other thing to
+
+00:01:38.880 --> 00:01:41.190
+bear in mind is I am only talking about
+
+00:01:41.200 --> 00:01:42.950
+where every machine shares the same
+
+00:01:42.960 --> 00:01:44.469
+clock.
+
+00:01:44.479 --> 00:01:45.830
+If you're going to have machines with
+
+00:01:45.840 --> 00:01:47.830
+separate clocks, then that brings the
+
+00:01:47.840 --> 00:01:49.590
+problems of clock domain crossing that
+
+00:01:49.600 --> 00:01:52.389
+I've covered in a previous video. So
+
+00:01:52.399 --> 00:01:54.389
+this is the example. It's from this
+
+00:01:54.399 --> 00:01:56.310
+textbook that that um I'm going to
+
+00:01:56.320 --> 00:01:59.030
+cover. It's a six state machine. Um and
+
+00:01:59.040 --> 00:02:00.950
+we're going to split it where the dash
+
+00:02:00.960 --> 00:02:03.670
+line is. So S1, S2, and three are
+
+00:02:03.680 --> 00:02:06.230
+going to be in one finite state machine.
+
+00:02:06.240 --> 00:02:08.150
+S4, 5, and six are going to be in the
+
+00:02:08.160 --> 00:02:12.150
+other. The transitions labelled C1 to C5
+
+00:02:12.160 --> 00:02:13.670
+are where they cross over. These are
+
+00:02:13.680 --> 00:02:14.790
+where you're going to need handovers
+
+00:02:14.800 --> 00:02:17.110
+between the two state machines and
+
+00:02:17.120 --> 00:02:21.190
+everything else can stay as it is.
+
+00:02:21.200 --> 00:02:23.750
+Um so here is the state diagram after
+
+00:02:23.760 --> 00:02:25.270
+partitioning and I'm going to explain a
+
+00:02:25.280 --> 00:02:27.430
+bit the rules of how we do this. So each
+
+00:02:27.440 --> 00:02:29.430
+state machine now has one extra state.
+
+00:02:29.440 --> 00:02:31.110
+The key thing is we need to add each
+
+00:02:31.120 --> 00:02:34.150
+state each side now has one extra idling
+
+00:02:34.160 --> 00:02:36.710
+state if you want called it SA on the
+
+00:02:36.720 --> 00:02:40.150
+left and SB here on the right. And
+
+00:02:40.160 --> 00:02:41.589
+that's where it waits for the other
+
+00:02:41.599 --> 00:02:44.070
+machine. um while the other machine has
+
+00:02:44.080 --> 00:02:45.670
+control. So it's sitting there and the
+
+00:02:45.680 --> 00:02:48.790
+other machine is has control at any one
+
+00:02:48.800 --> 00:02:50.790
+time exactly one machine is in a working
+
+00:02:50.800 --> 00:02:54.790
+state and the other is in an idle state
+
+00:02:54.800 --> 00:02:57.430
+and these these transition rules in and
+
+00:02:57.440 --> 00:02:59.589
+out of the idle states follow from the
+
+00:02:59.599 --> 00:03:00.949
+rules that I'm just going to cover in
+
+00:03:00.959 --> 00:03:03.670
+the next couple of slides. Uh so the
+
+00:03:03.680 --> 00:03:06.630
+first uh thing we have is a source state
+
+00:03:06.640 --> 00:03:10.070
+transition. So if we go from here, we've
+
+00:03:10.080 --> 00:03:13.190
+got state one which goes to state six.
+
+00:03:13.200 --> 00:03:14.790
+So state one remember is on the left
+
+00:03:14.800 --> 00:03:17.910
+hand side. It's got this transition C1
+
+00:03:17.920 --> 00:03:19.830
+which crosses over to state six on the
+
+00:03:19.840 --> 00:03:23.110
+right hand side.
+
+00:03:23.120 --> 00:03:26.550
+And on the source side we basically go
+
+00:03:26.560 --> 00:03:29.270
+to this SA state. So the the source
+
+00:03:29.280 --> 00:03:32.149
+state is we go to the idle state. So S1
+
+00:03:32.159 --> 00:03:34.470
+we go to the idle state. Um we sit there
+
+00:03:34.480 --> 00:03:36.789
+on the source state. So what about uh
+
+00:03:36.799 --> 00:03:39.350
+coming back from the other side? Uh so
+
+00:03:39.360 --> 00:03:41.270
+the destination rule. So what here is a
+
+00:03:41.280 --> 00:03:43.110
+destination transition that crosses the
+
+00:03:43.120 --> 00:03:45.270
+two state machines. It goes from S6 on
+
+00:03:45.280 --> 00:03:48.309
+the right to S1 and it's got condition
+
+00:03:48.319 --> 00:03:52.309
+two. So um so what will
+
+00:03:52.319 --> 00:03:54.470
+happen is on the destination side, we we're going
+
+00:03:54.480 --> 00:03:57.190
+to be sitting on the idle state, right?
+
+00:03:57.200 --> 00:04:00.390
+So remember that that we're trans. So at
+
+00:04:00.400 --> 00:04:02.149
+this point uh that we're we're sitting
+
+00:04:02.159 --> 00:04:05.030
+on the this and we need to the
+
+00:04:05.040 --> 00:04:06.869
+transition is going to be if the other
+
+00:04:06.879 --> 00:04:09.190
+state machine is in state six and we get
+
+00:04:09.200 --> 00:04:12.630
+condition two that is true.
+
+00:04:12.640 --> 00:04:15.190
+So then we move to state one right which
+
+00:04:15.200 --> 00:04:16.949
+is in our state machine. So that's when
+
+00:04:16.959 --> 00:04:18.870
+we transition out of our idle state.
+
+00:04:18.880 --> 00:04:21.590
+Notice that our transitions now depend
+
+00:04:21.600 --> 00:04:24.469
+on the conditions and the state of the
+
+00:04:24.479 --> 00:04:27.590
+other machine. So our transitions in and
+
+00:04:27.600 --> 00:04:30.150
+out of our idle or out of our idle state
+
+00:04:30.160 --> 00:04:32.950
+depend on the state of the other machine
+
+00:04:32.960 --> 00:04:37.030
+as well as the condition.
+
+00:04:37.040 --> 00:04:38.950
+When several transitions leave the same
+
+00:04:38.960 --> 00:04:40.790
+machine, they all go to the same idle
+
+00:04:40.800 --> 00:04:42.870
+state. We only have the one idle state.
+
+00:04:42.880 --> 00:04:44.550
+Uh and their conditions are just ORed
+
+00:04:44.560 --> 00:04:46.710
+together. Right? That's straightforward.
+
+00:04:46.720 --> 00:04:54.310
+So uh S2 uh uh leaves on either C3 or
+
+00:04:54.320 --> 00:04:58.870
+um C5. So you can see on the this so if
+
+00:04:58.880 --> 00:05:00.870
+you look at this particular example uh
+
+00:05:00.880 --> 00:05:06.150
+S2 goes uh uh exits on C3 or C5. So
+
+00:05:06.160 --> 00:05:07.749
+we just OR them together and we go to
+
+00:05:07.759 --> 00:05:09.990
+the idle state.
+
+00:05:10.000 --> 00:05:11.029
+uh
+
+00:05:11.039 --> 00:05:13.990
+uh with the and and on the other side we
+
+00:05:14.000 --> 00:05:17.430
+we basically have to AND in the source
+
+00:05:17.440 --> 00:05:20.310
+states as I mentioned before so from
+
+00:05:20.320 --> 00:05:23.590
+state B um
+
+00:05:23.600 --> 00:05:27.590
+uh so state five is is entered on C3
+
+00:05:27.600 --> 00:05:33.029
+from S2 so it's C3 and S2 or on C4 from
+
+00:05:33.039 --> 00:05:37.110
+S3 so we we we've ANDed together the
+
+00:05:37.120 --> 00:05:39.189
+transition the state and the other machine
+
+00:05:39.199 --> 00:05:41.350
+and we OR them all together cuz cuz
+
+00:05:41.360 --> 00:05:43.430
+we've got two of them that go to state
+
+00:05:43.440 --> 00:05:46.230
+five. The idle state loops on itself
+
+00:05:46.240 --> 00:05:47.909
+whenever whenever none of those exit
+
+00:05:47.919 --> 00:05:50.310
+conditions is true. So that's what we
+
+00:05:50.320 --> 00:05:52.550
+put the bar on it for. Um so kind of
+
+00:05:52.560 --> 00:05:53.990
+when I've drawn it in, it just sits
+
+00:05:54.000 --> 00:05:56.790
+there. Uh unless one of the transitions
+
+00:05:56.800 --> 00:06:00.870
+that matches this pattern are true.
+
+00:06:00.880 --> 00:06:03.029
+This is I mean I've given the solution
+
+00:06:03.039 --> 00:06:04.870
+here but the idea is you try this for
+
+00:06:04.880 --> 00:06:07.189
+yourself. Uh so have a look at the left
+
+00:06:07.199 --> 00:06:08.710
+hand one and try and come out with your
+
+00:06:08.720 --> 00:06:12.070
+own design. Find the transitions to for
+
+00:06:12.080 --> 00:06:13.590
+the transitions that cross the dividing
+
+00:06:13.600 --> 00:06:16.629
+line. Uh remember apply the source rule
+
+00:06:16.639 --> 00:06:18.710
+in one machine and then the destination
+
+00:06:18.720 --> 00:06:20.790
+rule on the other and then and of course
+
+00:06:20.800 --> 00:06:23.189
+add in the idle states. Uh the thing to
+
+00:06:23.199 --> 00:06:24.469
+do then is to check that the two
+
+00:06:24.479 --> 00:06:26.070
+machines together behave exactly like
+
+00:06:26.080 --> 00:06:28.309
+the original one.
+
+00:06:28.319 --> 00:06:29.510
+So how do we do this in
+
+00:06:29.520 --> 00:06:32.950
+VHDL? So here's an example in VHDL. this
+
+00:06:32.960 --> 00:06:34.070
+um state machines out
+
+00:06:34.080 --> 00:06:36.790
+there the the way I suggest doing it in
+
+00:06:36.800 --> 00:06:39.510
+the LearnVHDL template I gave in the
+
+00:06:39.520 --> 00:06:42.309
+previous set of videos. So each of them
+
+00:06:42.319 --> 00:06:44.070
+each state machine has its own state
+
+00:06:44.080 --> 00:06:47.270
+type and state signal. So state A is the
+
+00:06:47.280 --> 00:06:49.830
+current state of one state machine.
+
+00:06:49.840 --> 00:06:51.510
+State B is the current state of the
+
+00:06:51.520 --> 00:06:53.350
+other state machine. They'll each have
+
+00:06:53.360 --> 00:06:56.230
+their own type um as well associated
+
+00:06:56.240 --> 00:06:58.950
+with those state values. uh just bear in
+
+00:06:58.960 --> 00:07:04.150
+mind that the next state uh each process
+
+00:07:04.160 --> 00:07:07.589
+uh in this all starts or the next state
+
+00:07:07.599 --> 00:07:09.830
+starts with next state is state a so
+
+00:07:09.840 --> 00:07:12.469
+what I'm saying is that I've only the
+
+00:07:12.479 --> 00:07:15.110
+default in these just for simplicity the
+
+00:07:15.120 --> 00:07:16.790
+default is that the state machine will
+
+00:07:16.800 --> 00:07:18.870
+stay on the same state and I've only
+
+00:07:18.880 --> 00:07:20.790
+written in the conditions when we we
+
+00:07:20.800 --> 00:07:23.670
+change states
+
+00:07:23.680 --> 00:07:25.830
+okay again that's just to make it easier
+
+00:07:25.840 --> 00:07:27.670
+to read
+
+00:07:27.680 --> 00:07:29.830
+uh both machines should be clocked on
+
+00:07:29.840 --> 00:07:31.670
+the same edge. That's as I said before
+
+00:07:31.680 --> 00:07:32.950
+important otherwise we have to worry
+
+00:07:32.960 --> 00:07:35.430
+about clock domain crossing. So the edge
+
+00:07:35.440 --> 00:07:38.469
+where A leaves S1. So, so if we look um
+
+00:07:38.479 --> 00:07:41.589
+let's see if we look at state A up here
+
+00:07:41.599 --> 00:07:44.469
+and you can see that if the input
+
+00:07:44.479 --> 00:07:46.870
+condition on on the top here if we're in
+
+00:07:46.880 --> 00:07:48.710
+state one and if the input condition is
+
+00:07:48.720 --> 00:07:52.629
+one the state goes to SA to its its uh
+
+00:07:52.639 --> 00:07:54.469
+idling state
+
+00:07:54.479 --> 00:07:58.390
+at on the same clock edge
+
+00:07:58.400 --> 00:08:00.790
+right where we basically read that the
+
+00:08:00.800 --> 00:08:03.749
+state is S1 and the condition is one at
+
+00:08:03.759 --> 00:08:06.869
+the same so it's on the same clock edge
+
+00:08:06.879 --> 00:08:10.469
+the B will change from its idling state
+
+00:08:10.479 --> 00:08:14.390
+to S6. So that's important, right? If we
+
+00:08:14.400 --> 00:08:16.390
+didn't do that, we would, you know, we
+
+00:08:16.400 --> 00:08:19.189
+would the handover would take an extra
+
+00:08:19.199 --> 00:08:21.909
+clock cycle. So the handover is in the
+
+00:08:21.919 --> 00:08:23.749
+same clock cycle. There's no extra clock
+
+00:08:23.759 --> 00:08:26.390
+cycle needs need to do this. uh you can
+
+00:08:26.400 --> 00:08:28.950
+simulate this in in the simulator and
+
+00:08:28.960 --> 00:08:30.629
+you can see exactly that it will
+
+00:08:30.639 --> 00:08:32.870
+actually that A hands over in C1 and B
+
+00:08:32.880 --> 00:08:35.430
+hands back on C2 in these two machines
+
+00:08:35.440 --> 00:08:37.829
+each in one clock cycle with A waiting
+
+00:08:37.839 --> 00:08:41.430
+in SA in between.
+
+00:08:41.440 --> 00:08:43.350
+So that's really it in terms of
+
+00:08:43.360 --> 00:08:46.790
+partitioning. Um so what I'm going to
+
+00:08:46.800 --> 00:08:50.310
+suggest you do is uh take the six
+
+00:08:50.320 --> 00:08:52.310
+partition six state partition machine
+
+00:08:52.320 --> 00:08:54.949
+and partition it in write both both
+
+00:08:54.959 --> 00:08:56.550
+versions the unpartitioned and the
+
+00:08:56.560 --> 00:08:58.949
+partitioned one in VHDL
+
+00:08:58.959 --> 00:09:00.870
+have a go at driving both from the same
+
+00:09:00.880 --> 00:09:02.710
+random inputs. That's a one way of
+
+00:09:02.720 --> 00:09:04.630
+testing it and check whether their
+
+00:09:04.640 --> 00:09:07.829
+outputs always agree.
+
+00:09:07.839 --> 00:09:09.590
+If you're going to do this with the uh
+
+00:09:09.600 --> 00:09:11.190
+repository I've given you, you need to
+
+00:09:11.200 --> 00:09:14.389
+add a new testbench to the DEPENDS map
+
+00:09:14.399 --> 00:09:19.040
+uh and then run it with task VHDL:build.
+
