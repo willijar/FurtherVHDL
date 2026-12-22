@@ -14,7 +14,9 @@ The course has three parts that work together:
 
 * **Video lectures** on YouTube: [watch the playlist](https://www.youtube.com/playlist?list=PLeHsPpw-EkPE)
 * **A practical workbook**, [Digital-Systems-Design-Exercises.pdf](Digital-Systems-Design-Exercises.pdf), which
-  takes you through each stage of the receiver
+  takes you through each stage of the receiver, and a problem sheet,
+  [State-Reachability-Problems.pdf](State-Reachability-Problems.pdf), with the nine exercises from the *State
+  Reachability Exercises* video to try on paper before you watch their solutions
 * **This repository**, which holds the exercise templates, testbenches, captured radio data, constraints files and
   build scripts, plus an optional Socratic AI tutor that helps you learn without writing your code for you
 
