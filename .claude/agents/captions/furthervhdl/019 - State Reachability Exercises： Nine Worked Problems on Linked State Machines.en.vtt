@@ -1,0 +1,1228 @@
+WEBVTT
+Kind: captions
+Language: en-GB
+
+00:00:00.719 --> 00:00:02.710
+So in this video it's a set of worked
+
+00:00:02.720 --> 00:00:04.550
+exercises to go through doing
+
+00:00:04.560 --> 00:00:07.190
+reachability trees that I've talked
+
+00:00:07.200 --> 00:00:09.830
+about in the previous uh uh video on
+
+00:00:09.840 --> 00:00:12.790
+linked finite state machines. Um I have
+
+00:00:12.800 --> 00:00:15.190
+provided a PDF file in the GitHub
+
+00:00:15.200 --> 00:00:16.790
+repository which you'll find in the
+
+00:00:16.800 --> 00:00:19.990
+description of this video a link to um
+
+00:00:20.000 --> 00:00:22.630
+so the idea which has the problems in it
+
+00:00:22.640 --> 00:00:24.790
+as well. But the idea is that you would
+
+00:00:24.800 --> 00:00:26.950
+pause this video at each exercise, have
+
+00:00:26.960 --> 00:00:28.550
+a go at that particular one for
+
+00:00:28.560 --> 00:00:30.150
+yourself, draw the reachability graph
+
+00:00:30.160 --> 00:00:33.270
+yourself and then uh move on with the
+
+00:00:33.280 --> 00:00:36.790
+video where I go through the solution.
+
+00:00:36.800 --> 00:00:38.630
+So bear in mind how how to start about
+
+00:00:38.640 --> 00:00:40.869
+building a reachability graph. Each each
+
+00:00:40.879 --> 00:00:42.869
+exercise has the same technique. You
+
+00:00:42.879 --> 00:00:44.709
+start from the combined initial state,
+
+00:00:44.719 --> 00:00:48.709
+the reset state, for example, A1 B1.
+
+00:00:48.719 --> 00:00:50.310
+uh with synchronous clocks of course
+
+00:00:50.320 --> 00:00:52.229
+every m every machine moves on every
+
+00:00:52.239 --> 00:00:55.110
+clock edge. So the combined state is one
+
+00:00:55.120 --> 00:00:58.630
+successor on for each input combination.
+
+00:00:58.640 --> 00:01:00.709
+However that for asynchronous clocks
+
+00:01:00.719 --> 00:01:03.189
+either machine could move first or they
+
+00:01:03.199 --> 00:01:05.670
+could move together. Any one machine or
+
+00:01:05.680 --> 00:01:07.109
+several together can move first. So a
+
+00:01:07.119 --> 00:01:09.350
+state can have several successors
+
+00:01:09.360 --> 00:01:11.350
+depending on on the relative timing of
+
+00:01:11.360 --> 00:01:13.910
+the clocks. And so you have to keep
+
+00:01:13.920 --> 00:01:16.149
+track of all of that. Keep going until
+
+00:01:16.159 --> 00:01:18.550
+you've uh you've gone through every new
+
+00:01:18.560 --> 00:01:22.310
+state um has been seen before and then
+
+00:01:22.320 --> 00:01:24.870
+look for deadlock uh unreachable states
+
+00:01:24.880 --> 00:01:27.350
+and states that does that don't do as
+
+00:01:27.360 --> 00:01:29.590
+intended. So that's basically the idea
+
+00:01:29.600 --> 00:01:32.230
+of these exercises.
+
+00:01:32.240 --> 00:01:34.069
+First one is very simple. It's two
+
+00:01:34.079 --> 00:01:37.429
+independent state machines uh with each
+
+00:01:37.439 --> 00:01:39.590
+with two states. And so we draw the
+
+00:01:39.600 --> 00:01:41.109
+state reachability graph starting from
+
+00:01:41.119 --> 00:01:43.670
+initial state A1 B1. And for all of
+
+00:01:43.680 --> 00:01:45.350
+these, I'm going to going to suggest you
+
+00:01:45.360 --> 00:01:47.190
+do two the two reachability graphs. One
+
+00:01:47.200 --> 00:01:48.710
+for a synchronous machine where the
+
+00:01:48.720 --> 00:01:51.590
+clocks are synchronised and then also do
+
+00:01:51.600 --> 00:01:53.429
+one where they're not synchronised. So,
+
+00:01:53.439 --> 00:01:56.389
+pause the video now, draw your own, and
+
+00:01:56.399 --> 00:02:02.630
+then wait for the uh next slide.
+
+00:02:02.640 --> 00:02:04.230
+So with synchronous clocks, both
+
+00:02:04.240 --> 00:02:05.830
+machines move on every edge. So the
+
+00:02:05.840 --> 00:02:07.429
+system just is just going to alternate
+
+00:02:07.439 --> 00:02:11.430
+between A1 B1 state and A2 B2. So very
+
+00:02:11.440 --> 00:02:13.350
+straightforward. It's just going to swap
+
+00:02:13.360 --> 00:02:16.309
+between those two. With asynchronous
+
+00:02:16.319 --> 00:02:18.550
+clocks, uh A could A could move by
+
+00:02:18.560 --> 00:02:20.790
+itself. So it could move to A1 from we
+
+00:02:20.800 --> 00:02:24.309
+can move from A1 B1 to A2 B1.
+
+00:02:24.319 --> 00:02:28.949
+Um or we could move from A1 B1 to A1 B2.
+
+00:02:28.959 --> 00:02:32.550
+So uh
+
+00:02:32.560 --> 00:02:34.150
+in this case we can actually go through
+
+00:02:34.160 --> 00:02:36.229
+all four possible combinations of states
+
+00:02:36.239 --> 00:02:38.550
+depending on the relative timing. So
+
+00:02:38.560 --> 00:02:40.470
+synchronous we can only actually go
+
+00:02:40.480 --> 00:02:42.070
+through two of the possible combinations
+
+00:02:42.080 --> 00:02:45.030
+of states. Asynchronous uh they the
+
+00:02:45.040 --> 00:02:46.869
+machine behaves very differently uh
+
+00:02:46.879 --> 00:02:48.470
+depending on the clocking. That's the
+
+00:02:48.480 --> 00:02:50.630
+key thing here. So the
+
+00:02:50.640 --> 00:02:52.710
+next one is to do that for three states.
+
+00:02:52.720 --> 00:02:54.550
+So this is a three-state system starting
+
+00:02:54.560 --> 00:02:57.270
+from the initial state A1, B1, C1.
+
+00:02:57.280 --> 00:02:58.869
+Again, assuming the clocks are
+
+00:02:58.879 --> 00:03:01.430
+synchronous first and then assuming
+
+00:03:01.440 --> 00:03:03.509
+they're not synchronous. So have a go at
+
+00:03:03.519 --> 00:03:05.430
+that. Predict how many combined. So
+
+00:03:05.440 --> 00:03:06.869
+predict how many combined states they
+
+00:03:06.879 --> 00:03:08.869
+have as well. You should be from this
+
+00:03:08.879 --> 00:03:10.470
+example, you should be able to do that
+
+00:03:10.480 --> 00:03:13.750
+quite easily.
+
+00:03:13.760 --> 00:03:15.350
+Again, with synchronous clocks,
+
+00:03:15.360 --> 00:03:17.030
+everything's synchronised. So we just go
+
+00:03:17.040 --> 00:03:20.790
+between the states A1, B1, C1 to A2, B2,
+
+00:03:20.800 --> 00:03:23.110
+C2, and back again. just go through two
+
+00:03:23.120 --> 00:03:25.589
+states.
+
+00:03:25.599 --> 00:03:27.190
+Asynchronous, we've got every possible
+
+00:03:27.200 --> 00:03:30.550
+combination. So 2 to the power of three, we've got
+
+00:03:30.560 --> 00:03:33.030
+uh eight combinations in total. So you
+
+00:03:33.040 --> 00:03:35.030
+can see with an asynchronous graph in
+
+00:03:35.040 --> 00:03:36.869
+this for these examples, it grows
+
+00:03:36.879 --> 00:03:38.710
+exponentially with the number of
+
+00:03:38.720 --> 00:03:42.710
+machines, which is uh of course why in
+
+00:03:42.720 --> 00:03:44.390
+in this course I pretty much keep
+
+00:03:44.400 --> 00:03:48.229
+everything on the one synchronous clock.
+
+00:03:48.239 --> 00:03:50.710
+Now we're going to look at linked state
+
+00:03:50.720 --> 00:03:52.869
+machines. So now the machines are
+
+00:03:52.879 --> 00:03:55.430
+linked. Um in this case state the A
+
+00:03:55.440 --> 00:03:58.630
+machine on the left uh waits until it
+
+00:03:58.640 --> 00:04:02.710
+sees Y right and then outputs an X. So,
+
+00:04:02.720 --> 00:04:05.190
+so we've got uh Y comes from state
+
+00:04:05.200 --> 00:04:08.630
+machine B to tell state machine A to
+
+00:04:08.640 --> 00:04:10.789
+move on to its second state. And it then
+
+00:04:10.799 --> 00:04:13.910
+sends uh a response back the X which
+
+00:04:13.920 --> 00:04:16.469
+allows that state machine to go back uh
+
+00:04:16.479 --> 00:04:18.710
+to state B1. So this is a simple
+
+00:04:18.720 --> 00:04:20.789
+handshake.
+
+00:04:20.799 --> 00:04:23.670
+So now now look at what happens when the
+
+00:04:23.680 --> 00:04:26.790
+clocks are synchronous first and then
+
+00:04:26.800 --> 00:04:28.469
+assume that that the clocks are not
+
+00:04:28.479 --> 00:04:30.150
+synchronous and and produce a
+
+00:04:30.160 --> 00:04:31.749
+reachability graph too. So have a go
+
+00:04:31.759 --> 00:04:34.550
+yourself and then watch the next video
+
+00:04:34.560 --> 00:04:37.670
+and the next slide.
+
+00:04:37.680 --> 00:04:41.270
+So synchronous machines we go from A to
+
+00:04:41.280 --> 00:04:44.629
+uh A1 uh B1 by the way that's the state
+
+00:04:44.639 --> 00:04:47.030
+I've coloured in the initial state. uh B
+
+00:04:47.040 --> 00:04:50.550
+moves to B2 and outputs Y which which is
+
+00:04:50.560 --> 00:04:52.390
+we go to the left and then we go to the
+
+00:04:52.400 --> 00:04:54.870
+state A2 B2 and then we go back around
+
+00:04:54.880 --> 00:04:58.070
+to the beginning. Um right. So the state
+
+00:04:58.080 --> 00:05:01.510
+A2 B A2 B1 can never be reached with a
+
+00:05:01.520 --> 00:05:04.230
+synchronous clock.
+
+00:05:04.240 --> 00:05:06.710
+With an asynchronous clock of course the
+
+00:05:06.720 --> 00:05:10.390
+order in which things happen can change.
+
+00:05:10.400 --> 00:05:12.950
+We can uh we can reach this other state
+
+00:05:12.960 --> 00:05:15.670
+a A2 uh B2.
+
+00:05:15.680 --> 00:05:17.670
+Um
+
+00:05:17.680 --> 00:05:21.270
+so B can see X and leave before A a has
+
+00:05:21.280 --> 00:05:24.390
+left A2. Right? That's basically the
+
+00:05:24.400 --> 00:05:26.550
+issue we've got here. So that gives us
+
+00:05:26.560 --> 00:05:29.029
+this and that gives us A2 B1. The
+
+00:05:29.039 --> 00:05:30.950
+handshake still works, but the design
+
+00:05:30.960 --> 00:05:33.510
+must allow. So the handshake handshake
+
+00:05:33.520 --> 00:05:35.909
+still possibly does what's intended that
+
+00:05:35.919 --> 00:05:37.350
+the two machines are waiting for each
+
+00:05:37.360 --> 00:05:40.629
+other, but you could end up in a in an
+
+00:05:40.639 --> 00:05:42.629
+extra state that the synchronous machine
+
+00:05:42.639 --> 00:05:44.629
+wouldn't and your design has to allow
+
+00:05:44.639 --> 00:05:49.029
+for that. You have to be aware of that.
+
+00:05:49.039 --> 00:05:51.110
+Here's another example. This is a
+
+00:05:51.120 --> 00:05:52.710
+handshake and we've now got three
+
+00:05:52.720 --> 00:05:54.629
+machines, three linked machines starting
+
+00:05:54.639 --> 00:05:57.189
+from state A1, B1, C1. Work out the
+
+00:05:57.199 --> 00:05:58.950
+graph for asynchronous and for
+
+00:05:58.960 --> 00:06:01.189
+synchronous clocks
+
+00:06:01.199 --> 00:06:03.350
+in particular. Check where the system
+
+00:06:03.360 --> 00:06:06.629
+always gets back to its starting state.
+
+00:06:06.639 --> 00:06:08.309
+So that's something that that in this
+
+00:06:08.319 --> 00:06:09.749
+one I want you to check. So this is
+
+00:06:09.759 --> 00:06:11.590
+going to take quite a bit longer. So
+
+00:06:11.600 --> 00:06:14.390
+pause the video now. Um as I say, you
+
+00:06:14.400 --> 00:06:16.550
+can find the PDF file with these these
+
+00:06:16.560 --> 00:06:19.350
+diagrams in it uh in the GitHub
+
+00:06:19.360 --> 00:06:21.590
+repository uh that comes along with this
+
+00:06:21.600 --> 00:06:26.870
+course.
+
+00:06:26.880 --> 00:06:29.510
+Okay. So with asynchronous clocks uh
+
+00:06:29.520 --> 00:06:33.430
+we've got uh
+
+00:06:33.440 --> 00:06:36.309
+uh if we if we if we get to state A2 B2
+
+00:06:36.319 --> 00:06:39.510
+C1. So state A2
+
+00:06:39.520 --> 00:06:41.430
+uh B2
+
+00:06:41.440 --> 00:06:43.189
+C1
+
+00:06:43.199 --> 00:06:45.270
+either A or B can move first right
+
+00:06:45.280 --> 00:06:46.710
+they're sitting here either A or B can
+
+00:06:46.720 --> 00:06:50.469
+move first. So there are two successors,
+
+00:06:50.479 --> 00:06:52.629
+right? So so a successor
+
+00:06:52.639 --> 00:06:55.270
+state uh we can have two possible
+
+00:06:55.280 --> 00:06:57.510
+successors. With synchronous clocks, we
+
+00:06:57.520 --> 00:06:59.589
+only have one. So if we do a
+
+00:06:59.599 --> 00:07:01.110
+synchronous, they both move together. So
+
+00:07:01.120 --> 00:07:02.790
+we actually only have one possible
+
+00:07:02.800 --> 00:07:06.150
+successor. And so if we follow the syn
+
+00:07:06.160 --> 00:07:09.350
+the synchronous state,
+
+00:07:09.360 --> 00:07:11.350
+right? uh and we follow the highlighted
+
+00:07:11.360 --> 00:07:13.110
+path. We can actually never get back to
+
+00:07:13.120 --> 00:07:14.710
+the initial state with a synchronous
+
+00:07:14.720 --> 00:07:18.629
+clock in this. Right? So again have a
+
+00:07:18.639 --> 00:07:21.670
+look at this. This is the red. So this
+
+00:07:21.680 --> 00:07:23.510
+is the the asynchronous where we've got
+
+00:07:23.520 --> 00:07:25.270
+all the combinations. The red one is for
+
+00:07:25.280 --> 00:07:27.430
+the synchronous clock starting from A1
+
+00:07:27.440 --> 00:07:30.550
+B1 C1. And what you'll find is you can
+
+00:07:30.560 --> 00:07:32.390
+right which is highlighted in the
+
+00:07:32.400 --> 00:07:34.230
+diagram. You'll find with a synchronous
+
+00:07:34.240 --> 00:07:36.309
+clock we can't ever get back to that
+
+00:07:36.319 --> 00:07:38.469
+initial state. So if returning to the
+
+00:07:38.479 --> 00:07:40.629
+start state matters for example after a
+
+00:07:40.639 --> 00:07:43.270
+reset the synchronous design is wrong
+
+00:07:43.280 --> 00:07:45.189
+and only the reachability graph which
+
+00:07:45.199 --> 00:07:50.230
+which shows that.
+
+00:07:50.240 --> 00:07:52.550
+So here we have two a larger pair of
+
+00:07:52.560 --> 00:07:54.150
+machines and more complicated machines.
+
+00:07:54.160 --> 00:07:56.550
+One of them has a a branch in it. Again
+
+00:07:56.560 --> 00:07:59.589
+we start from state A1 B1.
+
+00:07:59.599 --> 00:08:01.990
+Uh assume synchronous clocks in this one
+
+00:08:02.000 --> 00:08:06.550
+only and draw the graph.
+
+00:08:06.560 --> 00:08:08.150
+Right. And the second thing I want you
+
+00:08:08.160 --> 00:08:09.589
+to do when you've drawn the graph, what
+
+00:08:09.599 --> 00:08:11.830
+what would then happen if there was no
+
+00:08:11.840 --> 00:08:14.070
+output in state A3. So you look at state
+
+00:08:14.080 --> 00:08:18.070
+A3, it it actually is sitting there
+
+00:08:18.080 --> 00:08:20.390
+holding start until it gets some
+
+00:08:20.400 --> 00:08:21.990
+response back. So what would happen if
+
+00:08:22.000 --> 00:08:25.029
+we forgot that? Um so this graph is
+
+00:08:25.039 --> 00:08:26.309
+larger, but in fact this is a
+
+00:08:26.319 --> 00:08:28.629
+synchronous machine. Every path in this
+
+00:08:28.639 --> 00:08:30.150
+particular one, if you look at so we
+
+00:08:30.160 --> 00:08:31.990
+start on the highlighted one, we follow
+
+00:08:32.000 --> 00:08:33.829
+every possible path. it does lead back
+
+00:08:33.839 --> 00:08:37.110
+round to the beginning. So the system uh
+
+00:08:37.120 --> 00:08:39.909
+as drawn is is live. Now if we remove
+
+00:08:39.919 --> 00:08:42.790
+the output from A3
+
+00:08:42.800 --> 00:08:47.750
+B can no longer leave B6 um on this
+
+00:08:47.760 --> 00:08:49.670
+diagram.
+
+00:08:49.680 --> 00:08:52.389
+Uh so the system would actually stop on
+
+00:08:52.399 --> 00:08:54.790
+the state A3 B6
+
+00:08:54.800 --> 00:08:57.190
+shown there. And so a single missing
+
+00:08:57.200 --> 00:08:59.030
+output is enough to lock up the linked
+
+00:08:59.040 --> 00:09:01.590
+machines and nothing in either machine
+
+00:09:01.600 --> 00:09:04.630
+by itself would show you that problem.
+
+00:09:04.640 --> 00:09:06.310
+So that's why it's important to do the
+
+00:09:06.320 --> 00:09:09.509
+reachability graphs.
+
+00:09:09.519 --> 00:09:11.910
+So we this machine if we forgot the
+
+00:09:11.920 --> 00:09:15.269
+output on um state A3 it would deadlock
+
+00:09:15.279 --> 00:09:19.350
+in state A3 B6.
+
+00:09:19.360 --> 00:09:20.710
+Here we have two machines with
+
+00:09:20.720 --> 00:09:22.630
+synchronous clocks but asynchronous
+
+00:09:22.640 --> 00:09:24.870
+external inputs.
+
+00:09:24.880 --> 00:09:32.150
+Right.
+
+00:09:32.160 --> 00:09:34.550
+So in this example, so the these are the
+
+00:09:34.560 --> 00:09:35.990
+two state machines. They they're
+
+00:09:36.000 --> 00:09:37.350
+communicating with each other. They've
+
+00:09:37.360 --> 00:09:40.310
+got uh
+
+00:09:40.320 --> 00:09:42.949
+uh simple acknowledgement simple uh
+
+00:09:42.959 --> 00:09:44.870
+transmit and acknowledgement signals
+
+00:09:44.880 --> 00:09:47.110
+between them. So I want you to show that
+
+00:09:47.120 --> 00:09:48.870
+in this particular example, the state
+
+00:09:48.880 --> 00:09:50.949
+reachability graph has actually got six
+
+00:09:50.959 --> 00:09:54.630
+possible combinations of states. Uh the
+
+00:09:54.640 --> 00:09:57.350
+So also show that the reachability graph
+
+00:09:57.360 --> 00:09:59.910
+uh that there are two transitions where
+
+00:09:59.920 --> 00:10:01.430
+the machines force each other to
+
+00:10:01.440 --> 00:10:03.670
+synchronise
+
+00:10:03.680 --> 00:10:05.430
+and then think what would happen if the
+
+00:10:05.440 --> 00:10:07.110
+clocks are asynchronous. So that's what
+
+00:10:07.120 --> 00:10:08.630
+I want you to do in this. I want you to
+
+00:10:08.640 --> 00:10:11.430
+go through and and do the reachability
+
+00:10:11.440 --> 00:10:14.150
+graph for this one.
+
+00:10:14.160 --> 00:10:16.470
+So here are the six states. I've drawn
+
+00:10:16.480 --> 00:10:19.590
+the complete diagram the solution here. Uh
+
+00:10:19.600 --> 00:10:23.990
+so we go A1 B1 we can go to A2 uh B1. We
+
+00:10:24.000 --> 00:10:29.990
+can go to A3 B2 A4 B2 A4 B3 A5 B1.
+
+00:10:30.000 --> 00:10:31.670
+Right? So that's the sequence because of
+
+00:10:31.680 --> 00:10:33.269
+the acknowledgement between them. we go
+
+00:10:33.279 --> 00:10:34.710
+through
+
+00:10:34.720 --> 00:10:36.870
+the highlighted transitions are where
+
+00:10:36.880 --> 00:10:38.870
+they communicate with each other. Uh
+
+00:10:38.880 --> 00:10:42.389
+that's when we go from A2 B1 to A3 B2
+
+00:10:42.399 --> 00:10:44.150
+and then also of course where we go from
+
+00:10:44.160 --> 00:10:47.269
+A4 B3 to A5 B1. Those are those are the
+
+00:10:47.279 --> 00:10:49.110
+two synchronisation stages where they
+
+00:10:49.120 --> 00:10:55.990
+communicate with each other.
+
+00:10:56.000 --> 00:10:59.110
+And with an asynchronous clock, B could
+
+00:10:59.120 --> 00:11:03.269
+move on its own from A2 B1 to A2 B2. And
+
+00:11:03.279 --> 00:11:05.430
+that's a state that the design was was
+
+00:11:05.440 --> 00:11:07.190
+never expected. So the system can end up
+
+00:11:07.200 --> 00:11:08.790
+in deadlock. If you have asynchronous
+
+00:11:08.800 --> 00:11:11.670
+clocks, you can end up in a in a a
+
+00:11:11.680 --> 00:11:13.590
+forbidden state, a bit sorry, a
+
+00:11:13.600 --> 00:11:17.509
+forbidden combination of states.
+
+00:11:17.519 --> 00:11:20.389
+The seventh one is three linked
+
+00:11:20.399 --> 00:11:21.990
+machines. I haven't drawn the arrows
+
+00:11:22.000 --> 00:11:23.509
+here because it gets a bit messy but you
+
+00:11:23.519 --> 00:11:26.389
+can see uh that they they they have
+
+00:11:26.399 --> 00:11:27.910
+communic they have a whole set of
+
+00:11:27.920 --> 00:11:29.269
+signals. So it's a bit more complic
+
+00:11:29.279 --> 00:11:31.269
+complic looks a bit more complicated but
+
+00:11:31.279 --> 00:11:32.710
+show that the reachability graph has
+
+00:11:32.720 --> 00:11:34.790
+only got actually got six states if it's
+
+00:11:34.800 --> 00:11:36.630
+a syn if it's they've got synchronous
+
+00:11:36.640 --> 00:11:39.269
+clocks
+
+00:11:39.279 --> 00:11:43.110
+um and this is this is the diagram shown
+
+00:11:43.120 --> 00:11:45.030
+and these these linked machines are
+
+00:11:45.040 --> 00:11:47.190
+communicating and and control how they
+
+00:11:47.200 --> 00:11:48.790
+move between their states. So we only go
+
+00:11:48.800 --> 00:11:51.590
+from A1 B1 C1. Well, you can see the
+
+00:11:51.600 --> 00:11:53.509
+diagram on the left. You'll notice that
+
+00:11:53.519 --> 00:11:55.509
+it does go right back to the start at
+
+00:11:55.519 --> 00:11:58.470
+the very end. And and notice how few of
+
+00:11:58.480 --> 00:12:00.630
+the the number of possible combinations
+
+00:12:00.640 --> 00:12:03.110
+are actually reachable.
+
+00:12:03.120 --> 00:12:05.110
+So the linking between the machines has
+
+00:12:05.120 --> 00:12:06.710
+ruled out most of the possible
+
+00:12:06.720 --> 00:12:08.710
+combinations here. So that's that's the
+
+00:12:08.720 --> 00:12:11.430
+key thing to notice in this one. Eighth
+
+00:12:11.440 --> 00:12:13.430
+exercise, we have a controller and a
+
+00:12:13.440 --> 00:12:15.910
+machine B. So this is a controller on
+
+00:12:15.920 --> 00:12:18.550
+the left that's then controlling
+
+00:12:18.560 --> 00:12:20.870
+uh uh a machine B and the exchange
+
+00:12:20.880 --> 00:12:24.069
+either C uh ready or B ready. There's
+
+00:12:24.079 --> 00:12:25.910
+two types of ready. So basically
+
+00:12:25.920 --> 00:12:27.670
+complete and finished signals. So there
+
+00:12:27.680 --> 00:12:29.590
+are two stages to the process that's
+
+00:12:29.600 --> 00:12:32.310
+been controlled.
+
+00:12:32.320 --> 00:12:34.150
+They've got synchronous clocks. So this
+
+00:12:34.160 --> 00:12:36.389
+is a a more realistic example perhaps of
+
+00:12:36.399 --> 00:12:39.509
+how you might use um linked machines
+
+00:12:39.519 --> 00:12:42.310
+controller on a machine. So just draw
+
+00:12:42.320 --> 00:12:46.870
+the state reachability graph
+
+00:12:46.880 --> 00:12:48.949
+and again here is the solution. So we
+
+00:12:48.959 --> 00:12:51.509
+start in state C1 B1 and the graph
+
+00:12:51.519 --> 00:12:53.430
+splits and depending on which ready
+
+00:12:53.440 --> 00:12:55.829
+comes first either C ready or B ready
+
+00:12:55.839 --> 00:12:58.230
+comes first. But both path you'll notice
+
+00:12:58.240 --> 00:12:59.910
+that that this splits but then both
+
+00:12:59.920 --> 00:13:02.550
+paths come back together right on on on
+
+00:13:02.560 --> 00:13:05.990
+this diagram to C3 B1.
+
+00:13:06.000 --> 00:13:09.030
+So the transitions out of uh C1 B2 then
+
+00:13:09.040 --> 00:13:12.230
+both depend on C ready and and complete.
+
+00:13:12.240 --> 00:13:14.790
+So there are actually three cases
+
+00:13:14.800 --> 00:13:18.550
+uh possible um from that state
+
+00:13:18.560 --> 00:13:20.310
+and then every but the key thing again
+
+00:13:20.320 --> 00:13:22.870
+if we go through it is every path leads
+
+00:13:22.880 --> 00:13:28.949
+back to either C1 B1 or C1 B2 right so I
+
+00:13:28.959 --> 00:13:30.790
+so either of those two possibilities so
+
+00:13:30.800 --> 00:13:33.430
+there's no deadlock right we end up back
+
+00:13:33.440 --> 00:13:36.870
+to uh one of our allowed states right so
+
+00:13:36.880 --> 00:13:39.269
+we don't end up in a in an in an end
+
+00:13:39.279 --> 00:13:41.430
+point that doesn't come back uh and we
+
+00:13:41.440 --> 00:13:43.269
+only have in fact eight reachable states
+
+00:13:43.279 --> 00:13:47.350
+in in in all in this one. The final one
+
+00:13:47.360 --> 00:13:51.030
+is two machines connected as shown.
+
+00:13:51.040 --> 00:13:52.790
+So we've got our clock. We've got you
+
+00:13:52.800 --> 00:13:54.389
+notice that both machines have external
+
+00:13:54.399 --> 00:13:56.310
+inputs. System A has got external input
+
+00:13:56.320 --> 00:13:58.949
+A. System B has got external input A B.
+
+00:13:58.959 --> 00:14:01.750
+They've got uh W, X, Y, P, Q
+
+00:14:01.760 --> 00:14:03.189
+signals going between them and then
+
+00:14:03.199 --> 00:14:06.629
+they've got both got outputs R and Z.
+
+00:14:06.639 --> 00:14:08.629
+Uh they're again assume they're
+
+00:14:08.639 --> 00:14:11.430
+synchronously driven. Um right so these
+
+00:14:11.440 --> 00:14:13.750
+are communicating state machines. Again
+
+00:14:13.760 --> 00:14:15.829
+just draw the state reachability graph.
+
+00:14:15.839 --> 00:14:20.710
+Pause the video and draw the
+
+00:14:20.720 --> 00:14:23.030
+So, this is the largest graph so far.
+
+00:14:23.040 --> 00:14:24.629
+Um, but following it through, every
+
+00:14:24.639 --> 00:14:27.269
+state has a path back to the beginning.
+
+00:14:27.279 --> 00:14:28.790
+So, there's no deadlock. That's the key
+
+00:14:28.800 --> 00:14:30.310
+thing in this one. For a graph this
+
+00:14:30.320 --> 00:14:31.829
+size, drawing it by hand is obviously
+
+00:14:31.839 --> 00:14:34.710
+very error, error-prone. So, in practice,
+
+00:14:34.720 --> 00:14:36.710
+you would probably go and check the same
+
+00:14:36.720 --> 00:14:38.790
+properties in simulation
+
+00:14:38.800 --> 00:14:40.790
+uh with random inputs and assertions. So
+
+00:14:40.800 --> 00:14:42.710
+you might try this out uh with random
+
+00:14:42.720 --> 00:14:45.590
+inputs. So it you know once they get
+
+00:14:45.600 --> 00:14:47.189
+complicated you probably want to use
+
+00:14:47.199 --> 00:14:49.030
+simulation tools and computer-based
+
+00:14:49.040 --> 00:14:52.310
+tools to analyse them and test them or
+
+00:14:52.320 --> 00:14:55.110
+you can use more formal uh verification
+
+00:14:55.120 --> 00:15:00.389
+methods. Um
+
+00:15:00.399 --> 00:15:02.710
+so I've shown you the solutions for the
+
+00:15:02.720 --> 00:15:04.870
+nine exercises. Uh as I say you can get
+
+00:15:04.880 --> 00:15:07.430
+the actual exercises from the GitHub
+
+00:15:07.440 --> 00:15:10.389
+repository. Um the key thing about
+
+00:15:10.399 --> 00:15:12.069
+linked machines is you can only judge
+
+00:15:12.079 --> 00:15:14.870
+them together like really and that's why
+
+00:15:14.880 --> 00:15:17.110
+we use the reachability graph. As I've
+
+00:15:17.120 --> 00:15:18.710
+pointed out, we want to use one clock
+
+00:15:18.720 --> 00:15:20.470
+wherever we can. It makes things a lot
+
+00:15:20.480 --> 00:15:23.110
+easier because they can they can move in
+
+00:15:23.120 --> 00:15:25.750
+lockstep, lockstep. Uh if you've got a
+
+00:15:25.760 --> 00:15:27.189
+a handshake that then you draw the
+
+00:15:27.199 --> 00:15:29.509
+reachability graph for that handshake.
+
+00:15:29.519 --> 00:15:31.269
+And what you're looking for is if you
+
+00:15:31.279 --> 00:15:32.870
+end up in a state that has no way out of
+
+00:15:32.880 --> 00:15:34.550
+it, that's where you get stuck. You have
+
+00:15:34.560 --> 00:15:36.150
+deadlock.
+
+00:15:36.160 --> 00:15:38.550
+Um now in the exercise that comes along
+
+00:15:38.560 --> 00:15:40.150
+with this the practical exercise in the
+
+00:15:40.160 --> 00:15:42.470
+GitHub repository
+
+00:15:42.480 --> 00:15:44.389
+uh the testbench is actually a
+
+00:15:44.399 --> 00:15:46.629
+simulation version of the graph and it
+
+00:15:46.639 --> 00:15:49.189
+can find uh for example the deadlock for
+
+00:15:49.199 --> 00:15:54.150
+exercise 5 uh in in the example um but
+
+00:15:54.160 --> 00:15:55.910
+it only explores the states its inputs
+
+00:15:55.920 --> 00:15:58.310
+happen to reach which is why the graph
+
+00:15:58.320 --> 00:15:59.990
+is still worth drawing. So I I do
+
+00:16:00.000 --> 00:16:02.230
+suggest that you write uh two machines
+
+00:16:02.240 --> 00:16:07.110
+of exercise 5 uh in in this one in VHDL
+
+00:16:07.120 --> 00:16:09.590
+uh with the three-process. So in what
+
+00:16:09.600 --> 00:16:11.189
+I've done here with a three-process
+
+00:16:11.199 --> 00:16:13.509
+template and one clock, show for
+
+00:16:13.519 --> 00:16:14.870
+yourself what happens if you remove the
+
+00:16:14.880 --> 00:16:17.189
+output from A3 and write a testbench
+
+00:16:17.199 --> 00:16:19.509
+that reports on the error if the state
+
+00:16:19.519 --> 00:16:21.509
+pair stops changing for 20 cycles. So
+
+00:16:21.519 --> 00:16:22.949
+this is a bit more complicated test
+
+00:16:22.959 --> 00:16:25.910
+bench writing. testbench also has to
+
+00:16:25.920 --> 00:16:27.910
+you know has to has to finish even if
+
+00:16:27.920 --> 00:16:32.310
+the state machine gets in a deadlock.
+
+00:16:32.320 --> 00:16:35.110
+So basically the idea is is to apply is
+
+00:16:35.120 --> 00:16:36.949
+is what I'd like you to do now is
+
+00:16:36.959 --> 00:16:38.629
+actually test out for for one of them.
+
+00:16:38.639 --> 00:16:42.470
+Exercise five is a good one to use.
+
+00:16:42.480 --> 00:16:44.629
+So next we're going to look at uh the
+
+00:16:44.639 --> 00:16:46.710
+next section in the practical um soft
+
+00:16:46.720 --> 00:16:49.040
+sampling.
+

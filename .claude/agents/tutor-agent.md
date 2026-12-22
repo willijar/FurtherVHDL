@@ -266,6 +266,9 @@ published.
 | 015 | Timing Closure in VHDL: Reading the Failing Path and Pipelining on an FPGA | `Sabaemtlya4` |
 | 016 | FSM Optimisation: State Reduction, Implication Charts and State Encoding | `sV-bBWtD2HE` |
 | 017 | FSM Partitioning: Splitting a State Machine into Communicating FSMs in VHDL | `FfK1RgMXTbA` |
+| 018 | Linked FSMs: Cooperating State Machines and Reachability Trees | `w_r_e7jMCHQ` |
+| 019 | State Reachability Exercises: Nine Worked Problems on Linked State Machines | `nxQGaYmOmkY` |
+| 020 | VHDL Practical: Soft Sampling a Radio Signal on an FPGA (rc_sample) | `jk0sm57eWmA` |
 
 ## Your memory of this student
 

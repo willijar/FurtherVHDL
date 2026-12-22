@@ -1,0 +1,1222 @@
+WEBVTT
+Kind: captions
+Language: en-GB
+
+00:00:00.800 --> 00:00:02.950
+So in my previous LearnVHDL
+
+00:00:02.960 --> 00:00:05.829
+introductory course, the uh stopwatch
+
+00:00:05.839 --> 00:00:08.629
+practical uh had a controller finite
+
+00:00:08.639 --> 00:00:10.390
+state machine that didn't count anything
+
+00:00:10.400 --> 00:00:13.910
+itself. Instead told a timer uh when to
+
+00:00:13.920 --> 00:00:16.710
+start, stop and clear. This is a pair of
+
+00:00:16.720 --> 00:00:19.590
+linked finite state machines. This video
+
+00:00:19.600 --> 00:00:22.230
+looks at how to design machines that are
+
+00:00:22.240 --> 00:00:24.150
+work together and how to check that
+
+00:00:24.160 --> 00:00:27.189
+together they achieve what's intended.
+
+00:00:27.199 --> 00:00:28.870
+And the tool for that, the technique is
+
+00:00:28.880 --> 00:00:30.790
+what's called a reachability tree, which
+
+00:00:30.800 --> 00:00:33.590
+will also occur later in a a video on
+
+00:00:33.600 --> 00:00:35.590
+illegal states, deadlock, and safe
+
+00:00:35.600 --> 00:00:38.229
+finite state machines.
+
+00:00:38.239 --> 00:00:39.910
+So the example I'm going to take is from
+
+00:00:39.920 --> 00:00:42.630
+Zwoliński's book. It's a simple traffic
+
+00:00:42.640 --> 00:00:45.430
+light controller. Uh the idea is that
+
+00:00:45.440 --> 00:00:47.430
+the light sits in green for the main
+
+00:00:47.440 --> 00:00:49.830
+road until a car arrives on a side road
+
+00:00:49.840 --> 00:00:52.470
+and then it shows red for for uh a fixed
+
+00:00:52.480 --> 00:00:55.910
+time. Um so here is it drawn as one
+
+00:00:55.920 --> 00:00:58.470
+finite state machine chart. We've got at
+
+00:00:58.480 --> 00:01:01.110
+the top we've got it sits on green car
+
+00:01:01.120 --> 00:01:02.950
+is the input. We've detected a car. It
+
+00:01:02.960 --> 00:01:05.910
+sits there. As soon as uh car arrives it
+
+00:01:05.920 --> 00:01:09.990
+then has 256 states a chain that does
+
+00:01:10.000 --> 00:01:13.590
+the timing S0 to S255 one for each clock
+
+00:01:13.600 --> 00:01:15.670
+cycle of the delay. Now the chart's
+
+00:01:15.680 --> 00:01:18.390
+correct but most of it's a counter and
+
+00:01:18.400 --> 00:01:21.190
+the interesting decision bit is is is
+
+00:01:21.200 --> 00:01:25.140
+lost can be lost among that. So
+
+00:01:26.640 --> 00:01:28.230
+the idea then would be to split the
+
+00:01:28.240 --> 00:01:30.230
+timer into its own ASM chart and
+
+00:01:30.240 --> 00:01:32.069
+separate the decision making from the
+
+00:01:32.079 --> 00:01:34.550
+timer. So the controller now just has a
+
+00:01:34.560 --> 00:01:36.789
+few states. In fact it has two states
+
+00:01:36.799 --> 00:01:40.069
+only and the timer is is is separate and
+
+00:01:40.079 --> 00:01:42.710
+it counts. It just has to count 256
+
+00:01:42.720 --> 00:01:45.749
+states. So the idea again is that we're
+
+00:01:45.759 --> 00:01:47.830
+on green on the left on the controller.
+
+00:01:47.840 --> 00:01:49.990
+Um when the car arrives, it sends a
+
+00:01:50.000 --> 00:01:52.310
+start signal to the timer. The timer
+
+00:01:52.320 --> 00:01:54.710
+then goes through its timing states and
+
+00:01:54.720 --> 00:01:57.429
+at the end it responds back with the
+
+00:01:57.439 --> 00:02:00.069
+TIMED signal. So that the red uh dashed
+
+00:02:00.079 --> 00:02:02.230
+lines show the communication between
+
+00:02:02.240 --> 00:02:04.789
+these two linked finite state machines.
+
+00:02:04.799 --> 00:02:07.749
+Each machine is simple in its own and uh
+
+00:02:07.759 --> 00:02:09.589
+the design question that we often have
+
+00:02:09.599 --> 00:02:12.229
+is is how they interact.
+
+00:02:12.239 --> 00:02:15.670
+An alternative approach to this uh is
+
+00:02:15.680 --> 00:02:18.070
+that just another approach is in fact
+
+00:02:18.080 --> 00:02:20.309
+where the controller on the left here
+
+00:02:20.319 --> 00:02:22.710
+has an output enable that it holds high.
+
+00:02:22.720 --> 00:02:25.190
+So rather than send a pulse as it did
+
+00:02:25.200 --> 00:02:27.110
+here when it when it when we inject a
+
+00:02:27.120 --> 00:02:30.390
+car on this one it basically has an
+
+00:02:30.400 --> 00:02:32.949
+ENABLE high and while ENABLE's high the
+
+00:02:32.959 --> 00:02:34.710
+timer
+
+00:02:34.720 --> 00:02:36.630
+uh uh
+
+00:02:36.640 --> 00:02:38.309
+the counter only counts when ENABLE's
+
+00:02:38.319 --> 00:02:40.150
+high. So here we have the the counter on
+
+00:02:40.160 --> 00:02:43.270
+the right sits gets an enable it then
+
+00:02:43.280 --> 00:02:47.110
+sits in this uh uh counting
+
+00:02:47.120 --> 00:02:50.070
+right um
+
+00:02:50.080 --> 00:02:51.910
+and then at the end of it it sends back
+
+00:02:51.920 --> 00:02:54.550
+the TIMED signal uh back back through to
+
+00:02:54.560 --> 00:02:57.910
+the controller as before. So the so that
+
+00:02:57.920 --> 00:02:59.830
+we now have a timing diagram. It shows
+
+00:02:59.840 --> 00:03:02.229
+that the car arrives uh there could be
+
+00:03:02.239 --> 00:03:03.910
+more than one car of course. We have the
+
+00:03:03.920 --> 00:03:07.670
+enable which is used to to count for 256
+
+00:03:07.680 --> 00:03:11.110
+clock cycles. Uh uh we have to be
+
+00:03:11.120 --> 00:03:12.949
+careful about counting those and then
+
+00:03:12.959 --> 00:03:14.470
+and then the control then we send back
+
+00:03:14.480 --> 00:03:15.910
+this signal and the controller goes back
+
+00:03:15.920 --> 00:03:20.550
+to green. So this one uh
+
+00:03:20.560 --> 00:03:22.869
+even uh
+
+00:03:22.879 --> 00:03:25.750
+now a second diagram uh I've just marked
+
+00:03:25.760 --> 00:03:28.790
+the clock edges
+
+00:03:28.800 --> 00:03:31.670
+uh at which each signal sees the other
+
+00:03:31.680 --> 00:03:33.110
+signals. So that's really what I've
+
+00:03:33.120 --> 00:03:36.149
+shown here. So on the left we have the
+
+00:03:36.159 --> 00:03:39.030
+car signal coming in
+
+00:03:39.040 --> 00:03:41.509
+and you can see slightly delayed the
+
+00:03:41.519 --> 00:03:43.589
+enable comes out. So that's really the
+
+00:03:43.599 --> 00:03:45.190
+point I'm showing here is that there's
+
+00:03:45.200 --> 00:03:47.509
+going to be a slight delay. So you have
+
+00:03:47.519 --> 00:03:48.869
+to be a little careful about counting
+
+00:03:48.879 --> 00:03:51.830
+your clock cycles here. Uh you so count
+
+00:03:51.840 --> 00:03:53.830
+the clock cycles directly. Remember that
+
+00:03:53.840 --> 00:03:55.670
+the timer is going to start one clock
+
+00:03:55.680 --> 00:03:58.070
+cycle later. So you need to be careful
+
+00:03:58.080 --> 00:04:01.030
+about when it sends this timed signal
+
+00:04:01.040 --> 00:04:04.149
+back. Right. So that's just a very
+
+00:04:04.159 --> 00:04:06.710
+classic error that can be made in uh
+
+00:04:06.720 --> 00:04:10.789
+linked finite state machines.
+
+00:04:10.799 --> 00:04:13.429
+So uh the link linked finite state
+
+00:04:13.439 --> 00:04:15.270
+machines need very careful design. Each
+
+00:04:15.280 --> 00:04:17.509
+machine can be correct on its own but
+
+00:04:17.519 --> 00:04:19.909
+the pair can still go wrong. One machine
+
+00:04:19.919 --> 00:04:22.950
+might miss a pulse or both might wait
+
+00:04:22.960 --> 00:04:25.189
+for each other forever. So you have to
+
+00:04:25.199 --> 00:04:27.350
+consider every possible combination of
+
+00:04:27.360 --> 00:04:29.350
+states the two machines can be in
+
+00:04:29.360 --> 00:04:31.749
+together. Not only the sequence you had
+
+00:04:31.759 --> 00:04:33.510
+in mind that you intend you have to
+
+00:04:33.520 --> 00:04:35.749
+think about the failure modes as well.
+
+00:04:35.759 --> 00:04:37.670
+Now with one shared clock this is
+
+00:04:37.680 --> 00:04:39.030
+manageable and that's all I'm going to
+
+00:04:39.040 --> 00:04:41.189
+talk about in this video. If they have
+
+00:04:41.199 --> 00:04:44.310
+separate clocks then every signal
+
+00:04:44.320 --> 00:04:45.990
+between them is clock domain crossing
+
+00:04:46.000 --> 00:04:47.510
+and the clock domain crossings video
+
+00:04:47.520 --> 00:04:50.870
+rules still still apply.
+
+00:04:50.880 --> 00:04:52.469
+Um so as I said it it is
+
+00:04:52.479 --> 00:04:53.909
+much easier and in this video I'm only
+
+00:04:53.919 --> 00:04:55.430
+I'm only really going to consider uh
+
+00:04:55.440 --> 00:04:57.510
+synchronous clocks for simplicity. I'll
+
+00:04:57.520 --> 00:04:59.270
+say a little more about asynchronous
+
+00:04:59.280 --> 00:05:02.390
+machines later. So
+
+00:05:02.400 --> 00:05:03.430
+talk we're going to look at a
+
+00:05:03.440 --> 00:05:05.030
+synchronising interface between two
+
+00:05:05.040 --> 00:05:06.550
+processors
+
+00:05:06.560 --> 00:05:08.469
+alpha and beta shown here that want to
+
+00:05:08.479 --> 00:05:10.950
+communicate with each other. Each can if
+
+00:05:10.960 --> 00:05:13.430
+each of those can have its own clock but
+
+00:05:13.440 --> 00:05:16.150
+they want to exchange data. So the idea
+
+00:05:16.160 --> 00:05:17.990
+is that we have a synchronising
+
+00:05:18.000 --> 00:05:20.790
+synchronisation controller that has a
+
+00:05:20.800 --> 00:05:23.430
+controller clock. So it is made up of
+
+00:05:23.440 --> 00:05:25.029
+two finite machines. Now the finite
+
+00:05:25.039 --> 00:05:27.670
+state machines
+
+00:05:27.680 --> 00:05:30.710
+right have a common clock. The
+
+00:05:30.720 --> 00:05:32.790
+processors don't need a common clock. So
+
+00:05:32.800 --> 00:05:34.710
+this is one solution if you have two
+
+00:05:34.720 --> 00:05:37.590
+asynchronous devices. Each processor
+
+00:05:37.600 --> 00:05:39.350
+tells the controller it when it's ready
+
+00:05:39.360 --> 00:05:42.230
+by sending a sync signal. So they send a
+
+00:05:42.240 --> 00:05:43.749
+so they send a sync signal in when
+
+00:05:43.759 --> 00:05:45.830
+they're ready to communicate
+
+00:05:45.840 --> 00:05:47.670
+uh and then they send uh and then they
+
+00:05:47.680 --> 00:05:50.550
+receive a start signal back when they're
+
+00:05:50.560 --> 00:05:54.230
+when when um from the controller to tell
+
+00:05:54.240 --> 00:05:59.189
+them to actually communicate.
+
+00:05:59.199 --> 00:06:00.469
+So inside the controller
+
+00:06:00.479 --> 00:06:02.710
+we have these two linked finite state
+
+00:06:02.720 --> 00:06:05.350
+machines running off the same clock. So
+
+00:06:05.360 --> 00:06:07.590
+we don't have to worry about uh clock
+
+00:06:07.600 --> 00:06:10.069
+domain crossing between them. um
+
+00:06:10.079 --> 00:06:11.270
+uh one for each
+
+00:06:11.280 --> 00:06:13.270
+processor. Each will have a wait state
+
+00:06:13.280 --> 00:06:15.990
+and a ready state and the transfer must
+
+00:06:16.000 --> 00:06:18.790
+happen only when both sides are ready.
+
+00:06:18.800 --> 00:06:21.749
+Right? So that's basically what we need.
+
+00:06:21.759 --> 00:06:25.670
+So this is the synchronisation linked uh
+
+00:06:25.680 --> 00:06:28.309
+u using algorithmic state machines. So
+
+00:06:28.319 --> 00:06:29.670
+if we look they're obviously it's
+
+00:06:29.680 --> 00:06:31.270
+obviously symmetric. So if we look at
+
+00:06:31.280 --> 00:06:33.909
+one of them on the left, you can see
+
+00:06:33.919 --> 00:06:37.749
+that it it sits uh on on wait until the
+
+00:06:37.759 --> 00:06:40.070
+alpha sends its sync signal in. So they
+
+00:06:40.080 --> 00:06:41.990
+sit on their wait state until they
+
+00:06:42.000 --> 00:06:44.550
+they get a signal coming in say I want
+
+00:06:44.560 --> 00:06:47.404
+to synchronise
+
+00:06:47.414 --> 00:06:48.710
+then it then they will
+
+00:06:48.720 --> 00:06:51.510
+send out a ready signal. Right? Now
+
+00:06:51.520 --> 00:06:53.110
+you'll notice that that that there's a
+
+00:06:53.120 --> 00:06:54.950
+crossing here. So each of these two
+
+00:06:54.960 --> 00:06:56.629
+state machines will wait for the other
+
+00:06:56.639 --> 00:06:59.350
+one to go ready. Right? So if we look at
+
+00:06:59.360 --> 00:07:01.670
+state machine A, it's wait once it's
+
+00:07:01.680 --> 00:07:04.550
+ready, it waits for the B machine to
+
+00:07:04.560 --> 00:07:06.550
+send its ready. Of course, and of course
+
+00:07:06.560 --> 00:07:09.909
+it's symmetric, they cross over.
+
+00:07:09.919 --> 00:07:12.629
+The the the transfer can only occur if
+
+00:07:12.639 --> 00:07:14.710
+both machines have decided that they are
+
+00:07:14.720 --> 00:07:16.230
+ready.
+
+00:07:16.240 --> 00:07:18.550
+Um so each machine's decision depends on
+
+00:07:18.560 --> 00:07:20.790
+the other state. Uh and it's exactly the
+
+00:07:20.800 --> 00:07:22.469
+situation, this is exactly a situation
+
+00:07:22.479 --> 00:07:23.990
+where you have to check check every
+
+00:07:24.000 --> 00:07:26.230
+possible combination. And this the way
+
+00:07:26.240 --> 00:07:29.110
+we do that is with a reachability uh uh
+
+00:07:29.120 --> 00:07:31.110
+tree. Reachability tree starts from the
+
+00:07:31.120 --> 00:07:32.870
+combined reset state which we've got at
+
+00:07:32.880 --> 00:07:34.710
+the top. So both of shows that we're
+
+00:07:34.720 --> 00:07:37.350
+both in the so we're showing the states
+
+00:07:37.360 --> 00:07:39.670
+and signals in this. So both of them
+
+00:07:39.680 --> 00:07:42.710
+start in the wait state. Uh so and
+
+00:07:42.720 --> 00:07:44.550
+then we have to consider every possible
+
+00:07:44.560 --> 00:07:47.029
+combination of what can happen next. Now
+
+00:07:47.039 --> 00:07:48.550
+we don't know in which order the
+
+00:07:48.560 --> 00:07:50.550
+synchronisation signals are coming in.
+
+00:07:50.560 --> 00:07:53.110
+So we can either go sync alpha first or
+
+00:07:53.120 --> 00:07:55.670
+sync beta first. Right? So alpha first is
+
+00:07:55.680 --> 00:07:58.070
+on the left. So A goes into the ready
+
+00:07:58.080 --> 00:08:00.469
+state and B waits or we can other way
+
+00:08:00.479 --> 00:08:04.629
+around here right then of course there
+
+00:08:04.639 --> 00:08:06.070
+then of course we have to say well what
+
+00:08:06.080 --> 00:08:07.589
+other signals? So we can either then
+
+00:08:07.599 --> 00:08:09.670
+followed by sync beta or sync alpha. So
+
+00:08:09.680 --> 00:08:11.990
+you can see that they they they wait for
+
+00:08:12.000 --> 00:08:15.270
+each other and then come back again
+
+00:08:15.280 --> 00:08:17.749
+uh back um and then of course they go
+
+00:08:17.759 --> 00:08:18.950
+through all all the possible
+
+00:08:18.960 --> 00:08:21.670
+combinations of state. every path here
+
+00:08:21.680 --> 00:08:24.550
+ends in a state uh when we go back that
+
+00:08:24.560 --> 00:08:26.550
+we've seen already. So the tree this is
+
+00:08:26.560 --> 00:08:28.950
+a finite tree. Um there is no state
+
+00:08:28.960 --> 00:08:30.869
+where both machines wait forever. That's
+
+00:08:30.879 --> 00:08:32.469
+that's the key thing that we can see for
+
+00:08:32.479 --> 00:08:34.709
+this diagram. And the transfer only
+
+00:08:34.719 --> 00:08:36.469
+happens when both are ready. That's what
+
+00:08:36.479 --> 00:08:37.829
+we're looking for. So behaves as
+
+00:08:37.839 --> 00:08:39.410
+expected.
+
+00:08:40.000 --> 00:08:41.829
+Um this is a larger
+
+00:08:41.839 --> 00:08:44.149
+example. The diagram's possibly a bit
+
+00:08:44.159 --> 00:08:45.590
+small. You might have to pause this
+
+00:08:45.600 --> 00:08:47.829
+video. This is an example used in
+
+00:08:47.839 --> 00:08:50.550
+distributed systems. And the idea is we
+
+00:08:50.560 --> 00:08:52.389
+have a controller on the left and a
+
+00:08:52.399 --> 00:08:55.350
+participant and they both have to agree
+
+00:08:55.360 --> 00:08:57.829
+whether to commit or abort a transaction
+
+00:08:57.839 --> 00:09:00.389
+such as a bank transfer for example and
+
+00:09:00.399 --> 00:09:03.269
+so this could be used over a distributed
+
+00:09:03.279 --> 00:09:05.670
+system.
+
+00:09:05.680 --> 00:09:08.150
+Um this is much more robust and it's the
+
+00:09:08.160 --> 00:09:11.030
+idea is it's non-blocking under failure
+
+00:09:11.040 --> 00:09:13.590
+of either the processes or the
+
+00:09:13.600 --> 00:09:15.590
+communication links compared to the
+
+00:09:15.600 --> 00:09:17.910
+previous two-phase commit uh blocking
+
+00:09:17.920 --> 00:09:19.910
+protocol. So it has an extra phase in
+
+00:09:19.920 --> 00:09:21.670
+it.
+
+00:09:21.680 --> 00:09:23.829
+So the idea is committing makes a change
+
+00:09:23.839 --> 00:09:25.590
+permanent and both sides will agree on
+
+00:09:25.600 --> 00:09:27.990
+that or aborting throws it away and both
+
+00:09:28.000 --> 00:09:29.990
+sides will agree on that. Both must end
+
+00:09:30.000 --> 00:09:32.070
+in the same final state whatever or
+
+00:09:32.080 --> 00:09:34.389
+order the messages arrive in. So
+
+00:09:34.399 --> 00:09:36.150
+coordinator's on the left, participant on
+
+00:09:36.160 --> 00:09:38.790
+the right. The red dashed lines show the
+
+00:09:38.800 --> 00:09:41.350
+communication between the two machines.
+
+00:09:41.360 --> 00:09:43.350
+And so obviously the diamonds here we've
+
+00:09:43.360 --> 00:09:45.350
+got the wait states of various types.
+
+00:09:45.360 --> 00:09:48.550
+Um so if you look at the top it the
+
+00:09:48.560 --> 00:09:50.870
+coordinator on the left waits until it
+
+00:09:50.880 --> 00:09:53.910
+gets a signal that um right so it's it's
+
+00:09:53.920 --> 00:09:55.269
+the one that's waiting for an external
+
+00:09:55.279 --> 00:09:57.269
+signal saying we want to communicate we
+
+00:09:57.279 --> 00:09:59.590
+want to do a transaction.
+
+00:09:59.600 --> 00:10:02.550
+It then sends a ready signal across um
+
+00:10:02.560 --> 00:10:04.310
+as you can show here asking the
+
+00:10:04.320 --> 00:10:06.070
+participant to get ready and the
+
+00:10:06.080 --> 00:10:09.801
+participant then waits for a reply.
+
+00:10:09.811 --> 00:10:10.949
+Uh by the way the the
+
+00:10:10.959 --> 00:10:12.550
+coordinator then has to wait for a reply
+
+00:10:12.560 --> 00:10:16.150
+coming back. Sorry. So the coordinator
+
+00:10:16.160 --> 00:10:18.790
+so so the uh coordinator then waits for
+
+00:10:18.800 --> 00:10:21.750
+a reply coming back.
+
+00:10:21.760 --> 00:10:24.550
+So the participant waits in its Q2 is
+
+00:10:24.560 --> 00:10:26.630
+the state here receives ready and makes
+
+00:10:26.640 --> 00:10:28.389
+its own decision. So it can have to make
+
+00:10:28.399 --> 00:10:30.762
+it its own decision whether it
+
+00:10:30.772 --> 00:10:31.990
+and the external input
+
+00:10:32.000 --> 00:10:34.069
+is on its side can it do the
+
+00:10:34.079 --> 00:10:37.350
+transaction. So that's the that's shown
+
+00:10:37.360 --> 00:10:40.790
+up here, right? It's basically it has to
+
+00:10:40.800 --> 00:10:42.470
+decide whether it can do the transaction
+
+00:10:42.480 --> 00:10:45.350
+as well uh before before going on to
+
+00:10:45.360 --> 00:10:47.430
+commit. If not, it sends abort and it is
+
+00:10:47.440 --> 00:10:49.030
+finished. It has aborted. It comes down
+
+00:10:49.040 --> 00:10:51.750
+the abort path. If it can, it sends
+
+00:10:51.760 --> 00:10:54.790
+commit. So now both of them it its its
+
+00:10:54.800 --> 00:10:58.150
+vote to go ahead. It then waits. So So
+
+00:10:58.160 --> 00:11:01.030
+it said yes, I I'm I'm able to do a
+
+00:11:01.040 --> 00:11:03.512
+transaction and it waits.
+
+00:11:04.880 --> 00:11:06.949
+um the coordinator tests that reply. So
+
+00:11:06.959 --> 00:11:09.350
+we've got the test on the left with only
+
+00:11:09.360 --> 00:11:11.590
+one participant. Any abort means the
+
+00:11:11.600 --> 00:11:14.630
+coordinator aborts too, right? And it
+
+00:11:14.640 --> 00:11:16.710
+will then send abort. So the participant
+
+00:11:16.720 --> 00:11:18.630
+knows which is what happens on the left
+
+00:11:18.640 --> 00:11:21.197
+down here. So if both of them vote
+
+00:11:21.207 --> 00:11:22.710
+to commit, this is where
+
+00:11:22.720 --> 00:11:25.350
+the extended protocol differs. If every
+
+00:11:25.360 --> 00:11:27.350
+votes a commit basically two-phase
+
+00:11:27.360 --> 00:11:28.870
+commit
+
+00:11:28.880 --> 00:11:31.269
+uh would now send commit and finish.
+
+00:11:31.279 --> 00:11:33.430
+However, in this case, the coordinator
+
+00:11:33.440 --> 00:11:36.630
+now sends prepare to commit and waits.
+
+00:11:36.640 --> 00:11:38.550
+The participant receives it and then
+
+00:11:38.560 --> 00:11:39.990
+says acknowledge back. So, we've got
+
+00:11:40.000 --> 00:11:42.310
+this extra stage.
+
+00:11:42.320 --> 00:11:44.310
+Um, only when the coordinator receives
+
+00:11:44.320 --> 00:11:47.269
+the acknowledgement coming back does it
+
+00:11:47.279 --> 00:11:50.150
+uh uh does it commit as well. So, why
+
+00:11:50.160 --> 00:11:53.030
+this extra round? Uh well, in a basic
+
+00:11:53.040 --> 00:11:55.509
+two-phase commit, a participant that has
+
+00:11:55.519 --> 00:11:57.829
+voted commit cannot decide on its own.
+
+00:11:57.839 --> 00:12:00.389
+If a coordinator fails, the participant
+
+00:12:00.399 --> 00:12:03.670
+cannot know whether it committed or not
+
+00:12:03.680 --> 00:12:05.750
+or aborted. So it must wait for it to
+
+00:12:05.760 --> 00:12:08.150
+recover. It has to wait. So the extra
+
+00:12:08.160 --> 00:12:09.910
+phase is meant to make the protocol more
+
+00:12:09.920 --> 00:12:12.389
+robust under failure. Um if something
+
+00:12:12.399 --> 00:12:14.629
+goes wrong um but before
+
+00:12:14.639 --> 00:12:17.030
+we before we can trust that we need to
+
+00:12:17.040 --> 00:12:18.870
+of course analyse how the two machines
+
+00:12:18.880 --> 00:12:20.629
+behave together. So we we have to do a
+
+00:12:20.639 --> 00:12:22.550
+reachability tree. It's going to be
+
+00:12:22.560 --> 00:12:23.910
+somewhat more complicated than the
+
+00:12:23.920 --> 00:12:25.590
+previous one. So reachability tree for
+
+00:12:25.600 --> 00:12:28.310
+this pair of machines. uh each node is a
+
+00:12:28.320 --> 00:12:29.670
+pair of states, one for the
+
+00:12:29.680 --> 00:12:31.190
+coordinator and one for the participant
+
+00:12:31.200 --> 00:12:32.710
+as shown here. These are the states on
+
+00:12:32.720 --> 00:12:35.190
+that diagram and obviously they start at
+
+00:12:35.200 --> 00:12:36.949
+the top. The coordinator receives a user
+
+00:12:36.959 --> 00:12:39.430
+request the participant receives ready
+
+00:12:39.440 --> 00:12:41.590
+and we come down here and this is the
+
+00:12:41.600 --> 00:12:44.550
+point um so uh and the participant
+
+00:12:44.560 --> 00:12:47.269
+replies that it is ready. If the
+
+00:12:47.279 --> 00:12:49.509
+participant votes to commit, we go down
+
+00:12:49.519 --> 00:12:52.550
+the left side here. And we have to
+
+00:12:52.560 --> 00:12:56.629
+follow every possible path.
+
+00:12:56.639 --> 00:12:59.110
+If it votes to abort, we go down the
+
+00:12:59.120 --> 00:13:00.870
+right hand side. And we also have to
+
+00:13:00.880 --> 00:13:02.790
+follow every possible path, which is
+
+00:13:02.800 --> 00:13:05.030
+what I've done here. I suggest you might
+
+00:13:05.040 --> 00:13:09.269
+want to um look at the, you know, swap
+
+00:13:09.279 --> 00:13:10.710
+backwards and forwards in the video to
+
+00:13:10.720 --> 00:13:12.710
+look at these.
+
+00:13:12.720 --> 00:13:14.870
+Uh so what you need to do is if we
+
+00:13:14.880 --> 00:13:17.990
+follow uh one path of each for example
+
+00:13:18.000 --> 00:13:20.150
+uh the left here which ends up all
+
+00:13:20.160 --> 00:13:21.910
+committed
+
+00:13:21.920 --> 00:13:24.069
+um and then we can also follow a I've
+
+00:13:24.079 --> 00:13:26.310
+just followed one path through uh the
+
+00:13:26.320 --> 00:13:30.230
+abort um one from start to finish. Now
+
+00:13:30.240 --> 00:13:32.389
+the the key thing here is this is this
+
+00:13:32.399 --> 00:13:33.430
+when we've done all possible
+
+00:13:33.440 --> 00:13:37.750
+combinations that we can get to uh that
+
+00:13:37.760 --> 00:13:40.069
+uh the tree is finite. Every leaf has
+
+00:13:40.079 --> 00:13:43.350
+both and and we always end up either on
+
+00:13:43.360 --> 00:13:45.910
+the two sides either both machines end
+
+00:13:45.920 --> 00:13:48.790
+up aborted or both machines end up
+
+00:13:48.800 --> 00:13:50.710
+committed which is what we want and it's
+
+00:13:50.720 --> 00:13:53.350
+a finite tree. It doesn't go on forever.
+
+00:13:53.360 --> 00:13:55.430
+Uh the protocol is consistent at every
+
+00:13:55.440 --> 00:13:58.629
+leaf as I said on every leaf of this the
+
+00:13:58.639 --> 00:14:00.069
+co coordinator and participant have
+
+00:14:00.079 --> 00:14:02.310
+either both committed or both aborted
+
+00:14:02.320 --> 00:14:05.189
+and that's what we want. Uh consistency
+
+00:14:05.199 --> 00:14:06.790
+when everything works is not enough for
+
+00:14:06.800 --> 00:14:08.470
+each state. You might also ask what if
+
+00:14:08.480 --> 00:14:10.710
+the other side fails here or a message
+
+00:14:10.720 --> 00:14:12.949
+is lost.
+
+00:14:12.959 --> 00:14:15.430
+So you need to do a bit more than that.
+
+00:14:15.440 --> 00:14:18.870
+Um if the survivor can only stay safe by
+
+00:14:18.880 --> 00:14:21.670
+waiting forever, right? That's a
+
+00:14:21.680 --> 00:14:23.509
+blocking protocol. So a protocol said to
+
+00:14:23.519 --> 00:14:25.189
+block if either of the the the
+
+00:14:25.199 --> 00:14:27.350
+coordinator or participant fails, the
+
+00:14:27.360 --> 00:14:29.750
+other one just sits there and has to has
+
+00:14:29.760 --> 00:14:31.590
+to halt and wait for a failed process to
+
+00:14:31.600 --> 00:14:33.590
+recover.
+
+00:14:33.600 --> 00:14:37.030
+um um to ensure to ensure a consistent
+
+00:14:37.040 --> 00:14:38.710
+outcome.
+
+00:14:38.720 --> 00:14:40.949
+And just to say this this analysis
+
+00:14:40.959 --> 00:14:42.629
+depends critically on the nature of the
+
+00:14:42.639 --> 00:14:45.030
+inter-process communications
+
+00:14:45.040 --> 00:14:46.710
+uh and you have to look at all sorts of
+
+00:14:46.720 --> 00:14:50.150
+other uh checks as well. And an example
+
+00:14:50.160 --> 00:14:52.230
+of the kind of thing that I I believe
+
+00:14:52.240 --> 00:14:53.829
+can go wrong if if you've heard about
+
+00:14:53.839 --> 00:14:55.670
+the Post Office Horizon scandal that was
+
+00:14:55.680 --> 00:14:58.870
+a distributed protocol issue uh where
+
+00:14:58.880 --> 00:15:01.269
+the two sides did not agree about
+
+00:15:01.279 --> 00:15:03.189
+whether um certain financial
+
+00:15:03.199 --> 00:15:05.829
+transactions had occurred
+
+00:15:05.839 --> 00:15:06.949
+and of course led to a
+
+00:15:06.959 --> 00:15:09.269
+very big human cost. So this can really
+
+00:15:09.279 --> 00:15:11.269
+matter in the real world. Indeed people
+
+00:15:11.279 --> 00:15:14.380
+committed suicide over this. Um,
+
+00:15:14.390 --> 00:15:16.790
+so,
+
+00:15:16.800 --> 00:15:18.870
+uh, next, uh, video is going to be a set
+
+00:15:18.880 --> 00:15:20.710
+of reachability exercises for you to
+
+00:15:20.720 --> 00:15:23.350
+practice on for yourself. Um, but what
+
+00:15:23.360 --> 00:15:24.710
+I'm going to say is is what I suggest
+
+00:15:24.720 --> 00:15:26.310
+you do is is draw the draw the
+
+00:15:26.320 --> 00:15:28.230
+reachability tree for the LearnVHDL
+
+00:15:28.240 --> 00:15:29.590
+stopwatch controller and timer. If
+
+00:15:29.600 --> 00:15:31.350
+you've done that that if you you've done
+
+00:15:31.360 --> 00:15:33.590
+that course, try and draw a reachability
+
+00:15:33.600 --> 00:15:35.350
+tree for it.
+
+00:15:35.360 --> 00:15:37.829
+And uh, also to try and
+
+00:15:37.839 --> 00:15:39.430
+take the example I've done for the
+
+00:15:39.440 --> 00:15:41.269
+traffic controller and counter and
+
+00:15:41.279 --> 00:15:43.430
+write it in VHDL for yourself. See how
+
+00:15:43.440 --> 00:15:45.910
+you can write it. Check in simulation
+
+00:15:45.920 --> 00:15:48.790
+that enable stays high for exactly 256
+
+00:15:48.800 --> 00:15:50.710
+clock cycles. That's say that's a very
+
+00:15:50.720 --> 00:15:52.150
+common error. So that's something worth
+
+00:15:52.160 --> 00:15:54.800
+practicing.
+

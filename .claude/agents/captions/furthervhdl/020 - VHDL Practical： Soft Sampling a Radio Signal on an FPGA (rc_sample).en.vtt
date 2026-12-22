@@ -1,0 +1,754 @@
+WEBVTT
+Kind: captions
+Language: en-GB
+
+00:00:00.560 --> 00:00:02.389
+So in this I'm going to talk you through
+
+00:00:02.399 --> 00:00:04.870
+the third stage or rc_sample of the
+
+00:00:04.880 --> 00:00:07.349
+practical exercises associated with this
+
+00:00:07.359 --> 00:00:10.070
+set of videos of this course.
+
+00:00:10.080 --> 00:00:11.910
+Um so if you remember from before every
+
+00:00:11.920 --> 00:00:14.310
+100 millisecond slot so the idea is that
+
+00:00:14.320 --> 00:00:16.310
+rc_sync the previous stage for for
+
+00:00:16.320 --> 00:00:18.870
+every 100 milliseconds slot that it
+
+00:00:18.880 --> 00:00:21.510
+marks out this stage measures how much
+
+00:00:21.520 --> 00:00:24.310
+of the slot that the raw signal was high
+
+00:00:24.320 --> 00:00:26.550
+for and it's the idea is it produces a
+
+00:00:26.560 --> 00:00:29.269
+number between nought and 255. The number
+
+00:00:29.279 --> 00:00:32.229
+is a soft value, right? It carries more
+
+00:00:32.239 --> 00:00:34.229
+information than just a plain yes or no,
+
+00:00:34.239 --> 00:00:36.389
+zero or one. And then the symbol
+
+00:00:36.399 --> 00:00:38.150
+detector will use that number to
+
+00:00:38.160 --> 00:00:39.910
+determine the most likely symbol that
+
+00:00:39.920 --> 00:00:42.790
+was transmitted. Uh for this, you will
+
+00:00:42.800 --> 00:00:46.150
+need uh the multiply and shift idea that
+
+00:00:46.160 --> 00:00:48.470
+was covered in the f the previous FPGA
+
+00:00:48.480 --> 00:00:50.150
+resources video because you're going to
+
+00:00:50.160 --> 00:00:52.389
+have to do some scaling uh without
+
+00:00:52.399 --> 00:00:55.350
+having without doing division.
+
+00:00:55.360 --> 00:00:57.670
+And it's also the stage where you uh get
+
+00:00:57.680 --> 00:00:59.430
+to where you're asked to write your own
+
+00:00:59.440 --> 00:01:02.389
+testbench. So this is where uh the rc_sample
+
+00:01:02.399 --> 00:01:05.590
+sits. It takes the synchronised
+
+00:01:05.600 --> 00:01:09.910
+raw signal from uh dro from ip_filter.
+
+00:01:09.920 --> 00:01:12.550
+So it's taken the raw data but it is at
+
+00:01:12.560 --> 00:01:15.350
+least synchronous now at this point. Uh
+
+00:01:15.360 --> 00:01:18.630
+and then it also takes the output from
+
+00:01:18.640 --> 00:01:20.950
+rc_sync. So it t it's got the two
+
+00:01:20.960 --> 00:01:22.870
+pulses, the trigger pulses every 100
+
+00:01:22.880 --> 00:01:25.990
+milliseconds and it also takes a second
+
+00:01:26.000 --> 00:01:29.109
+out the second marker as well. Uh and it
+
+00:01:29.119 --> 00:01:31.190
+passes that second marker on and it also
+
+00:01:31.200 --> 00:01:33.910
+passes the uh the the trigger on
+
+00:01:33.920 --> 00:01:37.670
+themselves. But it only does that if
+
+00:01:37.680 --> 00:01:40.149
+this the signal was in certain bounds.
+
+00:01:40.159 --> 00:01:42.950
+If for example the slot was too long or
+
+00:01:42.960 --> 00:01:45.670
+too short that means rc_sync has lost
+
+00:01:45.680 --> 00:01:47.990
+its timing. Then rc_sample outputs
+
+00:01:48.000 --> 00:01:50.630
+nothing. So, so it stops the system
+
+00:01:50.640 --> 00:01:53.429
+decoding noise basically. So it so it
+
+00:01:53.439 --> 00:01:56.710
+isn't just doing the sampling, it's also
+
+00:01:56.720 --> 00:02:00.469
+determining if the uh signal is if the
+
+00:02:00.479 --> 00:02:02.630
+the timing is within reasonable bounds
+
+00:02:02.640 --> 00:02:06.950
+and if it's not or or um it stops a
+
+00:02:06.960 --> 00:02:08.790
+decoder. So this is what the entity
+
+00:02:08.800 --> 00:02:11.110
+looks like. Uh just to say byte here
+
+00:02:11.120 --> 00:02:13.430
+which is the output numeric value is
+
+00:02:13.440 --> 00:02:15.190
+defined in the util package. It's just
+
+00:02:15.200 --> 00:02:18.790
+an 8-bit unsigned subtype.
+
+00:02:18.800 --> 00:02:21.270
+Uh there is one new generic in here and
+
+00:02:21.280 --> 00:02:23.190
+that is how much jitter it's going to
+
+00:02:23.200 --> 00:02:26.309
+allow in the timing. So how far a slot
+
+00:02:26.319 --> 00:02:28.869
+may may that the time between slots may
+
+00:02:28.879 --> 00:02:31.350
+be out from 100 milliseconds expected
+
+00:02:31.360 --> 00:02:33.830
+and still be trusted 5 milliseconds
+
+00:02:33.840 --> 00:02:36.070
+either way is the default that's used
+
+00:02:36.080 --> 00:02:38.309
+but it is specified as a generic and
+
+00:02:38.319 --> 00:02:41.910
+you'll have to use that in your design.
+
+00:02:41.920 --> 00:02:44.309
+So in a hard decision you would just uh
+
+00:02:44.319 --> 00:02:46.790
+sample once in the middle of a slot and
+
+00:02:46.800 --> 00:02:49.030
+decide it's yes it's high or no it's
+
+00:02:49.040 --> 00:02:51.910
+not. Um it's simple but a simple a
+
+00:02:51.920 --> 00:02:53.270
+single noise spike would give you the
+
+00:02:53.280 --> 00:02:55.750
+wrong bit and you can't tell. So on soft
+
+00:02:55.760 --> 00:02:57.030
+decision what we're going to do is we're
+
+00:02:57.040 --> 00:02:58.550
+going to measure how much of the slot is
+
+00:02:58.560 --> 00:03:00.470
+high and and produce a number between
+
+00:03:00.480 --> 00:03:03.750
+nought and 255. So noise will move the
+
+00:03:03.760 --> 00:03:06.149
+value a little but the value in some
+
+00:03:06.159 --> 00:03:08.949
+sense shows how sure you can be over the
+
+00:03:08.959 --> 00:03:16.470
+whole duration of the slot.
+
+00:03:16.480 --> 00:03:17.110
+So
+
+00:03:17.120 --> 00:03:18.309
+there are obviously three ways to
+
+00:03:18.319 --> 00:03:20.229
+measure if we're measuring, you know, is
+
+00:03:20.239 --> 00:03:21.750
+is it a high or a low. Obviously
+
+00:03:21.760 --> 00:03:23.750
+sampling once is a hard decision. We
+
+00:03:23.760 --> 00:03:25.750
+could do it halfway in the slot. You
+
+00:03:25.760 --> 00:03:28.869
+could just sample 255 times in the slot
+
+00:03:28.879 --> 00:03:31.350
+to get a number between 0 and 255 and
+
+00:03:31.360 --> 00:03:34.309
+count the ones. Um and the third
+
+00:03:34.319 --> 00:03:36.470
+approach which I'm suggesting to use uh
+
+00:03:36.480 --> 00:03:37.830
+gives it gives it makes it a little bit
+
+00:03:37.840 --> 00:03:40.070
+more interesting and challenging is to
+
+00:03:40.080 --> 00:03:41.670
+actually count the ones in every clock
+
+00:03:41.680 --> 00:03:43.350
+cycle. Now bear in mind we have a 100
+
+00:03:43.360 --> 00:03:45.190
+megahertz clock. We're actually going to
+
+00:03:45.200 --> 00:03:47.830
+have 10 million samples and but you
+
+00:03:47.840 --> 00:03:49.430
+then have to scale that value to a
+
+00:03:49.440 --> 00:03:51.990
+number between 0 and 255. So the third
+
+00:03:52.000 --> 00:03:54.789
+approach is using all the information
+
+00:03:54.799 --> 00:03:56.789
+but we have to scale a number without
+
+00:03:56.799 --> 00:04:00.229
+dividing.
+
+00:04:00.239 --> 00:04:02.869
+So do remember this from before. Uh this
+
+00:04:02.879 --> 00:04:05.110
+is division by a constant. Uh we're
+
+00:04:05.120 --> 00:04:08.149
+basically doing count times 256/N. Now N
+
+00:04:08.159 --> 00:04:11.110
+is the number of cycles in a slot.
+
+00:04:11.120 --> 00:04:14.070
+Um so it's a constant right we can we
+
+00:04:14.080 --> 00:04:16.949
+know that is it's a constant. So 256/N
+
+00:04:16.959 --> 00:04:18.550
+can be worked out when the design is
+
+00:04:18.560 --> 00:04:23.350
+elaborated right
+
+00:04:23.360 --> 00:04:25.189
+as a constant. And then the hardware
+
+00:04:25.199 --> 00:04:26.870
+only has to do a multiplication and
+
+00:04:26.880 --> 00:04:29.110
+shift as I've shown in a previous FPGA
+
+00:04:29.120 --> 00:04:31.670
+resources video. Key thing is of course
+
+00:04:31.680 --> 00:04:33.110
+you have to think about how many bits
+
+00:04:33.120 --> 00:04:34.310
+you need. It's going to have this long
+
+00:04:34.320 --> 00:04:35.590
+number that you're then going to shift
+
+00:04:35.600 --> 00:04:38.629
+and use only use eight bits off
+
+00:04:38.639 --> 00:04:40.950
+and and and so you so you need to think
+
+00:04:40.960 --> 00:04:42.390
+about if the signal is high for the
+
+00:04:42.400 --> 00:04:43.990
+whole slot that's the biggest number
+
+00:04:44.000 --> 00:04:46.629
+you're going to get obviously.
+
+00:04:46.639 --> 00:04:47.830
+Now if you do this kind
+
+00:04:47.840 --> 00:04:50.950
+of multiply uh the Vivado will put it in
+
+00:04:50.960 --> 00:04:54.070
+a DSP slice and it will warn if the
+
+00:04:54.080 --> 00:04:56.230
+slice's registers are unused. So it will
+
+00:04:56.240 --> 00:04:58.310
+give you a warning. The workbook that
+
+00:04:58.320 --> 00:04:59.749
+comes with the the practical work
+
+00:04:59.759 --> 00:05:02.469
+explains how to remove the warning. Um
+
+00:05:02.479 --> 00:05:05.350
+but basically if you if you if you I've
+
+00:05:05.360 --> 00:05:07.029
+shown previously in FPGA Resources
+
+00:05:07.039 --> 00:05:09.990
+if you if you describe it in a way that
+
+00:05:10.000 --> 00:05:12.710
+you use registers for the DSP and delay
+
+00:05:12.720 --> 00:05:14.790
+the outputs to match which I've covered
+
+00:05:14.800 --> 00:05:17.590
+in a previous video that that was one
+
+00:05:17.600 --> 00:05:19.749
+one approach that will get round that it
+
+00:05:19.759 --> 00:05:21.590
+will work without doing that. In fact it
+
+00:05:21.600 --> 00:05:24.150
+can do the multiplication inside uh 10
+
+00:05:24.160 --> 00:05:26.230
+nanoseconds.
+
+00:05:26.240 --> 00:05:28.230
+Um so that's the first thing that this
+
+00:05:28.240 --> 00:05:29.749
+does is it does the sampling. The second
+
+00:05:29.759 --> 00:05:32.390
+thing is it basically checks each slot.
+
+00:05:32.400 --> 00:05:34.710
+Um it doesn't trust rc_sync blindly.
+
+00:05:34.720 --> 00:05:36.310
+It counts the clock cycles between
+
+00:05:36.320 --> 00:05:39.029
+triggers and only outputs a value. If
+
+00:05:39.039 --> 00:05:41.430
+the slot is is 100 milliseconds long,
+
+00:05:41.440 --> 00:05:43.510
+give or take this max jitter value,
+
+00:05:43.520 --> 00:05:46.550
+which as I said is 5 milliseconds by default.
+
+00:05:46.560 --> 00:05:48.390
+So here I've shown a case where the
+
+00:05:48.400 --> 00:05:50.870
+triggers we've had a dropout. So a
+
+00:05:50.880 --> 00:05:53.110
+dropout means there are no signals um in
+
+00:05:53.120 --> 00:05:55.350
+the signal and the triggers have started
+
+00:05:55.360 --> 00:05:57.430
+again after a dropout. Now the first one
+
+00:05:57.440 --> 00:06:00.629
+has no previous trigger uh 100 milliseconds
+
+00:06:00.639 --> 00:06:02.870
+before. So there's no output. So so you
+
+00:06:02.880 --> 00:06:04.710
+can see there's no output until until
+
+00:06:04.720 --> 00:06:07.510
+it's actually had it's within bounds. Uh
+
+00:06:07.520 --> 00:06:09.270
+and then the value starts on the next.
+
+00:06:09.280 --> 00:06:10.629
+So there's nothing for the first trigger
+
+00:06:10.639 --> 00:06:13.510
+because of course the the the timing is
+
+00:06:13.520 --> 00:06:15.430
+is longer than a lot longer than 100
+
+00:06:15.440 --> 00:06:18.150
+milliseconds. Here are the two cases. If
+
+00:06:18.160 --> 00:06:21.350
+you have a a um a clean signal at the
+
+00:06:21.360 --> 00:06:23.590
+top. Um so these are the just the
+
+00:06:23.600 --> 00:06:26.150
+various signals. This is our output um
+
+00:06:26.160 --> 00:06:28.629
+byte. uh and you can see output and you
+
+00:06:28.639 --> 00:06:30.390
+can see it sits close between zero and
+
+00:06:30.400 --> 00:06:32.550
+255 where there's a little jitter at the
+
+00:06:32.560 --> 00:06:35.830
+edges of the pulses right due to jitter.
+
+00:06:35.840 --> 00:06:37.270
+So there are there's a little bit of
+
+00:06:37.280 --> 00:06:39.990
+signal. Um however here is a noisy in
+
+00:06:40.000 --> 00:06:42.150
+signal coming in and we're doing the
+
+00:06:42.160 --> 00:06:45.029
+same thing and you can see that uh that
+
+00:06:45.039 --> 00:06:46.790
+the values have spread out. So if we
+
+00:06:46.800 --> 00:06:48.469
+look at the values you can see here they
+
+00:06:48.479 --> 00:06:50.070
+spread out a bit but still gives quite a
+
+00:06:50.080 --> 00:06:52.950
+quite a clean um number. Note that if
+
+00:06:52.960 --> 00:06:55.110
+the signal was completely random, it
+
+00:06:55.120 --> 00:06:58.070
+would just give values around 128.
+
+00:06:58.080 --> 00:06:59.830
+So this is the spread that that gives
+
+00:06:59.840 --> 00:07:01.350
+information that the symbol detector
+
+00:07:01.360 --> 00:07:03.430
+that comes later can use to judge how
+
+00:07:03.440 --> 00:07:08.390
+certain it is what a symbol is.
+
+00:07:08.400 --> 00:07:11.189
+So you can test each value uh against
+
+00:07:11.199 --> 00:07:14.469
+how long the input was high. Um
+
+00:07:14.479 --> 00:07:16.550
+so the testbench basically measures how
+
+00:07:16.560 --> 00:07:17.909
+much of each slot the input was actually
+
+00:07:17.919 --> 00:07:19.670
+high and checks your value against it.
+
+00:07:19.680 --> 00:07:21.990
+So that's basically what it has to do.
+
+00:07:22.000 --> 00:07:23.990
+uh and it does it only whether signal is
+
+00:07:24.000 --> 00:07:26.629
+clean and that tro is a single clock
+
+00:07:26.639 --> 00:07:30.150
+cycle. It also checks uh the so marks
+
+00:07:30.160 --> 00:07:32.070
+that came with si. So it checks whether
+
+00:07:32.080 --> 00:07:35.589
+you've got the timing on your so and uh
+
+00:07:35.599 --> 00:07:39.029
+trigger pulses correct. Um and also will
+
+00:07:39.039 --> 00:07:41.110
+check if your slots are are shorter or
+
+00:07:41.120 --> 00:07:42.790
+longer than 100 milliseconds plus or
+
+00:07:42.800 --> 00:07:45.670
+minus the jitter. So so it does check
+
+00:07:45.680 --> 00:07:48.550
+that. Uh when the testbench fails, open
+
+00:07:48.560 --> 00:07:52.390
+the waveform viewer. Um, so you can so
+
+00:07:52.400 --> 00:07:54.070
+which is likely to happen. This this can
+
+00:07:54.080 --> 00:07:55.830
+take a bit of effort, a bit of bit of
+
+00:07:55.840 --> 00:07:58.390
+feedback. So if if your test if the test
+
+00:07:58.400 --> 00:08:00.230
+bench fails, go go and open the waveform
+
+00:08:00.240 --> 00:08:02.550
+viewer and look at each signal.
+
+00:08:02.560 --> 00:08:05.189
+Um, every signal is logged, right? And
+
+00:08:05.199 --> 00:08:07.749
+they're quite big waveform files. Uh,
+
+00:08:07.759 --> 00:08:09.430
+add the ones that you need inside the
+
+00:08:09.440 --> 00:08:10.869
+unit under test. So you might have to go
+
+00:08:10.879 --> 00:08:13.189
+and add in the signals. Uh zoom into a
+
+00:08:13.199 --> 00:08:14.950
+single plot, look into a single clock
+
+00:08:14.960 --> 00:08:17.909
+cycle. Um and you probably want to
+
+00:08:17.919 --> 00:08:20.629
+display the data out as an unsigned
+
+00:08:20.639 --> 00:08:22.469
+decimal value in the waveform viewer.
+
+00:08:22.479 --> 00:08:25.270
+And if you do that, um you can also uh
+
+00:08:25.280 --> 00:08:27.670
+use markers to measure the time between
+
+00:08:27.680 --> 00:08:30.309
+two tri, two tri pulses and see whether
+
+00:08:30.319 --> 00:08:32.870
+the the jitter check is behaving. So use
+
+00:08:32.880 --> 00:08:35.670
+the waveform viewer. um if to see what's
+
+00:08:35.680 --> 00:08:37.670
+happening. Now I want you this the
+
+00:08:37.680 --> 00:08:40.149
+supplied testbench uses the recording.
+
+00:08:40.159 --> 00:08:41.829
+So you don't control exactly what it
+
+00:08:41.839 --> 00:08:43.750
+tests. It's a very limited testbench.
+
+00:08:43.760 --> 00:08:45.590
+So this is where you I want you to also
+
+00:08:45.600 --> 00:08:47.670
+design your own testbench and the
+
+00:08:47.680 --> 00:08:49.670
+workbook asks you to write your own sec
+
+00:08:49.680 --> 00:08:51.509
+as a second exercise your own testbench
+
+00:08:51.519 --> 00:08:53.190
+in the template provided. I give you a
+
+00:08:53.200 --> 00:08:55.670
+template for this. write a procedure
+
+00:08:55.680 --> 00:08:58.389
+that will test one slot slot uh for
+
+00:08:58.399 --> 00:09:02.630
+example uh pulse tri um and we'll
+
+00:09:02.640 --> 00:09:08.470
+check uh for known fractions
+
+00:09:08.480 --> 00:09:10.150
+right so so you might check it with an
+
+00:09:10.160 --> 00:09:12.389
+input where where the the signal is say
+
+00:09:12.399 --> 00:09:17.030
+is zero or 25% or 50% or 75 so check it
+
+00:09:17.040 --> 00:09:18.790
+where the signal is high for known
+
+00:09:18.800 --> 00:09:21.350
+fractions of the slot and then also
+
+00:09:21.360 --> 00:09:24.310
+check that slots are too too short or
+
+00:09:24.320 --> 00:09:26.310
+too long and also when there's a reset.
+
+00:09:26.320 --> 00:09:29.110
+So those are the extra things uh all the
+
+00:09:29.120 --> 00:09:30.790
+cases where you can think the design can
+
+00:09:30.800 --> 00:09:32.389
+go wrong. Finally, I would like you to
+
+00:09:32.399 --> 00:09:33.990
+actually break your design on purpose
+
+00:09:34.000 --> 00:09:35.750
+and then check does your so check your
+
+00:09:35.760 --> 00:09:38.790
+testbench. Does it notice? A testbench
+
+00:09:38.800 --> 00:09:41.269
+that can't catch a broken design proves
+
+00:09:41.279 --> 00:09:45.030
+nothing.
+
+00:09:45.040 --> 00:09:48.389
+So here we go. Um rc_sample turns a raw
+
+00:09:48.399 --> 00:09:51.430
+signal into 10 soft values per second
+
+00:09:51.440 --> 00:09:54.150
+because we've got 10 slots.
+
+00:09:54.160 --> 00:09:56.150
+It refuses to report a slot it can't
+
+00:09:56.160 --> 00:09:59.030
+trust because it looks at the timing. Uh
+
+00:09:59.040 --> 00:10:02.070
+so use the supplied testbench first to
+
+00:10:02.080 --> 00:10:04.070
+test your design and then write your own
+
+00:10:04.080 --> 00:10:05.829
+and use it to test the cases that the
+
+00:10:05.839 --> 00:10:09.120
+recorded data doesn't.
+
