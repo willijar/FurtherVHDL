@@ -1,0 +1,796 @@
+WEBVTT
+Kind: captions
+Language: en-GB
+
+00:00:00.560 --> 00:00:02.550
+So in this video I want to cover what
+
+00:00:02.560 --> 00:00:04.950
+msf_symbols in the practical work
+
+00:00:04.960 --> 00:00:07.349
+associated with this video course. So if
+
+00:00:07.359 --> 00:00:09.350
+you remember uh the previous section,
+
+00:00:09.360 --> 00:00:12.390
+rc_sample gives you out 10 soft values
+
+00:00:12.400 --> 00:00:15.110
+that is numbers between nought and 25, 8-bit
+
+00:00:15.120 --> 00:00:17.510
+values not numbers between nought and 255 for
+
+00:00:17.520 --> 00:00:19.349
+every second where it's sampled the
+
+00:00:19.359 --> 00:00:23.670
+incoming uh signal. The msf_symbols unit
+
+00:00:23.680 --> 00:00:27.109
+uh decides which of the possible uh MSF
+
+00:00:27.119 --> 00:00:28.550
+symbols, right? So there are only five
+
+00:00:28.560 --> 00:00:30.550
+possible symbols that can transmitted in
+
+00:00:30.560 --> 00:00:32.870
+in the in a second and it also
+
+00:00:32.880 --> 00:00:34.549
+determines how confident it is about
+
+00:00:34.559 --> 00:00:36.870
+them as well. So this is called soft
+
+00:00:36.880 --> 00:00:38.950
+decision decoding. It compares the
+
+00:00:38.960 --> 00:00:40.709
+received values with every possible
+
+00:00:40.719 --> 00:00:42.310
+symbol. So you receive your values, you
+
+00:00:42.320 --> 00:00:43.750
+compare it with all the five possible
+
+00:00:43.760 --> 00:00:47.270
+symbols and you pick the closest. This
+
+00:00:47.280 --> 00:00:48.869
+video is working through the arithmetic
+
+00:00:48.879 --> 00:00:51.110
+with some real numbers. uh and then you
+
+00:00:51.120 --> 00:00:53.270
+can check your own design by hand. So
+
+00:00:53.280 --> 00:00:55.110
+this is where it fits in the overall
+
+00:00:55.120 --> 00:00:57.350
+design. It takes the soft values. So
+
+00:00:57.360 --> 00:01:00.389
+it's got uh which are do, coming in from
+
+00:01:00.399 --> 00:01:03.590
+rc_sample. It also gets in uh the second
+
+00:01:03.600 --> 00:01:06.230
+out and the trigger as well. So it needs
+
+00:01:06.240 --> 00:01:08.390
+those signals as well to know when when
+
+00:01:08.400 --> 00:01:11.510
+uh to use the data. Uh what it does is
+
+00:01:11.520 --> 00:01:14.230
+once a second it obviously when it's got
+
+00:01:14.240 --> 00:01:16.310
+the full second it will write out a
+
+00:01:16.320 --> 00:01:19.670
+symbol that can then be uh decoded. Um
+
+00:01:19.680 --> 00:01:21.270
+so basically the symbol that it writes
+
+00:01:21.280 --> 00:01:23.590
+out is either the minute marker or the A
+
+00:01:23.600 --> 00:01:26.710
+and B bits of course. Uh it also outputs
+
+00:01:26.720 --> 00:01:28.950
+a confidence number, another byte. So
+
+00:01:28.960 --> 00:01:31.270
+it's how how uh confident it is in that
+
+00:01:31.280 --> 00:01:33.350
+value. And it also can have an error
+
+00:01:33.360 --> 00:01:36.310
+flag uh if if it's uh if it thinks that
+
+00:01:36.320 --> 00:01:37.910
+the signal is outside a certain
+
+00:01:37.920 --> 00:01:40.149
+confidence level.
+
+00:01:40.159 --> 00:01:42.149
+Uh just to say on the other path if
+
+00:01:42.159 --> 00:01:43.270
+you're doing the DC if you want to do
+
+00:01:43.280 --> 00:01:45.910
+the extra DCF77 encoder, it has its own
+
+00:01:45.920 --> 00:01:48.950
+separate symbol detector. uh and and you
+
+00:01:48.960 --> 00:01:55.030
+can do that as an optional extension.
+
+00:01:55.040 --> 00:01:57.590
+Just to say the test testbench for this
+
+00:01:57.600 --> 00:02:01.270
+unit reads uh rc_sample of course as
+
+00:02:01.280 --> 00:02:03.670
+normal from the previous unit. It also
+
+00:02:03.680 --> 00:02:07.910
+actually reads the or um
+
+00:02:07.920 --> 00:02:10.469
+sorry it reads rc_sample. It also reads
+
+00:02:10.479 --> 00:02:15.110
+uh uh rc_symbols as well. Um so this is
+
+00:02:15.120 --> 00:02:18.710
+what the entity uh looks like. wr uh
+
+00:02:18.720 --> 00:02:20.790
+pulses once a second when when the
+
+00:02:20.800 --> 00:02:22.869
+symbol's been decoded. So it pulses when
+
+00:02:22.879 --> 00:02:26.229
+it's got a valid output to write. mmo is
+
+00:02:26.239 --> 00:02:29.110
+the output that marks the minute. Uh bao
+
+00:02:29.120 --> 00:02:31.190
+and bbo are the two bits corresponding
+
+00:02:31.200 --> 00:02:32.710
+to the A and B bits that have been
+
+00:02:32.720 --> 00:02:36.150
+transmitted. lvl is a byte which
+
+00:02:36.160 --> 00:02:38.150
+basically is a level saying how far the
+
+00:02:38.160 --> 00:02:40.229
+received second was from the symbol
+
+00:02:40.239 --> 00:02:43.670
+chosen. and eo output is if it's is
+
+00:02:43.680 --> 00:02:45.030
+basically flagging it's outside a
+
+00:02:45.040 --> 00:02:46.470
+confidence limit which is
+
+00:02:46.480 --> 00:02:48.790
+governed by this generic value error
+
+00:02:48.800 --> 00:02:50.869
+threshold
+
+00:02:50.879 --> 00:02:52.309
+and the inputs are as before
+
+00:02:52.319 --> 00:02:54.550
+we've got the clock, the reset, input
+
+00:02:54.560 --> 00:02:57.110
+data, trigger in and second in so the
+
+00:02:57.120 --> 00:02:58.710
+first thing to say in each second the
+
+00:02:58.720 --> 00:03:00.550
+carrier is always off at the start in
+
+00:03:00.560 --> 00:03:02.390
+the first 100 millisecond remember that
+
+00:03:02.400 --> 00:03:04.630
+our input is inverted so it's shown here
+
+00:03:04.640 --> 00:03:07.670
+as a one um and then the pattern over
+
+00:03:07.680 --> 00:03:10.309
+the first half second gives the symbol
+
+00:03:10.319 --> 00:03:11.830
+so there are five poss possible things
+
+00:03:11.840 --> 00:03:13.350
+that can be transmitted. So this is the
+
+00:03:13.360 --> 00:03:15.270
+pattern over the over the half the
+
+00:03:15.280 --> 00:03:17.430
+second. There are only five patterns.
+
+00:03:17.440 --> 00:03:19.990
+It's uh all combinations of A and B. And
+
+00:03:20.000 --> 00:03:21.509
+then we also have a minute mark. So
+
+00:03:21.519 --> 00:03:22.869
+that's four. And then a minute marker
+
+00:03:22.879 --> 00:03:24.229
+gives you the fifth pattern. A minute
+
+00:03:24.239 --> 00:03:26.550
+marker is where it's switched
+
+00:03:26.560 --> 00:03:30.550
+off uh for for half um for all 500
+
+00:03:30.560 --> 00:03:32.470
+milliseconds. Now the thing to note,
+
+00:03:32.480 --> 00:03:34.229
+they're all quite close together. This
+
+00:03:34.239 --> 00:03:36.070
+isn't an optimum code in terms of having
+
+00:03:36.080 --> 00:03:39.190
+them far apart. and a single slot
+
+00:03:39.200 --> 00:03:43.030
+misread uh might changes an an a might
+
+00:03:43.040 --> 00:03:45.270
+change a value in an A and a B. So a
+
+00:03:45.280 --> 00:03:46.869
+hard decision in each slot would make
+
+00:03:46.879 --> 00:03:48.710
+mistakes in noise and you wouldn't have
+
+00:03:48.720 --> 00:03:50.550
+any way of knowing it. And that's the
+
+00:03:50.560 --> 00:03:51.830
+problem we're trying to solve with soft
+
+00:03:51.840 --> 00:03:55.270
+decision decoding. So what we can do is
+
+00:03:55.280 --> 00:03:57.670
+we can think of each second's value as a
+
+00:03:57.680 --> 00:03:59.670
+point in space.
+
+00:03:59.680 --> 00:04:02.149
+And the uh and what I'm showing here is
+
+00:04:02.159 --> 00:04:03.910
+is just looking at two bits. Obviously,
+
+00:04:03.920 --> 00:04:07.110
+we have five uh slots we need to look
+
+00:04:07.120 --> 00:04:08.949
+at. I'm only going to look at two, bit
+
+00:04:08.959 --> 00:04:12.470
+zero and bit one and we receive a signal
+
+00:04:12.480 --> 00:04:15.509
+and uh we can plot the two the values
+
+00:04:15.519 --> 00:04:18.390
+for those two bits. We can plot uh so m
+
+00:04:18.400 --> 00:04:21.270
+here is how far a number we got when we
+
+00:04:21.280 --> 00:04:24.790
+measured bit zero and uh the y-axis the
+
+00:04:24.800 --> 00:04:29.030
+vertical axis is ym is uh the value we
+
+00:04:29.040 --> 00:04:31.670
+got for bit one. So we can plot that. We
+
+00:04:31.680 --> 00:04:34.310
+can also plot out in this case all four
+
+00:04:34.320 --> 00:04:35.909
+possible symbols that might might have
+
+00:04:35.919 --> 00:04:37.590
+been transmitted.
+
+00:04:37.600 --> 00:04:39.350
+Um and what we do is we measure the
+
+00:04:39.360 --> 00:04:41.510
+distance between our received signal m
+
+00:04:41.520 --> 00:04:43.189
+and each of the possible allowed
+
+00:04:43.199 --> 00:04:45.990
+signals. Um just using Pythagoras. So
+
+00:04:46.000 --> 00:04:49.430
+it's just uh delta x plus delta y squared.
+
+00:04:49.440 --> 00:04:51.590
+Now as I said in in our our case we
+
+00:04:51.600 --> 00:04:54.070
+actually have five possible values five
+
+00:04:54.080 --> 00:04:56.790
+possible uh bits slots to look at. So
+
+00:04:56.800 --> 00:04:58.710
+it's just the sum of the differences
+
+00:04:58.720 --> 00:05:00.790
+rather than just uh so so we've got five
+
+00:05:00.800 --> 00:05:02.150
+dimensions if you want a bit harder to
+
+00:05:02.160 --> 00:05:03.909
+draw.
+
+00:05:03.919 --> 00:05:05.990
+Uh just to say there's no need to take
+
+00:05:06.000 --> 00:05:07.590
+the square root to work out the distance
+
+00:05:07.600 --> 00:05:09.270
+because obviously the smallest squared
+
+00:05:09.280 --> 00:05:11.830
+distance is the same as the smallest if
+
+00:05:11.840 --> 00:05:13.749
+you the square root. So here's a worked
+
+00:05:13.759 --> 00:05:16.310
+example. At the top we've got our five
+
+00:05:16.320 --> 00:05:18.629
+received values 1 2 3 right at the top
+
+00:05:18.639 --> 00:05:21.189
+that we've got. And then for each of the
+
+00:05:21.199 --> 00:05:24.150
+possible combinations of symbols
+
+00:05:24.160 --> 00:05:27.493
+I've calculated d squared on the left
+
+00:05:27.503 --> 00:05:29.350
+right. So so uh for this
+
+00:05:29.360 --> 00:05:31.350
+remember that the values go from nought to
+
+00:05:31.360 --> 00:05:33.749
+255.
+
+00:05:33.759 --> 00:05:35.830
+So we've done d squared
+
+00:05:35.840 --> 00:05:38.950
+um and we've plotted out d squared uh on the
+
+00:05:38.960 --> 00:05:41.189
+on the right hand column here. I've just
+
+00:05:41.199 --> 00:05:44.230
+uh basically scaled down by 256.
+
+00:05:44.240 --> 00:05:46.070
+Uh
+
+00:05:46.080 --> 00:05:50.418
+uh
+
+00:05:50.428 --> 00:05:51.670
+now what you'll see if
+
+00:05:51.680 --> 00:05:54.310
+we look down this is that the closest
+
+00:05:54.320 --> 00:05:59.270
+signal by far is A = 0 and B = 1.
+
+00:05:59.280 --> 00:06:01.430
+Uh so that's the most uh
+
+00:06:01.440 --> 00:06:03.029
+most likely one. If we then look at the
+
+00:06:03.039 --> 00:06:04.629
+confidence level where we've shifted it
+
+00:06:04.639 --> 00:06:07.510
+down uh it's 23.
+
+00:06:07.520 --> 00:06:10.309
+uh that's underneath our target of 32.
+
+00:06:10.319 --> 00:06:12.870
+So we accept that bit. Uh what if we
+
+00:06:12.880 --> 00:06:15.909
+received um this this symbol. So here's
+
+00:06:15.919 --> 00:06:18.309
+a second example. If we received these
+
+00:06:18.319 --> 00:06:20.230
+uh well what we will find is the nearest
+
+00:06:20.240 --> 00:06:25.909
+value is A = 1, B = 0. But the difference
+
+00:06:25.919 --> 00:06:28.550
+uh is 113.
+
+00:06:28.560 --> 00:06:30.390
+Um
+
+00:06:30.400 --> 00:06:31.830
+and that's too far to trust. That's
+
+00:06:31.840 --> 00:06:34.230
+outside the limit that we set. So we set
+
+00:06:34.240 --> 00:06:37.990
+the error output rather than guessing.
+
+00:06:38.000 --> 00:06:39.749
+This is just to show show what the
+
+00:06:39.759 --> 00:06:41.510
+output of this looks like. If you plot
+
+00:06:41.520 --> 00:06:44.550
+the output uh uh working on the
+
+00:06:44.560 --> 00:06:46.469
+recording uh with the soft values coming
+
+00:06:46.479 --> 00:06:48.950
+in. So we've got soft values coming in
+
+00:06:48.960 --> 00:06:50.950
+here.
+
+00:06:50.960 --> 00:06:52.469
+Um this is a clean
+
+00:06:52.479 --> 00:06:54.150
+signal. Uh and you'll see we've got the
+
+00:06:54.160 --> 00:06:56.790
+wr pulse uh once per second and then
+
+00:06:56.800 --> 00:06:58.790
+we've got the the output signals of the
+
+00:06:58.800 --> 00:07:01.159
+various types. Um when noise
+
+00:07:01.169 --> 00:07:03.909
+arrives uh of course the
+
+00:07:03.919 --> 00:07:06.070
+these values will shift out. will spread
+
+00:07:06.080 --> 00:07:07.510
+out and we might get some errors as
+
+00:07:07.520 --> 00:07:09.189
+well. This is a clean signal so we
+
+00:07:09.199 --> 00:07:12.070
+haven't got any errors. Just to say that
+
+00:07:12.080 --> 00:07:13.909
+uh some seconds when noise arrives some
+
+00:07:13.919 --> 00:07:15.589
+seconds are flagged as errors and the
+
+00:07:15.599 --> 00:07:17.510
+decoder that follows will use those to
+
+00:07:17.520 --> 00:07:19.350
+reject that minute. So it can't decode
+
+00:07:19.360 --> 00:07:23.589
+that minute um as well.
+
+00:07:23.599 --> 00:07:25.430
+So this is a little a little more
+
+00:07:25.440 --> 00:07:27.110
+complicated. So to design it first treat
+
+00:07:27.120 --> 00:07:29.670
+it as a datapath. Uh what you'll need
+
+00:07:29.680 --> 00:07:31.270
+to do is you'll need to have a distance
+
+00:07:31.280 --> 00:07:34.390
+accumulator per symbol. Right? So you so
+
+00:07:34.400 --> 00:07:36.150
+remember as they come in you're going to
+
+00:07:36.160 --> 00:07:38.309
+accumulate remember it's a sum of
+
+00:07:38.319 --> 00:07:40.390
+distances squared so you're going to so
+
+00:07:40.400 --> 00:07:42.790
+so every time you get a new symbol
+
+00:07:42.800 --> 00:07:45.909
+coming in um and you a and you you know
+
+00:07:45.919 --> 00:07:47.430
+every 100 milliseconds you're going to
+
+00:07:47.440 --> 00:07:50.390
+update these uh on the trigger input and
+
+00:07:50.400 --> 00:07:51.830
+and you're going to compare the input
+
+00:07:51.840 --> 00:07:53.990
+signal with what you would expect for
+
+00:07:54.000 --> 00:07:55.830
+each right so you take the distance
+
+00:07:55.840 --> 00:07:58.309
+squares and there's a function provided
+
+00:07:58.319 --> 00:08:00.390
+diff_sq which gives you that
+
+00:08:00.400 --> 00:08:02.309
+difference so you can use that you you
+
+00:08:02.319 --> 00:08:03.830
+add those on for each of the five
+
+00:08:03.840 --> 00:08:06.230
+possible symbols and then at the end of
+
+00:08:06.240 --> 00:08:08.309
+that you can do a comparison tree of n
+
+00:08:08.319 --> 00:08:10.070
+minus one comparisons and you can find
+
+00:08:10.080 --> 00:08:13.589
+the smallest
+
+00:08:13.599 --> 00:08:15.589
+uh the controller then will count the
+
+00:08:15.599 --> 00:08:18.390
+slots of each second as well. So you
+
+00:08:18.400 --> 00:08:19.749
+need to draw this as an algorithmic
+
+00:08:19.759 --> 00:08:21.749
+state machine chart. Um have a go at
+
+00:08:21.759 --> 00:08:24.070
+that. Um and
+
+00:08:24.080 --> 00:08:25.909
+it so it counts the slots decide it when
+
+00:08:25.919 --> 00:08:28.230
+a second is complete. And like rc_sample
+
+00:08:28.240 --> 00:08:29.990
+it should check that the seconds are a
+
+00:08:30.000 --> 00:08:33.509
+second apart. Just to be aware that this
+
+00:08:33.519 --> 00:08:36.149
+tree of comparisons if they're wide
+
+00:08:36.159 --> 00:08:39.589
+enough may not fit in one clock cycle
+
+00:08:39.599 --> 00:08:42.030
+may fail timing at 100 megahertz.
+
+00:08:42.040 --> 00:08:44.310
+So so do remember that you have
+
+00:08:44.320 --> 00:08:45.670
+time for a whole second. Maybe
+
+00:08:45.680 --> 00:08:49.030
+pipelining is necessary.
+
+00:08:49.040 --> 00:08:50.630
+So the answer is only needed once a
+
+00:08:50.640 --> 00:08:52.550
+second, not in one clock cycle. Bear
+
+00:08:52.560 --> 00:08:54.550
+that in mind.
+
+00:08:54.560 --> 00:08:57.110
+Uh the testbench with this uh knows the
+
+00:08:57.120 --> 00:08:58.790
+time that was broadcast. So it knows the
+
+00:08:58.800 --> 00:09:00.230
+transmitted data. So it checks every
+
+00:09:00.240 --> 00:09:02.150
+second your design doesn't flag an error
+
+00:09:02.160 --> 00:09:03.430
+against the bits that were actually
+
+00:09:03.440 --> 00:09:06.070
+sent. And it also checks the spacing of
+
+00:09:06.080 --> 00:09:08.630
+the symbols and minute markers. Uh it
+
+00:09:08.640 --> 00:09:10.870
+also will, flagging a bad second is
+
+00:09:10.880 --> 00:09:13.030
+allowed. It expects that. Um but getting
+
+00:09:13.040 --> 00:09:14.790
+a bit wrong without flagging it is not.
+
+00:09:14.800 --> 00:09:18.470
+So will if if um so that will detect
+
+00:09:18.480 --> 00:09:20.150
+that as well. The problem is the
+
+00:09:20.160 --> 00:09:22.310
+detector that flags most seconds as
+
+00:09:22.320 --> 00:09:25.030
+fault would still pass without being
+
+00:09:25.040 --> 00:09:27.750
+checked. Um so so basically it just
+
+00:09:27.760 --> 00:09:30.230
+checks that no more than 10% of seconds
+
+00:09:30.240 --> 00:09:31.590
+are flagged. It's not it's not that
+
+00:09:31.600 --> 00:09:35.990
+thorough a test. Um uh if you build the
+
+00:09:36.000 --> 00:09:37.829
+optional DCF77
+
+00:09:37.839 --> 00:09:39.590
+symbol detector, you can use this the
+
+00:09:39.600 --> 00:09:41.509
+same testbench against it in the same
+
+00:09:41.519 --> 00:09:44.389
+way against the DCF77 bits. So really it
+
+00:09:44.399 --> 00:09:47.750
+just compare it compares the bits uh
+
+00:09:47.760 --> 00:09:50.310
+that you that you have that rc_symbols
+
+00:09:50.320 --> 00:09:51.750
+produced against what was actually
+
+00:09:51.760 --> 00:09:54.790
+transmitted.
+
+00:09:54.800 --> 00:09:57.670
+Yeah. So
+
+00:09:57.680 --> 00:09:59.110
+what I'm going to suggest is you you
+
+00:09:59.120 --> 00:10:00.470
+have a go at the worked example that
+
+00:10:00.480 --> 00:10:02.790
+I've given in this video by hand. Um and
+
+00:10:02.800 --> 00:10:05.030
+then before designing your msf_symbols
+
+00:10:05.040 --> 00:10:06.790
+that'll help you with thinking about how
+
+00:10:06.800 --> 00:10:09.350
+to design it. Uh you will you'll take a
+
+00:10:09.360 --> 00:10:11.190
+few iterations at this. run the task
+
+00:10:11.200 --> 00:10:14.230
+that runs the testbench and keep working
+
+00:10:14.240 --> 00:10:16.870
+at it until it passes and and then
+
+00:10:16.880 --> 00:10:18.470
+obviously commit and as usual just
+
+00:10:18.480 --> 00:10:19.750
+commit and push and work through the
+
+00:10:19.760 --> 00:10:24.160
+tutor's code review. Best of luck.
+

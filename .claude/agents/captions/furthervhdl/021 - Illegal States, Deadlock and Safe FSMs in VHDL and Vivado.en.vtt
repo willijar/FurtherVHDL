@@ -1,0 +1,1000 @@
+WEBVTT
+Kind: captions
+Language: en-GB
+
+00:00:00.719 --> 00:00:03.669
+So safe finite state machine designs
+
+00:00:03.679 --> 00:00:06.150
+need both discovery and mitigation of
+
+00:00:06.160 --> 00:00:09.750
+deadlock and illegal states. So discovery
+
+00:00:09.760 --> 00:00:11.990
+we've covered before we use reachability
+
+00:00:12.000 --> 00:00:14.230
+analysis for example covered that in the
+
+00:00:14.240 --> 00:00:15.990
+linked finite state machines video and
+
+00:00:16.000 --> 00:00:18.550
+its exercises previous two videos.
+
+00:00:18.560 --> 00:00:20.870
+Mitigation is then what we do about it
+
+00:00:20.880 --> 00:00:22.790
+uh and about what synthesis actually
+
+00:00:22.800 --> 00:00:24.950
+builds.
+
+00:00:24.960 --> 00:00:27.109
+So there are three kinds of problems we
+
+00:00:27.119 --> 00:00:29.429
+can reach in our finite state machines.
+
+00:00:29.439 --> 00:00:31.589
+Uh the first of these is the unreachable
+
+00:00:31.599 --> 00:00:34.310
+state for example spare here. So this is
+
+00:00:34.320 --> 00:00:36.630
+a state where there is no path leading
+
+00:00:36.640 --> 00:00:39.030
+from the main machine the reset uh to
+
+00:00:39.040 --> 00:00:41.430
+it. So unreachable state is usually a
+
+00:00:41.440 --> 00:00:43.670
+design error um or some sort of dead
+
+00:00:43.680 --> 00:00:47.670
+code um in your design. Deadlock is this
+
+00:00:47.680 --> 00:00:49.670
+stuck state. So this is a state that you
+
+00:00:49.680 --> 00:00:51.830
+can get to. It's reachable but once you
+
+00:00:51.840 --> 00:00:53.830
+get there you can't get back to to the
+
+00:00:53.840 --> 00:00:55.910
+reset state. Uh there's no path
+
+00:00:55.920 --> 00:00:57.750
+back. So and this often occurs for
+
+00:00:57.760 --> 00:00:59.670
+example in linked finite state machines
+
+00:00:59.680 --> 00:01:01.510
+where the two machines are waiting for
+
+00:01:01.520 --> 00:01:03.510
+each other and so that has to be thought
+
+00:01:03.520 --> 00:01:06.710
+about in the design. Finally we could
+
+00:01:06.720 --> 00:01:09.750
+have a a a state code uh which is
+
+00:01:09.760 --> 00:01:12.230
+illegal. So we could have that we have a
+
+00:01:12.240 --> 00:01:15.190
+register value that encodes a a number
+
+00:01:15.200 --> 00:01:17.670
+or a set of binary values where there is
+
+00:01:17.680 --> 00:01:19.510
+actually no state allocated to it at
+
+00:01:19.520 --> 00:01:20.789
+all. So those are the three kinds of
+
+00:01:20.799 --> 00:01:24.149
+trouble we can have. We start with uh
+
+00:01:24.159 --> 00:01:25.910
+how how do so that's called an illegal
+
+00:01:25.920 --> 00:01:27.109
+state. So we're going to start with how
+
+00:01:27.119 --> 00:01:28.710
+does a finite state machine reach an
+
+00:01:28.720 --> 00:01:32.950
+illegal state. So um with n states uh if
+
+00:01:32.960 --> 00:01:35.030
+you've got n states we we can obviously
+
+00:01:35.040 --> 00:01:36.630
+do different types of encoding. If we do
+
+00:01:36.640 --> 00:01:39.749
+binary coding we need the ceiling of log n
+
+00:01:39.759 --> 00:01:43.590
+uh flip-flops. And so if we've got uh
+
+00:01:43.600 --> 00:01:45.510
+fewer states than that of course we're
+
+00:01:45.520 --> 00:01:47.990
+going to have the rest of the codes are
+
+00:01:48.000 --> 00:01:51.190
+illegal. If we use one-hot encoding, we
+
+00:01:51.200 --> 00:01:53.190
+have the same number of uh flip-flops in
+
+00:01:53.200 --> 00:01:54.630
+a register, same number of bits in a
+
+00:01:54.640 --> 00:01:57.590
+register as the number of states.
+
+00:01:57.600 --> 00:01:59.190
+So obviously we're going to have more.
+
+00:01:59.200 --> 00:02:01.190
+So this is shown in this picture here.
+
+00:02:01.200 --> 00:02:03.270
+So if we had a three-state machine as I
+
+00:02:03.280 --> 00:02:05.109
+showed in the previous diagram, if we
+
+00:02:05.119 --> 00:02:08.550
+use binary uh flip-flops, uh we need two
+
+00:02:08.560 --> 00:02:11.830
+flip-flops. Obviously, we have poss that
+
+00:02:11.840 --> 00:02:13.430
+that means there is one of the codes is
+
+00:02:13.440 --> 00:02:16.390
+not used as illegal. Um if we use one-hot
+
+00:02:16.400 --> 00:02:19.589
+of course we need uh three
+
+00:02:19.599 --> 00:02:21.750
+flip-flops which means five of the
+
+00:02:21.760 --> 00:02:23.990
+possible combinations of codes are
+
+00:02:24.000 --> 00:02:26.070
+illegal right because there are eight
+
+00:02:26.080 --> 00:02:27.910
+possibilities and obviously this gets
+
+00:02:27.920 --> 00:02:29.350
+worse as we increase the number of
+
+00:02:29.360 --> 00:02:32.470
+states that we have to encode.
+
+00:02:32.480 --> 00:02:34.790
+Just to say for the previous design if
+
+00:02:34.800 --> 00:02:37.190
+you were to uh leave Vivado to do to
+
+00:02:37.200 --> 00:02:39.589
+allocate the states it would often use
+
+00:02:39.599 --> 00:02:43.509
+one-hot uh obviously uh by default for
+
+00:02:43.519 --> 00:02:45.350
+the for for example for the three-state
+
+00:02:45.360 --> 00:02:46.949
+example.
+
+00:02:46.959 --> 00:02:49.190
+So um how do we how can
+
+00:02:49.200 --> 00:02:50.949
+we end up in illegal states? So so
+
+00:02:50.959 --> 00:02:52.869
+obviously your design doesn't show you
+
+00:02:52.879 --> 00:02:54.550
+getting there. Uh one of the
+
+00:02:54.560 --> 00:02:55.830
+possibilities is if we have an
+
+00:02:55.840 --> 00:02:58.070
+asynchronous input use directly in next
+
+00:02:58.080 --> 00:02:59.910
+state logic.
+
+00:02:59.920 --> 00:03:02.550
+Okay. So and and uh we've covered that
+
+00:03:02.560 --> 00:03:04.390
+in clock domain crossing. So that's a
+
+00:03:04.400 --> 00:03:05.910
+possibility where some of the bits
+
+00:03:05.920 --> 00:03:08.390
+change and some haven't right at the
+
+00:03:08.400 --> 00:03:10.630
+point where there's a clock edge. So
+
+00:03:10.640 --> 00:03:12.470
+that's a possibility and and
+
+00:03:12.480 --> 00:03:14.229
+similarly it's almost the same thing. If
+
+00:03:14.239 --> 00:03:16.229
+you have a reset that's released near a
+
+00:03:16.239 --> 00:03:17.750
+clock edge, it's basically the same kind
+
+00:03:17.760 --> 00:03:19.589
+of problem. You can end up with some of
+
+00:03:19.599 --> 00:03:22.869
+the state bits changed and some haven't.
+
+00:03:22.879 --> 00:03:24.869
+Uh we we can have it from a timing
+
+00:03:24.879 --> 00:03:27.030
+violation. So where the clock is too
+
+00:03:27.040 --> 00:03:29.589
+fast for the logic. Again, uh that's
+
+00:03:29.599 --> 00:03:32.070
+covered in a in a previous video. Uh and
+
+00:03:32.080 --> 00:03:33.670
+the final thing I just wanted to mention
+
+00:03:33.680 --> 00:03:36.070
+is you can have random uh flips. It's
+
+00:03:36.080 --> 00:03:38.390
+what's called a single event upset. Uh
+
+00:03:38.400 --> 00:03:41.670
+and these can occur uh often in space in
+
+00:03:41.680 --> 00:03:43.270
+aircraft where we could have more
+
+00:03:43.280 --> 00:03:45.589
+radiation, but really in any larger
+
+00:03:45.599 --> 00:03:47.509
+long-running system, you are eventually
+
+00:03:47.519 --> 00:03:49.430
+going to going to notice some bits been
+
+00:03:49.440 --> 00:03:51.910
+flipped and obviously that could put you
+
+00:03:51.920 --> 00:03:54.550
+in an illegal state. So you might think
+
+00:03:54.560 --> 00:03:57.750
+that using when others uh is an answer
+
+00:03:57.760 --> 00:04:00.470
+to the illegal states. So when others
+
+00:04:00.480 --> 00:04:02.309
+when we do it in the next state process,
+
+00:04:02.319 --> 00:04:04.949
+we can define a next state that's not
+
+00:04:04.959 --> 00:04:07.750
+covered in the case statement. Um
+
+00:04:07.760 --> 00:04:09.270
+and really I want to show why that's not
+
+00:04:09.280 --> 00:04:12.550
+true. Right? So this uh so basically
+
+00:04:12.560 --> 00:04:14.070
+this is a case where I take the same
+
+00:04:14.080 --> 00:04:15.270
+design I've just shown you the
+
+00:04:15.280 --> 00:04:17.430
+three-state design with idle, work and
+
+00:04:17.440 --> 00:04:20.550
+reply uh for the Basys 3 but uh in
+
+00:04:20.560 --> 00:04:22.469
+four different ways. So the first was to
+
+00:04:22.479 --> 00:04:24.469
+use an enumerated type and that
+
+00:04:24.479 --> 00:04:27.030
+obviously you only enumerate the actual
+
+00:04:27.040 --> 00:04:29.590
+values you want. You might say what Vivado
+
+00:04:29.600 --> 00:04:31.430
+actually did is it recognises a finite
+
+00:04:31.440 --> 00:04:33.110
+state machine and re-encoded it as one-hot.
+
+00:04:33.120 --> 00:04:34.790
+So it actually used one-hot
+
+00:04:34.800 --> 00:04:37.030
+encoding
+
+00:04:37.040 --> 00:04:39.350
+three flip-flops, five of the eight codes are
+
+00:04:39.360 --> 00:04:41.510
+illegal but nothing would send it back.
+
+00:04:41.520 --> 00:04:43.430
+So the key thing I'm going to say here
+
+00:04:43.440 --> 00:04:46.629
+is when others is used to cover the
+
+00:04:46.639 --> 00:04:48.629
+where you where you where you've covered
+
+00:04:48.639 --> 00:04:50.070
+some of the cases that you've actually
+
+00:04:50.080 --> 00:04:52.550
+specified and you some of the other ones
+
+00:04:52.560 --> 00:04:55.270
+you you know all have the same um have
+
+00:04:55.280 --> 00:04:56.629
+the same response. That's what it's
+
+00:04:56.639 --> 00:04:58.870
+useful for. It doesn't cover illegal
+
+00:04:58.880 --> 00:05:01.830
+states. It doesn't do that in this case.
+
+00:05:01.840 --> 00:05:03.670
+The second thing is you might think well
+
+00:05:03.680 --> 00:05:05.670
+that's explicitly specify std_logic_vector
+
+00:05:05.680 --> 00:05:08.550
+coding. Um, so you might
+
+00:05:08.560 --> 00:05:10.310
+expect std_logic_vector fixes this
+
+00:05:10.320 --> 00:05:12.790
+because '11' is now a real value and
+
+00:05:12.800 --> 00:05:14.390
+and which when others covers you
+
+00:05:14.400 --> 00:05:16.710
+might think but Vivado actually
+
+00:05:16.720 --> 00:05:18.629
+still recognises it and re-encoded it as
+
+00:05:18.639 --> 00:05:21.830
+one-hot. Um, so the code you
+
+00:05:21.840 --> 00:05:24.230
+wrote actually no longer exists in
+
+00:05:24.240 --> 00:05:27.749
+hardware right by default. So again that
+
+00:05:27.759 --> 00:05:31.029
+doesn't solve the problem.
+
+00:05:31.039 --> 00:05:34.230
+Um, we can specify attributes. So
+
+00:05:34.240 --> 00:05:35.830
+remember that we uh I've talked about
+
+00:05:35.840 --> 00:05:36.950
+this and we're going to talk about it a
+
+00:05:36.960 --> 00:05:38.950
+bit more. We can specify an attribute
+
+00:05:38.960 --> 00:05:41.909
+for the state. Um so we could specify
+
+00:05:41.919 --> 00:05:45.029
+fsm_encoding none.
+
+00:05:45.039 --> 00:05:47.350
+Uh and Vivado keeps your two bit binary
+
+00:05:47.360 --> 00:05:49.749
+codes and the when others logic and the
+
+00:05:49.759 --> 00:05:52.870
+'11' uh the machine now returns to
+
+00:05:52.880 --> 00:05:54.710
+idle. So in this case it does see
+
+00:05:54.720 --> 00:05:57.189
+because you've explicitly stopped it
+
+00:05:57.199 --> 00:05:59.510
+resynthesising it uh into
+
+00:05:59.520 --> 00:06:02.310
+something else. And then the other one
+
+00:06:02.320 --> 00:06:05.430
+is uh we could do the same as one but we
+
+00:06:05.440 --> 00:06:07.430
+can actually specify again using
+
+00:06:07.440 --> 00:06:10.309
+attributes in VHDL we can specify safe
+
+00:06:10.319 --> 00:06:12.790
+state: fsm_safe_state is what we use for
+
+00:06:12.800 --> 00:06:15.430
+Vivado and we we specify it as
+
+00:06:15.440 --> 00:06:18.390
+reset_state. It actually then used a
+
+00:06:18.400 --> 00:06:21.110
+Hamming-2 encoding.
+
+00:06:21.120 --> 00:06:22.550
+What that what that means is it actually
+
+00:06:22.560 --> 00:06:26.150
+added in some error detection.
+
+00:06:26.160 --> 00:06:29.350
+um uh and it it chose that uh for you
+
+00:06:29.360 --> 00:06:30.950
+because you've specified this reset
+
+00:06:30.960 --> 00:06:33.270
+state. So what that will do is if it
+
+00:06:33.280 --> 00:06:36.150
+sees a single flipped bit uh giving an
+
+00:06:36.160 --> 00:06:38.950
+illegal code, it will choose as I say it
+
+00:06:38.960 --> 00:06:41.110
+will it will then go back to idle. So
+
+00:06:41.120 --> 00:06:44.469
+that also solves the problem. So when
+
+00:06:44.479 --> 00:06:46.710
+others only covers values of a specific
+
+00:06:46.720 --> 00:06:49.749
+type, okay, that's what I'm really
+
+00:06:49.759 --> 00:06:53.189
+saying. And Vivado chooses the encoding.
+
+00:06:53.199 --> 00:06:55.350
+So what you need to do if if you're
+
+00:06:55.360 --> 00:06:57.270
+doing this to to see what's happening is
+
+00:06:57.280 --> 00:06:59.430
+you need to check the synthesis log and
+
+00:06:59.440 --> 00:07:01.350
+you look for either an inferred finite
+
+00:07:01.360 --> 00:07:03.110
+state machine where it's inferred it and
+
+00:07:03.120 --> 00:07:05.909
+done its own thing or encoded finite
+
+00:07:05.919 --> 00:07:07.749
+machine and it will specify using what
+
+00:07:07.759 --> 00:07:09.510
+encoding to see what you've actually
+
+00:07:09.520 --> 00:07:12.790
+got. So now I want to show you a little
+
+00:07:12.800 --> 00:07:14.950
+bit about uh how you do how you control
+
+00:07:14.960 --> 00:07:17.510
+the synthesis. Uh this is actually
+
+00:07:17.520 --> 00:07:20.390
+mentioned in the um template I give you
+
+00:07:20.400 --> 00:07:21.909
+for the practical work associated with
+
+00:07:21.919 --> 00:07:23.510
+this video. The the state
+
+00:07:23.520 --> 00:07:26.469
+machine uh in LearnVHDL the finite state
+
+00:07:26.479 --> 00:07:28.309
+machine template actually has comments
+
+00:07:28.319 --> 00:07:29.990
+that mention all of this. So
+
+00:07:30.000 --> 00:07:31.670
+there's attributes that we can use and
+
+00:07:31.680 --> 00:07:33.589
+one of them is one of the attributes. So
+
+00:07:33.599 --> 00:07:36.390
+here here we've got our normal uh type
+
+00:07:36.400 --> 00:07:38.710
+specification for an enumerated type. We
+
+00:07:38.720 --> 00:07:40.469
+then have our state and next state which
+
+00:07:40.479 --> 00:07:42.790
+are obviously of that type and we just
+
+00:07:42.800 --> 00:07:45.029
+have a default value of idle. So we can
+
+00:07:45.039 --> 00:07:48.230
+set our fsm_safe_state attribute. So we
+
+00:07:48.240 --> 00:07:50.629
+have to declare it's an attribute uh and
+
+00:07:50.639 --> 00:07:53.589
+then specify what we want it to be. So
+
+00:07:53.599 --> 00:07:56.230
+we specify that this attribute of the
+
+00:07:56.240 --> 00:07:59.749
+type of signal state is a
+
+00:07:59.759 --> 00:08:02.070
+um and there are four options that we
+
+00:08:02.080 --> 00:08:03.990
+can specify for this attribute. So this
+
+00:08:04.000 --> 00:08:06.869
+is an a synthesis attribute um that Vivado
+
+00:08:06.879 --> 00:08:08.550
+specifies.
+
+00:08:08.560 --> 00:08:11.589
+We can specify reset_state uh as a
+
+00:08:11.599 --> 00:08:13.029
+value that means it will go back to
+
+00:08:13.039 --> 00:08:15.430
+whatever the reset state is. We can
+
+00:08:15.440 --> 00:08:17.670
+specify power_on_state which is an
+
+00:08:17.680 --> 00:08:19.670
+initial state in this case that would be
+
+00:08:19.680 --> 00:08:22.150
+idle.
+
+00:08:22.160 --> 00:08:24.469
+Uh we can specify default_state and in
+
+00:08:24.479 --> 00:08:26.390
+this case it will then go to the state
+
+00:08:26.400 --> 00:08:29.029
+specified in when others
+
+00:08:29.039 --> 00:08:31.510
+and finally we can do auto_safe_state
+
+00:08:31.520 --> 00:08:33.029
+and in this case it will actually
+
+00:08:33.039 --> 00:08:35.670
+correct one flipped bit. It uses Hamming
+
+00:08:35.680 --> 00:08:38.870
+three encoding. So in this case it will
+
+00:08:38.880 --> 00:08:41.909
+detect one bit that's flipped and this
+
+00:08:41.919 --> 00:08:43.509
+obviously adds in a few extra bits
+
+00:08:43.519 --> 00:08:45.110
+because it's doing our encoding. It adds
+
+00:08:45.120 --> 00:08:47.190
+a little logic. So you'd use it for
+
+00:08:47.200 --> 00:08:49.190
+control finite state machines that must
+
+00:08:49.200 --> 00:08:51.430
+not lock up. And so if you look at the
+
+00:08:51.440 --> 00:08:52.550
+then as I say if you look at the
+
+00:08:52.560 --> 00:08:54.230
+synthesis log it will actually tell you
+
+00:08:54.240 --> 00:08:56.630
+what's going on. It will for example say
+
+00:08:56.640 --> 00:08:58.630
+this is an example from a log file
+
+00:08:58.640 --> 00:09:00.870
+Implemented safe state idle for this
+
+00:09:00.880 --> 00:09:04.150
+particular state state register.
+
+00:09:04.160 --> 00:09:10.150
+So now let's look at uh deadlock. So
+
+00:09:10.160 --> 00:09:12.550
+uh remember we've we've talked about the
+
+00:09:12.560 --> 00:09:14.389
+reachability tree and you obviously want
+
+00:09:14.399 --> 00:09:16.710
+to look for states that have no uh path
+
+00:09:16.720 --> 00:09:18.470
+back and this often happens in linked
+
+00:09:18.480 --> 00:09:21.430
+finite state machines. So one way around
+
+00:09:21.440 --> 00:09:24.870
+this is to give every state that waits
+
+00:09:24.880 --> 00:09:25.990
+for another machine a way out and
+
+00:09:26.000 --> 00:09:28.790
+they're basically to use a timeout.
+
+00:09:28.800 --> 00:09:30.630
+So timeout is is a signal that comes
+
+00:09:30.640 --> 00:09:32.389
+from a counter and we've covered that
+
+00:09:32.399 --> 00:09:35.350
+before. Um
+
+00:09:35.360 --> 00:09:37.509
+uh and the idea is it's clear it it
+
+00:09:37.519 --> 00:09:40.550
+would be cleared on the way into work.
+
+00:09:40.560 --> 00:09:43.590
+Okay, in into when whenever um we reach
+
+00:09:43.600 --> 00:09:46.150
+the work state.
+
+00:09:46.160 --> 00:09:49.350
+Um and we have a watchdog which will set
+
+00:09:49.360 --> 00:09:52.230
+a signal right
+
+00:09:52.240 --> 00:09:55.190
+uh will set it to go to a reset state
+
+00:09:55.200 --> 00:09:56.790
+when a timeout is reached. So it's it's
+
+00:09:56.800 --> 00:09:59.110
+a watchdog. So the rc_sync stage of the
+
+00:09:59.120 --> 00:10:01.910
+practical actually does the same thing
+
+00:10:01.920 --> 00:10:03.910
+in coming if no synchronisation pulses
+
+00:10:03.920 --> 00:10:06.790
+arrive within some max_unsync_duration.
+
+00:10:06.800 --> 00:10:08.870
+It drops back to an unsynchronised state
+
+00:10:08.880 --> 00:10:10.870
+instead of waiting forever. So this is
+
+00:10:10.880 --> 00:10:12.550
+something that you you have an example
+
+00:10:12.560 --> 00:10:14.470
+to do in in the practical work I've
+
+00:10:14.480 --> 00:10:16.790
+associate the idea of a watchdog that
+
+00:10:16.800 --> 00:10:19.509
+will automatically send it back to uh an
+
+00:10:19.519 --> 00:10:23.509
+appropriate uh safer state.
+
+00:10:23.519 --> 00:10:27.750
+Yeah. Um
+
+00:10:27.760 --> 00:10:29.990
+so we want if we want to test this in
+
+00:10:30.000 --> 00:10:31.590
+simulation. So I just want to say how do
+
+00:10:31.600 --> 00:10:33.190
+we test this? How do we test this kind
+
+00:10:33.200 --> 00:10:37.670
+of error? Uh now unfortunately um Vivado
+
+00:10:37.680 --> 00:10:41.990
+simulator does not support the VHDL-2008
+
+00:10:42.000 --> 00:10:43.750
+uh force.
+
+00:10:43.760 --> 00:10:45.430
+Um
+
+00:10:45.440 --> 00:10:47.430
+uh so we have to come up with a
+
+00:10:47.440 --> 00:10:48.790
+different way and what we have to do is
+
+00:10:48.800 --> 00:10:52.069
+build into our logic a test port. Right?
+
+00:10:52.079 --> 00:10:53.670
+So we have to now build in our SIM into
+
+00:10:53.680 --> 00:10:58.150
+our logic some test port. Um and so this
+
+00:10:58.160 --> 00:11:00.310
+is basically where it would look for us
+
+00:11:00.320 --> 00:11:02.310
+an input signal that will set us a
+
+00:11:02.320 --> 00:11:04.870
+specific state for example.
+
+00:11:04.880 --> 00:11:07.509
+Um so how we do that we obviously have
+
+00:11:07.519 --> 00:11:09.509
+in the finite state machine we have the
+
+00:11:09.519 --> 00:11:13.590
+condition um in the testbench uh we
+
+00:11:13.600 --> 00:11:15.190
+have to do this alias of state. This
+
+00:11:15.200 --> 00:11:19.269
+is VHDL-2008, and we can set
+
+00:11:19.279 --> 00:11:21.350
+test_load is '1', test_state we can set
+
+00:11:21.360 --> 00:11:24.470
+to an illegal state right so basically
+
+00:11:24.480 --> 00:11:26.630
+we have to build into our logic the
+
+00:11:26.640 --> 00:11:29.430
+ability to set values
+
+00:11:29.440 --> 00:11:31.670
+it doesn't, note that this doesn't test
+
+00:11:31.680 --> 00:11:32.870
+but since this is built after
+
+00:11:32.880 --> 00:11:34.870
+re-encoding
+
+00:11:34.880 --> 00:11:36.790
+right this is really testing in
+
+00:11:36.800 --> 00:11:38.550
+simulation that your design can get out
+
+00:11:38.560 --> 00:11:40.150
+of deadlock it doesn't test anything
+
+00:11:40.160 --> 00:11:41.910
+else
+
+00:11:41.920 --> 00:11:43.590
+um so this is basically how we'd write a
+
+00:11:43.600 --> 00:11:46.230
+testbench that obviously
+
+00:11:46.240 --> 00:11:48.069
+externally just sets the state in a
+
+00:11:48.079 --> 00:11:50.150
+state machine. By the way, an external
+
+00:11:50.160 --> 00:11:52.069
+name, which is what we've got here, uh
+
+00:11:52.079 --> 00:11:53.829
+lets the testbench read the internal
+
+00:11:53.839 --> 00:11:55.590
+state. So, that's something we can I
+
+00:11:55.600 --> 00:11:57.030
+haven't covered before that we can do in
+
+00:11:57.040 --> 00:12:00.630
+VHDL.
+
+00:12:00.640 --> 00:12:04.150
+So, just to to finish this uh
+
+00:12:04.160 --> 00:12:06.069
+there's some things here for you to try.
+
+00:12:06.079 --> 00:12:07.509
+So, what I'm going to suggest you do is
+
+00:12:07.519 --> 00:12:08.710
+you get if you look at give the
+
+00:12:08.720 --> 00:12:10.710
+handshake finite machine a test port,
+
+00:12:10.720 --> 00:12:12.150
+the one that we covered be one of the
+
+00:12:12.160 --> 00:12:14.870
+ones we covered before. uh and then
+
+00:12:14.880 --> 00:12:17.670
+write a testbench that injects '11'
+
+00:12:17.680 --> 00:12:20.803
+right so inject illegal state
+
+00:12:20.813 --> 00:12:21.509
+have a go at
+
+00:12:21.519 --> 00:12:23.430
+synthesising it with and without fsm_safe_state
+
+00:12:23.440 --> 00:12:25.509
+as well so have a go at right
+
+00:12:25.519 --> 00:12:27.670
+doing a synthesis remember you need to
+
+00:12:27.680 --> 00:12:29.829
+add a .bit entry in the DEPENDS file and
+
+00:12:29.839 --> 00:12:32.389
+an XDC file if you're doing synthesis uh
+
+00:12:32.399 --> 00:12:34.150
+for the top level you don't absolutely
+
+00:12:34.160 --> 00:12:35.829
+need hardware you can just all we're
+
+00:12:35.839 --> 00:12:37.190
+going to do is all I'm asking you to
+
+00:12:37.200 --> 00:12:39.590
+have a look at is the log reports uh
+
+00:12:39.600 --> 00:12:42.470
+have a look at the log from that
+
+00:12:42.480 --> 00:12:44.550
+and then add a timeout as well. So you
+
+00:12:44.560 --> 00:12:47.110
+can try all of these out for yourself um
+
+00:12:47.120 --> 00:12:49.509
+using a very simple three-state kind of
+
+00:12:49.519 --> 00:12:52.230
+uh state machine. So next we're going to
+
+00:12:52.240 --> 00:12:55.110
+look at the uh final block of the
+
+00:12:55.120 --> 00:12:59.279
+practical the msf_symbols stage.
+

@@ -269,6 +269,8 @@ published.
 | 018 | Linked FSMs: Cooperating State Machines and Reachability Trees | `w_r_e7jMCHQ` |
 | 019 | State Reachability Exercises: Nine Worked Problems on Linked State Machines | `nxQGaYmOmkY` |
 | 020 | VHDL Practical: Soft Sampling a Radio Signal on an FPGA (rc_sample) | `jk0sm57eWmA` |
+| 021 | Illegal States, Deadlock and Safe FSMs in VHDL and Vivado | `1778lHVK49c` |
+| 022 | VHDL Practical: Soft-Decision Detection by Euclidean Distance (msf_symbols) | `3TCcmP6XMTg` |
 
 ## Your memory of this student
 
