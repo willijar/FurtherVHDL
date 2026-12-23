@@ -45,7 +45,7 @@ begin
 -- and one to latch out the decision when we have made decision
 -- combinational logic of tree of n-1 comparisons and multiplexers 
 -- log2(n) deep can determine most probable signal
--- diff_sq function in util package can be used to detemine distance squared
+-- diff_sq function in util package can be used to determine distance squared
 -- between bytes
 --------------------------------------------------------------------------------
 
