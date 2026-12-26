@@ -271,6 +271,8 @@ published.
 | 020 | VHDL Practical: Soft Sampling a Radio Signal on an FPGA (rc_sample) | `jk0sm57eWmA` |
 | 021 | Illegal States, Deadlock and Safe FSMs in VHDL and Vivado | `1778lHVK49c` |
 | 022 | VHDL Practical: Soft-Decision Detection by Euclidean Distance (msf_symbols) | `3TCcmP6XMTg` |
+| 023 | VHDL Practical: Putting the Receiver Together, Synthesis and Timing on an FPGA | `O_bi_9Mrv7o` |
+| 024 | Testing Digital Circuits: Stuck-at Faults, the D-Algorithm and Fault Collapsing | `lIhCnN07gw8` |
 
 ## Your memory of this student
 
